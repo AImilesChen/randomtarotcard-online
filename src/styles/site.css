@@ -911,6 +911,85 @@ legend {
 #setup:not(.home) .switch {
   margin: 7px auto 6px;
 }
+.compareSpreads,
+.startLove {
+  display: block;
+  margin: 18px auto;
+  font-size: 17px;
+  text-align: center;
+}
+.exploreLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 32px;
+}
+.exploreLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+#setup.love {
+  padding-block: clamp(24px, 5vh, 60px);
+}
+#setup.love .lead {
+  max-width: 610px;
+  margin-block: 15px;
+}
+#setup.love .slots {
+  margin-block: 24px;
+}
+#setup.love .back {
+  max-width: min(24vw, 16vh, 164px);
+}
+.slots.love3 em {
+  display: block;
+  text-wrap: balance;
+  font-size: clamp(17px, 2.5vw, 24px);
+}
+@media (max-width: 760px) {
+  #setup.love:not(.home) h1 {
+    font-size: clamp(21px, 6.65vw, 42px);
+  }
+  #setup.love h1 em {
+    font-size: 1.08em;
+    white-space: nowrap;
+  }
+  #setup.love h1:before {
+    margin-bottom: 12px;
+  }
+  #setup.love .slots {
+    gap: 12px;
+  }
+  #setup.love .lead {
+    font-size: 16px;
+  }
+  .slots.love3 em {
+    font-size: clamp(16px, 4.5vw, 20px);
+  }
+}
+@media (max-height: 940px) {
+  body:has(#analytics:not([hidden])) #setup.love h1:before {
+    display: none;
+  }
+  body:has(#analytics:not([hidden])) #setup.love .slots {
+    margin-block: 12px 6px;
+  }
+}
+@media (max-height: 740px) {
+  body:has(#analytics:not([hidden])) #setup.love .back {
+    max-width: min(22vw, clamp(46px, 24svh - 90px, 88px));
+  }
+  body:has(#analytics:not([hidden])) #stage .selecting .slots.love3 :is(.back, .slot) {
+    max-width: clamp(32px, 25svh - 110px, 68px);
+  }
+}
+@media (max-height: 610px) {
+  body:has(#analytics:not([hidden])) #setup.love .lead {
+    font-size: 14px;
+    margin-block: 6px;
+  }
+}
 .slots,
 .summary {
   display: flex;
@@ -2320,6 +2399,9 @@ footer nav a {
   max-width: 100%;
 }
 @media (max-width: 960px) {
+  body:has(#analytics:not([hidden])) header nav.open {
+    max-height: max(140px, calc(100dvh - 210px - env(safe-area-inset-bottom)));
+  }
   header nav.open {
     max-height: calc(100dvh - 68px);
     overflow-y: auto;

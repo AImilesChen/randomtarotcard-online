@@ -16,6 +16,8 @@ const nav = [
   ['/daily-tarot', 'Daily Tarot'],
 ];
 const extra = [
+  ['/tarot-spreads', 'Tarot Spreads'],
+  ['/love-tarot', 'Love Tarot'],
   ['/three-card-tarot', 'Three Cards'],
   ['/six-card-tarot', 'Six Cards'],
 ];
@@ -58,7 +60,7 @@ const structured = {
         ]),
   ],
 };
-const active = detail ? nav[2][0] : extra.some(([p]) => route === p) ? nav[1][0] : route;
+const active = detail ? nav[2][0] : route;
 ---
 
 <!doctype html>

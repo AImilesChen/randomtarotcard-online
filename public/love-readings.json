@@ -1,0 +1,782 @@
+{
+  "the-fool:upright": [
+    "You may want to meet someone without already knowing where the connection has to go.",
+    "Excitement can lead you to fill in the rest of a story after one lovely moment.",
+    "Choose a low-pressure way to spend time together, with an easy way for either person to decline."
+  ],
+  "the-fool:reversed": [
+    "You may need a moment to check your footing before making a spontaneous promise.",
+    "You might leap over an awkward practical detail because bringing it up could spoil the mood.",
+    "Before saying yes, check the timing, your comfort and how easily you could change your mind."
+  ],
+  "the-magician:upright": [
+    "You may want to feel capable of starting a connection in your own way.",
+    "A talent for charming conversation can leave little room to notice what you actually feel.",
+    "Use one skill you enjoy to express interest. A small handmade invitation can be enough."
+  ],
+  "the-magician:reversed": [
+    "You may need words and actions to line up before you feel at ease.",
+    "You might spend more time polishing how you come across than noticing whether you enjoy the exchange.",
+    "Pick a promise you made casually. Either follow through or explain what has changed."
+  ],
+  "the-high-priestess:upright": [
+    "You may need privacy while a feeling takes shape. Some things are easier to recognize in quiet.",
+    "You might sense a shift in tone long before you can describe precisely what changed.",
+    "Write your first impression beside one observable detail. Keep a question mark beside anything you can’t verify."
+  ],
+  "the-high-priestess:reversed": [
+    "You may want to hear your own preferences underneath everyone else’s advice.",
+    "Searching for hidden signals can grow louder than the words actually exchanged.",
+    "Take a short break from asking for opinions. Write what you would ask if you could be completely candid."
+  ],
+  "the-empress:upright": [
+    "You may feel most loved through everyday care, like a meal or time together without a rush.",
+    "Making people comfortable may come so naturally that you forget to notice what nourishes you.",
+    "Choose one small comfort you would enjoy receiving and give yourself permission to ask for it."
+  ],
+  "the-empress:reversed": [
+    "You may need to receive some tenderness after a stretch of looking after everyone else.",
+    "You might try to earn affection by anticipating every need before anyone asks.",
+    "Leave one optional favor undone today. Use those minutes for something that replenishes you."
+  ],
+  "the-emperor:upright": [
+    "You may need the security of plans you can rely on and limits you understand.",
+    "Organizing the details may be your way of offering steadiness when a connection feels uncertain.",
+    "Suggest a simple agreement about plans, including what to do if either person needs to cancel."
+  ],
+  "the-emperor:reversed": [
+    "You may need more say in routines that have quietly become fixed.",
+    "Setting the rules yourself can seem easier than admitting a change of plan makes you uneasy.",
+    "Identify one decision you usually make alone. Ask how you could share that choice."
+  ],
+  "the-hierophant:upright": [
+    "You may want a shared understanding of what a relationship milestone means.",
+    "An inherited idea about how relationships progress may be guiding the pace you expect.",
+    "Choose a tradition you value and explain why it matters to you in your own words."
+  ],
+  "the-hierophant:reversed": [
+    "You may need permission to define closeness differently from the people around you.",
+    "Pushing back against a familiar relationship script might leave your own wishes unspoken.",
+    "Finish “A relationship that suits me would…” without referring to anyone else’s rules."
+  ],
+  "the-lovers:upright": [
+    "You may need a clearer sense of what commitment means to you. Which everyday gesture would make that value visible?",
+    "You might be saying yes to a shared plan before checking that it fits your own values.",
+    "Finish the sentence “I feel committed to someone when…” with an example you could actually do this week."
+  ],
+  "the-lovers:reversed": [
+    "You can care for someone deeply and still need room for a different priority.",
+    "Notice whether you keep postponing the same hard choice to preserve a sense of closeness.",
+    "Write down two wishes that pull against each other. Circle the one you would find hardest to give up."
+  ],
+  "the-chariot:upright": [
+    "You may want a sense that your effort is taking a connection somewhere meaningful.",
+    "Pursuing the next milestone can absorb the attention you once gave to enjoying the ride.",
+    "Name one direction you want to explore and ask what pace would feel comfortable."
+  ],
+  "the-chariot:reversed": [
+    "You may need to know where you want to go before investing more energy in getting there.",
+    "You might push for progress precisely when your priorities are pulling in opposite directions.",
+    "Pause a plan that feels rushed. Put its purpose into a single sentence before continuing."
+  ],
+  "strength:upright": [
+    "You may need the freedom to show a strong feeling without losing the warmth of a conversation.",
+    "You may soften a tense exchange by staying patient, even when your own feelings run deep.",
+    "Try naming a vulnerable feeling in a steady voice before offering a solution."
+  ],
+  "strength:reversed": [
+    "You may want reassurance that being nervous does not make you any less worthy of care.",
+    "You might hide uncertainty behind a brave face until a small frustration feels overwhelming.",
+    "Choose one gentle sentence to tell yourself before bringing up a difficult subject."
+  ],
+  "the-hermit:upright": [
+    "You may need time alone to distinguish the connection you want from the one others expect.",
+    "When a relationship feels busy, you might retreat to think and forget to explain the pause.",
+    "Set aside ten quiet minutes. Ask yourself what kind of company you look forward to afterward."
+  ],
+  "the-hermit:reversed": [
+    "You may be missing easy companionship that asks little of you.",
+    "A short break can turn into a long silence when each day makes it harder to reach out.",
+    "Think of one safe person you miss. Consider a simple invitation with no pressure to accept."
+  ],
+  "wheel-of-fortune:upright": [
+    "You may need flexibility as timing changes the way you can connect.",
+    "You might notice a familiar cycle of intense contact and quiet stretches when your routines shift.",
+    "Map the last few changes in contact against changes in your schedule. Look for a practical adjustment."
+  ],
+  "wheel-of-fortune:reversed": [
+    "You may be looking for a way out of a conversation that keeps coming back to the same point.",
+    "A familiar trigger may prompt the same response even after circumstances have changed.",
+    "Identify the first line of a recurring disagreement. Draft a different opening that you could try."
+  ],
+  "justice:upright": [
+    "You may want a fair balance of responsibility for the choices you make together.",
+    "You might keep returning to what was agreed whenever an exchange feels uneven.",
+    "Compare one agreement with what actually happened. Describe the gap without guessing anyone’s motives."
+  ],
+  "justice:reversed": [
+    "You may need your side of an experience heard before anyone decides who was at fault.",
+    "A double standard can slip in when you judge your own intentions against someone else’s actions.",
+    "Retell a disagreement using the same standard for both people. Notice what you would reconsider."
+  ],
+  "the-hanged-man:upright": [
+    "You may need breathing room to see a relationship question from another angle.",
+    "When a choice feels stuck, a pause may reveal an assumption you’ve never questioned.",
+    "Imagine giving a friend advice about this exact situation. Which part would you invite them to reconsider?"
+  ],
+  "the-hanged-man:reversed": [
+    "You may want a limit on how long you put your own plans on hold.",
+    "Waiting for the perfect moment may be quietly turning a temporary sacrifice into a routine.",
+    "Set a date to revisit an unanswered question. Decide what you can carry on with in the meantime."
+  ],
+  "death:upright": [
+    "You may need a way to acknowledge that a familiar chapter of your love life has changed.",
+    "You might still be using an old label for a connection that has taken a different shape.",
+    "Name one expectation you can retire and one quality you hope to carry into the next chapter."
+  ],
+  "death:reversed": [
+    "You may want continuity while you adjust to a change you didn’t choose.",
+    "Trying to recreate one perfect moment can make it difficult to notice what fits now.",
+    "Choose one memory worth keeping. Write what it gave you that you could seek in a different form."
+  ],
+  "temperance:upright": [
+    "You may need a pace that leaves room for closeness and independent time.",
+    "You might naturally adjust to another person’s rhythm before checking what feels sustainable for you.",
+    "Try a small change in how often you make plans. Check how it feels at the end of the week."
+  ],
+  "temperance:reversed": [
+    "You may crave steadier contact after swings between intense attention and long gaps.",
+    "A crowded stretch together can leave you needing more distance than you originally wanted.",
+    "Plan one short, unhurried moment of connection and protect some time to yourself afterward."
+  ],
+  "the-devil:upright": [
+    "You may need to understand where a strong attraction meets a limit you want to keep.",
+    "A familiar reward, like an instant reply, can keep you checking your phone long after the exchange stops feeling good.",
+    "Before repeating a familiar habit, name the comfort it offers and what it costs you."
+  ],
+  "the-devil:reversed": [
+    "You may want the freedom to choose a connection without feeling bound to an old habit.",
+    "You might notice a moment of choice where you once felt compelled to respond immediately.",
+    "Give yourself a brief pause before replying to a familiar prompt. Decide what response you actually want to give."
+  ],
+  "the-tower:upright": [
+    "After a surprise, you may need an honest account of what changed before you can make plans.",
+    "You may be trying to rebuild an expectation before checking whether it still fits your life.",
+    "List one thing that changed and one thing you can still count on. Start your next decision with the second."
+  ],
+  "the-tower:reversed": [
+    "You may need a safe way to raise a concern while it is still small.",
+    "Notice whether you patch over the same disagreement each time it threatens a comfortable routine.",
+    "Pick one recurring friction point. Describe the smallest change that would make it easier to discuss."
+  ],
+  "the-star:upright": [
+    "You may want space to feel hopeful about love again, even if you have no particular outcome in mind.",
+    "A small act of kindness can make it easier to imagine a future you had stopped considering.",
+    "Write down a hope for your next connection and one gentle way you could live it today."
+  ],
+  "the-star:reversed": [
+    "You may need encouragement you can believe, especially after a disappointment.",
+    "Notice whether one letdown has started to color every invitation you receive.",
+    "Recall a recent moment of warmth. Describe exactly what happened before deciding what it means."
+  ],
+  "the-moon:upright": [
+    "You may need a little more information before you can make sense of a confusing interaction.",
+    "When the details are hazy, your imagination may supply a story that matches an old worry.",
+    "Divide a page into what you observed and what you imagined. Turn one assumption into a neutral question."
+  ],
+  "the-moon:reversed": [
+    "You may want to trust a clearer picture after a stretch of mixed impressions.",
+    "A new detail may change an old interpretation, even if the old feeling still lingers.",
+    "Update one belief about the connection using only what you have learned directly."
+  ],
+  "the-sun:upright": [
+    "You may want the ease of being openly delighted by someone’s company.",
+    "Playful moments may bring out a more candid side of you than serious conversations do.",
+    "Share a specific memory that made you smile and say what you enjoyed about it."
+  ],
+  "the-sun:reversed": [
+    "You may need space to enjoy affection quietly without appearing happy all the time.",
+    "Comparing your private experience with someone else’s highlights may dull a pleasure you actually value.",
+    "Choose a simple activity you enjoy without documenting it or measuring it against anyone else’s plans."
+  ],
+  "judgement:upright": [
+    "You may want a chance to act differently now that you understand an earlier choice.",
+    "A familiar situation might bring an old lesson back just as you’re ready to use it.",
+    "Describe one thing you would do differently in a similar conversation today. Practice the opening words."
+  ],
+  "judgement:reversed": [
+    "You may need a gentler way to look at a decision you still regret.",
+    "Replaying your worst moment can crowd out evidence of how you’ve grown since then.",
+    "Write one lesson from a past mistake without attaching a label to yourself."
+  ],
+  "the-world:upright": [
+    "You may want to recognize how a relationship fits into the larger life you’ve built.",
+    "Reaching a milestone can turn your attention immediately toward the next one, leaving the achievement unmarked.",
+    "Choose a small way to celebrate how far you’ve come in learning to connect."
+  ],
+  "the-world:reversed": [
+    "You may want closure on one detail that still keeps a chapter open in your mind.",
+    "You might wait for a perfect ending before allowing yourself to enjoy a different beginning.",
+    "List what you can finish on your own. Choose one item that does not depend on receiving a reply."
+  ],
+  "ace-of-wands:upright": [
+    "You may want a fresh spark and room to follow your curiosity.",
+    "A burst of attraction may get you moving before you know what kind of contact you want.",
+    "Suggest a short activity that genuinely excites you and see how it feels to extend the invitation."
+  ],
+  "ace-of-wands:reversed": [
+    "You may need a chance to warm up without pressure to feel immediate chemistry.",
+    "You might read a slow start as a final answer before you have time to settle in.",
+    "Notice one thing that interests you about a connection, however small. Decide whether it deserves a little time."
+  ],
+  "two-of-wands:upright": [
+    "You may want to see how a connection could fit with the future you’re imagining.",
+    "You might explore several futures in your head before sharing even one possibility out loud.",
+    "Name one future plan that matters to you. Ask what would have to change to make space for it."
+  ],
+  "two-of-wands:reversed": [
+    "You may need a small, reversible step while a bigger choice feels uncertain.",
+    "You might keep comparing possible futures until even a simple invitation feels like a commitment.",
+    "Choose a plan for this week that leaves next month open."
+  ],
+  "three-of-wands:upright": [
+    "You may want a connection that can grow alongside your wider ambitions.",
+    "After making an effort, you may spend a lot of time watching for a sign of progress.",
+    "Think of an interest outside your usual circle. Take one step toward meeting people who share it."
+  ],
+  "three-of-wands:reversed": [
+    "You may need a workable way to stay connected when distance or plans get in the way.",
+    "A delayed visit or reply can start to stand in for the whole relationship in your mind.",
+    "Separate one logistical difficulty from your feelings about it. Suggest a practical alternative if you want one."
+  ],
+  "four-of-wands:upright": [
+    "You may want to feel welcome in someone’s everyday world, including the people and places they love.",
+    "Shared rituals may be how you recognize that a connection is becoming more comfortable.",
+    "Create a small occasion to mark something good that might otherwise pass unnoticed."
+  ],
+  "four-of-wands:reversed": [
+    "You may need a sense of belonging away from the expectations of a group.",
+    "You might put energy into looking comfortable at gatherings while feeling disconnected in private.",
+    "Think of a setting where you can relax. Suggest meeting there with just one person."
+  ],
+  "five-of-wands:upright": [
+    "You may want room for lively differences without turning a conversation into a contest.",
+    "You might start building your reply while the other person is still speaking.",
+    "Before making your point, summarize the difference you heard and check whether you understood it."
+  ],
+  "five-of-wands:reversed": [
+    "You may need relief from a cycle of small arguments.",
+    "Agreeing too quickly may stop the noise while leaving your real preference untouched.",
+    "Name one point of agreement and one difference you can leave unresolved for now."
+  ],
+  "six-of-wands:upright": [
+    "You may want a sign that your contributions to a connection are noticed.",
+    "You might feel closest after a visible show of appreciation and wonder what quieter moments mean.",
+    "Tell someone exactly which small effort you appreciated. Notice what kind of acknowledgment matters to you."
+  ],
+  "six-of-wands:reversed": [
+    "You may need to feel valued without competing for attention.",
+    "Other people’s public milestones may be setting a standard for a very private experience.",
+    "Choose one sign of progress that only you would notice in the way you relate to others."
+  ],
+  "seven-of-wands:upright": [
+    "You may need support for a choice that friends or family question.",
+    "Defending a connection to others may be taking more energy than exploring how it feels to you.",
+    "Choose one personal decision you prefer to keep private. Practice a friendly way to end questions about it."
+  ],
+  "seven-of-wands:reversed": [
+    "You may need a break from explaining or defending every preference.",
+    "When several people offer advice at once, you may lose sight of which boundary matters most.",
+    "Choose a single limit worth protecting today. Allow the smaller debates to wait."
+  ],
+  "eight-of-wands:upright": [
+    "You may want a direct exchange while your interest and energy are high.",
+    "Fast messages can build excitement faster than you have time to make sense of what was said.",
+    "Send one clear invitation with a time and place, then leave space for a reply."
+  ],
+  "eight-of-wands:reversed": [
+    "You may need a slower channel for a conversation that keeps getting tangled.",
+    "Overlapping messages can lead you to answer a question that has already changed.",
+    "Read the last exchange in order. Clarify one point before adding another topic."
+  ],
+  "nine-of-wands:upright": [
+    "You may need a boundary that lets you stay open without ignoring what you’ve learned.",
+    "An old hurt may have taught you to watch for warning signs even in ordinary pauses.",
+    "Name a boundary you want to keep and a small sign that would make it easier to relax."
+  ],
+  "nine-of-wands:reversed": [
+    "You may need a break from being the person who always keeps the conversation going.",
+    "You might be treating the energy you’ve already spent as a reason to keep pushing through exhaustion.",
+    "Set a stopping time for a tiring discussion and decide when you’ll check your energy again."
+  ],
+  "ten-of-wands:upright": [
+    "You may need a fairer share of the work that keeps a connection going.",
+    "You might handle planning, reminders and repair so quietly that the effort becomes hard to see.",
+    "List the tasks behind one shared plan. Ask whether someone else could take responsibility for one of them."
+  ],
+  "ten-of-wands:reversed": [
+    "You may be ready to set down a role you took on out of habit.",
+    "You might offer to share a responsibility and then take it back at the first sign of delay.",
+    "Hand over one small task by agreement and let the other person choose how to do it."
+  ],
+  "page-of-wands:upright": [
+    "You may want the freedom to be curious and a little inexperienced in love.",
+    "New possibilities might bring out a playful side that disappears when you start planning too far ahead.",
+    "Ask a light question about something you have never tried. Listen for what genuinely interests you."
+  ],
+  "page-of-wands:reversed": [
+    "You may need encouragement to explore at your own pace.",
+    "Worry about sounding awkward might keep an interesting conversation in your drafts.",
+    "Write a simple opening line in your natural voice. Read it aloud before deciding whether to use it."
+  ],
+  "knight-of-wands:upright": [
+    "You may want adventure and the feeling of choosing something together on the spur of the moment.",
+    "You might be most engaged during the chase and less certain once a routine begins.",
+    "Suggest something new that fits the time and energy you both actually have."
+  ],
+  "knight-of-wands:reversed": [
+    "You may need a moment between feeling a rush and making a promise.",
+    "A fear of missing out might turn a passing impulse into a plan you struggle to keep.",
+    "Wait until the initial excitement settles before confirming a big change of plans."
+  ],
+  "queen-of-wands:upright": [
+    "You may want to show your warmth and confidence without shrinking a part of yourself.",
+    "You might naturally draw people in by sharing what lights you up.",
+    "Make time for an interest that brings you alive. Invite someone to join only if that adds to the pleasure."
+  ],
+  "queen-of-wands:reversed": [
+    "You may need reassurance that your own style of affection is enough.",
+    "You might tone down your enthusiasm after comparing yourself with someone more outgoing.",
+    "Choose one preference you have been playing down and express it without apology."
+  ],
+  "king-of-wands:upright": [
+    "You may want a shared direction with room for both people to take initiative.",
+    "You might bring a strong vision to a relationship before asking what others imagine.",
+    "Share a plan as a possibility and ask what someone else would change about it."
+  ],
+  "king-of-wands:reversed": [
+    "You may need a way to stay engaged when a connection develops slowly.",
+    "Impatience may lead you to set the pace for everyone involved.",
+    "Check whether a deadline you have in mind was actually agreed on. Offer a slower option."
+  ],
+  "ace-of-cups:upright": [
+    "You may want space for a new feeling to grow before you try to define it.",
+    "A tender moment can open the door to sharing more than you had planned.",
+    "Name one feeling that surprised you today. Decide how much of it you want to share."
+  ],
+  "ace-of-cups:reversed": [
+    "You may need a private way to understand your feelings before opening up.",
+    "You might spend so much time protecting a tender spot that even welcome affection feels hard to receive.",
+    "Try accepting a sincere compliment with a simple thank you and see how that feels."
+  ],
+  "two-of-cups:upright": [
+    "You may want affection that feels mutual in both words and everyday choices.",
+    "You might notice closeness growing through small exchanges where each person gets a turn.",
+    "Ask what a good balance of giving and receiving would look like in one shared routine."
+  ],
+  "two-of-cups:reversed": [
+    "You may need a clearer sense of what each person is willing to contribute.",
+    "You might give extra attention to bridge a gap and end up feeling more aware of the imbalance.",
+    "Describe one exchange that felt uneven. Identify a specific request you could make about it."
+  ],
+  "three-of-cups:upright": [
+    "You may want a love life that leaves space for friendship and shared laughter.",
+    "Your closest friendships may shape the way you recognize warmth in a new connection.",
+    "Bring a quality you value in friendship, like easy humor, to your next conversation."
+  ],
+  "three-of-cups:reversed": [
+    "You may want the security of being included without having to compete for a place.",
+    "Group dynamics might leave you comparing the attention you receive with what others receive.",
+    "Choose a one-to-one moment to ask for the kind of time together you’ve been missing."
+  ],
+  "four-of-cups:upright": [
+    "You may need a little stillness to tell the difference between disinterest and emotional fatigue.",
+    "An invitation may feel easy to dismiss when your attention is still on a different possibility.",
+    "Revisit one offer with fresh eyes. Ask yourself what you actually want before replying."
+  ],
+  "four-of-cups:reversed": [
+    "You may be ready to notice a connection you had little energy for earlier.",
+    "A small change in mood might make a familiar interaction feel inviting again.",
+    "Follow one flicker of interest with a specific, low-pressure question."
+  ],
+  "five-of-cups:upright": [
+    "You may need someone to acknowledge a loss before offering a brighter way to see it.",
+    "A painful ending can draw your attention away from the care still present in your life.",
+    "Name what you miss. Then name a source of comfort that remains available to you."
+  ],
+  "five-of-cups:reversed": [
+    "You may be ready for a pleasant moment that leaves room for an old sadness.",
+    "Letting yourself enjoy new company may bring up a surprising sense of disloyalty to the past.",
+    "Choose one small pleasure you stopped making time for. Try it again on your own terms."
+  ],
+  "six-of-cups:upright": [
+    "You may want the ease of being known through small, familiar details.",
+    "A new connection may appeal to you partly because it echoes an earlier kindness.",
+    "Recall a gesture that once made you feel welcome. Find a way to offer that warmth today."
+  ],
+  "six-of-cups:reversed": [
+    "You may need room for a relationship to look different from the one you remember.",
+    "Nostalgia can edit out the parts of a past connection that were hard to live with.",
+    "Add a difficult detail to a favorite memory. Ask which parts you would still choose today."
+  ],
+  "seven-of-cups:upright": [
+    "You may want space to explore possibilities before making a choice about intimacy.",
+    "A few promising details may become a whole imagined future before you know someone well.",
+    "Choose one appealing possibility and write down what you have actually observed about it."
+  ],
+  "seven-of-cups:reversed": [
+    "You may be ready to focus on what genuinely fits your life.",
+    "You might feel calmer when a long list of ideal qualities gives way to a few real priorities.",
+    "Pick one quality you value and name how you would recognize it in an ordinary week."
+  ],
+  "eight-of-cups:upright": [
+    "You may need a connection that speaks to who you are becoming.",
+    "You might quietly withdraw when the familiar parts of a relationship stop feeling meaningful.",
+    "Finish “I still care about this, and I also miss…” before deciding what change you want."
+  ],
+  "eight-of-cups:reversed": [
+    "You may want time to understand what still draws you toward a familiar bond.",
+    "You might move between leaving and returning without naming what would have to change.",
+    "Write down one condition that would make staying feel different and whether it is within your control."
+  ],
+  "nine-of-cups:upright": [
+    "You may want the freedom to enjoy affection without needing to prove where it will lead.",
+    "You might feel especially connected when you allow yourself to express a simple wish.",
+    "Describe one enjoyable moment you would like to repeat and why it felt good."
+  ],
+  "nine-of-cups:reversed": [
+    "You may be looking for a kind of satisfaction that lasts beyond a burst of attention.",
+    "You might keep seeking the same reassurance even when the relief fades quickly.",
+    "After a pleasant exchange, pause and identify the deeper need you were hoping it would meet."
+  ],
+  "ten-of-cups:upright": [
+    "You may want a shared sense of belonging that shows up in everyday life.",
+    "You might use a picture of a happy home to guide choices about whom you let close.",
+    "Describe an ordinary evening that would make you feel at home with someone. Start with one detail."
+  ],
+  "ten-of-cups:reversed": [
+    "You may need an honest conversation about whose picture of happiness you are pursuing.",
+    "Keeping the peace for a group or family may leave important differences unspoken.",
+    "Choose one expectation about relationships that you inherited. Decide whether you want to keep it."
+  ],
+  "page-of-cups:upright": [
+    "A little playfulness may help you show affection without needing a perfect opening line.",
+    "You may find it easier to offer a joke or a song than to say what moved you.",
+    "Try one honest question in place of a prepared speech. You might ask, “What would spending more time together look like for you?”"
+  ],
+  "page-of-cups:reversed": [
+    "You may need a private place to try out words for a tender feeling.",
+    "A subtle hint can turn into a test of whether someone notices. What were you hoping to say directly?",
+    "Draft a short message that names your feeling plainly. Decide later whether you want to send it."
+  ],
+  "knight-of-cups:upright": [
+    "You may want romance expressed in a way that feels personal and thoughtful.",
+    "You might use a beautiful gesture to communicate feelings that are hard to put into words.",
+    "Offer a gesture small enough to follow through on, such as remembering a detail from a conversation."
+  ],
+  "knight-of-cups:reversed": [
+    "You may need consistency between an affectionate promise and everyday behavior.",
+    "You might fall in love with the possibility behind a gesture before seeing how it holds up over time.",
+    "Compare a recent promise with what followed. Ask a practical question where something remains unclear."
+  ],
+  "queen-of-cups:upright": [
+    "You may want emotional understanding and the time to find words for a subtle feeling.",
+    "Listening deeply may be how you create closeness, even when you have something of your own to share.",
+    "Ask for a few minutes of listening time and explain whether you want advice or simply company."
+  ],
+  "queen-of-cups:reversed": [
+    "You may need space to sort your own emotions from the feelings you pick up around you.",
+    "You might move straight into soothing someone else whenever you feel tension.",
+    "Before offering comfort, ask yourself how much attention you can freely give today."
+  ],
+  "king-of-cups:upright": [
+    "You may want a steady space where strong emotions can be expressed with care.",
+    "You might become the calm voice in a difficult exchange while your own reactions wait their turn.",
+    "Name a strong feeling and one respectful way you would like to talk about it."
+  ],
+  "king-of-cups:reversed": [
+    "You may need permission to let someone see what lies beneath your composure.",
+    "Keeping your voice calm might sometimes help you avoid saying how deeply something affected you.",
+    "Try one sentence that starts with “What I found hardest was…” and see what follows."
+  ],
+  "ace-of-swords:upright": [
+    "You may need a clear name for something that has been hovering between you.",
+    "A direct question may bring relief after days of trying to interpret small clues.",
+    "Write the one question you most want answered. Remove any guess about what someone else is thinking."
+  ],
+  "ace-of-swords:reversed": [
+    "You may want a moment to untangle what was meant before responding.",
+    "A word like “serious” or “casual” might be carrying several meanings in the same conversation.",
+    "Choose one ambiguous word and ask what it would look like in practice."
+  ],
+  "two-of-swords:upright": [
+    "You may need a little quiet before deciding how close you want to be.",
+    "Staying neutral can feel safe, even when a silence leaves you carrying both sides of an argument.",
+    "Put the two options on paper. Name the one thing you would need to know before choosing."
+  ],
+  "two-of-swords:reversed": [
+    "You may need a slower conversation, especially if several decisions have landed at once.",
+    "A deadline can make an awkward conversation feel urgent. Notice whether you tend to ask for an answer before you’ve said what you need.",
+    "Separate the question that needs an answer today from the one that can wait."
+  ],
+  "three-of-swords:upright": [
+    "You may need your hurt acknowledged before you can think about repair.",
+    "One painful sentence might be echoing so loudly that it colors everything you remember about an exchange.",
+    "Describe the exact moment that hurt and what kind of care you need afterward."
+  ],
+  "three-of-swords:reversed": [
+    "You may need tenderness as you test what feels comfortable after a painful experience.",
+    "Small signs of healing might go unnoticed when you expect all the sadness to disappear at once.",
+    "Notice one reminder that feels a little easier to face. Give yourself credit for that change."
+  ],
+  "four-of-swords:upright": [
+    "You may need a genuine break from analyzing a connection.",
+    "You might keep trying to resolve a difficult exchange long after you’ve run out of energy to listen.",
+    "Put a time limit on reflection tonight. If a conversation is open, suggest when you can return to it."
+  ],
+  "four-of-swords:reversed": [
+    "You may want a gentle way to reconnect after some time apart.",
+    "A pause in contact might still be filled with rehearsed conversations in your head.",
+    "Write down one thought you keep rehearsing. Decide whether to raise it later or leave it on the page."
+  ],
+  "five-of-swords:upright": [
+    "You may need to feel heard without having to win an argument.",
+    "Proving a point might give you a brief sense of control while costing you the closeness you wanted.",
+    "Before responding to a disagreement, decide what you hope will feel different when it ends."
+  ],
+  "five-of-swords:reversed": [
+    "You may want a way to repair a disagreement without reopening every detail.",
+    "You might offer a quick apology to escape tension before identifying what you would change.",
+    "Name one part of a conflict you can take responsibility for and a specific change you can make."
+  ],
+  "six-of-swords:upright": [
+    "You may want a calmer way of relating after a period of strain.",
+    "A change of surroundings may help you talk about something that felt impossible in the usual setting.",
+    "Consider a quieter time or place for a conversation. Choose somewhere you feel comfortable leaving."
+  ],
+  "six-of-swords:reversed": [
+    "You may need to understand what still feels unresolved before moving on.",
+    "You might carry a familiar argument into a new connection even when the details are different.",
+    "Write down one expectation that belongs to a past experience. Check whether it applies now."
+  ],
+  "seven-of-swords:upright": [
+    "You may want a clearer line between personal privacy and something a partner needs to know.",
+    "You might plan around an awkward conversation rather than risk an uncomfortable answer.",
+    "Name one detail you’re comfortable sharing and one boundary around what you prefer to keep private."
+  ],
+  "seven-of-swords:reversed": [
+    "You may need a way to correct an impression without exposing more than you want to.",
+    "An omission might take more effort to maintain each time the topic comes up.",
+    "If it feels safe, clarify one point you left vague. Keep the explanation focused on your own choices."
+  ],
+  "eight-of-swords:upright": [
+    "You may need to see what choices remain open when you feel stuck in a relationship role.",
+    "You might rule out a preference before voicing it because you can already imagine a negative response.",
+    "Write “I can’t ask for…” and check which part is a real constraint and which part is a prediction."
+  ],
+  "eight-of-swords:reversed": [
+    "You may be ready to reclaim a preference you once thought you had to hide.",
+    "You might notice that an old restriction has softened while you still act as though it is fixed.",
+    "Practice making one small choice for yourself without waiting for permission."
+  ],
+  "nine-of-swords:upright": [
+    "You may need comfort when a relationship worry keeps you awake.",
+    "A delayed reply might turn into a chain of imagined explanations, each harder to set aside.",
+    "Write down the worry and one fact you can check in daylight. Give the rest of the night back to yourself."
+  ],
+  "nine-of-swords:reversed": [
+    "You may want someone safe to hear a concern you have held alone.",
+    "Speaking a worry aloud may reveal just how much of it rests on an unanswered question.",
+    "Choose one concern to share with a trusted listener. Say whether you want help thinking or simply a kind ear."
+  ],
+  "ten-of-swords:upright": [
+    "You may need the freedom to stop repeating an exchange that has left you exhausted.",
+    "You might keep searching through a painful ending for one sentence that could have changed it.",
+    "Choose one conversation you can stop rehearsing today. Put your attention on a basic need within reach."
+  ],
+  "ten-of-swords:reversed": [
+    "You may need time to rebuild confidence after a difficult ending.",
+    "You might measure readiness for new company by how completely you have forgotten an old hurt.",
+    "Identify a small social activity that feels manageable and give yourself an easy way to leave."
+  ],
+  "page-of-swords:upright": [
+    "You may want to understand how someone communicates before drawing a conclusion.",
+    "Curiosity can lead you to collect clues when a simple question might tell you more.",
+    "Ask about one preference you’ve been trying to guess, such as how often to check in."
+  ],
+  "page-of-swords:reversed": [
+    "You may need a more reliable source of information about a connection.",
+    "A secondhand comment or a short post may be taking on more weight than a direct exchange.",
+    "Set aside one unverified detail. Decide what you would ask if you had never heard it."
+  ],
+  "knight-of-swords:upright": [
+    "You may want to address an important subject while you have the courage to speak.",
+    "You might move so quickly toward a solution that there is little time for a different view.",
+    "Ask whether now is a good time to talk. Leave a full pause after your opening question."
+  ],
+  "knight-of-swords:reversed": [
+    "You may need a chance to cool down before choosing your words.",
+    "A fast reply can become an argument about tone that buries the original concern.",
+    "Save a heated message as a draft. Later, keep only the part that describes your need clearly."
+  ],
+  "queen-of-swords:upright": [
+    "You may need a direct answer and the freedom to ask a second question.",
+    "Clear language might be how you show care. Notice whether you also leave room for a softer reply.",
+    "State one limit in a short sentence. Add what you are still open to discussing."
+  ],
+  "queen-of-swords:reversed": [
+    "You may need your concern taken seriously without having to sharpen every word.",
+    "When you feel dismissed, a precise observation can slip into a verdict about someone’s character.",
+    "Rewrite one criticism as a description of what happened and a request for next time."
+  ],
+  "king-of-swords:upright": [
+    "You may want a consistent standard for decisions that affect both people.",
+    "You might reach for logic first when a conversation includes feelings that are hard to measure.",
+    "Explain the principle behind a preference and add one feeling that makes it matter to you."
+  ],
+  "king-of-swords:reversed": [
+    "You may need room to question a rule that has come to feel absolute.",
+    "You might argue from what couples “should” do instead of checking what works for you.",
+    "Replace a statement about what everyone should do with a question about what feels fair here."
+  ],
+  "ace-of-pentacles:upright": [
+    "You may want a tangible sign that a connection has room to grow.",
+    "You might trust small reliable actions more readily than a sweeping declaration.",
+    "Offer a specific plan you can comfortably keep, even if it is only a short walk."
+  ],
+  "ace-of-pentacles:reversed": [
+    "You may need the practical details of a new connection to feel manageable.",
+    "An appealing invitation might keep stalling over timing, travel or energy.",
+    "Identify one practical barrier to meeting and suggest a simpler alternative within your limits."
+  ],
+  "two-of-pentacles:upright": [
+    "You may need a rhythm of contact that fits around work, rest and the rest of your life.",
+    "When calendars get crowded, you might keep moving time together to the next available gap.",
+    "Choose a realistic window for connection this week and leave a little space on either side."
+  ],
+  "two-of-pentacles:reversed": [
+    "You may need fewer commitments so that a yes to someone feels genuine.",
+    "A hurried agreement can become a last-minute cancellation when there is no room left in your day.",
+    "Review your next three commitments. Renegotiate one you cannot comfortably keep."
+  ],
+  "three-of-pentacles:upright": [
+    "You may want to feel that building a connection is a shared project.",
+    "You might discover how you relate to someone through the way you tackle an ordinary task together.",
+    "Choose a small shared task and agree on who would enjoy doing which part."
+  ],
+  "three-of-pentacles:reversed": [
+    "You may need clearer expectations about what teamwork looks like in a relationship.",
+    "You might assume that taking care of a task means the same thing to everyone involved.",
+    "Describe what “finished” looks like for one shared responsibility. Compare notes before starting."
+  ],
+  "four-of-pentacles:upright": [
+    "You may need a reliable sense of personal space before opening up further.",
+    "You might hold tightly to a familiar routine when closeness begins to change your day.",
+    "Choose one part of your routine to protect and another where you could welcome company."
+  ],
+  "four-of-pentacles:reversed": [
+    "You may be ready to share a little more while keeping a boundary that matters.",
+    "You might swing between holding everything close and sharing more than feels comfortable.",
+    "Offer one small detail about yourself that you would feel fine having shared tomorrow."
+  ],
+  "five-of-pentacles:upright": [
+    "You may need to feel included when a difficult stretch makes connection harder.",
+    "You might withdraw from company when you feel unable to contribute as much as usual.",
+    "Think of a way to spend time with someone that fits your current resources, such as a quiet call."
+  ],
+  "five-of-pentacles:reversed": [
+    "You may want to find your way back into company after feeling left outside.",
+    "Accepting a little practical help may be changing how safe it feels to rely on others.",
+    "Consider one offer of support you could accept comfortably. Be specific about what would help."
+  ],
+  "six-of-pentacles:upright": [
+    "You may want generosity to flow in both directions over time.",
+    "You might show affection by giving practical help before checking whether it is wanted.",
+    "Ask what would actually help today. Offer only what you have the capacity to give."
+  ],
+  "six-of-pentacles:reversed": [
+    "You may need reassurance that receiving care does not leave you with an unspoken debt.",
+    "You might agree to something because of a past favor even when your preference is different.",
+    "Clarify whether a favor comes with an expectation before you decide to accept it."
+  ],
+  "seven-of-pentacles:upright": [
+    "You may want to see how a connection develops when given steady attention.",
+    "You might check for proof of progress so often that gradual changes become difficult to see.",
+    "Compare one interaction this week with a similar one a month ago. Notice one concrete difference."
+  ],
+  "seven-of-pentacles:reversed": [
+    "You may need a fair way to decide how much longer you want to keep trying.",
+    "A slow response to your effort might lead you to change approach before you can tell what helped.",
+    "Choose a reasonable point to review how things feel. Define one sign of progress you can observe."
+  ],
+  "eight-of-pentacles:upright": [
+    "You may want to build a relationship skill through ordinary practice.",
+    "Small repeated acts of care may be doing more for your sense of connection than rare grand gestures.",
+    "Practice listening through an entire answer before offering your own example."
+  ],
+  "eight-of-pentacles:reversed": [
+    "You may need permission to be imperfect in a conversation that matters.",
+    "You might revise each message until the warmth of your first thought has disappeared.",
+    "Give yourself one edit on a friendly message. Keep the part that sounds most like you."
+  ],
+  "nine-of-pentacles:upright": [
+    "You may want affection that leaves space for the life you have made for yourself.",
+    "Time spent on your own interests might help you return to a connection with more to share.",
+    "Protect one activity you enjoy alone. Notice which part you feel excited to tell someone about."
+  ],
+  "nine-of-pentacles:reversed": [
+    "You may want to receive help without feeling that it takes away your independence.",
+    "Looking self-sufficient can become a full-time role that hides when you would welcome company.",
+    "Ask for one small favor you would gladly do for someone else."
+  ],
+  "ten-of-pentacles:upright": [
+    "You may want to understand how a connection fits with your longer-term sense of home.",
+    "Family habits may be shaping what you count as a lasting sign of commitment.",
+    "Describe a tradition you would love to keep and ask what gives it meaning for you."
+  ],
+  "ten-of-pentacles:reversed": [
+    "You may need room to build a future that differs from family expectations.",
+    "A familiar rule about who does what at home might be shaping a choice without being discussed.",
+    "Name one expectation you grew up with. Write an alternative that fits your current values."
+  ],
+  "page-of-pentacles:upright": [
+    "You may want to learn how a particular person likes to give and receive care.",
+    "You might show interest by remembering a small preference and returning to it later.",
+    "Ask a practical question about someone’s ideal day off. Remember one detail for a future plan."
+  ],
+  "page-of-pentacles:reversed": [
+    "You may need a smaller first step toward a promise you keep meaning to fulfill.",
+    "You might collect ideas for quality time while the calendar stays empty.",
+    "Choose one of those ideas and check what it would take to put it on the calendar."
+  ],
+  "knight-of-pentacles:upright": [
+    "You may want consistency you can count on from one week to the next.",
+    "Following through on ordinary plans might be your quietest and most familiar way of showing care.",
+    "Keep one modest promise today and notice how reliability feels from your side."
+  ],
+  "knight-of-pentacles:reversed": [
+    "You may want a little freshness within a connection that feels predictable.",
+    "A dependable routine may have become so automatic that you rarely check whether it still feels good.",
+    "Change one small detail of a regular plan. Ask which parts you each want to keep."
+  ],
+  "queen-of-pentacles:upright": [
+    "You may feel close through the practical comforts that make a place welcoming.",
+    "You might notice an empty cup or a tiring day before you notice your own need for a break.",
+    "Choose a small act of care that makes the day easier for you as well as someone else."
+  ],
+  "queen-of-pentacles:reversed": [
+    "You may need the same practical attention you freely give to others.",
+    "You might rearrange meals, rest or personal time for someone until little is left for you.",
+    "Put one of your own everyday needs on the calendar before making another offer to help."
+  ],
+  "king-of-pentacles:upright": [
+    "You may want to know that shared resources and responsibilities will be handled with care.",
+    "You might demonstrate commitment by making dependable arrangements well ahead of time.",
+    "Choose one recurring responsibility and check whether the current arrangement still feels fair."
+  ],
+  "king-of-pentacles:reversed": [
+    "You may need more freedom to make choices about your own time and resources.",
+    "A desire for security may lead you to take charge of decisions that would benefit from another voice.",
+    "Identify one shared decision and invite each person to name a limit before discussing options."
+  ]
+}

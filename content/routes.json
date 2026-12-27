@@ -32,6 +32,22 @@
     "primary_action": "Shuffle the Deck"
   },
   {
+    "route": "/love-tarot",
+    "file": "en/love.md",
+    "title": "Free Love Tarot Reading – A Three-Card Relationship Spread",
+    "meta_description": "Choose three cards to explore what you need, a pattern in your relationships and one small step you can take. Free to use, with no sign-up.",
+    "h1": "Free Love Tarot Reading",
+    "primary_action": "Shuffle for Love"
+  },
+  {
+    "route": "/tarot-spreads",
+    "file": "en/spreads.md",
+    "title": "Tarot Spreads – Choose a Layout for Your Question",
+    "meta_description": "Compare four tarot spreads with illustrated layouts, example questions and card positions. Choose a one-card draw, a timeline, a love reading or six cards.",
+    "h1": "Tarot Spreads",
+    "primary_action": "Compare spreads"
+  },
+  {
     "route": "/three-card-tarot",
     "file": "en/three-card.md",
     "title": "Three-Card Tarot Reading – Past, Present and Future",

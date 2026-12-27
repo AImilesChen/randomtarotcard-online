@@ -8,5 +8,9 @@
 /deck.json
   Cache-Control: no-cache
 
+/love-readings.json
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+
 https://randomtarotcard-online.chenminjian08.workers.dev/*
   X-Robots-Tag: noindex, nofollow

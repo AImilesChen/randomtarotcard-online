@@ -1,5 +1,6 @@
 ---
 import { blocks, language as ui } from '../lib/content';
+import { spreads } from '../lib/model';
 interface Props {
   name: string;
   copy: string;
@@ -11,11 +12,9 @@ const generator = name === 'generator',
   yn = name === 'yes-no',
   daily = name === 'daily';
 const text = blocks(copy);
-const positions =
-  name === 'six-card'
-    ? ['Self', 'Want', 'Fear', 'Support', 'Obstacle', 'Direction']
-    : ['Past', 'Present', 'Future'];
-const hint = free ? text[19] : yn ? text[6] : daily ? text[3] : text[name === 'six-card' ? 3 : 4];
+const love = name === 'love';
+const positions = spreads[love ? 'love3' : name === 'six-card' ? 'six' : 'three'].slots;
+const hint = free ? text[19] : yn ? text[6] : daily || love ? text[3] : text[name === 'six-card' ? 3 : 4];
 ---
 
 <section id="workspace" data-tool={name}>
@@ -30,7 +29,9 @@ const hint = free ? text[19] : yn ? text[6] : daily ? text[3] : text[name === 's
   ) : (
   <div id="setup" class:list={['scene', generator ? 'home' : name]}>
     {daily && <div class="eyebrow" id="local-day">One card per local day</div>}
-    {generator ? (
+    {love ? (
+      <h1>Free <em>Love Tarot</em> Reading</h1>
+    ) : generator ? (
       <h1>
         Tarot Card <em>Generator</em>
       </h1>
@@ -111,7 +112,7 @@ const hint = free ? text[19] : yn ? text[6] : daily ? text[3] : text[name === 's
       </fieldset>
     )}
     {!generator && !free && !yn && !daily && (
-      <div class:list={['slots', positions.length === 6 ? 'six' : 'three']}>
+      <div class:list={['slots', love ? 'love3' : positions.length === 6 ? 'six' : 'three']}>
         {positions.map((s) => (
           <div>
             <span class="back"></span>
@@ -132,6 +133,7 @@ const hint = free ? text[19] : yn ? text[6] : daily ? text[3] : text[name === 's
       {page.primary_action}
     </button>
     <p class="trust">{generator ? text[5] : hint}</p>
+    {free && <p class="compareSpreads">Not sure which spread to use? <a href="/tarot-spreads">Compare spreads</a></p>}
   </div>
   )}
   <div id="stage" data-clarity-mask="true" hidden tabindex="-1"></div>

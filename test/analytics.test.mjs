@@ -11,6 +11,15 @@ const source = stripTypeScriptTypes(readFileSync('src/scripts/analytics.ts', 'ut
 const site = 'https://randomtarotcard.online/';
 const saved = JSON.stringify({ allow: true, until: Date.now() + 60000 });
 
+test('Spread choices use categories only and respect consent and private links', () => {
+  const { metric } = visit({ preference: saved });
+  assert.ok(metric('spread_opened', 'spreads', 'love3'));
+  assert.ok(metric('draw_completed', 'love', 'love3', 'pick'));
+  assert.equal(metric('spread_opened', 'spreads', 'the-lovers'), false);
+  assert.equal(visit().metric('spread_opened', 'spreads', 'love3'), false);
+  assert.equal(visit({ preference: saved, url: site + '#reading=x' }).metric('tool_view', 'love'), false);
+});
+
 function visit({ url = site, privatePage = false, preference = null, blocked = false } = {}) {
   const scripts = [],
     listeners = {},

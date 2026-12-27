@@ -32,6 +32,8 @@ The page studies a single wand. Following one small idea could give you a way ba
 
 **Read them together.** The first card points to a habit. The second raises a question about interest. The third suggests an experiment. You could try the old writing time with a brand-new subject.
 
+Use this timeline to trace a change over time. For a relationship, [try the love spread](/love-tarot) to explore your needs, a pattern and a next step.
+
 ## Questions about this spread
 
 ### How far back does the past card go?

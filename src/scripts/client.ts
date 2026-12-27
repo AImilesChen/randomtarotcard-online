@@ -1,5 +1,7 @@
 import {
   sizes,
+  spreads,
+  validateLove,
   shuffle,
   encode,
   decode,
@@ -11,7 +13,7 @@ import {
   localDate,
   dailyKey,
 } from '../lib/model';
-import type { Picked, Reading, Spread } from '../lib/model';
+import type { Picked, Reading, Spread, LoveReadings } from '../lib/model';
 import type { Deck } from '../lib/content';
 import { enableMeaningReturn } from './meaning';
 import { endReplay, setupAnalytics, metric } from './analytics';
@@ -29,8 +31,14 @@ const stage = el('#stage'),
   fan = el('#fan'),
   picker = el('#picker');
 const tool = el('#workspace')?.dataset.tool;
+const directory = el('#spread-guide');
+directory?.addEventListener('click', e => {
+  const link = (e.target as Element).closest<HTMLAnchorElement>('a[data-spread]');
+  if (link) metric('spread_opened', 'spreads', link.dataset.spread);
+});
 setupAnalytics(() => {
   if (el('article.detail')) metric('card_meaning_viewed', 'detail', undefined, 'direct');
+  else if (directory) metric('tool_view', 'spreads');
   else if (tool || el('#library')) metric('tool_view', tool || 'library');
 });
 const question = el<HTMLInputElement>('#question');
@@ -68,20 +76,17 @@ let spread: Spread = 'one',
 let data: Deck, request: Promise<Deck> | undefined;
 let pendingDelete = '',
   messageTimer = 0;
-const labels = {
-  daily: 'Daily Tarot',
-  one: 'One card',
-  three: 'Three Cards',
-  six: 'Six Cards',
-  yes: 'Yes or No Tarot',
-};
-const positions = {
-  daily: ['Daily Tarot'],
-  one: ['One card'],
-  three: ['Past', 'Present', 'Future'],
-  six: ['Self', 'Want', 'Fear', 'Support', 'Obstacle', 'Direction'],
-  yes: ['Yes or No'],
-};
+let loveRequest: Promise<LoveReadings> | undefined;
+function loadLove() {
+  loveRequest ??= fetch('/love-readings.json')
+    .then(response => {
+      if (!response.ok) throw Error('Love readings unavailable');
+      return response.json();
+    })
+    .then(value => validateLove(value, ids))
+    .catch(error => { loveRequest = undefined; throw error; });
+  return loveRequest;
+}
 const icon = (name: string) => `<i aria-hidden="true" class="icon ${name}"></i>`;
 const button = (action: string, label: string, style = '', glyph = '') =>
   `<button class="btn ${style}" data-action="${action}">${glyph ? icon(glyph) : ''}${label}</button>`;
@@ -259,13 +264,13 @@ el('#reverse')?.addEventListener('change', () => {
 function selectScreen() {
   const total = sizes[spread],
     ready = chosen.length === total;
-  const slots = positions[spread]
+  const slots = spreads[spread].slots
     .map(
       (s, i) => `<div>
  ${i < chosen.length ? '<span class="back filled">' + icon('check') + '</span>' : '<span class="slot">' + (i + 1) + '</span>'}<em>${s}</em></div>`,
     )
     .join('');
-  const title = spread === 'one' ? 'One-Card' : spread === 'three' ? 'Three-Card' : 'Six-Card';
+  const title = spreads[spread].title;
   show(
     `<section class="scene selecting"><h1>${title} Tarot Reading</h1>
  <p class="progress" role="status">${chosen.length} of ${total} cards selected.</p>
@@ -286,7 +291,7 @@ function begin(kind: Spread, method: typeof mode) {
   mode = method;
   meaningCounted = shared = false;
   measuring = metric('draw_started', tool, kind, method);
-  if (measuring && (kind === 'three' || kind === 'six' || tool === 'free-reading'))
+  if (measuring && (sizes[kind] > 1 || tool === 'free-reading'))
     metric('spread_selected', tool, kind, method);
 }
 function draw() {
@@ -298,7 +303,7 @@ function draw() {
   spread =
     tool === 'free-reading'
       ? (el<HTMLInputElement>('[name="spread"]:checked').value as Spread)
-      : tool === 'yes-no'
+      : tool === 'love' ? 'love3' : tool === 'yes-no'
         ? 'yes'
         : tool === 'three-card'
           ? 'three'
@@ -358,15 +363,22 @@ function single(c: Picked, yes: boolean, isDaily: boolean) {
  ${intro}<hr>${isDaily ? '<b>Try this today</b><p>' + data.daily[c.id + ':' + direction(c)] + '</p>' : ''}
  <b>${isDaily ? 'This evening' : 'A question to consider'}</b><em>${a.question}</em>${detail(c)}</div></div>`;
 }
-function multi(r: Reading) {
+function multi(r: Reading, love?: LoveReadings) {
+  const layout = spreads[r.spread];
   const slots = r.cards
     .map(
       (c, i) =>
-        `<a href="#pos-${i + 1}">${face(c)}<b>${i + 1} · ${positions[r.spread][i]}</b><span>${side(c).name}</span></a>`,
+        `<a href="#pos-${i + 1}">${face(c)}<b>${i + 1} · ${layout.slots[i]}</b><span>${side(c).name}</span></a>`,
     )
     .join('');
   const rows = r.cards
     .map((c, i) => {
+      if (love) {
+        const text = love[c.id + ':' + direction(c)][i];
+        return `<article id="pos-${i + 1}">${face(c)}
+          <div class="cardHeading"><b>${i + 1} / ${layout.slots[i]}</b><h2>${side(c).name}</h2>${display(c)}</div>
+          <div class="explanation"><p>${text}</p>${detail(c)}</div></article>`;
+      }
       const p = data.positions.filter((pos) => pos.spread === r.spread)[i],
         a = side(c);
       const specific = data.interpretations[[c.id, direction(c), r.spread, p.position_id].join(':')];
@@ -375,7 +387,8 @@ function multi(r: Reading) {
   ${specific ? '' : '<b>' + u('result.positionprompt') + '</b>'}<em>${specific ? a.question : p.general_prompt}</em>${detail(c)}</div></article>`;
     })
     .join('');
-  return `<h1>Your ${r.cards.length}-card reading</h1><div class="summary ${r.spread}">${slots}</div><div class="rows">${rows}</div>`;
+  const heading = love ? 'Your love reading' : 'Your ' + r.cards.length + '-card reading';
+  return `<h1>${heading}</h1><div class="summary ${r.spread}">${slots}</div><div class="rows">${rows}</div>`;
 }
 async function reveal(r: Reading, from: typeof source = 'own') {
   reading = r;
@@ -383,12 +396,13 @@ async function reveal(r: Reading, from: typeof source = 'own') {
   selecting = false;
   if (question) question.value = '';
   show('<div class="scene" role="status">Revealing your cards…</div>');
+  let love: LoveReadings | undefined;
   try {
-    await load();
+    [, love] = await Promise.all([load(), r.spread === 'love3' ? loadLove() : undefined]);
   } catch {
     if (reading === r)
       show(
-        '<section class="scene"><h1>The meaning didn’t load.</h1><p>Try loading it again for the same card.</p>' +
+        '<section class="scene"><h1>The meaning didn’t load.</h1><p>Try again with the same selection.</p>' +
           button('reload', 'Reload Meaning', 'primary') +
           '</section>',
       );
@@ -405,7 +419,7 @@ async function reveal(r: Reading, from: typeof source = 'own') {
           : '';
   const next =
     from !== 'own'
-      ? '<a class="btn primary" href="/free-tarot-reading">Start My Own Reading</a>'
+      ? `<a class="btn primary" href="${love ? spreads.love3.url : '/free-tarot-reading'}">Start My Own Reading</a>`
       : daily
         ? '<p>' + u('daily.later') + '</p><a class="btn primary" href="/">Draw a Separate Card</a>'
         : button(
@@ -420,13 +434,13 @@ async function reveal(r: Reading, from: typeof source = 'own') {
             'primary',
             'shuffle',
           );
-  show(`<section class="scene result">${lead}${r.cards.length === 1 ? single(r.cards[0], r.spread === 'yes', daily || r.spread === 'daily') : multi(r)}
+  show(`<section class="scene result">${lead}${r.cards.length === 1 ? single(r.cards[0], r.spread === 'yes', daily || r.spread === 'daily') : multi(r, love)}
  <div class="actions">${next}<div>${button('save', u('history.save'), '', 'bookmark')}${button('share', u('share.open'), '', 'share')}</div>
  <p>${u('result.limit')} <a href="/disclaimer">Tarot Disclaimer</a></p></div></section>`);
   if (from === 'own' && measuring) {
     measuring = false;
     metric('draw_completed', tool, r.spread, mode);
-    if (r.spread === 'three' || r.spread === 'six' || tool === 'free-reading')
+    if (r.cards.length > 1 || tool === 'free-reading')
       metric('reading_completed', tool, r.spread, mode);
   }
   if (daily && pendingReturn) {
@@ -449,7 +463,7 @@ async function historyList() {
       .map(({ key, time }, index) => {
         const r = decode(key, ids)!;
         return `<article class="record"><div class="thumbnails">${r.cards.slice(0, 3).map(face).join('')}</div>
-   <h3>${labels[r.spread]}</h3><p>${new Date(time).toLocaleDateString('en', { dateStyle: 'medium' })}</p>
+   <h3>${spreads[r.spread].label}</h3><p>${new Date(time).toLocaleDateString('en', { dateStyle: 'medium' })}</p>
    <div><button data-action="open" data-row="${index}">Open Reading</button><button data-action="delete" data-row="${index}">Delete Reading</button></div></article>`;
       })
       .join('');
@@ -495,10 +509,12 @@ async function copyLink() {
     if (source === 'own' && !shared) shared = metric('reading_shared', tool, reading?.spread);
     modal(
       'Share Reading',
-      `<p role="status">${u('share.success')}</p><p>${u('share.notice')}</p>` +
+      `<p role="status">${u('share.success')}</p><p>${u('share.notice')}</p>
+       <input aria-label="Reading link" id="manual" readonly/>` +
         button('close', 'Done', 'primary'),
       'check',
     );
+    el<HTMLInputElement>('#manual').value = link;
   } catch {
     modal(
       'Share Reading',
@@ -606,7 +622,8 @@ document.addEventListener('click', (event) => {
     case 'restart':
       modal(
         'Start Over',
-        '<p>Start over? You’ll lose your current selection and any question you typed.</p>' +
+        (question ? '<p>Start over? You’ll lose your current selection and any question you typed.</p>'
+          : '<p>Start over? You’ll lose your current selection.</p>') +
           button('reset', 'Start Over') +
           button('close', 'Keep My Cards', 'primary'),
         'shuffle',
@@ -615,6 +632,7 @@ document.addEventListener('click', (event) => {
     case 'reset':
       reset();
       if (tool === 'three-card' || tool === 'six-card') location.assign('/free-tarot-reading');
+      if (tool === 'love') location.assign('/tarot-spreads');
       break;
     case 'history':
       void historyList();

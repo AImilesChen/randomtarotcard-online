@@ -27,6 +27,7 @@ let replayAllowed = !document.querySelector('#find');
 let running = false;
 let onStart: (() => void) | undefined;
 type Metric =
+  | 'spread_opened'
   | 'tool_view'
   | 'draw_started'
   | 'draw_completed'
@@ -48,6 +49,8 @@ export function metric(event: Metric, tool?: string, spread?: string, mode?: str
     ![
       'home',
       'generator',
+      'love',
+      'spreads',
       'free-reading',
       'three-card',
       'six-card',
@@ -56,7 +59,7 @@ export function metric(event: Metric, tool?: string, spread?: string, mode?: str
       'library',
       'detail',
     ].includes(tool) ||
-    (spread && !['one', 'three', 'six', 'daily', 'yes'].includes(spread)) ||
+    (spread && !['one', 'three', 'love3', 'six', 'daily', 'yes'].includes(spread)) ||
     (mode && !['random', 'pick', 'direct', 'result', 'library'].includes(mode))
   )
     return false;

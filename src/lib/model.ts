@@ -1,5 +1,27 @@
-export const sizes = { one: 1, daily: 1, three: 3, six: 6, yes: 1 } as const;
-export type Spread = keyof typeof sizes;
+// The position order is part of the v1 share and history format.
+export const spreads = {
+  one: { label: 'One card', title: 'One-Card', slots: ['One card'], url: '/' },
+  daily: { label: 'Daily Tarot', title: 'Daily', slots: ['Daily Tarot'], url: '/daily-tarot' },
+  three: { label: 'Three Cards', title: 'Three-Card', slots: ['Past', 'Present', 'Future'], url: '/three-card-tarot' },
+  six: { label: 'Six Cards', title: 'Six-Card', slots: ['Self', 'Want', 'Fear', 'Support', 'Obstacle', 'Direction'], url: '/six-card-tarot' },
+  yes: { label: 'Yes or No Tarot', title: 'Yes or No', slots: ['Yes or No'], url: '/yes-or-no-tarot' },
+  love3: { label: 'Love Tarot', title: 'Love', slots: ['What You Need', 'The Pattern', 'Your Next Step'], url: '/love-tarot' },
+} as const;
+export type Spread = keyof typeof spreads;
+export const sizes = Object.fromEntries(Object.entries(spreads).map(([key, value]) => [key, value.slots.length])) as Record<Spread, number>;
+
+export type LoveReadings = Record<string, [string, string, string]>;
+export function validateLove(input: unknown, ids: Set<string>): LoveReadings {
+  const values = input as LoveReadings;
+  for (const id of ids) for (const face of ['upright', 'reversed']) {
+    const row = values?.[id + ':' + face];
+    if (!Array.isArray(row) || row.length !== sizes.love3 ||
+        row.some(text => typeof text !== 'string' || !text.trim() || /[<>]/.test(text))) {
+      throw Error('Incomplete love reading');
+    }
+  }
+  return values;
+}
 export type Picked = { id: string; reversed: boolean };
 export type Reading = { spread: Spread; cards: Picked[] };
 export type Entry = { key: string; time: number; ref: string };

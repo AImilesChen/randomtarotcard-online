@@ -8,7 +8,9 @@ Use Node.js 24. Run **npm ci** and **npm run dev**. Run **npm test**, **npm run 
 
 ## Hosting
 
-Daily Tarot at /daily-tarot keeps a single card and local calendar date in this browser. An explicit save keeps a separate history entry. The deck includes 156 daily actions and 1,404 position interpretations across three- and six-card spreads. Run **node test/check-build.mjs** after building to verify the 92 public pages.
+Daily Tarot at /daily-tarot keeps a single card and local calendar date in this browser. An explicit save keeps a separate history entry. The deck includes 156 daily actions and 1,404 position interpretations across three- and six-card spreads. Run **node test/check-build.mjs** after building to verify the 94 public pages.
+
+The /tarot-spreads guide compares four layouts. The /love-tarot tool uses the love3 spread and loads 468 additional readings from /love-readings.json only when revealing or restoring a love reading. Each row follows the slot order in src/lib/model.ts. The three spread keeps its original timeline interpretation.
 
 Optional analytics require consent on the production origin. Question pages, saved and shared links, and unknown query parameters are excluded. Daily restores and draws on a different date are separate events. See the privacy and storage policies for details.
 

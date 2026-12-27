@@ -1,5 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
+import Spreads from '../components/Spreads.astro';
 import { pages, source, html, blocks, policy, cards, suits } from '../lib/content';
 import Tool from '../components/Tool.astro';
 import Article from '../components/Article.astro';
@@ -10,7 +11,8 @@ const { page } = Astro.props;
 const copy = source(page);
 const name = page.file.split('/').pop()!.replace('.md', '');
 const text = blocks(copy);
-const tool = ['home', 'generator', 'free-reading', 'three-card', 'six-card', 'yes-no', 'daily'].includes(name);
+const tool = ['home', 'generator', 'free-reading', 'three-card', 'six-card', 'yes-no', 'daily', 'love'].includes(name);
+const directory = name === 'spreads';
 const detail = page.route.startsWith('/tarot-card-meanings/');
 const library = name === 'library';
 const about = name === 'about';
@@ -24,6 +26,7 @@ const rest = library
 ---
 
 <Site page={page}>
+  {directory && <Spreads title={page.h1} lead={text[1]} />}
   {tool && <Tool name={name} page={page} copy={copy} />}
   {library && (
     <section id="library" class="shell">
@@ -78,7 +81,7 @@ const rest = library
       </div>
     </section>
   )}
-  {(tool || library) && <Article name={name} copy={rest} />}
+  {(tool || library || directory) && <Article name={name} copy={rest} />}
   {data && (
     <article class="detail">
       <div class="scene">
@@ -122,13 +125,14 @@ const rest = library
               <div set:html={html(text[i + 1])} />
               <div set:html={html(text[i + 2])} />
             </div>
+            {i === 13 && <a class="startLove" href="/love-tarot">Start a new love reading →</a>}
           </section>
         ))}
         <section class="explore" set:html={html(text.slice(22).join('\n\n'))} />
       </div>
     </article>
   )}
-  {!data && !tool && !library && (
+  {!data && !tool && !library && !directory && (
     <div class="scene information">
       <div class="shell">
         <nav aria-label="Information pages">
