@@ -69,6 +69,15 @@ const active = detail ? nav[2][0] : extra.some(([p]) => route === p) ? nav[1][0]
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0C0D21" />
     <meta name="referrer" content="no-referrer" />
+    {route === '/' && (
+      <>
+        <meta name="msvalidate.01" content="5B3F27784F92AB167C79A47A4BC185D0" />
+        <meta name="ahrefs-site-verification" content="e7139a8ee40fb2aae9fe4b3d6fe2fe9de14b2bc4cf9ad5a7844f2f3036c63205" />
+      </>
+    )}
+    <template id="ahrefs-tag">
+      <script is:inline src="https://analytics.ahrefs.com/analytics.js" data-key="83v/GrqPc2zPzXZkAZPA+Q" async></script>
+    </template>
     {route === '/404' && <meta name="robots" content="noindex,follow" />}
     {route === '/' && <link rel="preload" href="/iris-back.webp" as="image" />}
     <link rel="canonical" href={canonical} />
@@ -131,11 +140,18 @@ const active = detail ? nav[2][0] : extra.some(([p]) => route === p) ? nav[1][0]
             {group.map(([url, s]) => (
               <a href={url}>{s}</a>
             ))}
+            {i === 2 && <button id="privacy-settings" aria-controls="analytics" hidden>Analytics settings</button>}
           </nav>
         ))}
       </div>
     </footer>
-    <dialog aria-labelledby="dialog-title" id="dialog"></dialog>
+    <aside id="analytics" aria-label="Analytics settings" hidden>
+      <p>Allow optional analytics cookies and masked session recordings? <a href="/cookie-policy">Details</a></p>
+      <small hidden>Turning analytics off reloads this page. Save your reading first.</small>
+      <button id="decline">Decline</button>
+      <button id="allow">Allow analytics</button>
+    </aside>
+    <dialog aria-labelledby="dialog-title" id="dialog" data-clarity-mask="true"></dialog>
     <div id="toast" role="status"></div>
     <script>
       import '../scripts/client';

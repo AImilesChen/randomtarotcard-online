@@ -1462,6 +1462,69 @@ dialog details {
   color: #ffbbb3;
   min-height: 44px;
 }
+.record button[data-action="open"], #privacy-settings {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 44px;
+}
+#privacy-settings {
+  text-align: left;
+}
+#analytics {
+  position: fixed;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 16px;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  width: min(338px, calc(100% - 32px));
+  padding: 14px;
+  background: var(--panel);
+  color: var(--ivory);
+  box-shadow: 0 6px 24px #05031866;
+  border: 1px solid #68577a;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  max-height: 75svh;
+  overflow: auto;
+}
+#analytics p, #analytics small {
+  grid-column: 1/-1;
+  margin: 0;
+}
+#analytics button {
+  min-height: 44px;
+  border: 1px solid var(--gold);
+  border-radius: 22px;
+  color: var(--gold);
+}
+#analytics button:hover, #analytics button[aria-pressed=true] {
+  background: var(--gold);
+  color: var(--ink);
+}
+body:has(#analytics:not([hidden])) {
+  padding-bottom: 180px;
+}
+@media (max-width: 960px) {
+  #analytics {
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(460px, calc(100% - 20px));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    padding: 10px 12px;
+  }
+  body:has(#analytics:not([hidden])) #setup.oneDraw {
+    --card-width: min(58vw, max(105px, calc(35svh - 96px)));
+    padding-block: 14px 148px;
+    gap: 16px;
+  }
+  body:has(#analytics:not([hidden])) .revealCard {
+    gap: 16px;
+  }
+}
 .record p {
   margin: 0;
 }

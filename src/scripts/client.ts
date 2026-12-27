@@ -13,6 +13,12 @@ import {
 import type { Picked, Reading, Spread } from '../lib/model';
 import type { Deck } from '../lib/content';
 import { enableMeaningReturn } from './meaning';
+import { endReplay, setupAnalytics } from './analytics';
+
+setupAnalytics();
+if (location.search === '?view=saved' && location.hash.startsWith('#saved=')) {
+  history.replaceState(null, '', '/' + location.hash);
+}
 
 const el = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
 const all = (s: string) => Array.from(document.querySelectorAll<HTMLElement>(s));
@@ -119,6 +125,7 @@ function focusStage() {
   scrollTo({ top: 0, behavior: 'instant' });
 }
 function show(markup: string, focus = true) {
+  endReplay();
   setup.hidden = true;
   stage.hidden = false;
   stage.innerHTML = markup;
@@ -391,6 +398,7 @@ async function reveal(r: Reading, from: typeof source = 'own') {
 }
 
 async function historyList() {
+  endReplay();
   try {
     await load();
   } catch {
@@ -400,11 +408,11 @@ async function historyList() {
   try {
     const records = entries(localStorage, ids);
     const list = records
-      .map(({ key, time, ref }) => {
+      .map(({ key, time }, index) => {
         const r = decode(key, ids)!;
         return `<article class="record"><div class="thumbnails">${r.cards.slice(0, 3).map(face).join('')}</div>
    <h3>${labels[r.spread]}</h3><p>${new Date(time).toLocaleDateString('en', { dateStyle: 'medium' })}</p>
-   <div><a href="/#saved=${ref}" data-action="open">Open Reading</a><button data-action="delete" data-key="${key}">Delete Reading</button></div></article>`;
+   <div><button data-action="open" data-row="${index}">Open Reading</button><button data-action="delete" data-row="${index}">Delete Reading</button></div></article>`;
       })
       .join('');
     modal(
@@ -414,6 +422,15 @@ async function historyList() {
   <details><summary>Will deleting a reading remove a link I sent?</summary>${u('share.extra')}</details>`,
       'bookmark',
     );
+    // Keep identifiers out of links and DOM attributes. Open a fresh document
+    // even on the homepage so the private fragment never reaches active tags.
+    dialog.querySelectorAll<HTMLButtonElement>('button[data-row]').forEach((button) => {
+      const record = records[Number(button.dataset.row)];
+      button.onclick = () => {
+        if (button.dataset.action === 'open') location.assign('/?view=saved#saved=' + record.ref);
+        else pendingDelete = record.key;
+      };
+    });
   } catch {
     modal('Saved Readings', `<p>${u('history.error')}</p>` + button('close', 'Close'));
   }
@@ -579,7 +596,6 @@ document.addEventListener('click', (event) => {
       confirmSave();
       break;
     case 'delete':
-      pendingDelete = target.dataset.key!;
       modal(
         'Delete Reading',
         `<p>${u('history.confirm')}</p>` +

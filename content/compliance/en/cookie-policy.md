@@ -16,8 +16,19 @@ You can draw a card without saving a history. A question you type stays in the o
 |---|---|---|---|
 | Current page memory, randomtarotcard.online | Keeps the current selection and optional question while you use the reading tool | Until the reading is reset or you leave the page, subject to browser tab restoration | Clear the text, reset the reading or close the page |
 | Local storage, randomtarotcard.online | Saves ordered cards, directions, spread, time, version and a local reference when you confirm a save. Positions follow the card order. | Until you delete the reading, clear site data or your browser removes it | Delete a saved reading or clear site data |
+| Local storage, randomtarotcard.online | Remembers your analytics choice and its expiry under rtc:analytics:v1 | The site honors the choice for 180 days | Change it in Analytics settings or clear site data |
 
-The reading tool does not set advertising or analytics cookies. Cloudflare may use cookies for security checks. See [Cloudflare’s cookie information](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/) for the purposes and lifetimes of these cookies.
+Cloudflare may use cookies for security checks. See [Cloudflare’s cookie information](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/) for the purposes and lifetimes of these cookies.
+
+## Optional analytics
+
+Until you choose **Allow analytics**, the site does not load Google Analytics, Microsoft Clarity or Ahrefs Web Analytics. Declining leaves all reading tools available. If you allow analytics, the following services can run on public pages.
+
+- [Google Analytics 4](https://support.google.com/analytics/answer/11397207) uses _ga and _ga_J8ZPZ2V208 to distinguish browsers and maintain sessions. This site requests a 180-day cookie lifetime, which may renew on visits.
+- [Microsoft Clarity](https://learn.microsoft.com/en-us/clarity/setup-and-installation/cookie-list) uses _clck to recognize a browser and _clsk to group page views into session recordings. These typically last one year and one day respectively. See Microsoft's linked list for other cookies its domains may use.
+- [Ahrefs Web Analytics](https://help.ahrefs.com/en/articles/10247870-about-ahrefs-web-analytics) measures traffic without setting analytics cookies.
+
+Open **Analytics settings** in the footer and select **Decline** to withdraw consent. If analytics is running, the page reloads to stop the scripts, so save any reading you want to keep first. The site attempts to remove its Google Analytics and Clarity cookies. Your browser controls cookies on other domains. Clearing site data also clears your saved readings.
 
 ## Sharing is separate from browser storage
 

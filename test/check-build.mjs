@@ -14,6 +14,9 @@ assert.match(read('dist/_headers'), /workers\.dev\/\*\s+X-Robots-Tag: noindex/);
 assert.match(read('dist/404.html'), /noindex/);
 const titles = new Set();
 for (const [route, html] of pages) {
+  assert.ok(html.includes('id="privacy-settings"') && html.includes('id="analytics"'), route);
+  assert.match(html, /<template id="ahrefs-tag">\s*<script src="https:\/\/analytics\.ahrefs\.com\/analytics\.js" data-key="83v\/GrqPc2zPzXZkAZPA\+Q" async/);
+  assert.doesNotMatch(html.replace(/<template[^>]*>.*?<\/template>/gs, ''), /<script[^>]*src="https?:/);
   const title = html.match(/<title>(.+?)<\/title>/)?.[1];
   assert.ok(title && !titles.has(title), route + ' title');
   titles.add(title);
@@ -31,6 +34,8 @@ for (const [route, html] of pages) {
   }
 }
 const home = pages.get('/');
+assert.match(home.split('</head>')[0], /name="msvalidate.01" content="5B3F27784F92AB167C79A47A4BC185D0"/);
+assert.match(home.split('</head>')[0], /name="ahrefs-site-verification" content="e7139a8ee40fb2aae9fe4b3d6fe2fe9de14b2bc4cf9ad5a7844f2f3036c63205"/);
 const generator = pages.get('/tarot-card-generator');
 assert.equal(home.match(/class="back"/g)?.length, 1);
 assert.match(home, /data-action="start" class="revealCard"/);

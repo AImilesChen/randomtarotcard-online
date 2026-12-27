@@ -20,7 +20,19 @@ Opening a saved reading adds a reference after #saved= to find that record local
 
 [Cloudflare, Inc.](https://www.cloudflare.com/privacypolicy/) serves this site and helps protect it from abuse. Requests can include your IP address, time, requested path, browser information and response status. A card image or detail path may reveal a card name. The browser does not send the link fragment after # in HTTP requests.
 
-The website has no account database or server-side reading history. I have not enabled Workers application logging or added visitor analytics, ad scripts or tracking pixels. Cloudflare may process technical information across its global network, including outside your country, and retain operational or security records according to its service and legal requirements. See its [privacy policy and contact information](https://www.cloudflare.com/privacypolicy/). The [Cookie and Browser Storage Policy](/cookie-policy) explains browser controls.
+The website has no account database or server-side reading history. I have not enabled Workers application logging. Cloudflare may process technical information across its global network, including outside your country, and retain operational or security records according to its service and legal requirements. See its [privacy policy and contact information](https://www.cloudflare.com/privacypolicy/).
+
+## Optional analytics
+
+If you choose **Allow analytics**, I use three services to see how visitors find the site and where the tools are hard to use. You can decline and still use every feature.
+
+- [Google Analytics 4](https://policies.google.com/privacy) measures page views, visits and interactions using browser identifiers.
+- [Ahrefs Web Analytics](https://ahrefs.com/privacy) provides traffic and page statistics without setting analytics cookies.
+- [Microsoft Clarity](https://privacy.microsoft.com/en-us/privacystatement) creates heatmaps and session replays from page layout, clicks, scrolling and pointer movements. I mask the result and dialog areas and stop recording before displaying a result or saved history.
+
+Analytics requests can include your IP address, browser and device information, approximate location, time and the public pages you visit. A card meaning page may reveal which card interests you. The site skips these scripts on question pages and when you open saved or shared links. I do not send questions, saved records or reading links as analytics events. I request analytics storage only and disable advertising consent in the tags.
+
+I rely on your consent for these optional services. Providers may process information outside your country, including in the United States, and I can view reports from mainland China. Report and replay retention depends on each service and its settings. Use **Analytics settings** in the footer to withdraw consent for future collection. Withdrawal does not erase past reports. For browser storage and deletion instructions, see the [Cookie and Browser Storage Policy](/cookie-policy).
 
 ## Your choices
 
