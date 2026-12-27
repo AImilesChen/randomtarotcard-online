@@ -8,6 +8,10 @@ Use Node.js 24. Run **npm ci** and **npm run dev**. Run **npm test**, **npm run 
 
 ## Hosting
 
+Daily Tarot at /daily-tarot keeps a single card and local calendar date in this browser. An explicit save keeps a separate history entry. The deck includes 156 daily actions and 1,404 position interpretations across three- and six-card spreads. Run **node test/check-build.mjs** after building to verify the 92 public pages.
+
+Optional analytics require consent on the production origin. Question pages, saved and shared links, and unknown query parameters are excluded. Daily restores and draws on a different date are separate events. See the privacy and storage policies for details.
+
 Cloudflare Workers serves the static files in dist using wrangler.jsonc. The single-card home page and the configurable /tarot-card-generator share the same deck. Existing reading links still open on the home page. The sitemap lists canonical production URLs from content/routes.json. The workers.dev hostname is excluded from indexing via public/_headers. No server-side reading database, user accounts or advertising scripts are required.
 
 ## Credits

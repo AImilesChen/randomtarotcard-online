@@ -1,6 +1,6 @@
 // A detail visit keeps the current draw/search in this document only.
 // The history marker contains no question or reading. Reloads use static pages.
-export function enableMeaningReturn(onRestore: () => void) {
+export function enableMeaningReturn(onRestore: () => void, onOpen: () => void) {
   const main = document.querySelector('main')!;
   const nav = document.querySelector('#links')!;
   const parent = nav.querySelector('[aria-current]');
@@ -55,6 +55,7 @@ export function enableMeaningReturn(onRestore: () => void) {
       current = { page, from: a, scroll: scrollY, url: a.href };
       history.pushState({ meaning: true }, '', a.href);
       open();
+      onOpen();
     } catch {
       if (!control.signal.aborted && a.isConnected) location.assign(a.href);
     } finally {

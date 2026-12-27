@@ -34,6 +34,11 @@ for (const [route, html] of pages) {
   }
 }
 const home = pages.get('/');
+const daily = pages.get('/daily-tarot');
+assert.ok(daily && daily.includes('data-tool="daily"') && daily.includes('Draw Today’s Card'));
+assert.ok(home.includes('href="/daily-tarot"') && daily.includes('Daily card questions'));
+assert.ok(!daily.includes('id="reverse"'));
+assert.equal(pages.size, 92);
 assert.match(home.split('</head>')[0], /name="msvalidate.01" content="5B3F27784F92AB167C79A47A4BC185D0"/);
 assert.match(home.split('</head>')[0], /name="ahrefs-site-verification" content="e7139a8ee40fb2aae9fe4b3d6fe2fe9de14b2bc4cf9ad5a7844f2f3036c63205"/);
 const generator = pages.get('/tarot-card-generator');

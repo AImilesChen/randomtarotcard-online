@@ -11,6 +11,7 @@ export const cards = cardList;
 export const ids = cards.map((c) => c.id);
 type Side = (typeof readings.sides)[keyof typeof readings.sides];
 export type Deck = {
+  daily: Record<string, string>;
   sides: Record<string, Side>;
   language: Record<string, string>;
   positions: typeof readings.positions;

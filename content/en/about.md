@@ -8,7 +8,7 @@ I want you to be able to draw a card, notice something in the picture and leave 
 
 Your browser shuffles the 78-card deck. You can let the tool draw a card or choose one face down. Within a spread, each card appears only once.
 
-A reading uses written interpretations. The direction of a card and the place it occupies in a spread help determine what you see. Where a position has no separate interpretation, you’ll see the general meaning alongside a question about that position.
+A reading uses written interpretations. Each card has an upright and a reversed reading for every position in the three-card and six-card spreads. [Daily Tarot](/daily-tarot) pairs one card with an action to try and a question to revisit in the evening.
 
 ## Why the pictures matter
 

@@ -18,6 +18,7 @@ const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 
   {home ? (
     <div class="shell">
       <p class="drawOptions">Prefer to pick your own card? <a href="/tarot-card-generator">Open the Tarot Card Generator</a></p>
+      <p class="drawOptions">Want a card to revisit today? <a href="/daily-tarot">Draw your daily card</a></p>
       <h2>What would you like to explore?</h2>
       <div class="triplet">
         {paths.map(([s, desc, link]) => (

@@ -16,6 +16,14 @@
     "primary_action": "Draw a Card"
   },
   {
+    "route": "/daily-tarot",
+    "file": "en/daily.md",
+    "title": "Daily Tarot Card – A Free Card for Today",
+    "meta_description": "Draw your daily tarot card and get a simple action for today. Revisit the same card in this browser for an evening reflection. No sign-up needed.",
+    "h1": "Your Daily Tarot Card",
+    "primary_action": "Draw Today’s Card"
+  },
+  {
     "route": "/free-tarot-reading",
     "file": "en/free-reading.md",
     "title": "Free Tarot Reading – Choose 1, 3 or 6 Cards",

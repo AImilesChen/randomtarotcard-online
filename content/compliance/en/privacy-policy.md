@@ -12,6 +12,8 @@ Please keep names, medical details, financial information and other sensitive de
 
 ## Saved readings and sharing
 
+When you draw a [daily card](/daily-tarot), this browser keeps its identity, direction and your local date. The next daily draw on a different date replaces it. Clearing site data removes it. This is separate from choosing to save a reading.
+
 If you confirm a save, your browser stores the ordered cards, directions, spread, time, version and a local reference. The order determines the positions. Anyone using that browser profile may be able to see them. The tool sets no automatic expiry. You can delete individual readings or clear site data. Your browser may also remove records. Saved readings stay with the website address and browser profile that saved them.
 
 Opening a saved reading adds a reference after #saved= to find that record locally. A link made with Share Reading is different. The part after #reading= includes the version, spread, cards and directions. Anyone who receives it can view and forward the cards. Your question is left out. Browser history, clipboard tools or messaging services may retain copies. Deleting a saved reading does not revoke shared links.
@@ -23,6 +25,8 @@ Opening a saved reading adds a reference after #saved= to find that record local
 The website has no account database or server-side reading history. I have not enabled Workers application logging. Cloudflare may process technical information across its global network, including outside your country, and retain operational or security records according to its service and legal requirements. See its [privacy policy and contact information](https://www.cloudflare.com/privacypolicy/).
 
 ## Optional analytics
+
+With permission, we count tool views, draw modes, spread sizes, completed readings, visits to card meanings, successful saves and copies of sharing links. Copying a link does not tell us whether you sent it. Daily Tarot distinguishes a same-day restore from a new draw after a previous date in this browser. These events omit your card selection, the stored date, your question and the link itself. We distinguish visits with common campaign tags from ordinary visits without passing their values to analytics.
 
 If you choose **Allow analytics**, I use three services to see how visitors find the site and where the tools are hard to use. You can decline and still use every feature.
 

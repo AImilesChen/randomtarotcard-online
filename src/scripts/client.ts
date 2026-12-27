@@ -7,15 +7,15 @@ import {
   save,
   forget,
   todaysCard,
+  dailyDraw,
   localDate,
   dailyKey,
 } from '../lib/model';
 import type { Picked, Reading, Spread } from '../lib/model';
 import type { Deck } from '../lib/content';
 import { enableMeaningReturn } from './meaning';
-import { endReplay, setupAnalytics } from './analytics';
+import { endReplay, setupAnalytics, metric } from './analytics';
 
-setupAnalytics();
 if (location.search === '?view=saved' && location.hash.startsWith('#saved=')) {
   history.replaceState(null, '', '/' + location.hash);
 }
@@ -29,6 +29,10 @@ const stage = el('#stage'),
   fan = el('#fan'),
   picker = el('#picker');
 const tool = el('#workspace')?.dataset.tool;
+setupAnalytics(() => {
+  if (el('article.detail')) metric('card_meaning_viewed', 'detail', undefined, 'direct');
+  else if (tool || el('#library')) metric('tool_view', tool || 'library');
+});
 const question = el<HTMLInputElement>('#question');
 const home = tool === 'home',
   generator = tool === 'generator',
@@ -36,7 +40,23 @@ const home = tool === 'home',
   daily = tool === 'daily';
 const mobile = matchMedia('(max-width: 760px)');
 const menu = el('#menu');
-if (tool || el('#library')) enableMeaningReturn(syncHash);
+if (tool || el('#library'))
+  enableMeaningReturn(
+    () => {
+      syncHash();
+      if (daily) refreshDay();
+    },
+    () => {
+      if (!tool || (source === 'own' && !meaningCounted)) {
+        meaningCounted = metric(
+          'card_meaning_viewed',
+          tool || 'library',
+          reading?.spread,
+          tool ? 'result' : 'library',
+        );
+      }
+    },
+  );
 let pile: Picked[] = [],
   chosen: Picked[] = [],
   offset = 0;
@@ -48,8 +68,15 @@ let spread: Spread = 'one',
 let data: Deck, request: Promise<Deck> | undefined;
 let pendingDelete = '',
   messageTimer = 0;
-const labels = { one: 'One card', three: 'Three Cards', six: 'Six Cards', yes: 'Yes or No Tarot' };
+const labels = {
+  daily: 'Daily Tarot',
+  one: 'One card',
+  three: 'Three Cards',
+  six: 'Six Cards',
+  yes: 'Yes or No Tarot',
+};
 const positions = {
+  daily: ['Daily Tarot'],
   one: ['One card'],
   three: ['Past', 'Present', 'Future'],
   six: ['Self', 'Want', 'Fear', 'Support', 'Obstacle', 'Direction'],
@@ -135,6 +162,7 @@ function clearHash() {
   if (location.hash) history.replaceState(null, '', location.pathname);
 }
 function reset() {
+  measuring = meaningCounted = shared = false;
   clearNotice();
   dialog.close();
   clearHash();
@@ -250,8 +278,23 @@ function selectScreen() {
   if (!ready) renderPicker();
   if (chosen.length) el(ready ? '[data-action="reveal"]' : '[data-index]').focus({ preventScroll: true });
 }
+let measuring = false,
+  meaningCounted = false,
+  shared = false;
+let mode: 'pick' | 'random' = 'random';
+function begin(kind: Spread, method: typeof mode) {
+  mode = method;
+  meaningCounted = shared = false;
+  measuring = metric('draw_started', tool, kind, method);
+  if (measuring && (kind === 'three' || kind === 'six' || tool === 'free-reading'))
+    metric('spread_selected', tool, kind, method);
+}
 function draw() {
   if (!fresh()) return;
+  if (daily) {
+    void drawToday(pile[0]);
+    return;
+  }
   spread =
     tool === 'free-reading'
       ? (el<HTMLInputElement>('[name="spread"]:checked').value as Spread)
@@ -262,18 +305,8 @@ function draw() {
           : tool === 'six-card'
             ? 'six'
             : 'one';
-  if (singleDraw || spread === 'yes' || daily) {
-    if (daily) {
-      try {
-        const previous = todaysCard(localStorage, ids);
-        if (previous) {
-          void reveal(previous);
-          return;
-        }
-      } catch {
-        notice('This browser couldn’t save today’s card. Reloading may give you a different one.');
-      }
-    }
+  begin(spread, singleDraw || spread === 'yes' ? 'random' : 'pick');
+  if (singleDraw || spread === 'yes') {
     void reveal({ spread, cards: pile.slice(0, 1) });
   } else {
     selecting = true;
@@ -284,6 +317,7 @@ function pick(index: number) {
   clearNotice();
   if (reading || !pile[index]) return;
   if (generator) {
+    begin('one', 'pick');
     void reveal({ spread: 'one', cards: [pile[index]] });
     return;
   }
@@ -309,7 +343,7 @@ async function load() {
     });
   data = await request;
 }
-function single(c: Picked, yes: boolean) {
+function single(c: Picked, yes: boolean, isDaily: boolean) {
   const a = side(c);
   const intro = yes
     ? `<em class="lean">This card leans toward “${a.answer}”.</em><b>Why this card leans that way</b><p>${a.reason}</p>`
@@ -321,7 +355,8 @@ function single(c: Picked, yes: boolean) {
  <div class="orbit"><span></span>${face(c)}</div>
  <div class="explanation"><div class="eyebrow">${yes ? 'Yes or No Tarot' : 'Your card'}</div>
  <h1>${a.name}</h1><span class="badge">${display(c)}</span>
- ${intro}<hr><b>A question to consider</b><em>${a.question}</em>${detail(c)}</div></div>`;
+ ${intro}<hr>${isDaily ? '<b>Try this today</b><p>' + data.daily[c.id + ':' + direction(c)] + '</p>' : ''}
+ <b>${isDaily ? 'This evening' : 'A question to consider'}</b><em>${a.question}</em>${detail(c)}</div></div>`;
 }
 function multi(r: Reading) {
   const slots = r.cards
@@ -347,13 +382,6 @@ async function reveal(r: Reading, from: typeof source = 'own') {
   source = from;
   selecting = false;
   if (question) question.value = '';
-  if (daily && source === 'own') {
-    try {
-      localStorage.setItem(dailyKey, JSON.stringify({ key: encode(r), date: localDate() }));
-    } catch {
-      notice('This browser couldn’t save today’s card. Reloading may give you a different one.');
-    }
-  }
   show('<div class="scene" role="status">Revealing your cards…</div>');
   try {
     await load();
@@ -373,7 +401,7 @@ async function reveal(r: Reading, from: typeof source = 'own') {
       : from === 'saved'
         ? '<h2>Saved Readings</h2>'
         : daily
-          ? '<h2>Here’s your card for today.</h2>'
+          ? '<p class="dailyDate">Your daily card · ' + dayLabel() + '</p>'
           : '';
   const next =
     from !== 'own'
@@ -392,9 +420,19 @@ async function reveal(r: Reading, from: typeof source = 'own') {
             'primary',
             'shuffle',
           );
-  show(`<section class="scene result">${lead}${r.cards.length === 1 ? single(r.cards[0], r.spread === 'yes') : multi(r)}
+  show(`<section class="scene result">${lead}${r.cards.length === 1 ? single(r.cards[0], r.spread === 'yes', daily || r.spread === 'daily') : multi(r)}
  <div class="actions">${next}<div>${button('save', u('history.save'), '', 'bookmark')}${button('share', u('share.open'), '', 'share')}</div>
  <p>${u('result.limit')} <a href="/disclaimer">Tarot Disclaimer</a></p></div></section>`);
+  if (from === 'own' && measuring) {
+    measuring = false;
+    metric('draw_completed', tool, r.spread, mode);
+    if (r.spread === 'three' || r.spread === 'six' || tool === 'free-reading')
+      metric('reading_completed', tool, r.spread, mode);
+  }
+  if (daily && pendingReturn) {
+    metric(pendingReturn, tool, 'daily');
+    pendingReturn = undefined;
+  }
 }
 
 async function historyList() {
@@ -438,6 +476,7 @@ async function historyList() {
 function confirmSave() {
   try {
     const added = save(localStorage, ids, reading!);
+    if (added && source === 'own') metric('reading_saved', tool, reading?.spread);
     dialog.close();
     notice(u(added ? 'history.done' : 'history.exists'));
   } catch {
@@ -453,6 +492,7 @@ async function copyLink() {
   const link = location.origin + '/#reading=' + encode(reading!);
   try {
     await navigator.clipboard.writeText(link);
+    if (source === 'own' && !shared) shared = metric('reading_shared', tool, reading?.spread);
     modal(
       'Share Reading',
       `<p role="status">${u('share.success')}</p><p>${u('share.notice')}</p>` +
@@ -676,13 +716,75 @@ if (el('#library')) {
     field.focus();
   };
 }
-if (daily) {
+let day = localDate(),
+  drawing = false;
+let pendingReturn: 'daily_tarot_return' | 'daily_restored' | undefined;
+function dayLabel() {
+  return new Date().toLocaleDateString('en', { weekday: 'long', month: 'long', day: 'numeric' });
+}
+function refreshDay() {
+  if (!setup.isConnected || drawing) return;
+  el('#local-day').textContent = dayLabel();
+  if (day !== localDate()) {
+    day = localDate();
+    pendingReturn = undefined;
+    reset();
+    notice('It’s a new day. You can draw today’s card when you’re ready.');
+  }
   try {
     const card = todaysCard(localStorage, ids);
-    if (card) void reveal(card);
+    if (card && (!reading || encode(card) !== encode(reading))) {
+      pendingReturn = 'daily_restored';
+      void reveal(card);
+    }
   } catch {
-    notice('This browser couldn’t save today’s card. Reloading may give you a different one.');
+    notice('Storage is unavailable. Your card may change if you reload.');
   }
+}
+async function drawToday(card: Picked) {
+  if (drawing || reading) return;
+  drawing = true;
+  const commit = () => {
+    day = localDate();
+    return dailyDraw(localStorage, ids, card, day);
+  };
+  let result;
+  try {
+    result = navigator.locks ? await navigator.locks.request(dailyKey, commit) : commit();
+  } catch {
+    result = { kind: 'temporary', reading: { spread: 'daily' as const, cards: [card] } };
+    notice('This browser couldn’t save today’s card. Reloading may give you a different one.');
+  } finally {
+    drawing = false;
+  }
+  if (result.kind !== 'restore') begin('daily', 'random');
+  pendingReturn =
+    result.kind === 'return'
+      ? 'daily_tarot_return'
+      : result.kind === 'restore'
+        ? 'daily_restored'
+        : undefined;
+  void reveal(result.reading);
+}
+if (daily) {
+  refreshDay();
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) refreshDay();
+  });
+  window.addEventListener('focus', refreshDay);
+  window.addEventListener('storage', (e) => {
+    if (e.key === dailyKey) refreshDay();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshDay();
+  });
+  const tick = () => {
+    if (day !== localDate()) refreshDay();
+    const tomorrow = new Date();
+    tomorrow.setHours(24, 0, 0, 0);
+    window.setTimeout(tick, Math.min(60000, Math.max(100, tomorrow.getTime() - Date.now())));
+  };
+  tick();
 }
 window.addEventListener('pagehide', () => {
   if (question) question.value = '';

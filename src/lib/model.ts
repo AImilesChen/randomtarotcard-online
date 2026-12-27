@@ -1,4 +1,4 @@
-export const sizes = { one: 1, three: 3, six: 6, yes: 1 } as const;
+export const sizes = { one: 1, daily: 1, three: 3, six: 6, yes: 1 } as const;
 export type Spread = keyof typeof sizes;
 export type Picked = { id: string; reversed: boolean };
 export type Reading = { spread: Spread; cards: Picked[] };
@@ -89,5 +89,29 @@ export function localDate(now = new Date()) {
 export function todaysCard(storage: Storage, ids: Set<string>, date = localDate()) {
   const value = JSON.parse(storage.getItem(dailyKey) ?? 'null');
   const reading = value?.date === date ? decode(value.key, ids) : null;
-  return reading?.spread === 'one' ? reading : null;
+  return reading?.spread === 'one' || reading?.spread === 'daily' ? reading : null;
+}
+
+// Store the first successful draw for the device's current calendar date.
+export function dailyDraw(storage: Storage, ids: Set<string>, card: Picked, date = localDate()) {
+  let previous;
+  try {
+    previous = JSON.parse(storage.getItem(dailyKey) ?? 'null');
+  } catch {
+    previous = null;
+  }
+  const old = decode(previous?.key, ids);
+  const valid = old?.spread === 'daily' || old?.spread === 'one';
+  if (valid && previous.date === date) return { reading: old, kind: 'restore' } as const;
+  const reading: Reading = { spread: 'daily', cards: [card] };
+  const key = encode(reading);
+  if (!decode(key, ids)) throw Error('Invalid daily card');
+  storage.setItem(dailyKey, JSON.stringify({ key, date }));
+  return {
+    reading,
+    kind:
+      valid && typeof previous.date === 'string' && /^\d{4}-\d{1,2}-\d{1,2}$/.test(previous.date)
+        ? 'return'
+        : 'first',
+  } as const;
 }

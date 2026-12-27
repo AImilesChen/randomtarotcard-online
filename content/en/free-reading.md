@@ -70,9 +70,9 @@ The entire reading is free. You can reveal every card, read its explanation and 
 
 The reading uses written meanings tied to the cards, their directions and the spread. It doesn’t analyze your words. You can leave the question blank and get the same kind of reading.
 
-### Why does a card say “General card meaning”?
+### Why can the same card have different meanings?
 
-That card has a general interpretation for its direction and a separate prompt for its position. Try answering the prompt in your own words. A position-specific reading is labeled separately when available.
+The direction and the position both matter. The Chariot in the past can point to a goal you pursued despite resistance. As an obstacle, it can ask whether you’re moving faster than the people around you.
 
 ### Can I keep my reading?
 

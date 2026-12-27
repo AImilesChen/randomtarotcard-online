@@ -13,6 +13,7 @@ const nav = [
   ['/free-tarot-reading', 'Free Reading'],
   ['/tarot-card-meanings', 'Card Meanings'],
   ['/yes-or-no-tarot', 'Yes or No'],
+  ['/daily-tarot', 'Daily Tarot'],
 ];
 const extra = [
   ['/three-card-tarot', 'Three Cards'],
@@ -135,7 +136,7 @@ const active = detail ? nav[2][0] : extra.some(([p]) => route === p) ? nav[1][0]
           <p>{ui['footer.tagline']}</p>
           <p>{ui['footer.operator']}</p>
         </div>
-        {[[['/', 'Draw One Card'], nav[0], nav[1], ...extra, nav[3], nav[2]], info, legal].map((group, i) => (
+        {[[['/', 'Draw One Card'], nav[0], nav[4], nav[1], ...extra, nav[3], nav[2]], info, legal].map((group, i) => (
           <nav aria-label={['Readings', 'Information', 'Policies'][i]}>
             {group.map(([url, s]) => (
               <a href={url}>{s}</a>

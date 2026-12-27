@@ -29,6 +29,7 @@ const hint = free ? text[19] : yn ? text[6] : daily ? text[3] : text[name === 's
     </div>
   ) : (
   <div id="setup" class:list={['scene', generator ? 'home' : name]}>
+    {daily && <div class="eyebrow" id="local-day">One card per local day</div>}
     {generator ? (
       <h1>
         Tarot Card <em>Generator</em>
@@ -55,9 +56,10 @@ const hint = free ? text[19] : yn ? text[6] : daily ? text[3] : text[name === 's
         <div id="picker" hidden></div>
       </>
     )}
-    {(yn || daily) && (
+    {daily && <button class="dailyBack" type="button" data-action="start" aria-label="Reveal today’s card"><span class="back"></span></button>}
+    {yn && (
       <div class="miniFan" aria-hidden="true">
-        {(daily ? [0] : [-1, 1, 0]).map((n) => (
+          {[-1, 1, 0].map((n) => (
           <span class="back" style={`--n:${n}`}></span>
         ))}
       </div>

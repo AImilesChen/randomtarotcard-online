@@ -12,11 +12,67 @@ const browser = window as Window & {
 };
 
 // Decide once, before routing can remove a private fragment or replace the page.
-const eligible = location.origin === site && !location.search && !location.hash &&
+const landing = new URL(location.href);
+const campaign =
+  Boolean(landing.search) &&
+  [...landing.searchParams.keys()].every((key) => /^utm_(source|campaign|medium|content|term|id)$/.test(key));
+const eligible =
+  location.origin === site &&
+  (!location.search || campaign) &&
+  !location.hash &&
   !document.querySelector('#question,meta[name="robots"]') &&
-  document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href === location.href;
+  document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ===
+    location.origin + location.pathname;
 let replayAllowed = !document.querySelector('#find');
 let running = false;
+let onStart: (() => void) | undefined;
+type Metric =
+  | 'tool_view'
+  | 'draw_started'
+  | 'draw_completed'
+  | 'spread_selected'
+  | 'reading_completed'
+  | 'card_meaning_viewed'
+  | 'reading_saved'
+  | 'reading_shared'
+  | 'daily_tarot_return'
+  | 'daily_restored';
+
+// Only categorical values from the tool. No IDs, directions, free text or URLs.
+export function metric(event: Metric, tool?: string, spread?: string, mode?: string) {
+  if (
+    !running ||
+    location.search ||
+    location.hash ||
+    !tool ||
+    ![
+      'home',
+      'generator',
+      'free-reading',
+      'three-card',
+      'six-card',
+      'yes-no',
+      'daily',
+      'library',
+      'detail',
+    ].includes(tool) ||
+    (spread && !['one', 'three', 'six', 'daily', 'yes'].includes(spread)) ||
+    (mode && !['random', 'pick', 'direct', 'result', 'library'].includes(mode))
+  )
+    return false;
+  try {
+    browser.gtag?.('event', event, {
+      tool,
+      ...(spread && { spread }),
+      ...(mode && { draw_mode: mode }),
+      send_to: ga,
+      entry_type: campaign ? 'campaign' : 'standard',
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export function endReplay() {
   if (!replayAllowed) return;
@@ -33,27 +89,40 @@ function inject(src: string, dataKey?: string) {
 }
 
 function start() {
-  if (running || !eligible || location.hash || location.search) return;
+  if (running || !eligible || location.hash) return;
+  // Strip campaign parameters before any vendor loads.
+  if (campaign && location.href === landing.href) history.replaceState(history.state, '', location.pathname);
+  if (location.search) return;
   running = true;
   const layer = (browser.dataLayer ??= []);
-  const tag: Tag = function () { layer.push(arguments); };
+  const tag: Tag = function () {
+    layer.push(arguments);
+  };
   browser.gtag = tag;
   tag('consent', 'default', {
-    analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: 'granted',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
   });
   tag('js', new Date());
   tag('config', ga, {
     page_location: location.origin + location.pathname,
-    allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: lifetime / 1000,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    cookie_expires: lifetime / 1000,
   });
   inject('https://www.googletagmanager.com/gtag/js?id=' + ga);
 
+  onStart?.();
   const template = document.querySelector<HTMLTemplateElement>('#ahrefs-tag')!;
   const script = template.content.querySelector('script')!;
   inject(script.src, script.dataset.key);
 
   if (replayAllowed) {
-    const queue: Tag = function () { (queue.q ??= []).push(arguments); };
+    const queue: Tag = function () {
+      (queue.q ??= []).push(arguments);
+    };
     browser.clarity = queue;
     queue('consentv2', { analytics_Storage: 'granted', ad_Storage: 'denied' });
     inject('https://www.clarity.ms/tag/zzmy307udl');
@@ -63,9 +132,16 @@ function start() {
 function readChoice(): boolean | null {
   try {
     const saved = JSON.parse(localStorage.getItem(key) ?? 'null');
-    if (typeof saved?.allow === 'boolean' && Number.isSafeInteger(saved.until) &&
-      saved.until > Date.now() && saved.until <= Date.now() + lifetime) return saved.allow;
-  } catch { /* Storage may be disabled. */ }
+    if (
+      typeof saved?.allow === 'boolean' &&
+      Number.isSafeInteger(saved.until) &&
+      saved.until > Date.now() &&
+      saved.until <= Date.now() + lifetime
+    )
+      return saved.allow;
+  } catch {
+    /* Storage may be disabled. */
+  }
   return null;
 }
 
@@ -73,7 +149,9 @@ function clearCookies() {
   let cookies: string[];
   try {
     cookies = document.cookie.split(';').map((item) => item.trim().split('=')[0]);
-  } catch { return; }
+  } catch {
+    return;
+  }
   for (const name of ['_ga', '_ga_J8ZPZ2V208', '_clck', '_clsk']) {
     if (!cookies.includes(name)) continue;
     for (const domain of ['', '; Domain=' + location.hostname]) {
@@ -82,7 +160,8 @@ function clearCookies() {
   }
 }
 
-export function setupAnalytics() {
+export function setupAnalytics(whenReady?: () => void) {
+  onStart = whenReady;
   const settings = document.querySelector<HTMLButtonElement>('#privacy-settings')!;
   const panel = document.querySelector<HTMLElement>('#analytics')!;
   const deny = document.querySelector<HTMLButtonElement>('#decline')!;
@@ -108,7 +187,10 @@ export function setupAnalytics() {
         endReplay();
       }
       clearCookies();
-      if (running) location.reload();
+      if (running) {
+        running = false;
+        location.reload();
+      }
     }
     render(choice === null);
   }
@@ -116,7 +198,9 @@ export function setupAnalytics() {
     choice = value;
     try {
       localStorage.setItem(key, JSON.stringify({ allow: value, until: Date.now() + lifetime }));
-    } catch { /* The choice applies only to this page. */ }
+    } catch {
+      /* The choice applies only to this page. */
+    }
     applyChoice();
   }
   deny.onclick = () => choose(false);
@@ -138,6 +222,8 @@ export function setupAnalytics() {
   window.addEventListener('storage', (e) => {
     if (e.key === key || e.key === null) sync();
   });
-  window.addEventListener('pageshow', (e) => { if (e.persisted) sync(); });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) sync();
+  });
   applyChoice();
 }
