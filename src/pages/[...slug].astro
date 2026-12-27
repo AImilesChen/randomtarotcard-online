@@ -1,0 +1,169 @@
+---
+import Site from '../layouts/Site.astro';
+import { pages, source, html, blocks, policy, cards, suits } from '../lib/content';
+import Tool from '../components/Tool.astro';
+import Article from '../components/Article.astro';
+export function getStaticPaths() {
+  return pages.map((page) => ({ params: { slug: page.route.slice(1) || undefined }, props: { page } }));
+}
+const { page } = Astro.props;
+const copy = source(page);
+const name = page.file.split('/').pop()!.replace('.md', '');
+const text = blocks(copy);
+const tool = ['home', 'free-reading', 'three-card', 'six-card', 'yes-no', 'daily'].includes(name);
+const detail = page.route.startsWith('/tarot-card-meanings/');
+const library = name === 'library';
+const about = name === 'about';
+const info = pages.filter((p) => p.file.includes('compliance/') || p.route === '/about');
+const data = detail ? cards.find((c) => c.id === name) : null;
+const rest = library
+  ? '## How to learn a card' + copy.split('## How to learn a card')[1]
+  : name === 'free-reading'
+    ? '## How your reading works' + copy.split('## How your reading works')[1]
+    : copy;
+---
+
+<Site page={page}>
+  {tool && <Tool name={name} page={page} copy={copy} />}
+  {library && (
+    <section id="library" class="shell">
+      <h1>{page.h1}</h1>
+      <p class="lead">{text[1]}</p>
+      <label class="search">
+        <i class="icon searchIcon"></i>
+        <input type="search" id="find" autocomplete="off" placeholder={text[3]} aria-label="Find a Card" />
+      </label>
+      <div class="filters" role="group" aria-label="Filter by suit">
+        {['All 78 Cards', ...suits].map((s, i) => (
+          <button data-suit={i === 0 ? '' : s} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {s}
+          </button>
+        ))}
+      </div>
+      <div class="searchStats">
+        <p role="status" id="count"></p>
+        <button class="btn" id="clear" hidden>
+          Clear Search and Filters
+        </button>
+      </div>
+      <div id="groups">
+        {suits.map((s, i) => (
+          <section data-group={s}>
+            {i === 1 && (
+              <div class="minor">
+                <h2>Minor Arcana</h2>
+                <div set:html={html(text[8])} />
+              </div>
+            )}
+            <h2>{text[i === 0 ? 5 : 7 + i * 2].replace(/^#+ /, '')}</h2>
+            <div class="suitIntro" set:html={html(text[i ? 8 + i * 2 : 6])} />
+            <div class="grid">
+              {cards
+                .filter((c) => c.suit === s)
+                .map((c) => (
+                  <a href={c.href} data-name={c.name}>
+                    <img
+                      src={'/cards/' + c.id + '.webp'}
+                      alt={c.name + ' upright'}
+                      width="128"
+                      height="225"
+                      loading="lazy"
+                    />
+                    {c.name}
+                  </a>
+                ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </section>
+  )}
+  {(tool || library) && <Article name={name} copy={rest} />}
+  {data && (
+    <article class="detail">
+      <div class="scene">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> / <a href="/tarot-card-meanings">Card Meanings</a> / {data.name}
+        </nav>
+        <div class="eyebrow">{text[1]}</div>
+        <h1>
+          {data.name} <span>Tarot Card Meaning</span>
+        </h1>
+        <div class="overview">
+          <img
+            class="face"
+            width="288"
+            height="506"
+            src={'/cards/' + data.id + '.webp'}
+            alt={data.name + ', upright'}
+          />
+          <div>
+            {[2, 6].map((i) => (
+              <section>
+                <h2>{text[i].slice(3)}</h2>
+                <b>{text[i + 1]}</b>
+                <p>{text[i + 2]}</p>
+                <em>{text[i + 3].replaceAll('*', '')}</em>
+              </section>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div class="topics">
+        <section class="symbol">
+          <h2>{text[10].slice(3)}</h2>
+          <em>{text[11].slice(4)}</em>
+          <p>{text[12]}</p>
+        </section>
+        {[13, 16, 19].map((i) => (
+          <section>
+            <h2>{text[i].slice(3)}</h2>
+            <div class="compare">
+              <div set:html={html(text[i + 1])} />
+              <div set:html={html(text[i + 2])} />
+            </div>
+          </section>
+        ))}
+        <section class="explore" set:html={html(text.slice(22).join('\n\n'))} />
+      </div>
+    </article>
+  )}
+  {!data && !tool && !library && (
+    <div class="scene information">
+      <div class="shell">
+        <nav aria-label="Information pages">
+          {info.map((p) => (
+            <a href={p.route} aria-current={page.route === p.route ? 'page' : undefined}>
+              {p.h1.split(' randomtarot')[0]}
+            </a>
+          ))}
+        </nav>
+        <article class="prose">
+          <h1 class:list={{ aboutTitle: about }}>{page.h1}</h1>
+          {about ? (
+            <>
+              <div
+                set:html={html(
+                  text
+                    .slice(1)
+                    .join('\n\n')
+                    .replace(
+                      '## Why the pictures matter',
+                      '![Six of Swords](/cards/six-of-swords.webp)\n\n## Why the pictures matter',
+                    ),
+                )}
+              />
+              <h2 id="sources-and-credits">Sources and Credits</h2>
+              <div set:html={html(policy('sources-and-credits').replace(/^## /gm, '### '))} />
+              <h3>Typography</h3>
+              <a href="/OFL-Cormorant-Garamond.txt">Cormorant Garamond</a> ·{' '}
+              <a href="/OFL-DM-Sans.txt">DM Sans</a>
+            </>
+          ) : (
+            <div set:html={html(policy(name))} />
+          )}
+        </article>
+      </div>
+    </div>
+  )}
+</Site>

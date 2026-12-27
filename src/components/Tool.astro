@@ -1,0 +1,129 @@
+---
+import { blocks, language as ui } from '../lib/content';
+interface Props {
+  name: string;
+  copy: string;
+  page: Record<string, string>;
+}
+const { name, copy, page } = Astro.props;
+const home = name === 'home',
+  free = name === 'free-reading',
+  yn = name === 'yes-no',
+  daily = name === 'daily';
+const text = blocks(copy);
+const positions =
+  name === 'six-card'
+    ? ['Self', 'Want', 'Fear', 'Support', 'Obstacle', 'Direction']
+    : ['Past', 'Present', 'Future'];
+const hint = free ? text[19] : yn ? text[6] : daily ? text[3] : text[name === 'six-card' ? 3 : 4];
+---
+
+<section id="workspace" data-tool={name}>
+  <div id="setup" class:list={['scene', name]}>
+    {home ? (
+      <h1>
+        Random Tarot Card <em>Generator</em>
+      </h1>
+    ) : (
+      <h1>{page.h1}</h1>
+    )}
+    <p class="lead">{text[1]}</p>
+    {home && (
+      <>
+        <div class="modes" role="group" aria-label="Draw mode">
+          <button aria-pressed="true" data-action="random">
+            <i class="icon shuffle"></i>Random Draw
+          </button>
+          <button aria-pressed="false" data-action="pick">
+            <i class="icon pick"></i>Pick a Card
+          </button>
+        </div>
+        <div id="fan" class="fan" aria-hidden="true">
+          {[-3, -2, -1, 3, 2, 1, 0].map((n) => (
+            <span class="back" style={`--n:${n};--sq:${n * n}`}></span>
+          ))}
+        </div>
+        <div id="picker" hidden></div>
+      </>
+    )}
+    {(yn || daily) && (
+      <div class="miniFan" aria-hidden="true">
+        {(daily ? [0] : [-1, 1, 0]).map((n) => (
+          <span class="back" style={`--n:${n}`}></span>
+        ))}
+      </div>
+    )}
+    {(free || yn) && (
+      <div class="question">
+        <label for="question">{ui['question.label']}</label>
+        <input
+          type="text"
+          id="question"
+          placeholder={text[3]}
+          autocomplete="off"
+          spellcheck="false"
+          aria-describedby="hint"
+        />
+        <div id="hint">
+          <span class="long">{text[4]}</span>
+          {free && <span class="short">{ui['question.note']}</span>}{' '}
+          <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+      </div>
+    )}
+    {free && (
+      <fieldset class="shell">
+        <legend>Choose a spread</legend>
+        <div class="options">
+          {[1, 3, 6].map((count, i) => (
+            <label>
+              <input
+                type="radio"
+                name="spread"
+                value={['one', 'three', 'six'][i]}
+                checked={i === 1}
+                aria-label={text[9 + i * 4].replaceAll('*', '')}
+              />
+              <span class="tinyFan" aria-hidden="true">
+                {Array.from({ length: count }, (_, j) => (
+                  <span class="back" style={`--n:${j - (count - 1) / 2}`}></span>
+                ))}
+              </span>
+              <span class="optionTitle">
+                {text[6 + i * 4].slice(4).split(' · ')[0]}
+                <span class="subtitle">{text[6 + i * 4].split(' · ')[1]}</span>
+              </span>
+              <span class="long">{text[7 + i * 4]}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    )}
+    {!home && !free && !yn && !daily && (
+      <div class:list={['slots', positions.length === 6 ? 'six' : 'three']}>
+        {positions.map((s) => (
+          <div>
+            <span class="back"></span>
+            <em>{s}</em>
+          </div>
+        ))}
+      </div>
+    )}
+    {!daily && (
+      <label class="switch">
+        <input type="checkbox" role="switch" id="reverse" checked />
+        <span></span>
+        {ui['draw.reversals']}
+      </label>
+    )}
+    <button class="btn primary" data-action="start">
+      <i class:list={['icon', home || yn || daily ? 'sparkles' : 'shuffle']}></i>
+      {page.primary_action}
+    </button>
+    <p class="trust">{home ? text[5] : hint}</p>
+  </div>
+  <div id="stage" hidden tabindex="-1"></div>
+  <noscript>
+    Enable JavaScript to draw a card, or <a href="/tarot-card-meanings">browse all 78 meanings</a>.
+  </noscript>
+</section>

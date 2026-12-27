@@ -1,0 +1,24 @@
+---
+import Site from '../layouts/Site.astro';
+const title = 'We couldn’t find that page';
+---
+
+<Site
+  page={{
+    route: '/404',
+    title,
+    h1: title,
+    meta_description: 'Start with a fresh draw or look up a card by name.',
+  }}
+>
+  <section class="scene">
+    <h1>{title}</h1>
+    <p class="lead">You can start with a fresh draw or look up a card by name.</p>
+    <a class="btn primary" href="/">
+      Draw a Card
+    </a>{' '}
+    <a class="btn" href="/tarot-card-meanings">
+      Find a Card
+    </a>
+  </section>
+</Site>

@@ -1,0 +1,62 @@
+---
+import { html, blocks } from '../lib/content';
+interface Props {
+  name: string;
+  copy: string;
+}
+const { name, copy } = Astro.props;
+const sections = copy.split(/^## /m).slice(1);
+const faq = blocks(sections.pop()!);
+const home = name === 'home';
+const paths = home ? sections[2].split('### ').slice(1).map(blocks) : [];
+const steps = home ? blocks(sections[0])[1].split('\n') : [];
+const example = home ? blocks(sections[1]) : [];
+const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 1]?.startsWith('### '));
+---
+
+<div class="more">
+  {home ? (
+    <div class="shell">
+      <h2>What would you like to explore?</h2>
+      <div class="triplet">
+        {paths.map(([s, desc, link]) => (
+          <article>
+            <h3>{s}</h3>
+            <p>{desc}</p>
+            <div set:html={html(link)} />
+          </article>
+        ))}
+      </div>
+      <h2>How to draw a tarot card</h2>
+      <ol class="triplet">
+        {steps.map((s) => (
+          <li set:html={html(s.replace(/^\d+\. /, ''))} />
+        ))}
+      </ol>
+      <section class="example">
+        <a href="/tarot-card-meanings/page-of-cups">
+          <img src="/cards/page-of-cups.webp" loading="lazy" alt="Page of Cups" width="187" height="329" />
+        </a>
+        <div>
+          <h2>{example[0]}</h2>
+          <Fragment set:html={html(example.slice(1).join('\n\n'))} />
+        </div>
+      </section>
+    </div>
+  ) : (
+    <div class="prose" set:html={html(sections.map((s) => '## ' + s).join('\n\n'))} />
+  )}
+  <section class="faq">
+    <h2>{faq[0]}</h2>
+    {faq.map(
+      (s, i) =>
+        s.startsWith('### ') && (
+          <details open={i === 1}>
+            <summary>{s.slice(4)}</summary>
+            <div set:html={html(faq[i + 1])} />
+          </details>
+        ),
+    )}
+    <div class="endlinks" set:html={html(footer.join('\n\n'))} />
+  </section>
+</div>

@@ -1,0 +1,93 @@
+export const sizes = { one: 1, three: 3, six: 6, yes: 1 } as const;
+export type Spread = keyof typeof sizes;
+export type Picked = { id: string; reversed: boolean };
+export type Reading = { spread: Spread; cards: Picked[] };
+export type Entry = { key: string; time: number; ref: string };
+export const historyKey = 'random-tarot:history:v1';
+export const dailyKey = 'random-tarot:daily:v1';
+
+export function uniform(bound: number, sample = () => crypto.getRandomValues(new Uint32Array(1))[0]) {
+  const range = 0x100000000;
+  if (!Number.isInteger(bound) || bound < 1 || bound > range) throw RangeError('invalid bound');
+  const ceiling = range - (range % bound);
+  let value: number;
+  do {
+    value = sample();
+  } while (value >= ceiling);
+  return value % bound;
+}
+
+export function shuffle(
+  ids: string[],
+  reversals: boolean,
+  random: (bound: number) => number = uniform,
+): Picked[] {
+  const deck = ids.map((id) => ({ id, reversed: reversals && random(2) === 1 }));
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = random(i + 1);
+    [deck[j], deck[i]] = [deck[i], deck[j]];
+  }
+  return deck;
+}
+
+// Positions follow the versioned spread order. Free text never enters this model.
+export function encode({ spread, cards }: Reading) {
+  return ['v1', spread, ...cards.map((c) => c.id + (c.reversed ? '~r' : '~u'))].join('.');
+}
+export function decode(value: string, ids: Set<string>): Reading | null {
+  if (typeof value !== 'string' || value.length > 240) return null;
+  const [version, kind, ...tokens] = value.split('.');
+  if (version !== 'v1' || !Object.hasOwn(sizes, kind)) return null;
+  const spread = kind as Spread;
+  if (tokens.length !== sizes[spread]) return null;
+  const used = new Set<string>();
+  const cards: Picked[] = [];
+  for (const token of tokens) {
+    const [id, face, ...other] = token.split('~');
+    if (other.length || !ids.has(id) || used.has(id) || (face !== 'r' && face !== 'u')) return null;
+    used.add(id);
+    cards.push({ id, reversed: face === 'r' });
+  }
+  return { spread, cards };
+}
+export function entries(storage: Storage, ids: Set<string>): Entry[] {
+  const raw = JSON.parse(storage.getItem(historyKey) ?? '[]');
+  if (!Array.isArray(raw)) throw Error('Unreadable history');
+  return (
+    raw
+      .filter(
+        (v) => v && Number.isSafeInteger(v.time) && v.time > 0 && v.time < 8.64e15 && decode(v.key, ids),
+      )
+      // Pre-release records did not have a reference. Keep them readable without
+      // copying a card list into the browser's address bar or writing on page load.
+      .map(({ key, time, ref }) => ({
+        key,
+        time,
+        ref: typeof ref === 'string' && /^[0-9a-f]{32}$/.test(ref) ? ref : 'old-' + time,
+      }))
+  );
+}
+export function save(storage: Storage, ids: Set<string>, reading: Reading) {
+  const key = encode(reading);
+  if (!decode(key, ids)) throw Error('Invalid reading');
+  const list = entries(storage, ids);
+  if (list.some((x) => x.key === key)) return false;
+  const ref = Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) =>
+    n.toString(16).padStart(2, '0'),
+  ).join('');
+  storage.setItem(historyKey, JSON.stringify([{ key, time: Date.now(), ref }, ...list]));
+  return true;
+}
+export function forget(storage: Storage, ids: Set<string>, key: string) {
+  const list = entries(storage, ids).filter((v) => v.key !== key);
+  if (list.length) storage.setItem(historyKey, JSON.stringify(list));
+  else storage.removeItem(historyKey);
+}
+export function localDate(now = new Date()) {
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('-');
+}
+export function todaysCard(storage: Storage, ids: Set<string>, date = localDate()) {
+  const value = JSON.parse(storage.getItem(dailyKey) ?? 'null');
+  const reading = value?.date === date ? decode(value.key, ids) : null;
+  return reading?.spread === 'one' ? reading : null;
+}

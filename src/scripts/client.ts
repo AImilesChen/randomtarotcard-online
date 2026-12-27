@@ -1,0 +1,680 @@
+import {
+  sizes,
+  shuffle,
+  encode,
+  decode,
+  entries,
+  save,
+  forget,
+  todaysCard,
+  localDate,
+  dailyKey,
+} from '../lib/model';
+import type { Picked, Reading, Spread } from '../lib/model';
+import type { Deck } from '../lib/content';
+import { enableMeaningReturn } from './meaning';
+
+const el = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+const all = (s: string) => Array.from(document.querySelectorAll<HTMLElement>(s));
+const ids = new Set(document.body.dataset.ids!.split(','));
+const dialog = el<HTMLDialogElement>('#dialog');
+const stage = el('#stage'),
+  setup = el('#setup'),
+  fan = el('#fan'),
+  picker = el('#picker');
+const tool = el('#workspace')?.dataset.tool;
+const question = el<HTMLInputElement>('#question');
+const home = tool === 'home',
+  daily = tool === 'daily';
+const mobile = matchMedia('(max-width: 760px)');
+const menu = el('#menu');
+if (tool || el('#library')) enableMeaningReturn(syncHash);
+let pile: Picked[] = [],
+  chosen: Picked[] = [],
+  offset = 0;
+let reading: Reading | undefined,
+  source: 'own' | 'saved' | 'shared' = 'own';
+let spread: Spread = 'one',
+  pickMode = false,
+  selecting = false;
+let data: Deck, request: Promise<Deck> | undefined;
+let pendingDelete = '',
+  messageTimer = 0;
+const labels = { one: 'One card', three: 'Three Cards', six: 'Six Cards', yes: 'Yes or No Tarot' };
+const positions = {
+  one: ['One card'],
+  three: ['Past', 'Present', 'Future'],
+  six: ['Self', 'Want', 'Fear', 'Support', 'Obstacle', 'Direction'],
+  yes: ['Yes or No'],
+};
+const icon = (name: string) => `<i aria-hidden="true" class="icon ${name}"></i>`;
+const button = (action: string, label: string, style = '', glyph = '') =>
+  `<button class="btn ${style}" data-action="${action}">${glyph ? icon(glyph) : ''}${label}</button>`;
+const direction = (c: Picked) => (c.reversed ? 'reversed' : 'upright');
+const side = (c: Picked) => data.sides[c.id + ':' + direction(c)];
+const display = (c: Picked) => (c.reversed ? 'Reversed' : 'Upright');
+const face = (c: Picked) =>
+  `<img class="face ${direction(c)}" src="/cards/${c.id}.webp" width="300" height="527" alt="${side(c).name}, ${direction(c)}">`;
+const detail = (c: Picked) => `<a class="moreLink" href="/tarot-card-meanings/${c.id}">View Full Meaning</a>`;
+const u = (key: string) => data.language[key];
+
+function toggleMenu(open: boolean) {
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  menu.firstElementChild!.className = 'icon ' + (open ? 'close' : 'menu');
+  el('#links').classList.toggle('open', open);
+  if (open) el('#links a').focus({ preventScroll: true });
+}
+el('#links').addEventListener('focusout', (e) => {
+  const next = e.relatedTarget;
+  if (next instanceof Node && next !== menu && !el('#links').contains(next)) toggleMenu(false);
+});
+matchMedia('(max-width:960px)').addEventListener('change', () => toggleMenu(false));
+menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+document.addEventListener('click', (e) => {
+  if (!(e.target as Element).closest('#menu,#links')) toggleMenu(false);
+});
+document.addEventListener(
+  'error',
+  (e) => {
+    const img = e.target;
+    if (img instanceof HTMLImageElement && img.src.includes('/cards/')) {
+      const note = document.createElement('span');
+      note.className = 'missing';
+      note.textContent = img.alt + '. The picture couldn’t load. You can still read the meaning below.';
+      img.replaceWith(note);
+    }
+  },
+  true,
+);
+function notice(s: string) {
+  clearTimeout(messageTimer);
+  el('#toast').textContent = s;
+  messageTimer = window.setTimeout(() => (el('#toast').textContent = ''), 4200);
+}
+function clearNotice() {
+  clearTimeout(messageTimer);
+  el('#toast').textContent = '';
+}
+function modal(title: string, body: string, glyph = 'sparkles') {
+  dialog.innerHTML = `<button class="dismiss" data-action="close" aria-label="Close">${icon('close')}</button>
+ <div class="seal">${icon(glyph)}</div><h2 id="dialog-title">${title}</h2>${body}`;
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+  dialog.querySelector<HTMLElement>('.btn')?.focus({ preventScroll: true });
+}
+dialog.addEventListener('click', (e) => {
+  if (e.target === dialog && !dialog.matches(':hover')) dialog.close();
+});
+function focusStage() {
+  stage.focus({ preventScroll: true });
+  scrollTo({ top: 0, behavior: 'instant' });
+}
+function show(markup: string, focus = true) {
+  setup.hidden = true;
+  stage.hidden = false;
+  stage.innerHTML = markup;
+  if (focus) focusStage();
+}
+function clearHash() {
+  if (location.hash) history.replaceState(null, '', location.pathname);
+}
+function reset() {
+  clearNotice();
+  dialog.close();
+  clearHash();
+  if (question) question.value = '';
+  chosen = [];
+  pile = [];
+  selecting = false;
+  reading = undefined;
+  source = 'own';
+  stage.hidden = true;
+  stage.replaceChildren();
+  setup.hidden = false;
+  if (home) setMode(false);
+  setup.querySelector<HTMLElement>('[data-action="start"]')?.focus({ preventScroll: true });
+  scrollTo(0, 0);
+}
+function fresh(manual = false) {
+  const reversed = el<HTMLInputElement>('#reverse')?.checked ?? true;
+  try {
+    pile = shuffle([...ids], reversed);
+    chosen = [];
+    offset = 0;
+    return true;
+  } catch {
+    modal(
+      'Shuffle the Deck',
+      '<p>We couldn’t shuffle the deck. Please try again.</p>' +
+        button(manual ? 'pick' : 'retry-shuffle', 'Try Again', 'primary'),
+      'shuffle',
+    );
+    return false;
+  }
+}
+function setMode(pick: boolean) {
+  if (pick && !fresh(true)) return;
+  pickMode = pick;
+  fan.hidden = pick;
+  picker.hidden = !pick;
+  el('[data-action="start"]').hidden = pick;
+  el('[data-action="random"]').setAttribute('aria-pressed', String(!pick));
+  el('[data-action="pick"]').setAttribute('aria-pressed', String(pick));
+  if (pick) renderPicker();
+}
+function batchSize() {
+  return home ? (mobile.matches ? 5 : 7) : mobile.matches ? 6 : innerWidth < 1160 ? 9 : 13;
+}
+function renderPicker() {
+  const n = batchSize();
+  const backs = pile
+    .slice(offset, offset + n)
+    .map((_, i) => {
+      const angle = i - (Math.min(n, pile.length - offset) - 1) / 2;
+      return `<button class="back" data-index="${offset + i}" style="--n:${angle};--sq:${angle * angle};z-index:${20 - Math.ceil(Math.abs(angle))}" aria-label="Face-down card ${offset + i + 1}"></button>`;
+    })
+    .join('');
+  const remaining = sizes[spread] - chosen.length;
+  const prompt = home
+    ? 'Choose one face-down card to reveal it.'
+    : remaining === 1
+      ? 'Choose one more card.'
+      : `Choose ${remaining} more cards.`;
+  const nav = `<div class="pager">
+ <button data-action="prev" aria-label="Previous cards">${icon('left')}</button>
+ <span aria-live="polite">${prompt}<small>${offset + 1}–${Math.min(offset + n, pile.length)} / ${pile.length}</small></span>
+ <button data-action="next" aria-label="Next cards">${icon('right')}</button></div>`;
+  const row = `<div class="${home ? 'fan' : 'row'}">${backs}</div>`;
+  (home ? picker : el('#choice')).innerHTML = home ? row + nav : nav + row;
+}
+function shiftDeck(forward: boolean) {
+  const n = batchSize();
+  offset = forward
+    ? offset + n >= pile.length
+      ? 0
+      : offset + n
+    : offset === 0
+      ? Math.floor((pile.length - 1) / n) * n
+      : Math.max(0, offset - n);
+  renderPicker();
+  el('[data-action="' + (forward ? 'next' : 'prev') + '"]').focus({ preventScroll: true });
+}
+let lastBatch = batchSize();
+window.addEventListener('resize', () => {
+  const n = batchSize();
+  if (n === lastBatch) return;
+  lastBatch = n;
+  if ((pickMode && !reading) || (selecting && chosen.length < sizes[spread])) {
+    offset = Math.floor(offset / n) * n;
+    renderPicker();
+  }
+});
+el('#reverse')?.addEventListener('change', () => {
+  if (pickMode) setMode(true);
+});
+function selectScreen() {
+  const total = sizes[spread],
+    ready = chosen.length === total;
+  const slots = positions[spread]
+    .map(
+      (s, i) => `<div>
+ ${i < chosen.length ? '<span class="back filled">' + icon('check') + '</span>' : '<span class="slot">' + (i + 1) + '</span>'}<em>${s}</em></div>`,
+    )
+    .join('');
+  const title = spread === 'one' ? 'One-Card' : spread === 'three' ? 'Three-Card' : 'Six-Card';
+  show(
+    `<section class="scene selecting"><h1>${title} Tarot Reading</h1>
+ <p class="progress" role="status">${chosen.length} of ${total} cards selected.</p>
+ <div class="slots ${spread}">${slots}</div>
+ ${ready ? '<p class="ready">All your cards are in place.</p>' : '<div id="choice"></div>'}
+ <button class="btn primary" data-action="reveal" ${ready ? '' : 'disabled'}>${icon('sparkles')}Reveal My ${total === 1 ? 'Card' : 'Reading'}</button>
+ <button class="text" data-action="restart">Choose a Different Spread</button></section>`,
+    !chosen.length,
+  );
+  if (!ready) renderPicker();
+  if (chosen.length) el(ready ? '[data-action="reveal"]' : '[data-index]').focus({ preventScroll: true });
+}
+function draw() {
+  if (!fresh()) return;
+  spread =
+    tool === 'free-reading'
+      ? (el<HTMLInputElement>('[name="spread"]:checked').value as Spread)
+      : tool === 'yes-no'
+        ? 'yes'
+        : tool === 'three-card'
+          ? 'three'
+          : tool === 'six-card'
+            ? 'six'
+            : 'one';
+  if (home || spread === 'yes' || daily) {
+    if (daily) {
+      try {
+        const previous = todaysCard(localStorage, ids);
+        if (previous) {
+          void reveal(previous);
+          return;
+        }
+      } catch {
+        notice('This browser couldn’t save today’s card. Reloading may give you a different one.');
+      }
+    }
+    void reveal({ spread, cards: pile.slice(0, 1) });
+  } else {
+    selecting = true;
+    selectScreen();
+  }
+}
+function pick(index: number) {
+  clearNotice();
+  if (reading || !pile[index]) return;
+  if (home) {
+    void reveal({ spread: 'one', cards: [pile[index]] });
+    return;
+  }
+  if (!selecting || chosen.length >= sizes[spread]) return;
+  chosen.push(pile.splice(index, 1)[0]);
+  if (offset >= pile.length) offset = 0;
+  selectScreen();
+}
+async function load() {
+  request ??= fetch('/deck.json')
+    .then((r) => {
+      if (!r.ok) throw Error('Unavailable');
+      return r.json();
+    })
+    .then((d: Deck) => {
+      if ([...ids].some((id) => !d.sides[id + ':upright'] || !d.sides[id + ':reversed']))
+        throw Error('Incomplete deck');
+      return d;
+    })
+    .catch((e) => {
+      request = undefined;
+      throw e;
+    });
+  data = await request;
+}
+function single(c: Picked, yes: boolean) {
+  const a = side(c);
+  const intro = yes
+    ? `<em class="lean">This card leans toward “${a.answer}”.</em><b>Why this card leans that way</b><p>${a.reason}</p>`
+    : `<b class="keywords">${a.keywords
+        .split(', ')
+        .map((s: string) => s.charAt(0).toUpperCase() + s.slice(1))
+        .join(' · ')}</b><p>${a.meaning}</p>`;
+  return `<div class="single">
+ <div class="orbit"><span></span>${face(c)}</div>
+ <div class="explanation"><div class="eyebrow">${yes ? 'Yes or No Tarot' : 'Your card'}</div>
+ <h1>${a.name}</h1><span class="badge">${display(c)}</span>
+ ${intro}<hr><b>A question to consider</b><em>${a.question}</em>${detail(c)}</div></div>`;
+}
+function multi(r: Reading) {
+  const slots = r.cards
+    .map(
+      (c, i) =>
+        `<a href="#pos-${i + 1}">${face(c)}<b>${i + 1} · ${positions[r.spread][i]}</b><span>${side(c).name}</span></a>`,
+    )
+    .join('');
+  const rows = r.cards
+    .map((c, i) => {
+      const p = data.positions.filter((pos) => pos.spread === r.spread)[i],
+        a = side(c);
+      const specific = data.interpretations[[c.id, direction(c), r.spread, p.position_id].join(':')];
+      return `<article id="pos-${i + 1}">${face(c)}<div class="cardHeading"><b>${i + 1} / ${p.label}</b><h2>${a.name}</h2>${display(c)}</div>
+  <div class="explanation"><b>${specific ? u('result.position') : u('result.fallback')}</b><p>${specific || a.meaning}</p>
+  ${specific ? '' : '<b>' + u('result.positionprompt') + '</b>'}<em>${specific ? a.question : p.general_prompt}</em>${detail(c)}</div></article>`;
+    })
+    .join('');
+  return `<h1>Your ${r.cards.length}-card reading</h1><div class="summary ${r.spread}">${slots}</div><div class="rows">${rows}</div>`;
+}
+async function reveal(r: Reading, from: typeof source = 'own') {
+  reading = r;
+  source = from;
+  selecting = false;
+  if (question) question.value = '';
+  if (daily && source === 'own') {
+    try {
+      localStorage.setItem(dailyKey, JSON.stringify({ key: encode(r), date: localDate() }));
+    } catch {
+      notice('This browser couldn’t save today’s card. Reloading may give you a different one.');
+    }
+  }
+  show('<div class="scene" role="status">Revealing your cards…</div>');
+  try {
+    await load();
+  } catch {
+    if (reading === r)
+      show(
+        '<section class="scene"><h1>The meaning didn’t load.</h1><p>Try loading it again for the same card.</p>' +
+          button('reload', 'Reload Meaning', 'primary') +
+          '</section>',
+      );
+    return;
+  }
+  if (reading !== r) return;
+  const lead =
+    from === 'shared'
+      ? `<h2>${u('shared.title')}</h2><p>${u('shared.note')}</p>`
+      : from === 'saved'
+        ? '<h2>Saved Readings</h2>'
+        : daily
+          ? '<h2>Here’s your card for today.</h2>'
+          : '';
+  const next =
+    from !== 'own'
+      ? '<a class="btn primary" href="/free-tarot-reading">Start My Own Reading</a>'
+      : daily
+        ? '<p>' + u('daily.later') + '</p><a class="btn primary" href="/">Draw a Separate Card</a>'
+        : button(
+            'again',
+            pickMode
+              ? 'Pick Another Card'
+              : home
+                ? 'Draw Again'
+                : r.spread === 'yes'
+                  ? u('yes.again')
+                  : u('draw.restart'),
+            'primary',
+            'shuffle',
+          );
+  show(`<section class="scene result">${lead}${r.cards.length === 1 ? single(r.cards[0], r.spread === 'yes') : multi(r)}
+ <div class="actions">${next}<div>${button('save', u('history.save'), '', 'bookmark')}${button('share', u('share.open'), '', 'share')}</div>
+ <p>${u('result.limit')} <a href="/disclaimer">Tarot Disclaimer</a></p></div></section>`);
+}
+
+async function historyList() {
+  try {
+    await load();
+  } catch {
+    modal('Saved Readings', '<p>We couldn’t load the card guide.</p>' + button('history', 'Try Again'));
+    return;
+  }
+  try {
+    const records = entries(localStorage, ids);
+    const list = records
+      .map(({ key, time, ref }) => {
+        const r = decode(key, ids)!;
+        return `<article class="record"><div class="thumbnails">${r.cards.slice(0, 3).map(face).join('')}</div>
+   <h3>${labels[r.spread]}</h3><p>${new Date(time).toLocaleDateString('en', { dateStyle: 'medium' })}</p>
+   <div><a href="/#saved=${ref}" data-action="open">Open Reading</a><button data-action="delete" data-key="${key}">Delete Reading</button></div></article>`;
+      })
+      .join('');
+    modal(
+      u('history.heading'),
+      `<p>${u('history.note')}</p>${list || '<p>' + u('history.empty') + '</p><a class="btn primary" href="/">Draw a Card</a>'}
+  <details><summary>Can I see my saved cards on another device?</summary>${u('share.notice')}</details>
+  <details><summary>Will deleting a reading remove a link I sent?</summary>${u('share.extra')}</details>`,
+      'bookmark',
+    );
+  } catch {
+    modal('Saved Readings', `<p>${u('history.error')}</p>` + button('close', 'Close'));
+  }
+}
+function confirmSave() {
+  try {
+    const added = save(localStorage, ids, reading!);
+    dialog.close();
+    notice(u(added ? 'history.done' : 'history.exists'));
+  } catch {
+    modal(
+      'Save in This Browser',
+      `<p>${u('history.failed')}</p>` +
+        button('confirm-save', 'Try Again', 'primary') +
+        button('close', 'Cancel'),
+    );
+  }
+}
+async function copyLink() {
+  const link = location.origin + '/#reading=' + encode(reading!);
+  try {
+    await navigator.clipboard.writeText(link);
+    modal(
+      'Share Reading',
+      `<p role="status">${u('share.success')}</p><p>${u('share.notice')}</p>` +
+        button('close', 'Done', 'primary'),
+      'check',
+    );
+  } catch {
+    modal(
+      'Share Reading',
+      `<p>${u('share.failed')}</p><input aria-label="Reading link" id="manual" readonly/>` +
+        button('select', 'Select Link') +
+        button('close', 'Done'),
+      'share',
+    );
+    const field = el<HTMLInputElement>('#manual');
+    field.value = link;
+    field.select();
+  }
+}
+function savedKey(ref: string) {
+  try {
+    const item = entries(localStorage, ids).find((entry) => entry.ref === ref || entry.key === ref);
+    if (item && item.ref !== ref) history.replaceState(null, '', '/#saved=' + item.ref);
+    return item?.key;
+  } catch {
+    return undefined;
+  }
+}
+function syncHash() {
+  // The full meaning can temporarily replace this tool on the same document.
+  // Validate saved state when the tool is visible again.
+  if (!home || !setup.isConnected) return;
+  const match = location.hash.match(/^#(reading|saved)=(.*)$/);
+  if (!match) {
+    if (source !== 'own' && !location.hash) reset();
+    return;
+  }
+  dialog.close();
+  clearNotice();
+  const isSaved = match[1] === 'saved';
+  const key = isSaved ? savedKey(match[2]) : match[2];
+  const r = key && decode(key, ids);
+  if (!r) {
+    source = 'shared';
+    reading = undefined;
+    if (match[1] === 'saved') {
+      reset();
+      notice('This reading is not saved in this browser.');
+      return;
+    }
+    show(`<section class="scene"><h1>We couldn’t open this reading</h1>
+  <p class="lead">This link is incomplete or unsupported. Ask the sender for a new link or start your own reading.</p>
+  <a class="btn primary" href="/free-tarot-reading">Start a New Reading</a></section>`);
+    return;
+  }
+  const nextSource = isSaved ? 'saved' : 'shared';
+  if (reading && source === nextSource && encode(reading) === key) return;
+  void reveal(r, nextSource);
+}
+document.addEventListener('click', (event) => {
+  const anchor = (event.target as Element).closest<HTMLAnchorElement>('.summary a');
+  if (anchor) {
+    event.preventDefault();
+    const row = document.getElementById(anchor.hash.slice(1));
+    if (row) {
+      row.tabIndex = -1;
+      row.focus({ preventScroll: true });
+      row.scrollIntoView();
+    }
+    return;
+  }
+  const target = (event.target as Element).closest<HTMLElement>('[data-action],[data-index]');
+  if (!target) return;
+  if (target.dataset.index !== undefined) {
+    pick(Number(target.dataset.index));
+    return;
+  }
+  switch (target.dataset.action) {
+    case 'start':
+      draw();
+      break;
+    case 'random':
+      setMode(false);
+      break;
+    case 'pick':
+      dialog.close();
+      setMode(true);
+      break;
+    case 'retry-shuffle':
+      dialog.close();
+      draw();
+      break;
+    case 'prev':
+    case 'next':
+      shiftDeck(target.dataset.action === 'next');
+      break;
+    case 'reveal':
+      if (chosen.length === sizes[spread]) void reveal({ spread, cards: chosen.slice() });
+      break;
+    case 'reload':
+      if (reading) void reveal(reading, source);
+      break;
+    case 'again': {
+      const wasPicking = pickMode;
+      reset();
+      if (home && wasPicking) setMode(true);
+      else if (home) draw();
+      else question?.focus();
+      break;
+    }
+    case 'restart':
+      modal(
+        'Start Over',
+        '<p>Start over? You’ll lose your current selection and any question you typed.</p>' +
+          button('reset', 'Start Over') +
+          button('close', 'Keep My Cards', 'primary'),
+        'shuffle',
+      );
+      break;
+    case 'reset':
+      reset();
+      if (tool === 'three-card' || tool === 'six-card') location.assign('/free-tarot-reading');
+      break;
+    case 'history':
+      void historyList();
+      break;
+    case 'close':
+    case 'open':
+      dialog.close();
+      break;
+    case 'save':
+      modal(
+        u('history.save'),
+        `<p>${u('history.notice')}</p><p>${u('history.excludes')} <a href="/cookie-policy">How browser storage works</a></p>` +
+          button('confirm-save', 'Save Reading', 'primary') +
+          button('close', 'Cancel'),
+        'bookmark',
+      );
+      break;
+    case 'confirm-save':
+      confirmSave();
+      break;
+    case 'delete':
+      pendingDelete = target.dataset.key!;
+      modal(
+        'Delete Reading',
+        `<p>${u('history.confirm')}</p>` +
+          button('confirm-delete', u('history.delete.yes')) +
+          button('history', u('history.keep'), 'primary'),
+        'bookmark',
+      );
+      break;
+    case 'confirm-delete':
+      try {
+        forget(localStorage, ids, pendingDelete);
+        if (source === 'saved' && setup.isConnected && reading && encode(reading) === pendingDelete) reset();
+        notice(u('history.deleted'));
+        void historyList();
+      } catch {
+        modal('Delete Reading', `<p>${u('history.delete.error')}</p>` + button('history', 'Keep Reading'));
+      }
+      break;
+    case 'share':
+      modal(
+        'Share Reading',
+        `<p>${u('share.notice')}</p><p>${u('share.extra')}</p>` +
+          button('copy', u('share.copy'), 'primary') +
+          button('close', 'Done'),
+        'share',
+      );
+      break;
+    case 'copy':
+      void copyLink();
+      break;
+    case 'select':
+      el<HTMLInputElement>('#manual').select();
+      break;
+  }
+});
+if (el('#library')) {
+  const field = el<HTMLInputElement>('#find');
+  const original = field.placeholder;
+  const adaptHint = () => {
+    field.placeholder = mobile.matches ? 'Find a Card' : original;
+  };
+  mobile.addEventListener('change', adaptHint);
+  adaptHint();
+  let suit = '';
+  const filter = () => {
+    let count = 0;
+    const q = field.value.trim().toLowerCase().replace(/\s+/g, ' ');
+    el('#groups').classList.toggle('filtered', !!q || !!suit);
+    for (const group of all('[data-group]')) {
+      let visible = 0;
+      for (const link of group.querySelectorAll<HTMLElement>('[data-name]')) {
+        link.hidden =
+          !!(suit && suit !== group.dataset.group) || !link.dataset.name!.toLowerCase().includes(q);
+        if (!link.hidden) visible++;
+      }
+      group.hidden = !visible;
+      count += visible;
+    }
+    for (const b of all('[data-suit]')) b.setAttribute('aria-pressed', String(b.dataset.suit === suit));
+    el('#count').textContent = !count
+      ? 'No cards match. Check the spelling or try another suit.'
+      : count === 1
+        ? '1 card found'
+        : count + ' cards found';
+    el('#clear').hidden = !q && !suit;
+    el('#groups').classList.toggle('few', count <= 4);
+  };
+  for (const b of all('[data-suit]'))
+    b.onclick = () => {
+      suit = b.dataset.suit!;
+      filter();
+    };
+  field.oninput = filter;
+  el('#clear').onclick = () => {
+    suit = '';
+    field.value = '';
+    filter();
+    field.focus();
+  };
+}
+if (daily) {
+  try {
+    const card = todaysCard(localStorage, ids);
+    if (card) void reveal(card);
+  } catch {
+    notice('This browser couldn’t save today’s card. Reloading may give you a different one.');
+  }
+}
+window.addEventListener('pagehide', () => {
+  if (question) question.value = '';
+});
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted && question) question.value = '';
+  if (e.persisted && source === 'saved') syncHash();
+});
+window.addEventListener('storage', () => {
+  if (source === 'saved' && location.hash.startsWith('#saved=')) syncHash();
+});
+window.addEventListener('hashchange', syncHash);
+syncHash();
