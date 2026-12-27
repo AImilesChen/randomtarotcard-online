@@ -1,0 +1,470 @@
+[
+  {
+    "id": "the-fool",
+    "name": "The Fool",
+    "href": "/tarot-card-meanings/the-fool",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "the-magician",
+    "name": "The Magician",
+    "href": "/tarot-card-meanings/the-magician",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "the-high-priestess",
+    "name": "The High Priestess",
+    "href": "/tarot-card-meanings/the-high-priestess",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "the-empress",
+    "name": "The Empress",
+    "href": "/tarot-card-meanings/the-empress",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "the-emperor",
+    "name": "The Emperor",
+    "href": "/tarot-card-meanings/the-emperor",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "the-hierophant",
+    "name": "The Hierophant",
+    "href": "/tarot-card-meanings/the-hierophant",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "the-lovers",
+    "name": "The Lovers",
+    "href": "/tarot-card-meanings/the-lovers",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "the-chariot",
+    "name": "The Chariot",
+    "href": "/tarot-card-meanings/the-chariot",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "strength",
+    "name": "Strength",
+    "href": "/tarot-card-meanings/strength",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "the-hermit",
+    "name": "The Hermit",
+    "href": "/tarot-card-meanings/the-hermit",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "wheel-of-fortune",
+    "name": "Wheel of Fortune",
+    "href": "/tarot-card-meanings/wheel-of-fortune",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "justice",
+    "name": "Justice",
+    "href": "/tarot-card-meanings/justice",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "the-hanged-man",
+    "name": "The Hanged Man",
+    "href": "/tarot-card-meanings/the-hanged-man",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "death",
+    "name": "Death",
+    "href": "/tarot-card-meanings/death",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "temperance",
+    "name": "Temperance",
+    "href": "/tarot-card-meanings/temperance",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "the-devil",
+    "name": "The Devil",
+    "href": "/tarot-card-meanings/the-devil",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "the-tower",
+    "name": "The Tower",
+    "href": "/tarot-card-meanings/the-tower",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "the-star",
+    "name": "The Star",
+    "href": "/tarot-card-meanings/the-star",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "the-moon",
+    "name": "The Moon",
+    "href": "/tarot-card-meanings/the-moon",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "the-sun",
+    "name": "The Sun",
+    "href": "/tarot-card-meanings/the-sun",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "judgement",
+    "name": "Judgement",
+    "href": "/tarot-card-meanings/judgement",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "the-world",
+    "name": "The World",
+    "href": "/tarot-card-meanings/the-world",
+    "suit": "Major Arcana"
+  },
+  {
+    "id": "ace-of-wands",
+    "name": "Ace of Wands",
+    "href": "/tarot-card-meanings/ace-of-wands",
+    "suit": "Wands"
+  },
+  {
+    "id": "two-of-wands",
+    "name": "Two of Wands",
+    "href": "/tarot-card-meanings/two-of-wands",
+    "suit": "Wands"
+  },
+  {
+    "id": "three-of-wands",
+    "name": "Three of Wands",
+    "href": "/tarot-card-meanings/three-of-wands",
+    "suit": "Wands"
+  },
+  {
+    "id": "four-of-wands",
+    "name": "Four of Wands",
+    "href": "/tarot-card-meanings/four-of-wands",
+    "suit": "Wands"
+  },
+  {
+    "id": "five-of-wands",
+    "name": "Five of Wands",
+    "href": "/tarot-card-meanings/five-of-wands",
+    "suit": "Wands"
+  },
+  {
+    "id": "six-of-wands",
+    "name": "Six of Wands",
+    "href": "/tarot-card-meanings/six-of-wands",
+    "suit": "Wands"
+  },
+  {
+    "id": "seven-of-wands",
+    "name": "Seven of Wands",
+    "href": "/tarot-card-meanings/seven-of-wands",
+    "suit": "Wands"
+  },
+  {
+    "id": "eight-of-wands",
+    "name": "Eight of Wands",
+    "href": "/tarot-card-meanings/eight-of-wands",
+    "suit": "Wands"
+  },
+  {
+    "id": "nine-of-wands",
+    "name": "Nine of Wands",
+    "href": "/tarot-card-meanings/nine-of-wands",
+    "suit": "Wands"
+  },
+  {
+    "id": "ten-of-wands",
+    "name": "Ten of Wands",
+    "href": "/tarot-card-meanings/ten-of-wands",
+    "suit": "Wands"
+  },
+  {
+    "id": "page-of-wands",
+    "name": "Page of Wands",
+    "href": "/tarot-card-meanings/page-of-wands",
+    "suit": "Wands"
+  },
+  {
+    "id": "knight-of-wands",
+    "name": "Knight of Wands",
+    "href": "/tarot-card-meanings/knight-of-wands",
+    "suit": "Wands"
+  },
+  {
+    "id": "queen-of-wands",
+    "name": "Queen of Wands",
+    "href": "/tarot-card-meanings/queen-of-wands",
+    "suit": "Wands"
+  },
+  {
+    "id": "king-of-wands",
+    "name": "King of Wands",
+    "href": "/tarot-card-meanings/king-of-wands",
+    "suit": "Wands"
+  },
+  {
+    "id": "ace-of-cups",
+    "name": "Ace of Cups",
+    "href": "/tarot-card-meanings/ace-of-cups",
+    "suit": "Cups"
+  },
+  {
+    "id": "two-of-cups",
+    "name": "Two of Cups",
+    "href": "/tarot-card-meanings/two-of-cups",
+    "suit": "Cups"
+  },
+  {
+    "id": "three-of-cups",
+    "name": "Three of Cups",
+    "href": "/tarot-card-meanings/three-of-cups",
+    "suit": "Cups"
+  },
+  {
+    "id": "four-of-cups",
+    "name": "Four of Cups",
+    "href": "/tarot-card-meanings/four-of-cups",
+    "suit": "Cups"
+  },
+  {
+    "id": "five-of-cups",
+    "name": "Five of Cups",
+    "href": "/tarot-card-meanings/five-of-cups",
+    "suit": "Cups"
+  },
+  {
+    "id": "six-of-cups",
+    "name": "Six of Cups",
+    "href": "/tarot-card-meanings/six-of-cups",
+    "suit": "Cups"
+  },
+  {
+    "id": "seven-of-cups",
+    "name": "Seven of Cups",
+    "href": "/tarot-card-meanings/seven-of-cups",
+    "suit": "Cups"
+  },
+  {
+    "id": "eight-of-cups",
+    "name": "Eight of Cups",
+    "href": "/tarot-card-meanings/eight-of-cups",
+    "suit": "Cups"
+  },
+  {
+    "id": "nine-of-cups",
+    "name": "Nine of Cups",
+    "href": "/tarot-card-meanings/nine-of-cups",
+    "suit": "Cups"
+  },
+  {
+    "id": "ten-of-cups",
+    "name": "Ten of Cups",
+    "href": "/tarot-card-meanings/ten-of-cups",
+    "suit": "Cups"
+  },
+  {
+    "id": "page-of-cups",
+    "name": "Page of Cups",
+    "href": "/tarot-card-meanings/page-of-cups",
+    "suit": "Cups"
+  },
+  {
+    "id": "knight-of-cups",
+    "name": "Knight of Cups",
+    "href": "/tarot-card-meanings/knight-of-cups",
+    "suit": "Cups"
+  },
+  {
+    "id": "queen-of-cups",
+    "name": "Queen of Cups",
+    "href": "/tarot-card-meanings/queen-of-cups",
+    "suit": "Cups"
+  },
+  {
+    "id": "king-of-cups",
+    "name": "King of Cups",
+    "href": "/tarot-card-meanings/king-of-cups",
+    "suit": "Cups"
+  },
+  {
+    "id": "ace-of-swords",
+    "name": "Ace of Swords",
+    "href": "/tarot-card-meanings/ace-of-swords",
+    "suit": "Swords"
+  },
+  {
+    "id": "two-of-swords",
+    "name": "Two of Swords",
+    "href": "/tarot-card-meanings/two-of-swords",
+    "suit": "Swords"
+  },
+  {
+    "id": "three-of-swords",
+    "name": "Three of Swords",
+    "href": "/tarot-card-meanings/three-of-swords",
+    "suit": "Swords"
+  },
+  {
+    "id": "four-of-swords",
+    "name": "Four of Swords",
+    "href": "/tarot-card-meanings/four-of-swords",
+    "suit": "Swords"
+  },
+  {
+    "id": "five-of-swords",
+    "name": "Five of Swords",
+    "href": "/tarot-card-meanings/five-of-swords",
+    "suit": "Swords"
+  },
+  {
+    "id": "six-of-swords",
+    "name": "Six of Swords",
+    "href": "/tarot-card-meanings/six-of-swords",
+    "suit": "Swords"
+  },
+  {
+    "id": "seven-of-swords",
+    "name": "Seven of Swords",
+    "href": "/tarot-card-meanings/seven-of-swords",
+    "suit": "Swords"
+  },
+  {
+    "id": "eight-of-swords",
+    "name": "Eight of Swords",
+    "href": "/tarot-card-meanings/eight-of-swords",
+    "suit": "Swords"
+  },
+  {
+    "id": "nine-of-swords",
+    "name": "Nine of Swords",
+    "href": "/tarot-card-meanings/nine-of-swords",
+    "suit": "Swords"
+  },
+  {
+    "id": "ten-of-swords",
+    "name": "Ten of Swords",
+    "href": "/tarot-card-meanings/ten-of-swords",
+    "suit": "Swords"
+  },
+  {
+    "id": "page-of-swords",
+    "name": "Page of Swords",
+    "href": "/tarot-card-meanings/page-of-swords",
+    "suit": "Swords"
+  },
+  {
+    "id": "knight-of-swords",
+    "name": "Knight of Swords",
+    "href": "/tarot-card-meanings/knight-of-swords",
+    "suit": "Swords"
+  },
+  {
+    "id": "queen-of-swords",
+    "name": "Queen of Swords",
+    "href": "/tarot-card-meanings/queen-of-swords",
+    "suit": "Swords"
+  },
+  {
+    "id": "king-of-swords",
+    "name": "King of Swords",
+    "href": "/tarot-card-meanings/king-of-swords",
+    "suit": "Swords"
+  },
+  {
+    "id": "ace-of-pentacles",
+    "name": "Ace of Pentacles",
+    "href": "/tarot-card-meanings/ace-of-pentacles",
+    "suit": "Pentacles"
+  },
+  {
+    "id": "two-of-pentacles",
+    "name": "Two of Pentacles",
+    "href": "/tarot-card-meanings/two-of-pentacles",
+    "suit": "Pentacles"
+  },
+  {
+    "id": "three-of-pentacles",
+    "name": "Three of Pentacles",
+    "href": "/tarot-card-meanings/three-of-pentacles",
+    "suit": "Pentacles"
+  },
+  {
+    "id": "four-of-pentacles",
+    "name": "Four of Pentacles",
+    "href": "/tarot-card-meanings/four-of-pentacles",
+    "suit": "Pentacles"
+  },
+  {
+    "id": "five-of-pentacles",
+    "name": "Five of Pentacles",
+    "href": "/tarot-card-meanings/five-of-pentacles",
+    "suit": "Pentacles"
+  },
+  {
+    "id": "six-of-pentacles",
+    "name": "Six of Pentacles",
+    "href": "/tarot-card-meanings/six-of-pentacles",
+    "suit": "Pentacles"
+  },
+  {
+    "id": "seven-of-pentacles",
+    "name": "Seven of Pentacles",
+    "href": "/tarot-card-meanings/seven-of-pentacles",
+    "suit": "Pentacles"
+  },
+  {
+    "id": "eight-of-pentacles",
+    "name": "Eight of Pentacles",
+    "href": "/tarot-card-meanings/eight-of-pentacles",
+    "suit": "Pentacles"
+  },
+  {
+    "id": "nine-of-pentacles",
+    "name": "Nine of Pentacles",
+    "href": "/tarot-card-meanings/nine-of-pentacles",
+    "suit": "Pentacles"
+  },
+  {
+    "id": "ten-of-pentacles",
+    "name": "Ten of Pentacles",
+    "href": "/tarot-card-meanings/ten-of-pentacles",
+    "suit": "Pentacles"
+  },
+  {
+    "id": "page-of-pentacles",
+    "name": "Page of Pentacles",
+    "href": "/tarot-card-meanings/page-of-pentacles",
+    "suit": "Pentacles"
+  },
+  {
+    "id": "knight-of-pentacles",
+    "name": "Knight of Pentacles",
+    "href": "/tarot-card-meanings/knight-of-pentacles",
+    "suit": "Pentacles"
+  },
+  {
+    "id": "queen-of-pentacles",
+    "name": "Queen of Pentacles",
+    "href": "/tarot-card-meanings/queen-of-pentacles",
+    "suit": "Pentacles"
+  },
+  {
+    "id": "king-of-pentacles",
+    "name": "King of Pentacles",
+    "href": "/tarot-card-meanings/king-of-pentacles",
+    "suit": "Pentacles"
+  }
+]

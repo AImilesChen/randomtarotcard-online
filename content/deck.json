@@ -1,0 +1,1517 @@
+{
+  "sides": {
+    "the-fool:upright": {
+      "name": "The Fool",
+      "keywords": "curiosity, freedom, beginnings",
+      "meaning": "A first step can teach you something planning alone can’t.",
+      "question": "What would be fun to try on a small scale?",
+      "answer": "Maybe",
+      "reason": "A small experiment looks promising, but the landing is uncertain."
+    },
+    "the-fool:reversed": {
+      "name": "The Fool",
+      "keywords": "haste, hesitation, oversight",
+      "meaning": "Excitement may be carrying you past a detail that matters.",
+      "question": "What would you check before you leap?",
+      "answer": "No",
+      "reason": "The leap leaves an important risk unchecked."
+    },
+    "the-magician:upright": {
+      "name": "The Magician",
+      "keywords": "skill, intention, initiative",
+      "meaning": "The pieces for a first attempt may already be within reach.",
+      "question": "Which skill could you put to work today?",
+      "answer": "Yes",
+      "reason": "The tools for a first attempt are already in reach."
+    },
+    "the-magician:reversed": {
+      "name": "The Magician",
+      "keywords": "distraction, showmanship, doubt",
+      "meaning": "A polished pitch can hide an unfinished plan.",
+      "question": "What would a working example show you?",
+      "answer": "Maybe",
+      "reason": "A promising idea still needs a demonstration."
+    },
+    "the-high-priestess:upright": {
+      "name": "The High Priestess",
+      "keywords": "intuition, stillness, mystery",
+      "meaning": "A quiet reaction may deserve space before you explain it.",
+      "question": "What did you notice before anyone offered an opinion?",
+      "answer": "Maybe",
+      "reason": "What you can see is only part of the story."
+    },
+    "the-high-priestess:reversed": {
+      "name": "The High Priestess",
+      "keywords": "noise, secrecy, disconnection",
+      "meaning": "Other people’s interpretations may be crowding out your own.",
+      "question": "What do you know firsthand?",
+      "answer": "Maybe",
+      "reason": "It’s hard to separate a personal preference from outside noise."
+    },
+    "the-empress:upright": {
+      "name": "The Empress",
+      "keywords": "care, creativity, growth",
+      "meaning": "An idea can flourish with repeated care.",
+      "question": "What would you enjoy tending a little each day?",
+      "answer": "Yes",
+      "reason": "Steady attention gives this idea room to grow."
+    },
+    "the-empress:reversed": {
+      "name": "The Empress",
+      "keywords": "depletion, dependence, neglect",
+      "meaning": "Giving continuously can leave little room for your own needs.",
+      "question": "Where could someone share the care?",
+      "answer": "No",
+      "reason": "The effort required could leave too little energy for your own needs."
+    },
+    "the-emperor:upright": {
+      "name": "The Emperor",
+      "keywords": "structure, authority, stability",
+      "meaning": "A clear limit can make it easier to act.",
+      "question": "Which rule would give everyone more room to work?",
+      "answer": "Yes",
+      "reason": "Clear responsibilities make a commitment easier to keep."
+    },
+    "the-emperor:reversed": {
+      "name": "The Emperor",
+      "keywords": "rigidity, control, resistance",
+      "meaning": "A useful structure may have hardened into a power struggle.",
+      "question": "Who needs a voice in changing it?",
+      "answer": "No",
+      "reason": "A one-sided rule leaves too little room for agreement."
+    },
+    "the-hierophant:upright": {
+      "name": "The Hierophant",
+      "keywords": "tradition, learning, guidance",
+      "meaning": "A teacher or a familiar practice may offer a useful starting point.",
+      "question": "Whose experience could you draw on?",
+      "answer": "Yes",
+      "reason": "A trusted method gives you somewhere to begin."
+    },
+    "the-hierophant:reversed": {
+      "name": "The Hierophant",
+      "keywords": "independence, dissent, inquiry",
+      "meaning": "An inherited rule is ready for a closer look.",
+      "question": "Which part would you keep if the choice were yours?",
+      "answer": "Maybe",
+      "reason": "The usual answer depends on whether the old rule still fits."
+    },
+    "the-lovers:upright": {
+      "name": "The Lovers",
+      "keywords": "choice, connection, values",
+      "meaning": "A choice feels clearer when it reflects what matters to you.",
+      "question": "Which value would you like your answer to express?",
+      "answer": "Yes",
+      "reason": "A shared value can support a genuine commitment."
+    },
+    "the-lovers:reversed": {
+      "name": "The Lovers",
+      "keywords": "conflict, avoidance, mismatch",
+      "meaning": "Two priorities may be pulling in different directions.",
+      "question": "What would you have to give up to choose either one?",
+      "answer": "Maybe",
+      "reason": "Two important priorities still need to be reconciled."
+    },
+    "the-chariot:upright": {
+      "name": "The Chariot",
+      "keywords": "direction, resolve, momentum",
+      "meaning": "You can make progress by choosing a direction for competing efforts.",
+      "question": "What would moving forward look like this week?",
+      "answer": "Yes",
+      "reason": "A clear destination can bring competing efforts together."
+    },
+    "the-chariot:reversed": {
+      "name": "The Chariot",
+      "keywords": "drift, pressure, friction",
+      "meaning": "Pushing harder may increase friction when the destination is unclear.",
+      "question": "Where do you need to regain direction?",
+      "answer": "No",
+      "reason": "More pressure would amplify the current conflict."
+    },
+    "strength:upright": {
+      "name": "Strength",
+      "keywords": "patience, courage, kindness",
+      "meaning": "A steady response can accomplish more than force.",
+      "question": "Where could you lower your voice and still be clear?",
+      "answer": "Yes",
+      "reason": "Patience gives you a way to meet the challenge."
+    },
+    "strength:reversed": {
+      "name": "Strength",
+      "keywords": "insecurity, fatigue, restraint",
+      "meaning": "Keeping a brave face can use up real energy.",
+      "question": "Where would asking for help make you feel stronger?",
+      "answer": "Maybe",
+      "reason": "You may need support before taking on more."
+    },
+    "the-hermit:upright": {
+      "name": "The Hermit",
+      "keywords": "solitude, insight, study",
+      "meaning": "Time alone can bring a quieter question into focus.",
+      "question": "What could you hear with fewer opinions around you?",
+      "answer": "Maybe",
+      "reason": "Time alone could change what you want from this choice."
+    },
+    "the-hermit:reversed": {
+      "name": "The Hermit",
+      "keywords": "isolation, withdrawal, loneliness",
+      "meaning": "A useful retreat may be turning into distance.",
+      "question": "Who would be easy to reconnect with?",
+      "answer": "Maybe",
+      "reason": "More distance might help or make the gap harder to bridge."
+    },
+    "wheel-of-fortune:upright": {
+      "name": "Wheel of Fortune",
+      "keywords": "cycles, change, timing",
+      "meaning": "A shift in circumstances can open a different route.",
+      "question": "Which part of the change can you influence?",
+      "answer": "Maybe",
+      "reason": "The timing depends partly on circumstances beyond your control."
+    },
+    "wheel-of-fortune:reversed": {
+      "name": "Wheel of Fortune",
+      "keywords": "repetition, disruption, resistance",
+      "meaning": "A familiar pattern may be repeating despite a change of scenery.",
+      "question": "Where does the cycle usually begin?",
+      "answer": "Maybe",
+      "reason": "The pattern may repeat until its starting point is clear."
+    },
+    "justice:upright": {
+      "name": "Justice",
+      "keywords": "fairness, evidence, accountability",
+      "meaning": "A fair conclusion needs evidence and a willingness to own your part.",
+      "question": "Which fact would change your view?",
+      "answer": "Maybe",
+      "reason": "The answer depends on evidence still being weighed."
+    },
+    "justice:reversed": {
+      "name": "Justice",
+      "keywords": "bias, avoidance, imbalance",
+      "meaning": "An uneven standard may be affecting the decision.",
+      "question": "What would you say if the roles were reversed?",
+      "answer": "No",
+      "reason": "Unequal standards undermine the fairness of this choice."
+    },
+    "the-hanged-man:upright": {
+      "name": "The Hanged Man",
+      "keywords": "pause, surrender, perspective",
+      "meaning": "A pause can give you a view you missed while trying to solve the problem.",
+      "question": "What changes if you reverse your assumption?",
+      "answer": "Maybe",
+      "reason": "A different perspective could change the answer."
+    },
+    "the-hanged-man:reversed": {
+      "name": "The Hanged Man",
+      "keywords": "stalling, resistance, sacrifice",
+      "meaning": "Waiting may have become a habit with no clear purpose.",
+      "question": "What would tell you the pause has done its job?",
+      "answer": "Maybe",
+      "reason": "The reason for waiting needs a second look."
+    },
+    "death:upright": {
+      "name": "Death",
+      "keywords": "closure, transition, release",
+      "meaning": "An ending can make space for a different way of living.",
+      "question": "What has already run its course?",
+      "answer": "Maybe",
+      "reason": "The key question is what you’re willing to leave behind."
+    },
+    "death:reversed": {
+      "name": "Death",
+      "keywords": "attachment, reluctance, delay",
+      "meaning": "Part of you may still be holding a place for an old arrangement.",
+      "question": "What makes it hard to let go?",
+      "answer": "No",
+      "reason": "An unresolved ending leaves little space for another commitment."
+    },
+    "temperance:upright": {
+      "name": "Temperance",
+      "keywords": "balance, patience, blending",
+      "meaning": "A small adjustment can help two competing needs coexist.",
+      "question": "Where could you change the proportions?",
+      "answer": "Yes",
+      "reason": "A measured approach makes room for both needs."
+    },
+    "temperance:reversed": {
+      "name": "Temperance",
+      "keywords": "excess, strain, unevenness",
+      "meaning": "A rhythm that worked before may no longer fit.",
+      "question": "Which part of your day keeps spilling into the next?",
+      "answer": "Maybe",
+      "reason": "The right pace is still unclear."
+    },
+    "the-devil:upright": {
+      "name": "The Devil",
+      "keywords": "attachment, appetite, habit",
+      "meaning": "A familiar reward may come with an uncomfortable cost.",
+      "question": "What keeps drawing you back?",
+      "answer": "No",
+      "reason": "The immediate reward could make a costly habit harder to leave."
+    },
+    "the-devil:reversed": {
+      "name": "The Devil",
+      "keywords": "release, awareness, freedom",
+      "meaning": "Recognizing a pattern can give you a little freedom inside it.",
+      "question": "What would make a different choice easier?",
+      "answer": "Yes",
+      "reason": "A recognized pattern is easier to interrupt."
+    },
+    "the-tower:upright": {
+      "name": "The Tower",
+      "keywords": "disruption, revelation, rebuilding",
+      "meaning": "A surprise can expose a weak assumption.",
+      "question": "What remains reliable once you set that assumption aside?",
+      "answer": "No",
+      "reason": "A key assumption looks too fragile to depend on."
+    },
+    "the-tower:reversed": {
+      "name": "The Tower",
+      "keywords": "avoidance, repair, instability",
+      "meaning": "Postponing a difficult adjustment may keep you on edge.",
+      "question": "Which small repair is within reach?",
+      "answer": "Maybe",
+      "reason": "The answer rests on whether a repair is possible."
+    },
+    "the-star:upright": {
+      "name": "The Star",
+      "keywords": "hope, renewal, openness",
+      "meaning": "Hope can begin with a small act of care.",
+      "question": "What would help you trust tomorrow a little more?",
+      "answer": "Yes",
+      "reason": "Renewed confidence supports a gentle first step."
+    },
+    "the-star:reversed": {
+      "name": "The Star",
+      "keywords": "discouragement, distance, doubt",
+      "meaning": "Progress may be hard to see from where you stand.",
+      "question": "What quiet improvement have you overlooked?",
+      "answer": "Maybe",
+      "reason": "Discouragement may be distorting the picture."
+    },
+    "the-moon:upright": {
+      "name": "The Moon",
+      "keywords": "uncertainty, dreams, instinct",
+      "meaning": "Uncertainty can make a vivid possibility feel convincing.",
+      "question": "What can you check before you draw a conclusion?",
+      "answer": "Maybe",
+      "reason": "There’s too little light to judge the whole situation."
+    },
+    "the-moon:reversed": {
+      "name": "The Moon",
+      "keywords": "clarity, recognition, doubt",
+      "meaning": "A confusing impression may be starting to clear.",
+      "question": "What looks different now that you have more context?",
+      "answer": "Maybe",
+      "reason": "Some details are clearer, but others remain uncertain."
+    },
+    "the-sun:upright": {
+      "name": "The Sun",
+      "keywords": "joy, clarity, confidence",
+      "meaning": "Something simple may be going well enough to enjoy openly.",
+      "question": "What would you like to celebrate?",
+      "answer": "Yes",
+      "reason": "Clarity makes it easier to enjoy a genuine opportunity."
+    },
+    "the-sun:reversed": {
+      "name": "The Sun",
+      "keywords": "muted joy, overconfidence, delay",
+      "meaning": "The pressure to be cheerful can drown out a quieter feeling.",
+      "question": "What would honest enjoyment look like?",
+      "answer": "Maybe",
+      "reason": "An optimistic impression deserves one more check."
+    },
+    "judgement:upright": {
+      "name": "Judgement",
+      "keywords": "reflection, renewal, responsibility",
+      "meaning": "A wider view of past choices can make a new response possible.",
+      "question": "What are you ready to answer for?",
+      "answer": "Yes",
+      "reason": "An honest review gives you a basis for acting differently."
+    },
+    "judgement:reversed": {
+      "name": "Judgement",
+      "keywords": "self-doubt, regret, hesitation",
+      "meaning": "An old mistake may be getting the last word.",
+      "question": "What have you learned since it happened?",
+      "answer": "Maybe",
+      "reason": "Self-criticism may be obscuring what has changed."
+    },
+    "the-world:upright": {
+      "name": "The World",
+      "keywords": "completion, integration, belonging",
+      "meaning": "A chapter is coming into focus as a whole.",
+      "question": "What can you recognize now that you couldn’t see at the start?",
+      "answer": "Yes",
+      "reason": "A completed chapter gives you a footing for the next one."
+    },
+    "the-world:reversed": {
+      "name": "The World",
+      "keywords": "loose ends, delay, incompletion",
+      "meaning": "One loose end may be keeping a long effort open.",
+      "question": "What would count as finished?",
+      "answer": "Maybe",
+      "reason": "One unfinished detail could still affect the decision."
+    },
+    "ace-of-wands:upright": {
+      "name": "Ace of Wands",
+      "keywords": "inspiration, energy, initiative",
+      "meaning": "A fresh idea has enough energy for a first experiment.",
+      "question": "What would you enjoy starting today?",
+      "answer": "Yes",
+      "reason": "The idea has enough energy for a trial."
+    },
+    "ace-of-wands:reversed": {
+      "name": "Ace of Wands",
+      "keywords": "delay, hesitation, fatigue",
+      "meaning": "The idea may need a little more fuel.",
+      "question": "What usually brings your enthusiasm back?",
+      "answer": "Maybe",
+      "reason": "Enthusiasm may return after the pressure eases."
+    },
+    "two-of-wands:upright": {
+      "name": "Two of Wands",
+      "keywords": "planning, vision, choice",
+      "meaning": "You have a starting point and a wider horizon to consider.",
+      "question": "Which possibility deserves a closer look?",
+      "answer": "Maybe",
+      "reason": "Choosing depends on comparing the two paths."
+    },
+    "two-of-wands:reversed": {
+      "name": "Two of Wands",
+      "keywords": "uncertainty, caution, limitation",
+      "meaning": "The familiar option may be winning by default.",
+      "question": "What would help you compare the alternatives fairly?",
+      "answer": "Maybe",
+      "reason": "Familiarity may be influencing the comparison."
+    },
+    "three-of-wands:upright": {
+      "name": "Three of Wands",
+      "keywords": "expansion, patience, foresight",
+      "meaning": "An early effort has gone out into the world.",
+      "question": "What response would help you plan the next move?",
+      "answer": "Yes",
+      "reason": "Early work has prepared the ground for a wider reach."
+    },
+    "three-of-wands:reversed": {
+      "name": "Three of Wands",
+      "keywords": "setbacks, delays, limits",
+      "meaning": "A delay may be testing the assumptions behind your plan.",
+      "question": "Which dependency needs checking?",
+      "answer": "Maybe",
+      "reason": "A delayed response could alter the timing."
+    },
+    "four-of-wands:upright": {
+      "name": "Four of Wands",
+      "keywords": "celebration, welcome, belonging",
+      "meaning": "There’s value in marking a milestone with others.",
+      "question": "Who helped make this moment possible?",
+      "answer": "Yes",
+      "reason": "A shared milestone gives people a reason to gather."
+    },
+    "four-of-wands:reversed": {
+      "name": "Four of Wands",
+      "keywords": "disconnection, tension, transition",
+      "meaning": "An occasion may feel less comfortable than it looks.",
+      "question": "What would make you feel welcome?",
+      "answer": "Maybe",
+      "reason": "The invitation may feel different to each person involved."
+    },
+    "five-of-wands:upright": {
+      "name": "Five of Wands",
+      "keywords": "competition, friction, debate",
+      "meaning": "Competing ideas need a fair hearing before a choice can stick.",
+      "question": "What is everyone trying to accomplish?",
+      "answer": "Maybe",
+      "reason": "The outcome depends on how competing interests are handled."
+    },
+    "five-of-wands:reversed": {
+      "name": "Five of Wands",
+      "keywords": "de-escalation, avoidance, compromise",
+      "meaning": "A pause in the argument may offer room for a different approach.",
+      "question": "What still needs to be said?",
+      "answer": "Maybe",
+      "reason": "A quieter disagreement may still need resolution."
+    },
+    "six-of-wands:upright": {
+      "name": "Six of Wands",
+      "keywords": "recognition, progress, pride",
+      "meaning": "A visible achievement can give you confidence to keep going.",
+      "question": "Whose contribution would you like to recognize?",
+      "answer": "Yes",
+      "reason": "Visible progress gives you something solid to build on."
+    },
+    "six-of-wands:reversed": {
+      "name": "Six of Wands",
+      "keywords": "comparison, insecurity, oversight",
+      "meaning": "The applause you hoped for may be missing.",
+      "question": "How would you judge your progress on your own terms?",
+      "answer": "Maybe",
+      "reason": "Recognition and actual progress may be out of step."
+    },
+    "seven-of-wands:upright": {
+      "name": "Seven of Wands",
+      "keywords": "conviction, defense, boundaries",
+      "meaning": "A position you’ve earned may be worth defending.",
+      "question": "Which point matters enough to stand by?",
+      "answer": "Yes",
+      "reason": "A clear priority is worth protecting."
+    },
+    "seven-of-wands:reversed": {
+      "name": "Seven of Wands",
+      "keywords": "overwhelm, exhaustion, retreat",
+      "meaning": "Defending every point leaves little energy for the essential one.",
+      "question": "What can you let pass?",
+      "answer": "No",
+      "reason": "Defending another demand could stretch you too far."
+    },
+    "eight-of-wands:upright": {
+      "name": "Eight of Wands",
+      "keywords": "speed, movement, messages",
+      "meaning": "Several things may be ready to move at once.",
+      "question": "Which message needs your attention first?",
+      "answer": "Yes",
+      "reason": "Several moving parts appear ready to line up."
+    },
+    "eight-of-wands:reversed": {
+      "name": "Eight of Wands",
+      "keywords": "confusion, delay, haste",
+      "meaning": "Fast exchanges can scramble a simple plan.",
+      "question": "What detail needs confirming before you respond?",
+      "answer": "Maybe",
+      "reason": "The details may still be changing."
+    },
+    "nine-of-wands:upright": {
+      "name": "Nine of Wands",
+      "keywords": "persistence, vigilance, resilience",
+      "meaning": "Experience has taught you where a challenge might arise.",
+      "question": "What protection would help you finish?",
+      "answer": "Maybe",
+      "reason": "Experience helps, but the remaining effort matters."
+    },
+    "nine-of-wands:reversed": {
+      "name": "Nine of Wands",
+      "keywords": "weariness, suspicion, strain",
+      "meaning": "A long stretch of vigilance may be wearing you down.",
+      "question": "What would let you lower your guard safely?",
+      "answer": "Maybe",
+      "reason": "The answer depends on how much support is available."
+    },
+    "ten-of-wands:upright": {
+      "name": "Ten of Wands",
+      "keywords": "burden, duty, overload",
+      "meaning": "A worthwhile goal may have gathered too many obligations.",
+      "question": "What could someone else carry?",
+      "answer": "No",
+      "reason": "Another commitment would add to an already heavy load."
+    },
+    "ten-of-wands:reversed": {
+      "name": "Ten of Wands",
+      "keywords": "release, delegation, relief",
+      "meaning": "Sharing the load can make a stalled task manageable.",
+      "question": "Which responsibility could move to another pair of hands?",
+      "answer": "Yes",
+      "reason": "Sharing the work makes room for the next task."
+    },
+    "page-of-wands:upright": {
+      "name": "Page of Wands",
+      "keywords": "discovery, enthusiasm, play",
+      "meaning": "An interesting possibility deserves a little play.",
+      "question": "What could you try for ten minutes?",
+      "answer": "Yes",
+      "reason": "Curiosity is enough to begin a small experiment."
+    },
+    "page-of-wands:reversed": {
+      "name": "Page of Wands",
+      "keywords": "uncertainty, restlessness, distraction",
+      "meaning": "Too many exciting starts may be scattering your attention.",
+      "question": "Which one still interests you a week later?",
+      "answer": "Maybe",
+      "reason": "The excitement may fade before you choose a focus."
+    },
+    "knight-of-wands:upright": {
+      "name": "Knight of Wands",
+      "keywords": "adventure, confidence, action",
+      "meaning": "A burst of confidence can get a project moving.",
+      "question": "Where could you put that energy to use?",
+      "answer": "Yes",
+      "reason": "A burst of energy can overcome the initial hesitation."
+    },
+    "knight-of-wands:reversed": {
+      "name": "Knight of Wands",
+      "keywords": "impulse, frustration, inconsistency",
+      "meaning": "Moving quickly can leave promises behind.",
+      "question": "What would it take to follow through?",
+      "answer": "No",
+      "reason": "The promise risks outrunning the follow-through."
+    },
+    "queen-of-wands:upright": {
+      "name": "Queen of Wands",
+      "keywords": "warmth, confidence, independence",
+      "meaning": "Your enthusiasm can make it easier for others to join in.",
+      "question": "What would you share without needing approval?",
+      "answer": "Yes",
+      "reason": "Confidence can make a sincere invitation easier."
+    },
+    "queen-of-wands:reversed": {
+      "name": "Queen of Wands",
+      "keywords": "self-doubt, envy, depletion",
+      "meaning": "Comparison may be dimming the pleasure of doing something your way.",
+      "question": "Whose approval feels unusually important?",
+      "answer": "Maybe",
+      "reason": "The wish for approval may be influencing your choice."
+    },
+    "king-of-wands:upright": {
+      "name": "King of Wands",
+      "keywords": "leadership, vision, enterprise",
+      "meaning": "A clear direction can bring people behind an ambitious idea.",
+      "question": "Who needs to help shape the plan?",
+      "answer": "Yes",
+      "reason": "A clear vision gives others something to work toward."
+    },
+    "king-of-wands:reversed": {
+      "name": "King of Wands",
+      "keywords": "impatience, dominance, overreach",
+      "meaning": "A strong vision can overwhelm useful disagreement.",
+      "question": "Which objection deserves another hearing?",
+      "answer": "No",
+      "reason": "The plan leaves too little room for useful objections."
+    },
+    "ace-of-cups:upright": {
+      "name": "Ace of Cups",
+      "keywords": "openness, affection, renewal",
+      "meaning": "A new feeling may be looking for a way out.",
+      "question": "What would you like to express while it’s fresh?",
+      "answer": "Yes",
+      "reason": "There’s room for a new emotional beginning."
+    },
+    "ace-of-cups:reversed": {
+      "name": "Ace of Cups",
+      "keywords": "reserve, depletion, sensitivity",
+      "meaning": "Your emotional reserves may need some attention.",
+      "question": "What kind of care would you gladly receive?",
+      "answer": "Maybe",
+      "reason": "You may need time to replenish your energy."
+    },
+    "two-of-cups:upright": {
+      "name": "Two of Cups",
+      "keywords": "partnership, exchange, respect",
+      "meaning": "Two people can meet on equal terms when both have room to answer.",
+      "question": "What would a fair exchange look like?",
+      "answer": "Yes",
+      "reason": "Mutual effort gives the arrangement a foundation."
+    },
+    "two-of-cups:reversed": {
+      "name": "Two of Cups",
+      "keywords": "imbalance, tension, distance",
+      "meaning": "An exchange may be uneven or poorly understood.",
+      "question": "What did each person think they agreed to?",
+      "answer": "Maybe",
+      "reason": "Both people need to understand what’s being offered."
+    },
+    "three-of-cups:upright": {
+      "name": "Three of Cups",
+      "keywords": "friendship, celebration, community",
+      "meaning": "A shared moment can remind you who is in your corner.",
+      "question": "Who would you love to include?",
+      "answer": "Yes",
+      "reason": "A shared occasion can strengthen a friendship."
+    },
+    "three-of-cups:reversed": {
+      "name": "Three of Cups",
+      "keywords": "exclusion, gossip, excess",
+      "meaning": "Group expectations may be making it harder to feel at ease.",
+      "question": "Where do you feel free to be yourself?",
+      "answer": "Maybe",
+      "reason": "It matters whether everyone feels free to participate."
+    },
+    "four-of-cups:upright": {
+      "name": "Four of Cups",
+      "keywords": "contemplation, boredom, withdrawal",
+      "meaning": "Familiar options may have lost their appeal.",
+      "question": "What have you stopped looking at closely?",
+      "answer": "Maybe",
+      "reason": "You may need a fresh look at what’s being offered."
+    },
+    "four-of-cups:reversed": {
+      "name": "Four of Cups",
+      "keywords": "interest, openness, return",
+      "meaning": "A little curiosity is returning after a quiet spell.",
+      "question": "Which invitation deserves a second glance?",
+      "answer": "Yes",
+      "reason": "Returning interest makes a second look worthwhile."
+    },
+    "five-of-cups:upright": {
+      "name": "Five of Cups",
+      "keywords": "loss, disappointment, regret",
+      "meaning": "A disappointment deserves acknowledgment before you move on.",
+      "question": "What part of it still needs words?",
+      "answer": "No",
+      "reason": "Disappointment may be taking up the space needed for this choice."
+    },
+    "five-of-cups:reversed": {
+      "name": "Five of Cups",
+      "keywords": "acceptance, repair, recovery",
+      "meaning": "You may be ready to notice what remains after a setback.",
+      "question": "What is still worth tending?",
+      "answer": "Yes",
+      "reason": "What remains possible depends on the repair you want."
+    },
+    "six-of-cups:upright": {
+      "name": "Six of Cups",
+      "keywords": "nostalgia, kindness, familiarity",
+      "meaning": "A familiar memory can remind you of something you still value.",
+      "question": "What would you like to bring into the present?",
+      "answer": "Yes",
+      "reason": "A familiar kindness provides a good starting point."
+    },
+    "six-of-cups:reversed": {
+      "name": "Six of Cups",
+      "keywords": "idealization, growth, release",
+      "meaning": "A fond memory may be leaving out important details.",
+      "question": "What has changed since then?",
+      "answer": "Maybe",
+      "reason": "A pleasant memory may leave out important changes."
+    },
+    "seven-of-cups:upright": {
+      "name": "Seven of Cups",
+      "keywords": "possibilities, imagination, confusion",
+      "meaning": "Several appealing pictures can make it hard to choose.",
+      "question": "What would each option look like on an ordinary Tuesday?",
+      "answer": "Maybe",
+      "reason": "Several attractive possibilities are hard to compare."
+    },
+    "seven-of-cups:reversed": {
+      "name": "Seven of Cups",
+      "keywords": "focus, realism, choice",
+      "meaning": "A shorter list can reveal what you actually want.",
+      "question": "Which possibility holds up when you examine the details?",
+      "answer": "Yes",
+      "reason": "A clearer priority makes a practical choice possible."
+    },
+    "eight-of-cups:upright": {
+      "name": "Eight of Cups",
+      "keywords": "departure, searching, change",
+      "meaning": "Something you’ve invested in may no longer feel fulfilling.",
+      "question": "What would you hope to find elsewhere?",
+      "answer": "Maybe",
+      "reason": "The answer depends on what you hope to find elsewhere."
+    },
+    "eight-of-cups:reversed": {
+      "name": "Eight of Cups",
+      "keywords": "ambivalence, return, fear",
+      "meaning": "The pull to stay and the urge to leave may be equally strong.",
+      "question": "What would make either choice more informed?",
+      "answer": "Maybe",
+      "reason": "The pull of familiarity needs to be weighed against your reasons for leaving."
+    },
+    "nine-of-cups:upright": {
+      "name": "Nine of Cups",
+      "keywords": "contentment, enjoyment, satisfaction",
+      "meaning": "There’s pleasure in recognizing what already feels sufficient.",
+      "question": "What would you happily enjoy again?",
+      "answer": "Yes",
+      "reason": "There’s value in enjoying something that already feels satisfying."
+    },
+    "nine-of-cups:reversed": {
+      "name": "Nine of Cups",
+      "keywords": "excess, dissatisfaction, appearances",
+      "meaning": "An impressive result may have missed a private need.",
+      "question": "What did you hope the achievement would feel like?",
+      "answer": "Maybe",
+      "reason": "The apparent reward may differ from what you need."
+    },
+    "ten-of-cups:upright": {
+      "name": "Ten of Cups",
+      "keywords": "belonging, harmony, connection",
+      "meaning": "A shared sense of home can grow through ordinary routines.",
+      "question": "What makes you feel that you belong?",
+      "answer": "Yes",
+      "reason": "A common purpose gives the choice support."
+    },
+    "ten-of-cups:reversed": {
+      "name": "Ten of Cups",
+      "keywords": "tension, expectations, discord",
+      "meaning": "An ideal picture of happiness may leave little room for honesty.",
+      "question": "Whose experience is missing from the picture?",
+      "answer": "Maybe",
+      "reason": "The people involved may picture happiness differently."
+    },
+    "page-of-cups:upright": {
+      "name": "Page of Cups",
+      "keywords": "curiosity, surprise, tenderness",
+      "meaning": "An unexpected feeling can be worth a curious response.",
+      "question": "What would you like to ask before you assume?",
+      "answer": "Yes",
+      "reason": "A sincere question can open a new conversation."
+    },
+    "page-of-cups:reversed": {
+      "name": "Page of Cups",
+      "keywords": "shyness, sensitivity, confusion",
+      "meaning": "A tender subject may be difficult to put into words.",
+      "question": "What would feel safe enough to say first?",
+      "answer": "Maybe",
+      "reason": "The feeling behind a hint needs clearer words."
+    },
+    "knight-of-cups:upright": {
+      "name": "Knight of Cups",
+      "keywords": "romance, imagination, invitation",
+      "meaning": "A heartfelt invitation can turn an idea into an encounter.",
+      "question": "What are you ready to offer sincerely?",
+      "answer": "Yes",
+      "reason": "An invitation can turn a hope into a shared experience."
+    },
+    "knight-of-cups:reversed": {
+      "name": "Knight of Cups",
+      "keywords": "idealization, inconsistency, moodiness",
+      "meaning": "A beautiful promise may be ahead of the follow-through.",
+      "question": "What would make it concrete?",
+      "answer": "Maybe",
+      "reason": "A lovely gesture still needs a practical commitment."
+    },
+    "queen-of-cups:upright": {
+      "name": "Queen of Cups",
+      "keywords": "empathy, intuition, listening",
+      "meaning": "A little patient listening can make room for a complicated feeling.",
+      "question": "What would you hear if you paused before helping?",
+      "answer": "Yes",
+      "reason": "Attentive listening gives a difficult feeling room to settle."
+    },
+    "queen-of-cups:reversed": {
+      "name": "Queen of Cups",
+      "keywords": "overextension, absorption, boundaries",
+      "meaning": "Taking on someone else’s feelings may leave too little space for yours.",
+      "question": "Where do you need a boundary?",
+      "answer": "No",
+      "reason": "Taking on more emotional responsibility could cross a personal limit."
+    },
+    "king-of-cups:upright": {
+      "name": "King of Cups",
+      "keywords": "composure, compassion, maturity",
+      "meaning": "You can feel strongly and still choose how to respond.",
+      "question": "What tone would help you say the difficult part?",
+      "answer": "Yes",
+      "reason": "A calm response supports a considered choice."
+    },
+    "king-of-cups:reversed": {
+      "name": "King of Cups",
+      "keywords": "suppression, volatility, distance",
+      "meaning": "A composed exterior might be hiding pressure.",
+      "question": "Where could you speak honestly before it builds further?",
+      "answer": "Maybe",
+      "reason": "A feeling beneath the surface could affect your answer."
+    },
+    "ace-of-swords:upright": {
+      "name": "Ace of Swords",
+      "keywords": "clarity, truth, insight",
+      "meaning": "A precise question can cut through a tangled problem.",
+      "question": "What can you now put into one sentence?",
+      "answer": "Yes",
+      "reason": "A clear question gives you a workable starting point."
+    },
+    "ace-of-swords:reversed": {
+      "name": "Ace of Swords",
+      "keywords": "confusion, miscommunication, doubt",
+      "meaning": "A key term may mean different things to different people.",
+      "question": "Which word needs defining?",
+      "answer": "Maybe",
+      "reason": "A key word may mean different things to different people."
+    },
+    "two-of-swords:upright": {
+      "name": "Two of Swords",
+      "keywords": "indecision, balance, pause",
+      "meaning": "Two options may look equally convincing while a detail is missing.",
+      "question": "What would help you compare them?",
+      "answer": "Maybe",
+      "reason": "One missing detail could tip the balance either way."
+    },
+    "two-of-swords:reversed": {
+      "name": "Two of Swords",
+      "keywords": "overload, pressure, uncertainty",
+      "meaning": "The effort of holding a decision open may be getting tiring.",
+      "question": "Which question could you answer first?",
+      "answer": "Maybe",
+      "reason": "The pressure to decide is making comparison difficult."
+    },
+    "three-of-swords:upright": {
+      "name": "Three of Swords",
+      "keywords": "sorrow, honesty, separation",
+      "meaning": "A painful truth can need time to settle.",
+      "question": "What would help you acknowledge the hurt without adding blame?",
+      "answer": "No",
+      "reason": "A fresh hurt may need attention before another demand."
+    },
+    "three-of-swords:reversed": {
+      "name": "Three of Swords",
+      "keywords": "healing, forgiveness, release",
+      "meaning": "Recovery can begin in small moments of relief.",
+      "question": "What feels a little easier to talk about now?",
+      "answer": "Maybe",
+      "reason": "The answer depends on how ready you feel for repair."
+    },
+    "four-of-swords:upright": {
+      "name": "Four of Swords",
+      "keywords": "rest, stillness, recovery",
+      "meaning": "A deliberate pause could give your thoughts time to settle.",
+      "question": "What can wait until tomorrow?",
+      "answer": "Maybe",
+      "reason": "Rest may change your view of the situation."
+    },
+    "four-of-swords:reversed": {
+      "name": "Four of Swords",
+      "keywords": "restlessness, exhaustion, reentry",
+      "meaning": "Stopping may feel uncomfortable after a long push.",
+      "question": "What would a gradual return look like?",
+      "answer": "Maybe",
+      "reason": "Readiness to return is still uncertain."
+    },
+    "five-of-swords:upright": {
+      "name": "Five of Swords",
+      "keywords": "conflict, pride, consequences",
+      "meaning": "Winning a point may come at the expense of trust.",
+      "question": "What will matter after the argument ends?",
+      "answer": "No",
+      "reason": "The cost of winning could outweigh the gain."
+    },
+    "five-of-swords:reversed": {
+      "name": "Five of Swords",
+      "keywords": "repair, regret, compromise",
+      "meaning": "There may be room to repair the impact of a conflict.",
+      "question": "What could you acknowledge without reopening the whole dispute?",
+      "answer": "Maybe",
+      "reason": "An honest repair depends on how both sides respond."
+    },
+    "six-of-swords:upright": {
+      "name": "Six of Swords",
+      "keywords": "transition, distance, support",
+      "meaning": "A change of surroundings may offer a little relief.",
+      "question": "What would you like to carry forward?",
+      "answer": "Yes",
+      "reason": "A supported transition can ease the strain."
+    },
+    "six-of-swords:reversed": {
+      "name": "Six of Swords",
+      "keywords": "resistance, delays, baggage",
+      "meaning": "An unfinished matter can follow you into a new setting.",
+      "question": "What needs attention before the next move?",
+      "answer": "Maybe",
+      "reason": "An unresolved issue could follow you into the new arrangement."
+    },
+    "seven-of-swords:upright": {
+      "name": "Seven of Swords",
+      "keywords": "strategy, discretion, independence",
+      "meaning": "A quieter approach can give you time to think.",
+      "question": "What are you entitled to keep private, and who needs to know more?",
+      "answer": "Maybe",
+      "reason": "The choice turns on what needs to be shared openly."
+    },
+    "seven-of-swords:reversed": {
+      "name": "Seven of Swords",
+      "keywords": "disclosure, accountability, reconsideration",
+      "meaning": "A shortcut may need an honest second look.",
+      "question": "What would you be comfortable explaining openly?",
+      "answer": "Maybe",
+      "reason": "A missing detail could change someone’s understanding."
+    },
+    "eight-of-swords:upright": {
+      "name": "Eight of Swords",
+      "keywords": "constraint, uncertainty, fear",
+      "meaning": "A situation may feel closed in when several limits overlap.",
+      "question": "Which restriction can you verify?",
+      "answer": "No",
+      "reason": "The current restrictions leave too little room for a free choice."
+    },
+    "eight-of-swords:reversed": {
+      "name": "Eight of Swords",
+      "keywords": "agency, perspective, release",
+      "meaning": "A different viewpoint may reveal one available choice.",
+      "question": "What would help you take it safely?",
+      "answer": "Yes",
+      "reason": "An overlooked option gives you room to act."
+    },
+    "nine-of-swords:upright": {
+      "name": "Nine of Swords",
+      "keywords": "worry, rumination, distress",
+      "meaning": "A worry can grow louder when you’re alone with it.",
+      "question": "What would you like to share with someone you trust?",
+      "answer": "Maybe",
+      "reason": "A vivid fear gives little evidence about the outcome."
+    },
+    "nine-of-swords:reversed": {
+      "name": "Nine of Swords",
+      "keywords": "disclosure, relief, support",
+      "meaning": "Putting a recurring worry into words may make it easier to examine.",
+      "question": "What is one fact you can hold on to?",
+      "answer": "Maybe",
+      "reason": "The situation may look different after you talk it through."
+    },
+    "ten-of-swords:upright": {
+      "name": "Ten of Swords",
+      "keywords": "ending, exhaustion, finality",
+      "meaning": "An approach may have reached its limit.",
+      "question": "What could you stop trying to force?",
+      "answer": "No",
+      "reason": "This approach appears to have reached its limit."
+    },
+    "ten-of-swords:reversed": {
+      "name": "Ten of Swords",
+      "keywords": "recovery, renewal, endurance",
+      "meaning": "The first signs of recovery can be easy to miss.",
+      "question": "What small part of your routine feels possible again?",
+      "answer": "Maybe",
+      "reason": "Recovery is beginning, but the next commitment may need time."
+    },
+    "page-of-swords:upright": {
+      "name": "Page of Swords",
+      "keywords": "curiosity, observation, inquiry",
+      "meaning": "A good question can open a line of inquiry.",
+      "question": "What would you like to verify for yourself?",
+      "answer": "Yes",
+      "reason": "A closer look could uncover the detail you need."
+    },
+    "page-of-swords:reversed": {
+      "name": "Page of Swords",
+      "keywords": "gossip, haste, distraction",
+      "meaning": "Information may be spreading faster than anyone can check it.",
+      "question": "Where did the claim originate?",
+      "answer": "Maybe",
+      "reason": "The source of a claim still needs checking."
+    },
+    "knight-of-swords:upright": {
+      "name": "Knight of Swords",
+      "keywords": "drive, urgency, conviction",
+      "meaning": "A focused effort can break a long delay.",
+      "question": "What is the clearest task in front of you?",
+      "answer": "Yes",
+      "reason": "A well-defined goal gives urgency a useful direction."
+    },
+    "knight-of-swords:reversed": {
+      "name": "Knight of Swords",
+      "keywords": "haste, aggression, tunnel vision",
+      "meaning": "A fast response may leave too little time to listen.",
+      "question": "What detail could change your approach?",
+      "answer": "No",
+      "reason": "The rush to respond leaves too little room for new evidence."
+    },
+    "queen-of-swords:upright": {
+      "name": "Queen of Swords",
+      "keywords": "discernment, candor, independence",
+      "meaning": "A clear boundary can sit comfortably beside an open invitation.",
+      "question": "What would you like to make explicit?",
+      "answer": "Yes",
+      "reason": "A clear standard makes a fair decision easier."
+    },
+    "queen-of-swords:reversed": {
+      "name": "Queen of Swords",
+      "keywords": "harshness, defensiveness, bias",
+      "meaning": "A sharp conclusion may have arrived before the whole story.",
+      "question": "What would a more generous reading include?",
+      "answer": "Maybe",
+      "reason": "A first impression could be coloring your judgment."
+    },
+    "king-of-swords:upright": {
+      "name": "King of Swords",
+      "keywords": "reason, judgment, expertise",
+      "meaning": "A consistent standard can make a hard choice easier to explain.",
+      "question": "What evidence supports your reasoning?",
+      "answer": "Yes",
+      "reason": "Consistent reasoning gives the decision a firm basis."
+    },
+    "king-of-swords:reversed": {
+      "name": "King of Swords",
+      "keywords": "dogma, control, detachment",
+      "meaning": "A confident voice may be closing down useful questions.",
+      "question": "Whose experience could test the conclusion?",
+      "answer": "No",
+      "reason": "Authority alone gives too little support for this conclusion."
+    },
+    "ace-of-pentacles:upright": {
+      "name": "Ace of Pentacles",
+      "keywords": "opportunity, resources, foundations",
+      "meaning": "A practical opening may be small enough to try now.",
+      "question": "What resource would help you begin?",
+      "answer": "Yes",
+      "reason": "A tangible resource makes a first step possible."
+    },
+    "ace-of-pentacles:reversed": {
+      "name": "Ace of Pentacles",
+      "keywords": "delay, waste, uncertainty",
+      "meaning": "An appealing opportunity may lack a workable foundation.",
+      "question": "Which practical detail is missing?",
+      "answer": "Maybe",
+      "reason": "An important practical requirement is still unclear."
+    },
+    "two-of-pentacles:upright": {
+      "name": "Two of Pentacles",
+      "keywords": "balance, adaptation, timing",
+      "meaning": "Keeping two priorities alive may call for a flexible rhythm.",
+      "question": "Which one needs attention today?",
+      "answer": "Maybe",
+      "reason": "The answer depends on the timing of two obligations."
+    },
+    "two-of-pentacles:reversed": {
+      "name": "Two of Pentacles",
+      "keywords": "overload, imbalance, disorganization",
+      "meaning": "Too many moving parts may be getting in each other’s way.",
+      "question": "What could you simplify for a week?",
+      "answer": "No",
+      "reason": "The competing demands leave too little capacity."
+    },
+    "three-of-pentacles:upright": {
+      "name": "Three of Pentacles",
+      "keywords": "collaboration, craft, feedback",
+      "meaning": "A task can benefit from people who see different parts of it.",
+      "question": "Whose expertise would improve your first attempt?",
+      "answer": "Yes",
+      "reason": "Complementary skills give the project a stronger foundation."
+    },
+    "three-of-pentacles:reversed": {
+      "name": "Three of Pentacles",
+      "keywords": "friction, mismatch, poor coordination",
+      "meaning": "Effort may be going in different directions.",
+      "question": "What would a shared definition of finished look like?",
+      "answer": "Maybe",
+      "reason": "The people involved may be working toward different results."
+    },
+    "four-of-pentacles:upright": {
+      "name": "Four of Pentacles",
+      "keywords": "security, ownership, caution",
+      "meaning": "Holding on can protect something important while limiting movement.",
+      "question": "What feels essential to keep?",
+      "answer": "Maybe",
+      "reason": "Protecting what matters has a trade-off in flexibility."
+    },
+    "four-of-pentacles:reversed": {
+      "name": "Four of Pentacles",
+      "keywords": "release, insecurity, generosity",
+      "meaning": "A tight grip may be loosening.",
+      "question": "What could you share without giving up your sense of security?",
+      "answer": "Maybe",
+      "reason": "Sharing may feel easier once the limits are clear."
+    },
+    "five-of-pentacles:upright": {
+      "name": "Five of Pentacles",
+      "keywords": "hardship, exclusion, need",
+      "meaning": "Feeling left out can make it difficult to ask for help.",
+      "question": "What kind of support would be useful right now?",
+      "answer": "No",
+      "reason": "An added demand could deepen an existing strain."
+    },
+    "five-of-pentacles:reversed": {
+      "name": "Five of Pentacles",
+      "keywords": "support, relief, recovery",
+      "meaning": "A route back to support may be opening.",
+      "question": "Who could help you understand what’s available?",
+      "answer": "Maybe",
+      "reason": "A practical offer of help could change the options."
+    },
+    "six-of-pentacles:upright": {
+      "name": "Six of Pentacles",
+      "keywords": "generosity, fairness, exchange",
+      "meaning": "An exchange can help when both sides understand the terms.",
+      "question": "What would make giving or receiving feel respectful?",
+      "answer": "Yes",
+      "reason": "Clear terms can make an exchange fair to both sides."
+    },
+    "six-of-pentacles:reversed": {
+      "name": "Six of Pentacles",
+      "keywords": "obligation, inequality, dependence",
+      "meaning": "An offer may carry an expectation nobody has named.",
+      "question": "What would you feel obliged to do in return?",
+      "answer": "Maybe",
+      "reason": "An unstated obligation could change the cost."
+    },
+    "seven-of-pentacles:upright": {
+      "name": "Seven of Pentacles",
+      "keywords": "patience, evaluation, cultivation",
+      "meaning": "A pause can help you judge what your effort is producing.",
+      "question": "Which sign of growth matters most?",
+      "answer": "Maybe",
+      "reason": "More time may reveal whether the effort is working."
+    },
+    "seven-of-pentacles:reversed": {
+      "name": "Seven of Pentacles",
+      "keywords": "impatience, stalled effort, reassessment",
+      "meaning": "More effort may be going into a method that needs changing.",
+      "question": "What would persuade you to try another approach?",
+      "answer": "Maybe",
+      "reason": "The answer turns on whether the method can change."
+    },
+    "eight-of-pentacles:upright": {
+      "name": "Eight of Pentacles",
+      "keywords": "practice, skill, attention",
+      "meaning": "Repeating a small task with care can build a skill.",
+      "question": "Which detail would you like to improve today?",
+      "answer": "Yes",
+      "reason": "Consistent practice gives you a route to improvement."
+    },
+    "eight-of-pentacles:reversed": {
+      "name": "Eight of Pentacles",
+      "keywords": "perfectionism, repetition, shortcuts",
+      "meaning": "Repetition can turn into polishing the same detail long after it helps.",
+      "question": "What would be good enough to share?",
+      "answer": "Maybe",
+      "reason": "More repetition may have little value without feedback."
+    },
+    "nine-of-pentacles:upright": {
+      "name": "Nine of Pentacles",
+      "keywords": "independence, comfort, achievement",
+      "meaning": "There may be room to enjoy something you worked hard to build.",
+      "question": "What part of it feels distinctly yours?",
+      "answer": "Yes",
+      "reason": "Your own effort has created room to enjoy the result."
+    },
+    "nine-of-pentacles:reversed": {
+      "name": "Nine of Pentacles",
+      "keywords": "pressure, dependence, appearances",
+      "meaning": "Keeping up an image of ease may be taking more effort than expected.",
+      "question": "What would feel comfortable in private?",
+      "answer": "Maybe",
+      "reason": "An outward sign of comfort may hide the effort behind it."
+    },
+    "ten-of-pentacles:upright": {
+      "name": "Ten of Pentacles",
+      "keywords": "legacy, continuity, community",
+      "meaning": "A decision may have a longer life than the moment you make it.",
+      "question": "Who else will live with the outcome?",
+      "answer": "Yes",
+      "reason": "Long-term support gives the choice a solid foundation."
+    },
+    "ten-of-pentacles:reversed": {
+      "name": "Ten of Pentacles",
+      "keywords": "inheritance, discord, instability",
+      "meaning": "An old arrangement may no longer serve everyone involved.",
+      "question": "Which assumption deserves a family conversation?",
+      "answer": "Maybe",
+      "reason": "Different expectations could complicate a lasting agreement."
+    },
+    "page-of-pentacles:upright": {
+      "name": "Page of Pentacles",
+      "keywords": "study, opportunity, dedication",
+      "meaning": "A practical subject may reward a beginner’s full attention.",
+      "question": "What would you like to learn by doing?",
+      "answer": "Yes",
+      "reason": "A concrete first lesson is within reach."
+    },
+    "page-of-pentacles:reversed": {
+      "name": "Page of Pentacles",
+      "keywords": "procrastination, distraction, inexperience",
+      "meaning": "Preparing to begin can crowd out the first attempt.",
+      "question": "What could you practice with what you have?",
+      "answer": "Maybe",
+      "reason": "Preparation may be delaying the test that would settle this."
+    },
+    "knight-of-pentacles:upright": {
+      "name": "Knight of Pentacles",
+      "keywords": "reliability, routine, diligence",
+      "meaning": "A steady routine can carry a promise through a busy week.",
+      "question": "What can you reliably repeat?",
+      "answer": "Yes",
+      "reason": "A dependable routine supports follow-through."
+    },
+    "knight-of-pentacles:reversed": {
+      "name": "Knight of Pentacles",
+      "keywords": "stagnation, rigidity, monotony",
+      "meaning": "A familiar method may be running on habit alone.",
+      "question": "What could you change without losing what works?",
+      "answer": "Maybe",
+      "reason": "The old method may need adjusting before you continue."
+    },
+    "queen-of-pentacles:upright": {
+      "name": "Queen of Pentacles",
+      "keywords": "resourcefulness, comfort, care",
+      "meaning": "Practical care can make a difficult day easier.",
+      "question": "What would make your surroundings more welcoming?",
+      "answer": "Yes",
+      "reason": "Practical care makes a useful change achievable."
+    },
+    "queen-of-pentacles:reversed": {
+      "name": "Queen of Pentacles",
+      "keywords": "neglect, overwork, imbalance",
+      "meaning": "Caring for everything around you may be leaving you out.",
+      "question": "Which need of your own deserves time?",
+      "answer": "Maybe",
+      "reason": "The amount of care already needed may limit what you can offer."
+    },
+    "king-of-pentacles:upright": {
+      "name": "King of Pentacles",
+      "keywords": "stewardship, stability, experience",
+      "meaning": "Experience can help you care for something that needs to last.",
+      "question": "What would responsible stewardship look like here?",
+      "answer": "Yes",
+      "reason": "Experience and steady attention support a lasting commitment."
+    },
+    "king-of-pentacles:reversed": {
+      "name": "King of Pentacles",
+      "keywords": "possessiveness, excess, rigidity",
+      "meaning": "A desire for certainty can harden into control.",
+      "question": "Where would sharing responsibility improve the decision?",
+      "answer": "No",
+      "reason": "A need for control could prevent fair participation."
+    }
+  },
+  "positions": [
+    {
+      "spread": "one",
+      "position_id": "focus",
+      "label": "One card",
+      "general_prompt": "What deserves a closer look today?"
+    },
+    {
+      "spread": "three",
+      "position_id": "past",
+      "label": "Past",
+      "general_prompt": "Which earlier experience might still shape your response?"
+    },
+    {
+      "spread": "three",
+      "position_id": "present",
+      "label": "Present",
+      "general_prompt": "Where can you see this theme in the situation today?"
+    },
+    {
+      "spread": "three",
+      "position_id": "future",
+      "label": "Future",
+      "general_prompt": "If this pattern continues, what could you influence next?"
+    },
+    {
+      "spread": "six",
+      "position_id": "self",
+      "label": "How you feel about yourself now",
+      "general_prompt": "What role have you given yourself in this situation?"
+    },
+    {
+      "spread": "six",
+      "position_id": "want",
+      "label": "What you most want",
+      "general_prompt": "What part of this card reminds you of the outcome you hope for?"
+    },
+    {
+      "spread": "six",
+      "position_id": "fear",
+      "label": "Your fears",
+      "general_prompt": "Which worry does this image bring up, and what evidence do you have?"
+    },
+    {
+      "spread": "six",
+      "position_id": "support",
+      "label": "What is going for you",
+      "general_prompt": "Which resource or skill could help you here?"
+    },
+    {
+      "spread": "six",
+      "position_id": "obstacle",
+      "label": "What is going against you",
+      "general_prompt": "What is getting in the way, and which part can you address?"
+    },
+    {
+      "spread": "six",
+      "position_id": "outcome",
+      "label": "The likely outcome",
+      "general_prompt": "What could unfold if things continue this way? This card gives no odds or certainty."
+    }
+  ],
+  "interpretations": {
+    "the-fool:upright:three:past": "An earlier leap into unfamiliar territory may explain why this choice feels exciting.",
+    "the-fool:upright:three:present": "Try a small version of the idea while you can still change course.",
+    "the-fool:upright:three:future": "Following your curiosity could open an unfamiliar path. What would you want to learn first?",
+    "the-fool:upright:six:self": "You may see yourself as a beginner with permission to explore.",
+    "the-fool:upright:six:want": "You may be longing for a day without a plan or a role to play.",
+    "the-fool:upright:six:fear": "Taking the first step can feel exposing when others seem experienced.",
+    "the-fool:upright:six:support": "A willingness to ask obvious questions can uncover an overlooked option.",
+    "the-fool:upright:six:obstacle": "Enthusiasm can make practical details easy to miss. Check what the first step involves.",
+    "the-fool:upright:six:outcome": "A small experiment could show you whether the adventure is worth continuing.",
+    "the-fool:reversed:three:past": "A rushed start may still affect how much risk feels comfortable.",
+    "the-fool:reversed:three:present": "The urge to leap or freeze can crowd out a practical middle step.",
+    "the-fool:reversed:three:future": "If haste keeps setting the pace, an overlooked detail could demand attention later.",
+    "the-fool:reversed:six:self": "You may be judging yourself harshly for feeling unprepared.",
+    "the-fool:reversed:six:want": "A guarantee might feel reassuring before you commit to the unfamiliar.",
+    "the-fool:reversed:six:fear": "You may worry that a first mistake will define the whole experience.",
+    "the-fool:reversed:six:support": "Your hesitation can give you time to examine the terms.",
+    "the-fool:reversed:six:obstacle": "Skipping preparation could turn a manageable challenge into an avoidable scramble.",
+    "the-fool:reversed:six:outcome": "A deliberate pause could turn a leap into a trial you know how to stop.",
+    "two-of-swords:upright:three:past": "A past compromise may have kept the peace while leaving the choice open.",
+    "two-of-swords:upright:three:present": "Identify one missing fact before you try to choose between two plausible options.",
+    "two-of-swords:upright:three:future": "Leaving both options open may protect flexibility for a while. When will you compare them again?",
+    "two-of-swords:upright:six:self": "You may be trying to stay impartial even when you have a preference.",
+    "two-of-swords:upright:six:want": "You may want a choice that disappoints nobody.",
+    "two-of-swords:upright:six:fear": "Choosing one path can bring up the fear of losing the other.",
+    "two-of-swords:upright:six:support": "Your ability to hold two perspectives can help you compare them fairly.",
+    "two-of-swords:upright:six:obstacle": "Avoiding one awkward question could keep the decision stalled.",
+    "two-of-swords:upright:six:outcome": "A stalemate could continue until someone names a criterion both sides can use.",
+    "two-of-swords:reversed:three:past": "A string of postponed decisions may explain the pressure you feel now.",
+    "two-of-swords:reversed:three:present": "Separate the deadline from the choice. Which one actually needs attention first?",
+    "two-of-swords:reversed:three:future": "More opinions could make the picture harder to read unless you narrow the question.",
+    "two-of-swords:reversed:six:self": "You may see yourself as indecisive when the real strain is information overload.",
+    "two-of-swords:reversed:six:want": "You might be looking for relief from the effort of keeping every option open.",
+    "two-of-swords:reversed:six:fear": "You may fear making a rushed choice just to end the discomfort.",
+    "two-of-swords:reversed:six:support": "Awareness of the pressure can help you ask for clearer information.",
+    "two-of-swords:reversed:six:obstacle": "Two conflicting accounts may be getting treated as equally reliable without a check.",
+    "two-of-swords:reversed:six:outcome": "A smaller set of criteria could make one next step easier to explain.",
+    "queen-of-cups:upright:three:past": "The memory of someone listening patiently may shape the care you offer now.",
+    "queen-of-cups:upright:three:present": "Let the feeling have a name before you look for a solution.",
+    "queen-of-cups:upright:three:future": "If you keep making room for honest feeling, a difficult conversation could become gentler.",
+    "queen-of-cups:upright:six:self": "You may recognize yourself as the person others turn to for a listening ear.",
+    "queen-of-cups:upright:six:want": "You may want to be heard without needing to justify every feeling.",
+    "queen-of-cups:upright:six:fear": "You might worry that showing tenderness leaves you too exposed.",
+    "queen-of-cups:upright:six:support": "Listening carefully can reveal what kind of support is actually welcome.",
+    "queen-of-cups:upright:six:obstacle": "Trying to sense every feeling in the room may leave your own request unsaid.",
+    "queen-of-cups:upright:six:outcome": "If both people have room to speak, a more compassionate understanding could develop.",
+    "queen-of-cups:reversed:three:past": "An old habit of absorbing other people’s concerns may still influence your choices.",
+    "queen-of-cups:reversed:three:present": "Pause before offering more care. Check how much energy you actually have.",
+    "queen-of-cups:reversed:three:future": "If your needs stay unspoken, a generous arrangement could become tiring.",
+    "queen-of-cups:reversed:six:self": "You may be measuring your worth by how much support you can give.",
+    "queen-of-cups:reversed:six:want": "You might want someone else to notice when you need care.",
+    "queen-of-cups:reversed:six:fear": "A fear of seeming unkind may be making a reasonable limit difficult to voice.",
+    "queen-of-cups:reversed:six:support": "Recognizing emotional overload gives you a chance to ask for a smaller role.",
+    "queen-of-cups:reversed:six:obstacle": "Treating someone else’s feelings as your responsibility can hide what you need.",
+    "queen-of-cups:reversed:six:outcome": "A clearer boundary could leave more room for care that you can sustain."
+  },
+  "language": {
+    "nav.home": "Home",
+    "nav.generator": "Tarot Card Generator",
+    "nav.read": "Free Reading",
+    "nav.meanings": "Card Meanings",
+    "nav.three": "Three Cards",
+    "nav.six": "Six Cards",
+    "nav.yes": "Yes or No",
+    "nav.spreads": "Tarot Spreads",
+    "nav.daily": "Daily Tarot",
+    "nav.history": "Saved Readings",
+    "nav.menu": "Open menu",
+    "nav.close": "Close menu",
+    "nav.skip": "Skip to the reading",
+    "footer.tagline": "Free tarot readings for adults, for reflection and learning.",
+    "footer.about": "About",
+    "footer.sources": "Sources and Credits",
+    "footer.contact": "Contact",
+    "footer.privacy": "Privacy Policy",
+    "footer.terms": "Terms of Use",
+    "footer.cookie": "Cookie and Browser Storage Policy",
+    "footer.disclaimer": "Tarot Disclaimer",
+    "footer.settings": "Privacy Settings",
+    "footer.operator": "An independent site run by mileschen.",
+    "draw.random": "Random Draw",
+    "draw.pick": "Pick a Card",
+    "draw.reversals": "Include reversed cards",
+    "draw.reversals.on": "Cards can appear upright or reversed.",
+    "draw.reversals.off": "All cards will appear upright.",
+    "draw.start": "Draw a Card",
+    "draw.pick.hint": "Choose one face-down card to reveal it.",
+    "draw.before": "Face-down card {number}",
+    "draw.chosen": "Card {number} selected for position {position}.",
+    "draw.after": "{name}, {direction}.",
+    "draw.alt.spread": "{position}. {name}, {direction}.",
+    "draw.shuffle": "Shuffle the Deck",
+    "draw.shuffling": "Shuffling the deck…",
+    "draw.shuffled": "The deck is ready. Pick your first card.",
+    "draw.unavailable": "We couldn’t shuffle the deck. Please try again.",
+    "draw.retry": "Try Again",
+    "draw.again": "Draw Again",
+    "draw.other": "Pick Another Card",
+    "draw.restart": "Start a New Reading",
+    "draw.reset.confirm": "Start over? You’ll lose your current selection and any question you typed.",
+    "draw.reset.yes": "Start Over",
+    "draw.reset.no": "Keep My Cards",
+    "question.label": "Your question (optional)",
+    "question.placeholder": "What would I like to understand better?",
+    "question.note": "You can keep your question in mind. Leave out names and sensitive details.",
+    "question.private": "Your question stays on this page. It won’t appear in saved readings or shared links.",
+    "question.clear": "Clear Question",
+    "spread.one": "Choose One Card",
+    "spread.three": "Choose Three Cards",
+    "spread.six": "Choose Six Cards",
+    "spread.incomplete": "Choose a spread before you shuffle.",
+    "spread.start3": "Shuffle for Three Cards",
+    "spread.start6": "Shuffle for Six Cards",
+    "spread.progress": "{count} of {total} cards selected.",
+    "spread.remaining": "Choose {remaining} more cards.",
+    "spread.last": "Choose one more card.",
+    "spread.duplicate": "That card is already in your spread. Choose another one.",
+    "spread.ready": "All your cards are in place.",
+    "spread.reveal.one": "Reveal My Card",
+    "spread.reveal": "Reveal My Reading",
+    "spread.pending": "Choose all your cards to reveal the reading.",
+    "spread.result": "Your {count}-card reading",
+    "spread.change": "Choose a Different Spread",
+    "result.label": "Your card",
+    "result.up": "Upright",
+    "result.rev": "Reversed",
+    "result.question": "A question to consider",
+    "result.position": "In this position",
+    "result.fallback": "General card meaning",
+    "result.positionprompt": "A question for this position",
+    "result.meaning": "View Full Meaning",
+    "result.details": "Read about {name}",
+    "result.directory": "Find {name} in the Guide",
+    "result.expand": "Read Interpretation",
+    "result.fold": "Hide Interpretation",
+    "result.image": "The picture couldn’t load. You can still read the meaning below.",
+    "result.missing": "The meaning didn’t load. Try loading it again for the same card.",
+    "result.retry": "Reload Meaning",
+    "result.limit": "For reflection and entertainment. A card cannot predict an outcome or replace professional advice.",
+    "result.learn": "What a Reading Can Tell You",
+    "yes.draw": "Draw One Card",
+    "yes.answer": "This card leans toward “{answer}”.",
+    "yes.reason": "Why this card leans that way",
+    "yes.missing": "There’s no answer for this card yet. You can still read its meaning.",
+    "yes.again": "Ask Another Question",
+    "history.save": "Save in This Browser",
+    "history.notice": "Save these cards in this browser? Other people using this browser profile may see them.",
+    "history.excludes": "Only the reading is saved. Your question stays out of it.",
+    "history.save.confirm": "Save Reading",
+    "history.done": "Saved in this browser.",
+    "history.exists": "This reading is already saved here.",
+    "history.failed": "This reading couldn’t be saved. You can still read it on this page.",
+    "history.heading": "Saved Readings",
+    "history.note": "These readings are stored in this browser. Clearing site data removes them.",
+    "history.empty": "No saved readings here yet. Draw a card, then choose Save in This Browser.",
+    "history.open": "Open Reading",
+    "history.item": "{spread} · {date}",
+    "history.delete": "Delete Reading",
+    "history.confirm": "Delete this saved reading from this browser? Links you’ve shared will still work.",
+    "history.delete.yes": "Delete from This Browser",
+    "history.keep": "Keep Reading",
+    "history.deleted": "Reading deleted from this browser.",
+    "history.delete.error": "The reading couldn’t be deleted. Please try again.",
+    "history.error": "We couldn’t open your saved readings here. Check your browser’s site data settings.",
+    "history.close": "Close Saved Readings",
+    "share.open": "Share Reading",
+    "share.notice": "Anyone with this link can see and forward the cards. Your question is left out.",
+    "share.extra": "Deleting a saved reading won’t disable this link.",
+    "share.copy": "Copy Reading Link",
+    "share.success": "Link copied. You can paste it into a message.",
+    "share.failed": "We couldn’t copy the link. Select it below and copy it yourself.",
+    "share.select": "Select Link",
+    "share.link": "Reading link",
+    "share.close": "Done",
+    "shared.title": "A shared tarot reading",
+    "shared.note": "Someone shared these cards with you. You’re viewing their draw. Their question isn’t included.",
+    "shared.missing": "This link is incomplete or unsupported. Ask the sender for a new link or start your own reading.",
+    "shared.old": "These are the original cards. The written meanings may have changed since they were drawn.",
+    "shared.start": "Start My Own Reading",
+    "library.label": "Find a Card",
+    "library.search": "Search by name, such as The Moon or Two of Cups",
+    "library.all": "All 78 Cards",
+    "library.count": "{count} cards found",
+    "library.one": "1 card found",
+    "library.empty": "No cards match. Check the spelling or try another suit.",
+    "library.reset": "Clear Search and Filters",
+    "library.back": "All Card Meanings",
+    "daily.first": "Draw Today’s Card",
+    "daily.today": "Here’s your card for today.",
+    "daily.later": "Come back when your local date changes for a new daily card.",
+    "daily.fail": "This browser couldn’t save today’s card. Reloading may give you a different one.",
+    "daily.next": "It’s a new day. You can draw today’s card when you’re ready.",
+    "daily.other": "Draw a Separate Card",
+    "common.cancel": "Cancel",
+    "common.close": "Close",
+    "common.back": "Back to the Deck",
+    "common.error": "Something went wrong. Please try again or return to the deck.",
+    "common.404": "We couldn’t find that page.",
+    "common.404.help": "Start with a fresh draw or look up a card by name.",
+    "common.404.home": "Draw a Card",
+    "common.404.library": "Find a Card",
+    "common.offline": "We couldn’t reach the site. Check your connection and try again."
+  }
+}
