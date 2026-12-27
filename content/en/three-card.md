@@ -34,6 +34,8 @@ The page studies a single wand. Following one small idea could give you a way ba
 
 Use this timeline to trace a change over time. For a relationship, [try the love spread](/love-tarot) to explore your needs, a pattern and a next step.
 
+For a work question, the [career spread](/career-tarot) pairs a strength and an obstacle with a small experiment you can try.
+
 ## Questions about this spread
 
 ### How far back does the past card go?

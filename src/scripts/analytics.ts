@@ -53,6 +53,7 @@ export function metric(event: Metric, tool?: string, spread?: string, mode?: str
       'home',
       'generator',
       'love',
+      'career',
       'spreads',
       'free-reading',
       'three-card',
@@ -62,7 +63,7 @@ export function metric(event: Metric, tool?: string, spread?: string, mode?: str
       'library',
       'detail',
     ].includes(tool) ||
-    (spread && !['one', 'three', 'love3', 'six', 'daily', 'yes'].includes(spread)) ||
+    (spread && !['one', 'three', 'love3', 'career3', 'six', 'daily', 'yes'].includes(spread)) ||
     (mode && !['random', 'pick', 'direct', 'result', 'library'].includes(mode))
   )
     return false;

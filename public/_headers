@@ -8,6 +8,10 @@
 /deck.json
   Cache-Control: no-cache
 
+/career-readings.json
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+
 /love-readings.json
   Cache-Control: no-cache
   X-Robots-Tag: noindex

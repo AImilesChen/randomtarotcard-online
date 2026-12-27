@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { validateLove, encode, decode, entries, save, forget, spreads } from '../src/lib/model.ts';
+import { validateTheme, encode, decode, entries, save, forget, spreads } from '../src/lib/model.ts';
 
 const ids = new Set(JSON.parse(readFileSync('content/cards.json')).map(c => c.id));
 const love = JSON.parse(readFileSync('public/love-readings.json'));
@@ -9,7 +9,7 @@ const example = 'v1.love3.the-lovers~u.two-of-swords~r.page-of-cups~u';
 
 test('Every face has three distinct love readings and the editorial example is reproducible', () => {
   assert.equal(ids.size, 78);
-  assert.equal(Object.keys(validateLove(love, ids)).length, 156);
+  assert.equal(Object.keys(validateTheme(love, ids)).length, 156);
   const texts = Object.values(love).flat().map(t => t.trim());
   assert.equal(texts.length, 468);
   assert.equal(new Set(texts).size, 468);
@@ -18,7 +18,7 @@ test('Every face has three distinct love readings and the editorial example is r
     assert.ok(article.includes(love[id + (reversed ? ':reversed' : ':upright')][i]), id);
   });
   for (const row of [undefined, [], ['a','b',' '], ['a','b','<br>']]) {
-    assert.throws(() => validateLove({...love, 'the-star:upright': row}, ids));
+    assert.throws(() => validateTheme({...love, 'the-star:upright': row}, ids));
   }
 });
 

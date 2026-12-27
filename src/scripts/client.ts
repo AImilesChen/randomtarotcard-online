@@ -1,7 +1,8 @@
 import {
   sizes,
   spreads,
-  validateLove,
+  themeFor,
+  validateTheme,
   shuffle,
   encode,
   decode,
@@ -13,7 +14,7 @@ import {
   localDate,
   dailyKey,
 } from '../lib/model';
-import type { Picked, Reading, Spread, LoveReadings } from '../lib/model';
+import type { Picked, Reading, Spread, ThemeReadings } from '../lib/model';
 import type { Deck } from '../lib/content';
 import { enableMeaningReturn } from './meaning';
 import { endReplay, setupAnalytics, metric } from './analytics';
@@ -82,16 +83,22 @@ let spread: Spread = 'one',
 let data: Deck, request: Promise<Deck> | undefined;
 let pendingDelete = '',
   messageTimer = 0;
-let loveRequest: Promise<LoveReadings> | undefined;
-function loadLove() {
-  loveRequest ??= fetch('/love-readings.json')
+const themeRequests = new Map<string, Promise<ThemeReadings>>();
+function loadTheme(kind: Spread) {
+  const layout = spreads[kind];
+  if (!('readings' in layout)) return;
+  const url = layout.readings;
+  const pending = themeRequests.get(url);
+  if (pending) return pending;
+  const request = fetch(url)
     .then(response => {
-      if (!response.ok) throw Error('Love readings unavailable');
+      if (!response.ok) throw Error('Spread readings unavailable');
       return response.json();
     })
-    .then(value => validateLove(value, ids))
-    .catch(error => { loveRequest = undefined; throw error; });
-  return loveRequest;
+    .then(value => validateTheme(value, ids))
+    .catch(error => { themeRequests.delete(url); throw error; });
+  themeRequests.set(url, request);
+  return request;
 }
 const icon = (name: string) => `<i aria-hidden="true" class="icon ${name}"></i>`;
 const button = (action: string, label: string, style = '', glyph = '') =>
@@ -309,13 +316,13 @@ function draw() {
   spread =
     tool === 'free-reading'
       ? (el<HTMLInputElement>('[name="spread"]:checked').value as Spread)
-      : tool === 'love' ? 'love3' : tool === 'yes-no'
+      : themeFor(tool) ?? (tool === 'yes-no'
         ? 'yes'
         : tool === 'three-card'
           ? 'three'
           : tool === 'six-card'
             ? 'six'
-            : 'one';
+            : 'one');
   begin(spread, singleDraw || spread === 'yes' ? 'random' : 'pick');
   if (singleDraw || spread === 'yes') {
     void reveal({ spread, cards: pile.slice(0, 1) });
@@ -369,7 +376,7 @@ function single(c: Picked, yes: boolean, isDaily: boolean) {
  ${intro}<hr>${isDaily ? '<b>Try this today</b><p>' + data.daily[c.id + ':' + direction(c)] + '</p>' : ''}
  <b>${isDaily ? 'This evening' : 'A question to consider'}</b><em>${a.question}</em>${detail(c)}</div></div>`;
 }
-function multi(r: Reading, love?: LoveReadings) {
+function multi(r: Reading, theme?: ThemeReadings) {
   const layout = spreads[r.spread];
   const slots = r.cards
     .map(
@@ -379,8 +386,8 @@ function multi(r: Reading, love?: LoveReadings) {
     .join('');
   const rows = r.cards
     .map((c, i) => {
-      if (love) {
-        const text = love[c.id + ':' + direction(c)][i];
+      if (theme) {
+        const text = theme[c.id + ':' + direction(c)][i];
         return `<article id="pos-${i + 1}">${face(c)}
           <div class="cardHeading"><b>${i + 1} / ${layout.slots[i]}</b><h2>${side(c).name}</h2>${display(c)}</div>
           <div class="explanation"><p>${text}</p>${detail(c)}</div></article>`;
@@ -393,7 +400,7 @@ function multi(r: Reading, love?: LoveReadings) {
   ${specific ? '' : '<b>' + u('result.positionprompt') + '</b>'}<em>${specific ? a.question : p.general_prompt}</em>${detail(c)}</div></article>`;
     })
     .join('');
-  const heading = love ? 'Your love reading' : 'Your ' + r.cards.length + '-card reading';
+  const heading = theme ? 'Your ' + layout.title.toLowerCase() + ' reading' : 'Your ' + r.cards.length + '-card reading';
   return `<h1>${heading}</h1><div class="summary ${r.spread}">${slots}</div><div class="rows">${rows}</div>`;
 }
 async function reveal(r: Reading, from: typeof source = 'own') {
@@ -402,9 +409,9 @@ async function reveal(r: Reading, from: typeof source = 'own') {
   selecting = false;
   if (question) question.value = '';
   show('<div class="scene" role="status">Revealing your cards…</div>');
-  let love: LoveReadings | undefined;
+  let theme: ThemeReadings | undefined;
   try {
-    [, love] = await Promise.all([load(), r.spread === 'love3' ? loadLove() : undefined]);
+    [, theme] = await Promise.all([load(), loadTheme(r.spread)]);
   } catch {
     if (reading === r)
       show(
@@ -425,7 +432,7 @@ async function reveal(r: Reading, from: typeof source = 'own') {
           : '';
   const next =
     from !== 'own'
-      ? `<a class="btn primary" href="${love ? spreads.love3.url : '/free-tarot-reading'}">Start My Own Reading</a>`
+      ? `<a class="btn primary" href="${theme ? spreads[r.spread].url : '/free-tarot-reading'}">Start My Own Reading</a>`
       : daily
         ? '<p>' + u('daily.later') + '</p><a class="btn primary" href="/">Draw a Separate Card</a>'
         : button(
@@ -440,7 +447,7 @@ async function reveal(r: Reading, from: typeof source = 'own') {
             'primary',
             'shuffle',
           );
-  show(`<section class="scene result">${lead}${r.cards.length === 1 ? single(r.cards[0], r.spread === 'yes', daily || r.spread === 'daily') : multi(r, love)}
+  show(`<section class="scene result">${lead}${r.cards.length === 1 ? single(r.cards[0], r.spread === 'yes', daily || r.spread === 'daily') : multi(r, theme)}
  <div class="actions">${next}<div>${button('save', u('history.save'), '', 'bookmark')}${button('share', u('share.open'), '', 'share')}</div>
  <p>${u('result.limit')} <a href="/disclaimer">Tarot Disclaimer</a></p></div></section>`);
   if (from === 'own' && measuring) {
@@ -638,7 +645,7 @@ document.addEventListener('click', (event) => {
     case 'reset':
       reset();
       if (tool === 'three-card' || tool === 'six-card') location.assign('/free-tarot-reading');
-      if (tool === 'love') location.assign('/tarot-spreads');
+      if (themeFor(tool)) location.assign('/tarot-spreads');
       break;
     case 'history':
       void historyList();

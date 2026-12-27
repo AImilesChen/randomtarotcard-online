@@ -11,6 +11,8 @@ const layouts = [
     reason: 'Separate a fear from a practical obstacle and see what support you could draw on.', action: 'Explore a Decision' },
   { key: 'love3', name: 'Love Tarot', question: 'What could I communicate more clearly?',
     reason: 'Look at what you need in a connection and find one small step that’s in your hands.', action: 'Start a Love Reading' },
+  { key: 'career3', name: 'Career Tarot', question: 'How could I try a new responsibility at work?',
+    reason: 'Choose a strength to draw on, spot an obstacle and try one small change in a task or conversation.', action: 'Start a Career Reading' },
 ] as const;
 ---
 <section id="spread-guide" class="scene">
@@ -60,6 +62,12 @@ const layouts = [
   .diagram.six { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 6px 12px; }
   .diagram.six .back { width: 34px; }
   .diagram.love3 .back:nth-child(2) { transform: translateY(-12px); }
+  .diagram.career3 .back:first-child { transform: translateY(12px); }
+  .diagram.career3 .back:last-child { transform: translateY(-12px); }
+  @media (min-width: 761px) {
+    .layouts article:last-child:nth-child(odd) { grid-column: 1/-1; }
+    .why { max-width: 520px; }
+  }
   .diagram.love3 .back:not(:nth-child(2)) { transform: translateY(8px); }
   .diagram b { font: 600 18px/26px var(--serif); width: 28px; border-radius: 50%; background: var(--night); color: var(--gold); border: 1px solid; }
   .layoutKey { margin: 8px 0 0; color: var(--gold); font-size: 15px; text-wrap: balance; }

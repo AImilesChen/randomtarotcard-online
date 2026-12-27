@@ -1,0 +1,782 @@
+{
+  "the-fool:upright": [
+    "A beginner’s eye can spot a confusing step that experienced teammates now take for granted.",
+    "Excitement about a new role may leave little room to ask what a typical day involves.",
+    "Try the first ten minutes of an unfamiliar task with sample materials. Note where you need help."
+  ],
+  "the-fool:reversed": [
+    "Your hesitation can help you distinguish a useful stretch from a leap you haven’t prepared for.",
+    "Waiting to feel completely ready can turn a modest learning task into a daunting prospect.",
+    "Write one beginner’s question about a role you like. Look for an answer in a public job description."
+  ],
+  "the-magician:upright": [
+    "You can bring a tool, a skill and a clear intention together in a working demonstration.",
+    "A polished pitch can hide the absence of a concrete example of what you can do.",
+    "Make a five-minute demonstration with tools you already know. See which part needs explaining."
+  ],
+  "the-magician:reversed": [
+    "An eye for wasted effort can reveal a skill you already have but rarely use.",
+    "Collecting more tools may be taking time away from practicing the skill that matters.",
+    "Recreate one small piece of a project using just one familiar tool. Compare the effort."
+  ],
+  "the-high-priestess:upright": [
+    "Quiet attention helps you notice which questions a busy discussion leaves unanswered.",
+    "An impression about a colleague’s silence may be filling a gap in your information.",
+    "At the next pause, ask “What haven’t we covered yet?” Give people a moment to think."
+  ],
+  "the-high-priestess:reversed": [
+    "You can recognize when a hunch needs checking before it guides your work.",
+    "Keeping a concern entirely to yourself can leave an important assumption untested.",
+    "Write your hunch in one column and observable facts in another. Circle one gap."
+  ],
+  "the-empress:upright": [
+    "You can help a rough idea grow by giving it time, materials and specific encouragement.",
+    "Supporting everyone else’s development may leave your own creative work without a place on the calendar.",
+    "Give one neglected idea fifteen minutes of uninterrupted attention. Save a sketch to revisit tomorrow."
+  ],
+  "the-empress:reversed": [
+    "Noticing when your energy runs thin can help you set a sustainable pace for supporting others.",
+    "A wish to be helpful may have turned occasional favors into an invisible second workload.",
+    "List the support tasks you did yesterday. Mark one that could become a reusable guide."
+  ],
+  "the-emperor:upright": [
+    "You can turn a loose assignment into a clear agreement about who does what and when.",
+    "A rigid plan may leave too little room for someone closer to the task to improve it.",
+    "For one meeting, put the decision owner and deadline beside each agenda item. Check for gaps."
+  ],
+  "the-emperor:reversed": [
+    "You can spot where an elaborate approval process has lost its practical purpose.",
+    "Unclear authority can leave several people waiting for someone else to make the first move.",
+    "Sketch the approval path for a routine request and check one uncertain step with the person involved."
+  ],
+  "the-hierophant:upright": [
+    "You can make a team’s unwritten practices easier for a newcomer to learn.",
+    "A familiar rule may be carrying more weight than the reason it was introduced.",
+    "Ask an experienced colleague for the story behind one routine. Note which problem it originally solved."
+  ],
+  "the-hierophant:reversed": [
+    "Your willingness to question convention can uncover a more accessible way to teach a skill.",
+    "Rejecting a familiar method too quickly can mean missing the useful lesson inside it.",
+    "Compare two ways of explaining the same task on paper. Keep any required safeguards in both."
+  ],
+  "the-lovers:upright": [
+    "You can connect a professional choice to the kind of work you actually value.",
+    "An appealing title may be drawing attention away from the daily tradeoffs a role involves.",
+    "Compare two possible assignments against one value you care about. Write an example for each."
+  ],
+  "the-lovers:reversed": [
+    "Recognizing a mismatch between your commitments and your priorities gives you a starting point for discussion.",
+    "Agreeing to incompatible requests can make a quiet conflict show up as missed time.",
+    "Draft a question that asks which of two competing priorities should come first this week."
+  ],
+  "the-chariot:upright": [
+    "You can keep a group moving by giving several competing efforts one clear destination.",
+    "Two urgent goals may be pulling the same people in different directions.",
+    "Start one work session by naming a single finish line. Check what reached it when time is up."
+  ],
+  "the-chariot:reversed": [
+    "You know how to slow a project down long enough to regain direction.",
+    "Pushing harder can conceal a disagreement about where the project is going.",
+    "Draw two arrows for the team’s current goals. Ask where they need to meet."
+  ],
+  "strength:upright": [
+    "Staying measured under pressure can make it easier to discuss a difficult piece of feedback.",
+    "An effort to stay composed may be making the strain of a task hard to see.",
+    "Rehearse one difficult request in a calm voice. Listen for the point where your wording gets vague."
+  ],
+  "strength:reversed": [
+    "You can recognize the difference between a demanding skill and an unfair standard for yourself.",
+    "A harsh internal critique can drown out evidence of the progress you have made.",
+    "Rewrite one self-critical sentence as coaching you would give a trainee. Try the suggested step once."
+  ],
+  "the-hermit:upright": [
+    "Independent study can help you find a precise question beneath a broad work problem.",
+    "A long stretch of solitary research can delay a useful conversation with someone who has tried this before.",
+    "Set a fifteen-minute research limit and finish with one question for a more experienced person."
+  ],
+  "the-hermit:reversed": [
+    "You may be ready to translate a private insight into something another person can use.",
+    "Working alone by habit can make ordinary uncertainty feel like a personal shortcoming.",
+    "Bring one specific sticking point to a short peer discussion. Notice what changes when you explain it aloud."
+  ],
+  "wheel-of-fortune:upright": [
+    "Experience with recurring cycles helps you prepare for a busy period before it arrives.",
+    "Attributing a result entirely to your effort can obscure the influence of timing or changing demand.",
+    "Compare two similar weeks. Mark a difference in timing that might explain a change in workload."
+  ],
+  "wheel-of-fortune:reversed": [
+    "You can identify a recurring setback and look for the part you could influence.",
+    "A familiar delay may keep repeating because each occurrence is treated as an isolated surprise.",
+    "Map the last two delays on a timeline and pencil in one earlier check for the next cycle."
+  ],
+  "justice:upright": [
+    "You can bring consistency to a review by applying the same criteria to each option.",
+    "An evaluation may feel arbitrary when the criteria remain implicit until the work is finished.",
+    "Before starting a small deliverable, ask what two things a reviewer will look for."
+  ],
+  "justice:reversed": [
+    "You can spot when missing context makes a comparison between two pieces of work misleading.",
+    "Defending a past choice can take attention away from a discrepancy that deserves another look.",
+    "Review a sample decision without the names attached. See whether your reasoning changes."
+  ],
+  "the-hanged-man:upright": [
+    "You can pause long enough to see a process from the receiving end.",
+    "A useful pause may have turned into indefinite waiting without a clear reason to resume.",
+    "Read a draft as if you were the person receiving it. Underline the first place you would need context."
+  ],
+  "the-hanged-man:reversed": [
+    "You can tell when another round of reflection has stopped producing useful information.",
+    "Doing the same task again may feel safer than asking why it has stalled.",
+    "Set a review point for one paused idea. Name the single fact that would help you reconsider it."
+  ],
+  "death:upright": [
+    "You can recognize when a completed phase deserves a clear ending and a thoughtful handoff.",
+    "An old responsibility may still occupy time even though the project it served has changed.",
+    "Draft a closeout note for a finished task. Separate what is complete from what still needs an owner."
+  ],
+  "death:reversed": [
+    "You can preserve hard-won knowledge while a familiar way of working changes.",
+    "Attachment to an old role may make it difficult to see which skills still travel with you.",
+    "Take one former responsibility and describe the underlying skill without using the old job title."
+  ],
+  "temperance:upright": [
+    "You can combine different working styles into a rhythm that gives each person room to contribute.",
+    "Trying to accommodate every preference at once can make a simple process unwieldy.",
+    "Try a short written update before one discussion. Notice whether it leaves more time for decisions."
+  ],
+  "temperance:reversed": [
+    "A sensitivity to uneven pacing can help you see where the team needs a little more breathing room.",
+    "Frequent switches between deep work and conversation may be breaking your concentration.",
+    "Group two similar tasks into one short session and compare the number of interruptions with your usual routine."
+  ],
+  "the-devil:upright": [
+    "You can name the reward that keeps a demanding work habit in place.",
+    "The satisfaction of being needed immediately can make every notification feel like a priority.",
+    "For one routine message, note what made you want to answer immediately. Check the actual response expectation."
+  ],
+  "the-devil:reversed": [
+    "You can question a work habit that once felt like the only way to prove your commitment.",
+    "A familiar pattern may return when pressure builds, even after you have found a better routine.",
+    "Draft a reply that acknowledges a request and offers a realistic time to follow up. Practice it privately."
+  ],
+  "the-tower:upright": [
+    "You can separate immediate facts from assumptions when an unexpected change upsets a plan.",
+    "One disrupted milestone can make the entire project seem less stable than the evidence suggests.",
+    "Sketch a backup plan for one unavailable resource. Identify the first task that could still proceed."
+  ],
+  "the-tower:reversed": [
+    "You may notice early signs that a plan depends too heavily on a single person or tool.",
+    "Avoiding an awkward weakness in a proposal can make the next review more difficult.",
+    "On a copy of the plan, remove one dependency and mark which steps would need an alternative."
+  ],
+  "the-star:upright": [
+    "You can give a distant goal a clear shape that makes practice feel worthwhile.",
+    "An inspiring future role can feel out of reach when you compare it with an ordinary day.",
+    "Choose one skill from a role you admire and try a beginner exercise for ten minutes."
+  ],
+  "the-star:reversed": [
+    "You can find evidence of progress in work that rarely receives public recognition.",
+    "A disappointing response to one application may be coloring your view of unrelated opportunities.",
+    "Compare an early work sample with a recent one. Name a specific improvement you could show someone."
+  ],
+  "the-moon:upright": [
+    "Your imagination helps you generate several explanations for an ambiguous message.",
+    "A vague remark can grow into a story about your performance before you know what was meant.",
+    "Write down the exact feedback you remember. Draft one neutral question about the least clear phrase."
+  ],
+  "the-moon:reversed": [
+    "You can put words to uncertainty that has been making a project difficult to discuss.",
+    "An early explanation may feel convincing simply because it relieves the discomfort of guessing.",
+    "Label the notes from one conversation as confirmed, inferred or still open. Check one inference."
+  ],
+  "the-sun:upright": [
+    "You can make a complicated achievement easy for others to see and understand.",
+    "An upbeat summary may leave out the unresolved difficulty a teammate needs to know about.",
+    "Explain a recent success in two sentences. Include one concrete outcome and one open question."
+  ],
+  "the-sun:reversed": [
+    "You can appreciate a modest win even when the larger milestone still feels distant.",
+    "Playing down your contribution may make it hard for a reviewer to see what you actually did.",
+    "Replace one vague line in a practice résumé with a task you completed and its observable effect."
+  ],
+  "judgement:upright": [
+    "Looking back honestly can help you turn a past decision into a lesson for the next project.",
+    "Judging an earlier choice with information you only gained later can distort what you learned.",
+    "Write a brief project retrospective using only what you knew at the time. Add one lesson underneath."
+  ],
+  "judgement:reversed": [
+    "You can revisit feedback without allowing a single review to define your professional identity.",
+    "Replaying an old mistake may crowd out the specific repair or practice it calls for.",
+    "Turn one recurring criticism into a skill you can rehearse. Try it on an old draft."
+  ],
+  "the-world:upright": [
+    "You can see how different pieces of work fit together into a finished result.",
+    "Moving straight to the next challenge may leave the value of completed work undocumented.",
+    "Build a three-line case study from a finished project. Cover the need, your contribution and the outcome."
+  ],
+  "the-world:reversed": [
+    "You can spot a small unfinished detail that keeps otherwise solid work from being usable.",
+    "A constantly expanding definition of finished may be keeping a useful sample out of your portfolio.",
+    "Write three acceptance criteria for a nearly finished piece. Compare the draft with those criteria once."
+  ],
+  "ace-of-wands:upright": [
+    "A fresh burst of interest can help you start a project before every detail is settled.",
+    "The first exciting idea may be competing with the time needed to explore it properly.",
+    "Give a new idea one blank page and ten minutes. Mark the part you want to explore further."
+  ],
+  "ace-of-wands:reversed": [
+    "You can notice which conditions bring back your interest in a stalled project.",
+    "An ambitious starting point may make a promising idea feel exhausting before you begin.",
+    "Cut a proposed project down to a single rough example and see whether making it renews your curiosity."
+  ],
+  "two-of-wands:upright": [
+    "You can look beyond your current duties and imagine a wider range of professional paths.",
+    "Planning from a distance can hide practical differences between roles that look similar on paper.",
+    "Put two public role descriptions side by side. Highlight the verbs that describe a typical week."
+  ],
+  "two-of-wands:reversed": [
+    "You can assess how much unfamiliar territory you are ready to explore at once.",
+    "A safe and familiar option may be getting more attention simply because you know how to picture it.",
+    "Sketch a sample morning in a less familiar role and flag one detail to research."
+  ],
+  "three-of-wands:upright": [
+    "You can anticipate what a project might need once it reaches a wider audience.",
+    "A plan for expansion may depend on feedback that has yet to arrive.",
+    "Try explaining your service to one willing person outside your specialty. Note which terms need translating."
+  ],
+  "three-of-wands:reversed": [
+    "You can adapt a plan when a response takes longer than expected.",
+    "Waiting for outside interest may leave useful preparation sitting untouched.",
+    "Make a short list of tasks that can proceed without a reply. Try the smallest one."
+  ],
+  "four-of-wands:upright": [
+    "You know how to turn a shared milestone into a moment of belonging.",
+    "Celebrations can overlook the quiet preparation that made a successful event possible.",
+    "At one team check-in, mention a specific contribution that made the work easier for others."
+  ],
+  "four-of-wands:reversed": [
+    "You can help people feel included even when a group’s usual rituals do not suit everyone.",
+    "A team tradition may rely on schedules or assumptions that exclude some contributors.",
+    "Draft a short written way to recognize a milestone that people can join in their own time."
+  ],
+  "five-of-wands:upright": [
+    "You can use a lively disagreement to uncover several workable approaches.",
+    "A debate can turn into a contest over whose idea gets heard first.",
+    "Invite two competing suggestions for a minor task. Test both against the same example."
+  ],
+  "five-of-wands:reversed": [
+    "You can help a tense discussion settle enough for quieter opinions to surface.",
+    "Quick agreement may hide a difference that will matter during the actual work.",
+    "At the end of one planning discussion, ask what part of the proposal still deserves a second look."
+  ],
+  "six-of-wands:upright": [
+    "You can present a visible win in a way that gives others a useful example to follow.",
+    "Attention to public praise can draw effort away from the less visible parts of quality work.",
+    "Prepare a short account of a win that names one teammate’s contribution and one method worth repeating."
+  ],
+  "six-of-wands:reversed": [
+    "You can identify what counts as good work even when outside approval is scarce.",
+    "A quiet response to a presentation may be easy to mistake for a negative assessment.",
+    "Ask one listener which point they remember from a recent explanation. Compare it with your intended message."
+  ],
+  "seven-of-wands:upright": [
+    "You can defend a useful idea by explaining the evidence behind it under pressure.",
+    "Responding to every objection may leave little time to address the one that matters most.",
+    "Choose the strongest objection to your proposal and rehearse a two-sentence response to it."
+  ],
+  "seven-of-wands:reversed": [
+    "You can decide which disagreements deserve your limited attention.",
+    "Treating every request for clarification as a challenge can make collaboration tiring.",
+    "Try answering one tough question with “What part would you like me to explain further?” before defending the idea."
+  ],
+  "eight-of-wands:upright": [
+    "You can move information quickly between people who need it to keep working.",
+    "A stream of rapid updates may leave the latest decision buried in earlier messages.",
+    "Condense one busy exchange into the decision, the owner and the next date. Check it for accuracy."
+  ],
+  "eight-of-wands:reversed": [
+    "You can catch a timing mismatch before a rushed handoff creates more work.",
+    "Several channels carrying slightly different updates can leave people acting on stale information.",
+    "Trace a recent update through two channels and note where the versions first diverged."
+  ],
+  "nine-of-wands:upright": [
+    "Past setbacks have given you a practical eye for where a project needs protection.",
+    "Bracing for the last problem to happen again may make a new assignment feel heavier than it is.",
+    "Choose one precaution from a previous project and check whether its original risk still applies."
+  ],
+  "nine-of-wands:reversed": [
+    "You may be able to recognize the point where persistence needs support.",
+    "Continuing at the same pace after repeated interruptions can leave too little energy for careful work.",
+    "Try one short work interval with a planned pause. Notice how much attention remains at the end."
+  ],
+  "ten-of-wands:upright": [
+    "You can see the full weight of a project because you understand the work behind each promise.",
+    "Small extra duties can accumulate until the original assignment no longer fits the time available.",
+    "Make a one-day workload map. Put a time estimate beside each invisible task as well as each deliverable."
+  ],
+  "ten-of-wands:reversed": [
+    "You can identify a responsibility that could be shared with clearer instructions.",
+    "Explaining a handoff can seem like more work than doing everything yourself again.",
+    "Write a three-step guide for one repeatable task and ask a colleague whether a step is missing."
+  ],
+  "page-of-wands:upright": [
+    "Your curiosity can turn a passing interest into an approachable first lesson.",
+    "A collection of promising starts may leave little time to discover which skill you enjoy practicing.",
+    "Choose a skill you keep reading about and try the first exercise from a free tutorial."
+  ],
+  "page-of-wands:reversed": [
+    "You can learn from an awkward first attempt without having to show it to everyone.",
+    "Feeling self-conscious about inexperience may keep you in research mode.",
+    "Make a deliberately rough private draft in ten minutes. Mark one thing you want to learn next."
+  ],
+  "knight-of-wands:upright": [
+    "You can bring energy to a short assignment that needs someone to get it moving.",
+    "Volunteering before you know the scope may spread your energy across too many commitments.",
+    "Before offering help, draft a version of the task that would fit into one short session."
+  ],
+  "knight-of-wands:reversed": [
+    "You can spot the moment enthusiasm starts to outrun preparation.",
+    "An urge to prove yourself quickly may lead you to skip a basic check.",
+    "Try a two-minute readiness check on a sample task. Confirm the goal, materials and stopping point."
+  ],
+  "queen-of-wands:upright": [
+    "Your enthusiasm can help someone else feel confident enough to contribute an early idea.",
+    "A strong presence can set the direction of a conversation before others have formed their thoughts.",
+    "Invite a teammate to offer the first idea at one discussion. Build on a detail you genuinely like."
+  ],
+  "queen-of-wands:reversed": [
+    "You can distinguish the work that gives you confidence from the performance of always looking confident.",
+    "Comparing your private doubts with someone else’s public delivery may distort your self-assessment.",
+    "Rehearse a short introduction in your own words. Keep one phrase that feels natural to say."
+  ],
+  "king-of-wands:upright": [
+    "You can translate a broad ambition into a direction people can act on together.",
+    "A compelling vision may run ahead of the team’s understanding of the first practical step.",
+    "Describe a proposed project in one sentence and ask a willing listener what they would do first."
+  ],
+  "king-of-wands:reversed": [
+    "You can recognize when stepping back would give someone else room to lead.",
+    "A desire to keep the whole plan on track may pull you into every minor choice.",
+    "Identify one low-stakes decision a teammate could own. Ask how they would approach it before offering your view."
+  ],
+  "ace-of-cups:upright": [
+    "Fresh interest in the people a project serves can give familiar work a new sense of purpose.",
+    "Feeling strongly about a need may make it tempting to design a solution before hearing from the people involved.",
+    "Read one piece of permitted user feedback and turn the underlying need into a question for your next draft."
+  ],
+  "ace-of-cups:reversed": [
+    "You can notice when the emotional demands of work are leaving little room for creative attention.",
+    "Making yourself constantly available may be draining the enthusiasm that first drew you to the work.",
+    "After one demanding conversation, take a brief pause and note what would help you return to your task."
+  ],
+  "two-of-cups:upright": [
+    "You can build a working partnership by noticing where two people’s skills complement each other.",
+    "A good rapport can make it easy to assume you share the same expectations.",
+    "Ask a collaborator to describe a successful handoff in their own words. Compare your two descriptions."
+  ],
+  "two-of-cups:reversed": [
+    "You can recognize an imbalance in a partnership and bring it into a practical conversation.",
+    "Two people may be using the same phrase to mean different levels of responsibility.",
+    "Draft a simple division of one task into “I’ll do” and “Could you do?” and check it together."
+  ],
+  "three-of-cups:upright": [
+    "You can connect people whose shared interests make collaboration easier.",
+    "An active circle of familiar colleagues can unintentionally leave a newer voice outside the discussion.",
+    "Invite one person who rarely joins the conversation to contribute a question in writing."
+  ],
+  "three-of-cups:reversed": [
+    "You can notice when a group needs a more inclusive way to exchange ideas.",
+    "Decisions made in casual conversation can be hard for the rest of the team to follow.",
+    "Try capturing a routine group decision in a shared note using your team’s usual channel."
+  ],
+  "four-of-cups:upright": [
+    "You can sit with a proposal long enough to notice whether it really interests you.",
+    "Frustration with a familiar routine may make a modest learning opportunity easy to overlook.",
+    "Revisit a task you usually pass over. Find one part that could teach you something new."
+  ],
+  "four-of-cups:reversed": [
+    "A returning sense of interest can help you rediscover an option you had set aside.",
+    "Trying to make up for lost time may lead you to accept more possibilities than you can explore.",
+    "Reopen one old idea and spend five minutes checking whether your original objection still applies."
+  ],
+  "five-of-cups:upright": [
+    "You can acknowledge disappointment while identifying what remains useful from the experience.",
+    "One unsuccessful application may be taking up more space than the skills you gained preparing it.",
+    "Review a past application and save one clear example of your work for a future draft."
+  ],
+  "five-of-cups:reversed": [
+    "You can carry a lesson forward without having to revisit every detail of a setback.",
+    "Pressure to move on quickly may leave an important question about the experience unanswered.",
+    "Complete two short sentences about a setback, one about what you learned and one about what remains unclear."
+  ],
+  "six-of-cups:upright": [
+    "You can draw on an earlier learning experience to make a new colleague’s first week easier.",
+    "A fond memory of a previous team may be setting an unrealistic standard for your current one.",
+    "Recall one useful welcome you received and adapt it into a small suggestion for a newcomer."
+  ],
+  "six-of-cups:reversed": [
+    "You can update a familiar skill so it fits the work you do now.",
+    "An old description of your abilities may no longer reflect the responsibilities you have taken on.",
+    "Compare an old résumé bullet with a recent task. Rewrite it to show one new level of responsibility."
+  ],
+  "seven-of-cups:upright": [
+    "You can imagine several ways a single skill might lead to very different kinds of work.",
+    "A long list of attractive possibilities can make each one too vague to evaluate.",
+    "Choose two roles and look up one ordinary task in each. Compare how you feel about doing those tasks repeatedly."
+  ],
+  "seven-of-cups:reversed": [
+    "You can narrow a field of options by naming what matters most to you now.",
+    "An urge to simplify can remove a promising option before you check a key assumption.",
+    "Take one discarded idea and test the reason you ruled it out against a current public description."
+  ],
+  "eight-of-cups:upright": [
+    "You can recognize when a project has stopped offering the kind of learning you hoped for.",
+    "Restlessness can make it hard to distinguish dissatisfaction with a task from dissatisfaction with a whole role.",
+    "List three recent tasks and rate how much each taught you. Look for a pattern before drawing conclusions."
+  ],
+  "eight-of-cups:reversed": [
+    "You can revisit an unfinished interest with a clearer sense of what you need from it.",
+    "Alternating between staying with a task and dropping it can make the underlying problem hard to see.",
+    "Try one short session on a paused project with a different goal. Note whether your interest changes."
+  ],
+  "nine-of-cups:upright": [
+    "You can describe what satisfying work feels like in terms that are meaningful to you.",
+    "A visible reward may be standing in for a daily experience you have yet to define.",
+    "Describe a satisfying workday without mentioning a title. Circle one detail you could try this week."
+  ],
+  "nine-of-cups:reversed": [
+    "You can question whether a long-standing ambition still fits the life you want.",
+    "A goal that looks impressive on paper may leave your favorite parts of work out of the picture.",
+    "Compare the best hour of your last week with a goal you are pursuing. Write down the overlap."
+  ],
+  "ten-of-cups:upright": [
+    "You can help a group picture a shared outcome that feels worth working toward.",
+    "A wish to preserve harmony can discourage honest discussion of uneven workloads.",
+    "Ask what a good week would look like for two people sharing a task. Compare the answers."
+  ],
+  "ten-of-cups:reversed": [
+    "You can make space for different definitions of belonging and success within one team.",
+    "An expectation that everyone enjoys the same way of working can hide a practical scheduling conflict.",
+    "Offer two ways to contribute to one discussion, such as a written note or a short conversation. See which people prefer."
+  ],
+  "page-of-cups:upright": [
+    "An unexpected question can help you find a more imaginative way into a familiar assignment.",
+    "A surprising idea may be easy to dismiss before you find a practical use for it.",
+    "Draw a quick picture of a work problem and see whether it suggests a question you missed in words."
+  ],
+  "page-of-cups:reversed": [
+    "You can treat a vulnerable first idea with care while it takes shape.",
+    "Anticipating criticism may be editing the interesting parts out of your draft too early.",
+    "Write an unfiltered version of a proposal for yourself. Save one unusual detail for a second draft."
+  ],
+  "knight-of-cups:upright": [
+    "You can make a proposal more engaging by showing how it would feel to use the result.",
+    "An appealing story can leave the practical request at the end of a pitch unclear.",
+    "Try ending a practice pitch with a single specific request. Ask a listener to repeat it back."
+  ],
+  "knight-of-cups:reversed": [
+    "You can catch a gap between an inspiring description and the work required to deliver it.",
+    "A wish to impress someone may be encouraging promises you have yet to check.",
+    "Review one draft promise and replace an uncertain claim with a concrete example you can demonstrate."
+  ],
+  "queen-of-cups:upright": [
+    "You can listen closely enough to hear the practical concern beneath an emotional reaction.",
+    "Taking responsibility for another person’s feelings may pull you away from the task you agreed to do.",
+    "In one conversation, reflect back the concern you heard and ask whether you understood it correctly."
+  ],
+  "queen-of-cups:reversed": [
+    "You can recognize when you need a clearer boundary around the support you offer at work.",
+    "Assuming you know what a colleague needs can turn a brief check-in into an unwanted intervention.",
+    "Try asking “Would it help to talk this through or to look at the task together?” and wait for an answer."
+  ],
+  "king-of-cups:upright": [
+    "You can acknowledge a strong reaction while keeping a discussion focused on a workable decision.",
+    "Appearing calm may leave teammates unsure which concerns you take seriously.",
+    "Open a difficult agenda item by naming a concern and the specific decision the group needs to make."
+  ],
+  "king-of-cups:reversed": [
+    "You can notice when a professional tone is covering frustration that needs a constructive outlet.",
+    "Holding back every reaction may make your feedback difficult for a colleague to interpret.",
+    "Draft a sentence that names the effect of a delay without assigning blame. Read it aloud before using it."
+  ],
+  "ace-of-swords:upright": [
+    "You can cut through a complicated discussion by naming the exact question that needs an answer.",
+    "A precise answer to the wrong question may still leave a project stuck.",
+    "Rewrite a vague assignment as one question that a finished piece of work should answer."
+  ],
+  "ace-of-swords:reversed": [
+    "You can spot the ambiguous term that makes an otherwise clear request hard to follow.",
+    "An undefined word such as “urgent” can send two people toward very different deadlines.",
+    "Choose one unclear term in a brief and propose a concrete definition for the next review."
+  ],
+  "two-of-swords:upright": [
+    "You can hold two opposing arguments in mind without rushing to choose a side.",
+    "Treating two options as equally uncertain can conceal the one fact that would distinguish them.",
+    "Write a question whose answer would change your preference between two tasks. Check one available source."
+  ],
+  "two-of-swords:reversed": [
+    "You can recognize when a delayed decision has become more complicated than it needs to be.",
+    "Several conflicting requests may be making it hard to tell which decision is actually yours.",
+    "Ask “Which part can I decide, and which part needs your input?” at one check-in."
+  ],
+  "three-of-swords:upright": [
+    "You can identify the precise point where difficult feedback touches work you care about.",
+    "A painful phrase in a review can make the rest of the feedback hard to hear.",
+    "Pull one specific observation from a difficult review and test a revision on a copy of the work."
+  ],
+  "three-of-swords:reversed": [
+    "You can return to a difficult conversation with enough distance to find a useful lesson.",
+    "Moving past a disagreement without checking the new expectations may leave the original tension unresolved.",
+    "Draft a brief summary of what changed after a disagreement and flag one point to confirm."
+  ],
+  "four-of-swords:upright": [
+    "You can give a complex problem enough quiet for a considered answer to emerge.",
+    "A calendar full of conversations may leave no time to absorb the decisions they produce.",
+    "Leave five minutes after one meeting to write down the decision and your next question."
+  ],
+  "four-of-swords:reversed": [
+    "You can tell when a period of reflection has prepared you to rejoin a discussion.",
+    "Returning to several unfinished tasks at once can quickly undo the benefit of a pause.",
+    "Start with one easy item after a break. Assess your concentration before choosing the next."
+  ],
+  "five-of-swords:upright": [
+    "You can recognize when winning an argument would cost more cooperation than it earns.",
+    "Proving a point may have become more important than resolving the original work problem.",
+    "Rewrite a disputed proposal around one outcome both sides want. See which objections remain."
+  ],
+  "five-of-swords:reversed": [
+    "You can offer a way back into collaboration after a competitive exchange.",
+    "Trying to settle a dispute too quickly can leave the practical cause of it untouched.",
+    "Prepare a neutral opening for a follow-up conversation that names one unresolved task."
+  ],
+  "six-of-swords:upright": [
+    "You can guide a transition by carrying forward the information people still need.",
+    "A move to a new process may stall if the old one is poorly documented.",
+    "Write a short handoff for a familiar task. Ask someone to point out the first missing step."
+  ],
+  "six-of-swords:reversed": [
+    "You can identify which unfinished business keeps pulling a team back to an old process.",
+    "Switching between the old and new ways of working may be creating duplicate effort.",
+    "Trace a sample task through both workflows and mark where the same information gets entered twice."
+  ],
+  "seven-of-swords:upright": [
+    "Your strategic eye can find a simpler route through a process with many moving parts.",
+    "A clever shortcut may leave the next person unable to reconstruct how you reached the result.",
+    "Document a time-saving method on a sample task and check that every required review is still visible."
+  ],
+  "seven-of-swords:reversed": [
+    "You can bring a hidden assumption into a discussion where others can help check it.",
+    "Uncertainty about how to acknowledge an oversight may be delaying a useful correction.",
+    "Draft a factual correction that separates what happened, what changed and what still needs checking."
+  ],
+  "eight-of-swords:upright": [
+    "You can describe a constraint precisely enough to see where some freedom remains.",
+    "An assumed restriction may be narrowing your choices more than a written requirement does.",
+    "Put one perceived limit beside the relevant instructions. Mark what the instructions actually require."
+  ],
+  "eight-of-swords:reversed": [
+    "You can recognize an option that becomes available when an old restriction changes.",
+    "Habit may be keeping you inside a boundary that once applied to a different role.",
+    "Ask whether you can observe one task you previously thought was outside your remit."
+  ],
+  "nine-of-swords:upright": [
+    "Your attention to possible problems can help you prepare a focused contingency plan.",
+    "Repeatedly imagining a poor outcome can consume the time you set aside for preparation.",
+    "Choose one concern about an upcoming meeting and rehearse a response to that single scenario."
+  ],
+  "nine-of-swords:reversed": [
+    "You can begin to sort concrete issues from the worries that gather around them.",
+    "Trying to resolve every uncertainty privately can make a manageable concern feel larger.",
+    "Turn a persistent worry into a question with a checkable answer. Look for one piece of evidence."
+  ],
+  "ten-of-swords:upright": [
+    "You can call a difficult attempt complete and identify what is still worth keeping.",
+    "A painful ending may be turning one failed approach into a judgment about your entire ability.",
+    "Make a short inventory of skills you practiced during a project that did not go as planned."
+  ],
+  "ten-of-swords:reversed": [
+    "You can see a modest starting point for rebuilding after a demanding stretch.",
+    "Trying to recover lost ground all at once may set an impossible pace for your first day back.",
+    "Try a familiar task at half its usual scope. Note what support you would want for the rest."
+  ],
+  "page-of-swords:upright": [
+    "Your instinct to ask precise questions can uncover a detail others missed in a brief.",
+    "A rapid series of questions may make it hard for someone to tell which answer matters most.",
+    "Sort your questions by how much each answer would change the work. Start with the top one."
+  ],
+  "page-of-swords:reversed": [
+    "You can catch a claim that needs a better source before it enters a report.",
+    "Gathering fragments of information from several places may leave their original context unclear.",
+    "Trace one statement in a draft to its source and check the date and wording."
+  ],
+  "knight-of-swords:upright": [
+    "You can turn an urgent problem into a direct question that gets a discussion moving.",
+    "A fast reply may commit you to a position before you have heard the full request.",
+    "In one discussion, summarize the request in a sentence before proposing a response."
+  ],
+  "knight-of-swords:reversed": [
+    "You can notice when speed is starting to interfere with the accuracy of your work.",
+    "Rushing between competing deadlines can lead you to correct details while missing the main requirement.",
+    "Give a draft one slow read against the original brief. Check the purpose before proofreading."
+  ],
+  "queen-of-swords:upright": [
+    "You can set a clear boundary while explaining the reasoning behind it.",
+    "A very concise message can leave the recipient guessing which part is open for discussion.",
+    "Revise one draft to distinguish a firm constraint from a point where you welcome suggestions."
+  ],
+  "queen-of-swords:reversed": [
+    "You can detect when a sharp critique contains an observation worth expressing more precisely.",
+    "Frustration with repeated errors may be turning feedback about a task into a judgment about a person.",
+    "Rewrite one criticism to describe an observable behavior and a specific change you would find useful."
+  ],
+  "king-of-swords:upright": [
+    "You can organize evidence into a decision that another person can follow and question.",
+    "A technically sound argument can overlook the experience of the person who will apply it.",
+    "Present one recommendation with its strongest supporting fact and one limitation. Invite a practical objection."
+  ],
+  "king-of-swords:reversed": [
+    "You can challenge a conclusion that rests too heavily on who said it.",
+    "An authoritative tone can close a discussion before the underlying reasoning has been examined.",
+    "Take a strong claim from a meeting and list what would support it and what could change your mind."
+  ],
+  "ace-of-pentacles:upright": [
+    "You can spot a practical opening to turn a skill into a tangible piece of work.",
+    "A promising opportunity may stay abstract until you know what resources the first step requires.",
+    "Make a tiny work sample with materials you already have. Note the one resource that would improve it."
+  ],
+  "ace-of-pentacles:reversed": [
+    "You can identify a practical gap that needs attention before a new assignment begins.",
+    "An attractive project description may gloss over missing access, equipment or training.",
+    "List the minimum requirements for a practice task. Check which ones are already available to you."
+  ],
+  "two-of-pentacles:upright": [
+    "You can adjust the order of tasks when priorities shift during a busy day.",
+    "Juggling two deadlines can hide the time lost each time you switch between them.",
+    "For one hour, note each switch between tasks. Look for a pair you could handle together."
+  ],
+  "two-of-pentacles:reversed": [
+    "You can see when a crowded schedule needs a simpler set of commitments.",
+    "A plan that fills every available minute may leave no room for ordinary interruptions.",
+    "Try adding a small buffer to a copy of tomorrow’s schedule. See which task no longer fits."
+  ],
+  "three-of-pentacles:upright": [
+    "You can combine different areas of expertise by making each person’s contribution visible.",
+    "A shared project can stall when the people designing, building and reviewing it use different standards.",
+    "Show a rough example to one collaborator and ask what they would check before calling it ready."
+  ],
+  "three-of-pentacles:reversed": [
+    "You can notice a missing connection between people whose work depends on each other.",
+    "Feedback may arrive too late when a reviewer only sees the finished version.",
+    "Propose a five-minute review of one early draft. Ask which change would prevent the most rework."
+  ],
+  "four-of-pentacles:upright": [
+    "You can protect the time and materials a project needs to stay dependable.",
+    "Keeping too much knowledge in your own hands may turn routine questions into a queue.",
+    "Make a short reference note for one recurring question using information you are allowed to share."
+  ],
+  "four-of-pentacles:reversed": [
+    "You can recognize when a little flexibility would make better use of a limited resource.",
+    "Loosening several boundaries at once can make it hard to tell which change actually helped.",
+    "On a sample schedule, relax one optional constraint and compare the available time before and after."
+  ],
+  "five-of-pentacles:upright": [
+    "You can notice practical barriers that make it hard for someone to take part in a project.",
+    "A missing resource may feel like a personal skill gap when the real issue is access.",
+    "Check one training task for prerequisites. Identify an approved resource or contact that could fill a gap."
+  ],
+  "five-of-pentacles:reversed": [
+    "You can recognize a source of support that was difficult to see during a tough stretch.",
+    "Past difficulty getting help may discourage you from asking a more specific question now.",
+    "Draft a request for one example, document or short explanation that would help you proceed."
+  ],
+  "six-of-pentacles:upright": [
+    "You can match a specific need with the kind of help you are in a position to offer.",
+    "An open-ended offer of assistance can leave both people unclear about the limits of the task.",
+    "Offer a short review of one section of a colleague’s draft and agree on what feedback would help."
+  ],
+  "six-of-pentacles:reversed": [
+    "You can recognize when a helpful exchange has become uneven over time.",
+    "An unspoken expectation of returning a favor may make a simple request feel complicated.",
+    "Practice naming the help you can offer and the point where your availability ends."
+  ],
+  "seven-of-pentacles:upright": [
+    "You can assess gradual progress without losing sight of why you started the work.",
+    "Checking results too frequently may hide the slower changes that matter in a developing skill.",
+    "Compare two practice samples made a week apart using the same quality criterion."
+  ],
+  "seven-of-pentacles:reversed": [
+    "You can question whether the effort going into a routine still serves the original goal.",
+    "Time already spent on an approach may be the main reason you keep repeating it.",
+    "Try a different practice method for ten minutes and compare one observable result with your usual method."
+  ],
+  "eight-of-pentacles:upright": [
+    "You can improve a craft by repeating a small task with attention to one detail at a time.",
+    "A focus on perfecting individual details may leave too little time to see how the pieces fit.",
+    "Make two versions of a small work sample, changing just one technique. Compare the results side by side."
+  ],
+  "eight-of-pentacles:reversed": [
+    "You can identify when repetition has become automatic and stopped teaching you anything new.",
+    "Repeating a task without feedback can quietly reinforce the same mistake.",
+    "Choose one recurring error and add a check for it to your next practice attempt."
+  ],
+  "nine-of-pentacles:upright": [
+    "You can organize independent work around standards you have developed through experience.",
+    "Doing everything yourself may limit opportunities to learn how another skilled person approaches the same task.",
+    "Compare your process with a published example from your field. Try one small difference on a practice piece."
+  ],
+  "nine-of-pentacles:reversed": [
+    "You can distinguish the appearance of independence from the practical support good work requires.",
+    "Pressure to seem self-sufficient may make it difficult to acknowledge the help behind an achievement.",
+    "Map the people, tools and routines behind one finished project. Identify a support you would use again."
+  ],
+  "ten-of-pentacles:upright": [
+    "You can turn experience into a durable resource that will still be useful when a team changes.",
+    "A long-established system may make sense to insiders while leaving a newcomer unsure where to begin.",
+    "Read the first page of a team guide as a new starter. Flag one unexplained term or missing link."
+  ],
+  "ten-of-pentacles:reversed": [
+    "You can see where an inherited process needs updating to serve the people using it today.",
+    "A routine built around one experienced person may be fragile when that person is unavailable.",
+    "Outline how a routine task could be covered for one day. Mark any missing instructions."
+  ],
+  "page-of-pentacles:upright": [
+    "You can break a large learning goal into a skill you can practice and demonstrate.",
+    "Collecting courses and credentials may leave little time to apply what you are learning.",
+    "Choose one lesson and make a small example without looking back at the instructions. Check where you got stuck."
+  ],
+  "page-of-pentacles:reversed": [
+    "You can identify the missing foundation beneath a task that keeps feeling harder than expected.",
+    "A broad learning plan may lack an exercise short enough to fit a real workday.",
+    "Shrink one learning goal to a five-minute drill and try it once before planning a longer session."
+  ],
+  "knight-of-pentacles:upright": [
+    "You can build trust by following through on the ordinary steps a dependable result requires.",
+    "A reliable routine may keep running long after one of its steps has stopped adding value.",
+    "Time one familiar process from start to finish. Mark the longest wait and ask what it is for."
+  ],
+  "knight-of-pentacles:reversed": [
+    "You can notice when a steady routine has become a source of unnecessary delay.",
+    "Checking the same detail repeatedly can make it difficult to finish an otherwise straightforward task.",
+    "Use a checklist on one practice task and mark each item once. Compare the time with your usual pace."
+  ],
+  "queen-of-pentacles:upright": [
+    "You can create practical conditions that make it easier for other people to do careful work.",
+    "Looking after shared resources may leave the time you need for your own work unprotected.",
+    "Set up the materials for tomorrow’s first task before finishing today. Notice what makes starting easier."
+  ],
+  "queen-of-pentacles:reversed": [
+    "You can recognize the maintenance work behind a smoothly running day, including your own preparation.",
+    "Taking care of every small logistical issue may leave larger priorities waiting until the end of the day.",
+    "Record the setup work for one meeting. Identify one item that could be prepared from a reusable template."
+  ],
+  "king-of-pentacles:upright": [
+    "You can judge whether a plan has the people, time and equipment to keep working over the long term.",
+    "A preference for proven methods may leave a useful new approach without a fair trial.",
+    "Compare a familiar process with a small alternative on paper. Estimate the staff time each would need."
+  ],
+  "king-of-pentacles:reversed": [
+    "You can question whether a visible measure of success reflects the quality of the work underneath.",
+    "Chasing a single target can push maintenance, training or careful review out of the schedule.",
+    "Put one quality check beside a volume target for a sample week. See what each measure leaves out."
+  ]
+}

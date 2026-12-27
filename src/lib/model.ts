@@ -5,19 +5,24 @@ export const spreads = {
   three: { label: 'Three Cards', title: 'Three-Card', slots: ['Past', 'Present', 'Future'], url: '/three-card-tarot' },
   six: { label: 'Six Cards', title: 'Six-Card', slots: ['Self', 'Want', 'Fear', 'Support', 'Obstacle', 'Direction'], url: '/six-card-tarot' },
   yes: { label: 'Yes or No Tarot', title: 'Yes or No', slots: ['Yes or No'], url: '/yes-or-no-tarot' },
-  love3: { label: 'Love Tarot', title: 'Love', slots: ['What You Need', 'The Pattern', 'Your Next Step'], url: '/love-tarot' },
+  love3: { label: 'Love Tarot', title: 'Love', slots: ['What You Need', 'The Pattern', 'Your Next Step'], url: '/love-tarot', readings: '/love-readings.json' },
+  career3: { label: 'Career Tarot', title: 'Career', slots: ['Strength to Use', 'What Gets in the Way', 'A Small Experiment'], url: '/career-tarot', readings: '/career-readings.json' },
 } as const;
 export type Spread = keyof typeof spreads;
 export const sizes = Object.fromEntries(Object.entries(spreads).map(([key, value]) => [key, value.slots.length])) as Record<Spread, number>;
 
-export type LoveReadings = Record<string, [string, string, string]>;
-export function validateLove(input: unknown, ids: Set<string>): LoveReadings {
-  const values = input as LoveReadings;
+export function themeFor(tool?: string) {
+  return tool === 'career' ? 'career3' : tool === 'love' ? 'love3' : undefined;
+}
+export type ThemeReadings = Record<string, [string, string, string]>;
+export function validateTheme(input: unknown, ids: Set<string>): ThemeReadings {
+  const values = input as ThemeReadings;
+  if (!values || Object.keys(values).length !== ids.size * 2) throw Error('Incomplete spread');
   for (const id of ids) for (const face of ['upright', 'reversed']) {
     const row = values?.[id + ':' + face];
-    if (!Array.isArray(row) || row.length !== sizes.love3 ||
+    if (!Array.isArray(row) || row.length !== 3 ||
         row.some(text => typeof text !== 'string' || !text.trim() || /[<>]/.test(text))) {
-      throw Error('Incomplete love reading');
+      throw Error('Incomplete spread reading');
     }
   }
   return values;

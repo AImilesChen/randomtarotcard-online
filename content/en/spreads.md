@@ -6,6 +6,8 @@ Choose a layout for your question. Each card has a place, and each place gives y
 
 For a quick pause, start with one card. To follow a change over time, choose Past, Present and Future. The love spread uses the same number of cards to look at a connection from three different angles. Six cards give you room to weigh a decision.
 
+For work or a job search, [Career Tarot](/career-tarot) uses three cards to help you try a small change. Choose it when you have a specific task in mind, such as preparing for a conversation.
+
 Using your own deck? Lay your cards face down in the order shown above. Turn them over one at a time and look up each card in the [guide to all 78 cards](/tarot-card-meanings).
 
 ## Questions about spreads

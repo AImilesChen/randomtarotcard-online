@@ -20,7 +20,12 @@ const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 
       <p class="drawOptions">Prefer to pick your own card? <a href="/tarot-card-generator">Open the Tarot Card Generator</a></p>
       <p class="drawOptions">Want a card to revisit today? <a href="/daily-tarot">Draw your daily card</a></p>
       <h2>What would you like to explore?</h2>
-      <p class="compareSpreads exploreLinks"><a href="/tarot-spreads">Compare tarot spreads</a><a href="/love-tarot">Try a love reading</a><a href="/birth-tarot-card">Find your birth card</a></p>
+      <p class="compareSpreads exploreLinks">
+        <a href="/tarot-spreads">Compare tarot spreads</a>
+        <a href="/love-tarot">Try a love reading</a>
+        <a href="/career-tarot">Try a career reading</a>
+        <a href="/birth-tarot-card">Find your birth card</a>
+      </p>
       <div class="triplet">
         {paths.map(([s, desc, link]) => (
           <article>

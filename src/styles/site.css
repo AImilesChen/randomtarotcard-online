@@ -913,7 +913,8 @@ legend {
   margin: 7px auto 6px;
 }
 .compareSpreads,
-.startLove {
+.startLove,
+.startCareer {
   display: block;
   margin: 18px auto;
   font-size: 17px;
@@ -930,66 +931,85 @@ legend {
   align-items: center;
   min-height: 44px;
 }
-#setup.love {
+#setup:is(.love, .career) {
   padding-block: clamp(24px, 5vh, 60px);
 }
-#setup.love .lead {
+#setup:is(.love, .career) .lead {
   max-width: 610px;
   margin-block: 15px;
 }
-#setup.love .slots {
+#setup:is(.love, .career) .slots {
   margin-block: 24px;
 }
-#setup.love .back {
+#setup:is(.love, .career) .back {
   max-width: min(24vw, 16vh, 164px);
 }
-.slots.love3 em {
+.slots:is(.love3, .career3) em {
   display: block;
   text-wrap: balance;
   font-size: clamp(17px, 2.5vw, 24px);
 }
 @media (max-width: 760px) {
-  #setup.love:not(.home) h1 {
+  #setup:is(.love, .career):not(.home) h1 {
     font-size: clamp(21px, 6.65vw, 42px);
   }
-  #setup.love h1 em {
+  #setup:is(.love, .career) h1 em {
     font-size: 1.08em;
     white-space: nowrap;
   }
-  #setup.love h1:before {
+  #setup:is(.love, .career) h1:before {
     margin-bottom: 12px;
   }
-  #setup.love .slots {
+  #setup:is(.love, .career) .slots {
     gap: 12px;
   }
-  #setup.love .lead {
+  #setup:is(.love, .career) .lead {
     font-size: 16px;
   }
-  .slots.love3 em {
+  .slots:is(.love3, .career3) em {
     font-size: clamp(16px, 4.5vw, 20px);
   }
 }
 @media (max-height: 940px) {
-  body:has(#analytics:not([hidden])) #setup.love h1:before {
+  body:has(#analytics:not([hidden])) #setup:is(.love, .career) h1:before {
     display: none;
   }
-  body:has(#analytics:not([hidden])) #setup.love .slots {
+  body:has(#analytics:not([hidden])) #setup:is(.love, .career) .slots {
     margin-block: 12px 6px;
   }
 }
 @media (max-height: 740px) {
-  body:has(#analytics:not([hidden])) #setup.love .back {
+  body:has(#analytics:not([hidden])) #setup:is(.love, .career) .back {
     max-width: min(22vw, clamp(46px, 24svh - 90px, 88px));
   }
-  body:has(#analytics:not([hidden])) #stage .selecting .slots.love3 :is(.back, .slot) {
+  body:has(#analytics:not([hidden])) #stage .selecting .slots:is(.love3, .career3) :is(.back, .slot) {
     max-width: clamp(32px, 25svh - 110px, 68px);
   }
 }
 @media (max-height: 610px) {
-  body:has(#analytics:not([hidden])) #setup.love .lead {
+  body:has(#analytics:not([hidden])) #setup:is(.love, .career) .lead {
     font-size: 14px;
     margin-block: 6px;
   }
+}
+.slots.career3 em {
+  font-size: clamp(17px, 2vw, 22px);
+  text-wrap: balance;
+}
+@media (min-width: 761px) {
+  #setup.career .slots > div { width: 190px; }
+  .summary.career3 b {
+    margin-inline: -12px;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 760px) {
+  #setup.career .slots em, #stage .slots.career3 em {
+    font-size: clamp(14px, 4.1vw, 18px);
+    line-height: 1.2;
+  }
+  #setup.career .slots { gap: 8px; }
+  #setup.career:not(.home) h1 { font-size: clamp(21px, 6.35vw, 42px); }
 }
 .slots,
 .summary {

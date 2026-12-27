@@ -1,6 +1,6 @@
 ---
 import { blocks, language as ui } from '../lib/content';
-import { spreads } from '../lib/model';
+import { spreads, themeFor } from '../lib/model';
 interface Props {
   name: string;
   copy: string;
@@ -12,9 +12,10 @@ const generator = name === 'generator',
   yn = name === 'yes-no',
   daily = name === 'daily';
 const text = blocks(copy);
-const love = name === 'love';
-const positions = spreads[love ? 'love3' : name === 'six-card' ? 'six' : 'three'].slots;
-const hint = free ? text[19] : yn ? text[6] : daily || love ? text[3] : text[name === 'six-card' ? 3 : 4];
+const theme = themeFor(name);
+const layout = theme ?? (name === 'six-card' ? 'six' : 'three');
+const positions = spreads[layout].slots;
+const hint = free ? text[19] : yn ? text[6] : daily || theme ? text[3] : text[name === 'six-card' ? 3 : 4];
 ---
 
 <section id="workspace" data-tool={name}>
@@ -29,8 +30,8 @@ const hint = free ? text[19] : yn ? text[6] : daily || love ? text[3] : text[nam
   ) : (
   <div id="setup" class:list={['scene', generator ? 'home' : name]}>
     {daily && <div class="eyebrow" id="local-day">One card per local day</div>}
-    {love ? (
-      <h1>Free <em>Love Tarot</em> Reading</h1>
+    {theme ? (
+      <h1>Free <em>{spreads[theme].label}</em> Reading</h1>
     ) : generator ? (
       <h1>
         Tarot Card <em>Generator</em>
@@ -112,7 +113,7 @@ const hint = free ? text[19] : yn ? text[6] : daily || love ? text[3] : text[nam
       </fieldset>
     )}
     {!generator && !free && !yn && !daily && (
-      <div class:list={['slots', love ? 'love3' : positions.length === 6 ? 'six' : 'three']}>
+      <div class:list={['slots', layout]}>
         {positions.map((s) => (
           <div>
             <span class="back"></span>

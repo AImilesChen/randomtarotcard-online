@@ -40,6 +40,14 @@
     "primary_action": "Shuffle for Love"
   },
   {
+    "route": "/career-tarot",
+    "file": "en/career.md",
+    "title": "Free Career Tarot Reading – Three Cards for Work and Job Searches",
+    "meta_description": "Pick three cards to explore a strength, a work challenge and a small experiment. Reflect on teamwork, a job search or a new responsibility. No sign-up required.",
+    "h1": "Free Career Tarot Reading",
+    "primary_action": "Shuffle for Career"
+  },
+  {
     "route": "/birth-tarot-card",
     "file": "en/birth.md",
     "title": "Tarot Birth Card Calculator – Find Your Card by Date of Birth",
@@ -51,7 +59,7 @@
     "route": "/tarot-spreads",
     "file": "en/spreads.md",
     "title": "Tarot Spreads – Choose a Layout for Your Question",
-    "meta_description": "Compare four tarot spreads with illustrated layouts, example questions and card positions. Choose a one-card draw, a timeline, a love reading or six cards.",
+    "meta_description": "Compare five tarot spreads with layouts and example questions. Choose a single card, a timeline, a love or career reading, or a six-card decision spread.",
     "h1": "Tarot Spreads",
     "primary_action": "Compare spreads"
   },
