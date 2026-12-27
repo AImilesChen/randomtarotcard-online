@@ -1,6 +1,12 @@
 # Contact
 
-**mileschen** runs Random Tarot Card from mainland China for adults around the world. The site is in English. Email support is not yet available.
+**mileschen** runs Random Tarot Card from mainland China for adults around the world. The site is in English.
+
+## Email me
+
+For site questions, corrections, privacy requests or copyright concerns, email [contact@randomtarotcard.online](mailto:contact@randomtarotcard.online).
+
+Tell me which page or card you're writing about and what you'd like me to check. Please leave out your personal tarot question, full reading, sensitive information and links to saved or shared readings.
 
 ## Report a site issue or suggest a correction
 

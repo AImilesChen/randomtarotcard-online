@@ -28,7 +28,13 @@ I use the technical processing necessary to deliver the pages you request and ke
 
 Depending on where you live, you may have rights to access, correct, delete or transfer information, restrict or object to processing, withdraw consent where it applies, or complain to a data protection authority. I cannot retrieve local readings or delete them remotely. You can manage them through Saved Readings. For Cloudflare’s own processing, see its [privacy contact](https://www.cloudflare.com/privacypolicy/).
 
-[Contact](/contact) links to GitHub for public site feedback. GitHub handles its own accounts and issue history. Do not use public issues for private requests. I can review public reports from mainland China. This site does not offer a private support mailbox yet.
+## Contact and privacy requests
+
+To make a privacy request or ask about your information, email [contact@randomtarotcard.online](mailto:contact@randomtarotcard.online). Include only what I need to identify and handle your request. Please leave out personal tarot questions, readings and sensitive details.
+
+Cloudflare routes incoming email to my mailbox. I can access your sender address, message, any attachments and delivery details from mainland China. I use this information to handle your request. Sending an email does not give me access to the readings stored in your browser.
+
+[Contact](/contact) also links to GitHub for public site feedback. GitHub handles its own accounts and issue history. Do not use public issues for private requests.
 
 ## Changes
 
