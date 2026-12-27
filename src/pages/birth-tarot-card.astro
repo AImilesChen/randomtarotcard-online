@@ -1,0 +1,15 @@
+---
+import { blocks, source, pages } from '../lib/content';
+import Site from '../layouts/Site.astro';
+import Article from '../components/Article.astro';
+import BirthCard from '../components/BirthCard.astro';
+import BirthNotes from '../components/BirthNotes.astro';
+
+// Keep calculator code, styles and reading templates off the other tools.
+const page = pages.find(p => p.route === '/birth-tarot-card')!;
+const copy = source(page);
+---
+<Site page={page}>
+  <BirthCard lead={blocks(copy)[1]} action={page.primary_action} />
+  <Article name="birth" copy={copy}><BirthNotes /></Article>
+</Site>

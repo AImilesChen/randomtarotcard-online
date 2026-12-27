@@ -13,10 +13,13 @@ const browser = window as Window & {
 
 // Decide once, before routing can remove a private fragment or replace the page.
 const landing = new URL(location.href);
+const privateTool = location.pathname.replace(/\/$/, '') === '/birth-tarot-card' ||
+  Boolean(document.querySelector('[data-private-tool]'));
 const campaign =
   Boolean(landing.search) &&
   [...landing.searchParams.keys()].every((key) => /^utm_(source|campaign|medium|content|term|id)$/.test(key));
 const eligible =
+  !privateTool &&
   location.origin === site &&
   (!location.search || campaign) &&
   !location.hash &&
@@ -164,6 +167,7 @@ function clearCookies() {
 }
 
 export function setupAnalytics(whenReady?: () => void) {
+  if (privateTool) return;
   onStart = whenReady;
   const settings = document.querySelector<HTMLButtonElement>('#privacy-settings')!;
   const panel = document.querySelector<HTMLElement>('#analytics')!;

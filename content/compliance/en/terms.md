@@ -14,6 +14,8 @@ You can draw cards, choose a spread, read interpretations and explore card meani
 
 A reading uses a shuffled deck and written interpretations. If you choose cards yourself, your selection determines which concealed cards are revealed. A question can help you focus, but the site does not interpret the words you type or verify any facts about your life.
 
+The [birth card calculator](/birth-tarot-card) uses a fixed calculation based on the date you enter. Other methods may give a different result. The prompts are for entertainment and personal reflection. A result cannot establish facts about your character or predict future events.
+
 A card cannot establish another person's intentions or determine what will happen. You decide what weight to give a reading. Read the [Tarot Disclaimer](https://randomtarotcard.online/disclaimer) before relying on a result.
 
 ## Your information and links

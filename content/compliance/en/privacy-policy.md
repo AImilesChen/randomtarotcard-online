@@ -10,6 +10,12 @@ Your browser shuffles the cards and selects written interpretations. The optiona
 
 Please keep names, medical details, financial information and other sensitive details out of your question. You can leave the box blank.
 
+## How does the birth card calculator use my date?
+
+The [calculator](/birth-tarot-card) works in your browser. The site does not send your birth date to a server or put it in URLs, cookies, browser storage, shared links or saved readings. The page holds the calculation in memory until you start another calculation or leave. Showing the full calculation reveals the digits of your date to anyone looking at your screen.
+
+When the page requests a card image or you follow a link to a card meaning, the request can identify the card to the host. The calculator does not load analytics or session recording scripts, even if you allowed them elsewhere. Other pages follow your existing analytics choice.
+
 ## Saved readings and sharing
 
 When you draw a [daily card](/daily-tarot), this browser keeps its identity, direction and your local date. The next daily draw on a different date replaces it. Clearing site data removes it. This is separate from choosing to save a reading.
@@ -36,7 +42,7 @@ If you choose **Allow analytics**, I use three services to see how visitors find
 
 Analytics requests can include your IP address, browser and device information, approximate location, time and the public pages you visit. A card meaning page may reveal which card interests you. The site skips these scripts on question pages and when you open saved or shared links. I do not send questions, saved records or reading links as analytics events. I request analytics storage only and disable advertising consent in the tags.
 
-I rely on your consent for these optional services. Providers may process information outside your country, including in the United States, and I can view reports from mainland China. Report and replay retention depends on each service and its settings. Use **Analytics settings** in the footer to withdraw consent for future collection. Withdrawal does not erase past reports. For browser storage and deletion instructions, see the [Cookie and Browser Storage Policy](/cookie-policy).
+I rely on your consent for these optional services. Providers may process information outside your country, including in the United States, and I can view reports from mainland China. Report and replay retention depends on each service and its settings. Use **Analytics settings** in the [home page](/) footer to withdraw consent for future collection. Withdrawal does not erase past reports. For browser storage and deletion instructions, see the [Cookie and Browser Storage Policy](/cookie-policy).
 
 ## Your choices
 

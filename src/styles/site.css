@@ -372,6 +372,7 @@ header [aria-current='page']:after {
   margin: 20px auto 32px;
   text-wrap: pretty;
 }
+#birth-entry h1:before,
 #setup h1:before {
   content: '';
   display: block;
@@ -747,7 +748,7 @@ summary:after {
   color: var(--gold);
   font: 25px DM;
 }
-details[open] summary:after {
+details[open] > summary:after {
   content: '−';
 }
 .endlinks {

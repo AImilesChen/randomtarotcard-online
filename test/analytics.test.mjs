@@ -20,7 +20,7 @@ test('Spread choices use categories only and respect consent and private links',
   assert.equal(visit({ preference: saved, url: site + '#reading=x' }).metric('tool_view', 'love'), false);
 });
 
-function visit({ url = site, privatePage = false, preference = null, blocked = false } = {}) {
+function visit({ url = site, privatePage = false, privateTool = false, preference = null, blocked = false } = {}) {
   const scripts = [],
     listeners = {},
     nodes = {},
@@ -60,9 +60,10 @@ function visit({ url = site, privatePage = false, preference = null, blocked = f
       cookies.push(value);
     },
     querySelector(selector) {
+      if (selector === '[data-private-tool]') return privateTool;
       if (selector.includes('#question')) return privatePage;
       if (selector === '#find') return null;
-      if (selector.startsWith('link')) return { href: site };
+      if (selector.startsWith('link')) return { href: location.origin + location.pathname };
       if (selector === '#ahrefs-tag')
         return {
           content: {
@@ -96,6 +97,26 @@ function visit({ url = site, privatePage = false, preference = null, blocked = f
   });
   return { window, nodes, scripts, cookies, listeners, metric, location };
 }
+
+test('Birth page never initializes analytics, even with stored consent, campaign tags or a restored page', () => {
+  for (const options of [
+    { url: site + 'birth-tarot-card' },
+    { url: site + 'birth-tarot-card?utm_source=campaign' },
+    { url: site + 'birth-tarot-card/' },
+    { privateTool: true },
+    { privateTool: true, preference: null },
+    { privateTool: true, blocked: true },
+    { privateTool: true, preference: JSON.stringify({allow: false, until: Date.now()+60000}) },
+  ]) {
+    const v = visit({ preference: saved, ...options });
+    assert.equal(v.scripts.length, 0);
+    assert.equal(v.window.gtag, undefined);
+    assert.equal(v.nodes['#analytics'], undefined);
+    assert.equal(v.metric('tool_view', 'home'), false);
+    assert.equal(v.cookies.length, 0);
+    assert.deepEqual(Object.keys(v.listeners), []);
+  }
+});
 
 test('event categories are opt-in, strip campaign values and stop on withdrawal', () => {
   const { metric, nodes, window, location } = visit({ url: site + '?utm_source=private&utm_medium=email' });

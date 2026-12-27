@@ -3,11 +3,17 @@ import { marked } from 'marked';
 import routes from '../../content/routes.json';
 import cardList from '../../content/cards.json';
 import readings from '../../content/deck.json';
+import birthTexts from '../../content/birth-cards.json';
+import { checkBirthCards } from './birth';
 
 export const origin = 'https://randomtarotcard.online';
 export const pages = routes;
 export const suits = ['Major Arcana', 'Wands', 'Cups', 'Swords', 'Pentacles'];
 export const cards = cardList;
+checkBirthCards(birthTexts, cards);
+export const birthCards = birthTexts.map(row => ({
+  ...row, ...cards.find(card => card.id === row.id)!,
+}));
 export const ids = cards.map((c) => c.id);
 type Side = (typeof readings.sides)[keyof typeof readings.sides];
 export type Deck = {

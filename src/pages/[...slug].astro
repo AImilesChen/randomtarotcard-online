@@ -5,7 +5,8 @@ import { pages, source, html, blocks, policy, cards, suits } from '../lib/conten
 import Tool from '../components/Tool.astro';
 import Article from '../components/Article.astro';
 export function getStaticPaths() {
-  return pages.map((page) => ({ params: { slug: page.route.slice(1) || undefined }, props: { page } }));
+  return pages.filter(page => page.route !== '/birth-tarot-card')
+    .map((page) => ({ params: { slug: page.route.slice(1) || undefined }, props: { page } }));
 }
 const { page } = Astro.props;
 const copy = source(page);
@@ -60,6 +61,7 @@ const rest = library
             )}
             <h2>{text[i === 0 ? 5 : 7 + i * 2].replace(/^#+ /, '')}</h2>
             <div class="suitIntro" set:html={html(text[i ? 8 + i * 2 : 6])} />
+            {i === 0 && <a class="compareSpreads" href="/birth-tarot-card">Find your birth card →</a>}
             <div class="grid">
               {cards
                 .filter((c) => c.suit === s)

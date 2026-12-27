@@ -32,6 +32,12 @@ const stage = el('#stage'),
   picker = el('#picker');
 const tool = el('#workspace')?.dataset.tool;
 const directory = el('#spread-guide');
+const birth = el('#birth');
+if (birth) {
+  void import('./birth')
+    .then(({setupBirth}) => setupBirth(birth))
+    .catch(() => { el('#birth-unavailable').setAttribute('role', 'alert'); });
+}
 directory?.addEventListener('click', e => {
   const link = (e.target as Element).closest<HTMLAnchorElement>('a[data-spread]');
   if (link) metric('spread_opened', 'spreads', link.dataset.spread);

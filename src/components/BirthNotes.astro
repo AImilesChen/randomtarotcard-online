@@ -1,0 +1,17 @@
+---
+import { birthCards } from '../lib/content';
+---
+<section class="faq">
+  <h2>Two more cards to explore</h2>
+  <p>You won’t get these two cards with our method. If you found them in a different birth card system, you can still try their prompts here.</p>
+  {birthCards.filter(c => c.number === 1 || c.number === 2).map(c => (
+    <details>
+      <summary>{c.number === 1 ? 'I' : 'II'} · {c.name}</summary>
+      <p class="keywords">{c.themes}</p>
+      <p>{c.meaning}</p>
+      <h3>A question to sit with</h3><p>{c.question}</p>
+      <h3>Try this</h3><p>{c.action}</p>
+      <p><a href={c.href}>Read the full meaning of {c.name}</a></p>
+    </details>
+  ))}
+</section>

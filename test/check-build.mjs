@@ -14,8 +14,22 @@ assert.match(read('dist/_headers'), /workers\.dev\/\*\s+X-Robots-Tag: noindex/);
 assert.match(read('dist/404.html'), /noindex/);
 const titles = new Set();
 for (const [route, html] of pages) {
-  assert.ok(html.includes('id="privacy-settings"') && html.includes('id="analytics"'), route);
-  assert.match(html, /<template id="ahrefs-tag">\s*<script src="https:\/\/analytics\.ahrefs\.com\/analytics\.js" data-key="83v\/GrqPc2zPzXZkAZPA\+Q" async/);
+  if (route === '/birth-tarot-card') {
+    assert.match(html, /data-private-tool="birth"/);
+    assert.doesNotMatch(html, /<script type="module">/);
+    assert.ok(!html.includes('id="ahrefs-tag"'));
+    assert.doesNotMatch(html, /ahrefs-tag|id="analytics"|id="privacy-settings"|analytics\.ahrefs|clarity\.ms|googletagmanager/);
+    assert.match(html, /form-action (?:'|&#39;)none/);
+    assert.equal(html.match(/id="birth-card-\d+"/g)?.length, 20);
+    assert.doesNotMatch(html, /id="birth-card-[12]"/);
+    assert.match(html, /<fieldset[^>]*disabled/);
+    assert.match(html, /enable JavaScript/);
+    assert.doesNotMatch(html, /<(?:input|select|form)\b[^>]*(?:name|action)=/);
+    assert.match(html, /Two more cards to explore/);
+  } else {
+    assert.ok(html.includes('id="privacy-settings"') && html.includes('id="analytics"'), route);
+    assert.match(html, /<template id="ahrefs-tag">\s*<script src="https:\/\/analytics\.ahrefs\.com\/analytics\.js" data-key="83v\/GrqPc2zPzXZkAZPA\+Q" async/);
+  }
   assert.doesNotMatch(html.replace(/<template[^>]*>.*?<\/template>/gs, ''), /<script[^>]*src="https?:/);
   const title = html.match(/<title>(.+?)<\/title>/)?.[1];
   assert.ok(title && !titles.has(title), route + ' title');
@@ -38,7 +52,12 @@ const daily = pages.get('/daily-tarot');
 assert.ok(daily && daily.includes('data-tool="daily"') && daily.includes('Draw Today’s Card'));
 assert.ok(home.includes('href="/daily-tarot"') && daily.includes('Daily card questions'));
 assert.ok(!daily.includes('id="reverse"'));
-assert.equal(pages.size, 94);
+assert.equal(pages.size, 95);
+for (const [path, page] of pages) assert.ok(page.includes('href="/birth-tarot-card"'), path);
+assert.ok(pages.get('/privacy-policy').includes('How does the birth card calculator'));
+assert.ok(pages.get('/terms').includes('fixed calculation'));
+assert.ok(pages.get('/cookie-policy').includes('Birth card calculator, page memory only'));
+assert.ok(!home.includes('birth-card-0'));
 const guide = pages.get('/tarot-spreads');
 for (const key of ['one','three','six','love3']) assert.ok(guide.includes('data-spread="' + key + '"'));
 const love = pages.get('/love-tarot');

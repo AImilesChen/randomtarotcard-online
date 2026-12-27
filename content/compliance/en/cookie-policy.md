@@ -14,6 +14,7 @@ You can draw a card without saving a history. A question you type stays in the o
 
 | Technology and provider | Purpose and information | Duration | Your control |
 |---|---|---|---|
+| Birth card calculator, page memory only | Uses the date to calculate a card in your browser | Until you reset the tool or leave the page | Choose Calculate Another Date or leave the page |
 | Current page memory, randomtarotcard.online | Keeps the current selection and optional question while you use the reading tool | Until the reading is reset or you leave the page, subject to browser tab restoration | Clear the text, reset the reading or close the page |
 | Local storage, randomtarotcard.online | Saves ordered cards, directions, spread, time, version and a local reference when you confirm a save. Positions follow the card order. | Until you delete the reading, clear site data or your browser removes it | Delete a saved reading or clear site data |
 | Local storage, randomtarotcard.online | Remembers your analytics choice and its expiry under rtc:analytics:v1 | The site honors the choice for 180 days | Change it in Analytics settings or clear site data |
@@ -29,7 +30,9 @@ Until you choose **Allow analytics**, the site does not load Google Analytics, M
 - [Microsoft Clarity](https://learn.microsoft.com/en-us/clarity/setup-and-installation/cookie-list) uses _clck to recognize a browser and _clsk to group page views into session recordings. These typically last one year and one day respectively. See Microsoft's linked list for other cookies its domains may use.
 - [Ahrefs Web Analytics](https://help.ahrefs.com/en/articles/10247870-about-ahrefs-web-analytics) measures traffic without setting analytics cookies.
 
-Open **Analytics settings** in the footer and select **Decline** to withdraw consent. If analytics is running, the page reloads to stop the scripts, so save any reading you want to keep first. The site attempts to remove its Google Analytics and Clarity cookies. Your browser controls cookies on other domains. Clearing site data also clears your saved readings.
+The [birth card calculator](/birth-tarot-card) does not run these services or save your date. Your browser may independently restore tabs or form fields.
+
+Open **Analytics settings** in the footer of the [home page](/) and select **Decline** to withdraw consent. If analytics is running, the page reloads to stop the scripts, so save any reading you want to keep first. The site attempts to remove its Google Analytics and Clarity cookies. Your browser controls cookies on other domains. Clearing site data also clears your saved readings.
 
 ## Sharing is separate from browser storage
 

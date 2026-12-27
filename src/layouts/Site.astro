@@ -7,6 +7,7 @@ interface Props {
 const { page } = Astro.props;
 const { route, title, meta_description: description } = page;
 const canonical = origin + route;
+const birth = route === '/birth-tarot-card';
 const detail = route.startsWith('/tarot-card-meanings/');
 const nav = [
   ['/tarot-card-generator', 'Tarot Card Generator'],
@@ -18,6 +19,7 @@ const nav = [
 const extra = [
   ['/tarot-spreads', 'Tarot Spreads'],
   ['/love-tarot', 'Love Tarot'],
+  ['/birth-tarot-card', 'Birth Card'],
   ['/three-card-tarot', 'Three Cards'],
   ['/six-card-tarot', 'Six Cards'],
 ];
@@ -67,6 +69,7 @@ const active = detail ? nav[2][0] : route;
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    {birth && <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -78,9 +81,9 @@ const active = detail ? nav[2][0] : route;
         <meta name="ahrefs-site-verification" content="e7139a8ee40fb2aae9fe4b3d6fe2fe9de14b2bc4cf9ad5a7844f2f3036c63205" />
       </>
     )}
-    <template id="ahrefs-tag">
+    {!birth && <template id="ahrefs-tag">
       <script is:inline src="https://analytics.ahrefs.com/analytics.js" data-key="83v/GrqPc2zPzXZkAZPA+Q" async></script>
-    </template>
+    </template>}
     {route === '/404' && <meta name="robots" content="noindex,follow" />}
     {route === '/' && <link rel="preload" href="/iris-back.webp" as="image" />}
     <link rel="canonical" href={canonical} />
@@ -103,7 +106,7 @@ const active = detail ? nav[2][0] : route;
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structured)}></script>
   </head>
-  <body data-ids={ids.join(',')}>
+  <body data-ids={ids.join(',')} data-private-tool={birth ? 'birth' : undefined}>
     <a href="#main" class="skip">
       {ui['nav.skip']}
     </a>
@@ -143,17 +146,17 @@ const active = detail ? nav[2][0] : route;
             {group.map(([url, s]) => (
               <a href={url}>{s}</a>
             ))}
-            {i === 2 && <button id="privacy-settings" aria-controls="analytics" hidden>Analytics settings</button>}
+            {i === 2 && !birth && <button id="privacy-settings" aria-controls="analytics" hidden>Analytics settings</button>}
           </nav>
         ))}
       </div>
     </footer>
-    <aside id="analytics" aria-label="Analytics settings" hidden>
+    {!birth && <aside id="analytics" aria-label="Analytics settings" hidden>
       <p>Allow optional analytics cookies and masked session recordings? <a href="/cookie-policy">Details</a></p>
       <small hidden>Turning analytics off reloads this page. Save your reading first.</small>
       <button id="decline">Decline</button>
       <button id="allow">Allow analytics</button>
-    </aside>
+    </aside>}
     <dialog aria-labelledby="dialog-title" id="dialog" data-clarity-mask="true"></dialog>
     <div id="toast" role="status"></div>
     <script>
