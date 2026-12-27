@@ -7,3 +7,6 @@
 
 /deck.json
   Cache-Control: no-cache
+
+https://randomtarotcard-online.chenminjian08.workers.dev/*
+  X-Robots-Tag: noindex, nofollow

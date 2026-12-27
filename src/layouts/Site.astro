@@ -9,7 +9,7 @@ const { route, title, meta_description: description } = page;
 const canonical = origin + route;
 const detail = route.startsWith('/tarot-card-meanings/');
 const nav = [
-  ['/', 'Tarot Card Generator'],
+  ['/tarot-card-generator', 'Tarot Card Generator'],
   ['/free-tarot-reading', 'Free Reading'],
   ['/tarot-card-meanings', 'Card Meanings'],
   ['/yes-or-no-tarot', 'Yes or No'],
@@ -69,7 +69,8 @@ const active = detail ? nav[2][0] : extra.some(([p]) => route === p) ? nav[1][0]
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0C0D21" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="robots" content="noindex,nofollow" />
+    {route === '/404' && <meta name="robots" content="noindex,follow" />}
+    {route === '/' && <link rel="preload" href="/iris-back.webp" as="image" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -99,8 +100,8 @@ const active = detail ? nav[2][0] : extra.some(([p]) => route === p) ? nav[1][0]
         <img src="/horizontal.svg" alt="Random Tarot Card" width="260" height="36" />
       </a>
       <nav id="links" aria-label="Main">
-        {[...nav, ...extra, info[0]].map(([url, s], i) => (
-          <a class:list={{ smallOnly: i >= 4 }} aria-current={url === active ? 'page' : undefined} href={url}>
+        {[...nav, ['/', 'Draw One Card'], ...extra, info[0]].map(([url, s], i) => (
+          <a class:list={{ smallOnly: i >= nav.length }} aria-current={url === active ? 'page' : undefined} href={url}>
             {s}
           </a>
         ))}
@@ -125,7 +126,7 @@ const active = detail ? nav[2][0] : extra.some(([p]) => route === p) ? nav[1][0]
           <p>{ui['footer.tagline']}</p>
           <p>{ui['footer.operator']}</p>
         </div>
-        {[[nav[1], ...extra, nav[3], nav[2]], info, legal].map((group, i) => (
+        {[[['/', 'Draw One Card'], nav[0], nav[1], ...extra, nav[3], nav[2]], info, legal].map((group, i) => (
           <nav aria-label={['Readings', 'Information', 'Policies'][i]}>
             {group.map(([url, s]) => (
               <a href={url}>{s}</a>

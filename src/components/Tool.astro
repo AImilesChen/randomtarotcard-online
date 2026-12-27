@@ -6,7 +6,7 @@ interface Props {
   page: Record<string, string>;
 }
 const { name, copy, page } = Astro.props;
-const home = name === 'home',
+const generator = name === 'generator',
   free = name === 'free-reading',
   yn = name === 'yes-no',
   daily = name === 'daily';
@@ -19,16 +19,25 @@ const hint = free ? text[19] : yn ? text[6] : daily ? text[3] : text[name === 's
 ---
 
 <section id="workspace" data-tool={name}>
-  <div id="setup" class:list={['scene', name]}>
-    {home ? (
+  {name === 'home' ? (
+    <div id="setup" class="scene oneDraw">
+      <h1>Random <em>Tarot Card</em></h1>
+      <button type="button" data-action="start" class="revealCard" aria-label="Tap the card to reveal your random tarot card">
+        <span class="back" aria-hidden="true"></span>
+        <span class="drawPrompt">{page.primary_action}</span>
+      </button>
+    </div>
+  ) : (
+  <div id="setup" class:list={['scene', generator ? 'home' : name]}>
+    {generator ? (
       <h1>
-        Random Tarot Card <em>Generator</em>
+        Tarot Card <em>Generator</em>
       </h1>
     ) : (
       <h1>{page.h1}</h1>
     )}
     <p class="lead">{text[1]}</p>
-    {home && (
+    {generator && (
       <>
         <div class="modes" role="group" aria-label="Draw mode">
           <button aria-pressed="true" data-action="random">
@@ -99,7 +108,7 @@ const hint = free ? text[19] : yn ? text[6] : daily ? text[3] : text[name === 's
         </div>
       </fieldset>
     )}
-    {!home && !free && !yn && !daily && (
+    {!generator && !free && !yn && !daily && (
       <div class:list={['slots', positions.length === 6 ? 'six' : 'three']}>
         {positions.map((s) => (
           <div>
@@ -117,11 +126,12 @@ const hint = free ? text[19] : yn ? text[6] : daily ? text[3] : text[name === 's
       </label>
     )}
     <button class="btn primary" data-action="start">
-      <i class:list={['icon', home || yn || daily ? 'sparkles' : 'shuffle']}></i>
+      <i class:list={['icon', generator || yn || daily ? 'sparkles' : 'shuffle']}></i>
       {page.primary_action}
     </button>
-    <p class="trust">{home ? text[5] : hint}</p>
+    <p class="trust">{generator ? text[5] : hint}</p>
   </div>
+  )}
   <div id="stage" hidden tabindex="-1"></div>
   <noscript>
     Enable JavaScript to draw a card, or <a href="/tarot-card-meanings">browse all 78 meanings</a>.

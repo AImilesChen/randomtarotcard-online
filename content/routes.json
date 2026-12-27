@@ -2,9 +2,17 @@
   {
     "route": "/",
     "file": "en/home.md",
-    "title": "Random Tarot Card Generator – Draw a Free Tarot Card",
-    "meta_description": "Draw a random tarot card or pick one yourself from all 78 cards. See its upright or reversed meaning and take a question into your day.",
-    "h1": "Random Tarot Card Generator",
+    "title": "Random Tarot Card – Draw One Card for Free",
+    "meta_description": "Tap a single card for a free random tarot draw from all 78 cards. See your card, its upright or reversed meaning and a question to reflect on.",
+    "h1": "Random Tarot Card",
+    "primary_action": "Tap the card to reveal"
+  },
+  {
+    "route": "/tarot-card-generator",
+    "file": "en/generator.md",
+    "title": "Tarot Card Generator – Random Draw or Pick a Card",
+    "meta_description": "Shuffle all 78 tarot cards, choose a card yourself or let the generator pick. Switch reversed cards on or off and explore the meaning of your draw.",
+    "h1": "Tarot Card Generator",
     "primary_action": "Draw a Card"
   },
   {

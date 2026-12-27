@@ -8,7 +8,7 @@ Use Node.js 24. Run **npm ci** and **npm run dev**. Run **npm test**, **npm run 
 
 ## Hosting
 
-Cloudflare Workers serves the static files in dist using wrangler.jsonc. The initial workers.dev version deliberately excludes search indexing while the custom domain and email are being set up. No server-side reading database, user accounts or advertising scripts are required.
+Cloudflare Workers serves the static files in dist using wrangler.jsonc. The single-card home page and the configurable /tarot-card-generator share the same deck. Existing reading links still open on the home page. The sitemap lists canonical production URLs from content/routes.json. The workers.dev hostname is excluded from indexing via public/_headers. No server-side reading database, user accounts or advertising scripts are required.
 
 ## Credits
 

@@ -2563,3 +2563,141 @@ footer nav a {
     padding: 0;
   }
 }
+
+/* The single card is the entire draw control, including its caption. */
+#setup.oneDraw {
+  --bar: 82px;
+  --card-width: min(62vw, 32svh, 330px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 4.4svh, 48px);
+  min-height: calc(100svh - var(--bar));
+  padding: 26px 12px 40px;
+  overflow: clip;
+}
+#setup.oneDraw:before {
+  height: 100%;
+  background:
+    linear-gradient(transparent 82%, var(--night)),
+    radial-gradient(ellipse at 50% 49%, #64418152, transparent 52%),
+    url(/night-lake.webp) center / 100% 100% no-repeat;
+}
+#setup.oneDraw h1 {
+  font-size: clamp(34px, min(9vw, 7.2svh), 70px);
+  line-height: 1;
+}
+#setup.oneDraw h1:before {
+  display: none;
+}
+.oneDraw h1 em {
+  color: var(--gold);
+  font-size: inherit;
+}
+.revealCard {
+  display: grid;
+  justify-items: center;
+  gap: clamp(22px, 4svh, 40px);
+  color: var(--ivory);
+  border-radius: 14px;
+  -webkit-tap-highlight-color: transparent;
+}
+.revealCard .back {
+  width: var(--card-width);
+  position: relative;
+  background-size: 100% 100%;
+  border-color: #e3bf7e;
+  box-shadow: 0 20px 44px #050318b8, 0 0 50px #edc57822;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.revealCard .back:before,
+.revealCard .back:after {
+  position: absolute;
+  content: '';
+  width: 8%;
+  aspect-ratio: 1;
+  top: 46%;
+  left: -22%;
+  background: var(--gold);
+  clip-path: polygon(50% 0, 60% 39%, 95% 50%, 60% 61%, 50% 100%, 40% 61%, 5% 50%, 40% 39%);
+}
+.revealCard .back:after {
+  left: 114%;
+}
+.drawPrompt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: italic 560 clamp(23px, 3svh, 30px)/1.28 var(--serif);
+  text-shadow: 0 1px 6px var(--night);
+}
+.drawPrompt:before,
+.drawPrompt:after {
+  content: '';
+  width: clamp(24px, 7vw, 66px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.drawPrompt:after {
+  transform: rotate(180deg);
+}
+@media (hover: hover) {
+  .revealCard:hover .back {
+    transform: translateY(-5px);
+    box-shadow: 0 24px 48px #050318bf, 0 0 54px #edc57845;
+  }
+}
+.revealCard:active .back {
+  transform: scale(.98);
+}
+.drawOptions {
+  text-align: center;
+  text-wrap: balance;
+  margin: 24px auto 0;
+}
+.drawOptions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (max-width: 960px) {
+  #setup.oneDraw {
+    --bar: 68px;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  #setup.oneDraw:before {
+    background-size: auto, auto, auto 100%;
+  }
+}
+@media (max-height: 640px) {
+  #setup.oneDraw {
+    --card-width: min(62vw, 30svh);
+    gap: 16px;
+    padding-block: 16px 20px;
+  }
+  .revealCard {
+    gap: 16px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #setup.oneDraw {
+    --card-width: 34svh;
+    gap: 0;
+    padding-block: 10px;
+  }
+  #setup.oneDraw h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .revealCard {
+    gap: 6px;
+  }
+  .drawPrompt {
+    font-size: 19px;
+  }
+}

@@ -1,19 +1,9 @@
-# Random Tarot Card Generator
-
-Draw a card or pick one yourself. See what it means and take one question into your day.
-
-**Random Draw** · **Pick a Card**
-
-Include reversed cards
-
-**Draw a Card**
-
-All 78 cards · Free · No account needed
+# Random Tarot Card
 
 ## How to draw a tarot card
 
-1. **Choose how to draw.** Let the deck surprise you or pick a face-down card yourself.
-2. **Turn the card over.** Notice one detail in the picture before you read the meaning.
+1. **Tap the card.** Your browser draws one of 78 tarot cards at random. It's free and you don't need an account.
+2. **Look at the picture.** Notice one detail before you read the upright or reversed meaning.
 3. **Make it your own.** Think of one moment in your day that the card brings to mind.
 
 ## What can one card tell you?
@@ -60,11 +50,11 @@ Yes, in separate draws. Each new single draw starts with the full deck, includin
 
 ### What does reversed mean?
 
-A reversed card appears upside down. Its meaning might point to a delay, a private feeling or a quality taken too far. Turn off **Include reversed cards** before drawing if you’d like to learn the upright meanings first.
+A reversed card appears upside down. Its meaning might point to a delay, a private feeling or a quality taken too far. To practice upright meanings only, open the [Tarot Card Generator](/tarot-card-generator) and turn off **Include reversed cards**.
 
 ### Is the card chosen based on my question?
 
-No. The deck is shuffled in your browser. If you pick a card, its place in that shuffled deck determines what you reveal. You decide which parts of the explanation fit.
+No. Your browser shuffles the deck without using your question. You decide which parts of the explanation fit.
 
 ### Can I get a yes or no answer?
 

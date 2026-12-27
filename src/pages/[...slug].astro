@@ -10,7 +10,7 @@ const { page } = Astro.props;
 const copy = source(page);
 const name = page.file.split('/').pop()!.replace('.md', '');
 const text = blocks(copy);
-const tool = ['home', 'free-reading', 'three-card', 'six-card', 'yes-no', 'daily'].includes(name);
+const tool = ['home', 'generator', 'free-reading', 'three-card', 'six-card', 'yes-no', 'daily'].includes(name);
 const detail = page.route.startsWith('/tarot-card-meanings/');
 const library = name === 'library';
 const about = name === 'about';

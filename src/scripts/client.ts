@@ -25,6 +25,8 @@ const stage = el('#stage'),
 const tool = el('#workspace')?.dataset.tool;
 const question = el<HTMLInputElement>('#question');
 const home = tool === 'home',
+  generator = tool === 'generator',
+  singleDraw = home || generator,
   daily = tool === 'daily';
 const mobile = matchMedia('(max-width: 760px)');
 const menu = el('#menu');
@@ -138,7 +140,7 @@ function reset() {
   stage.hidden = true;
   stage.replaceChildren();
   setup.hidden = false;
-  if (home) setMode(false);
+  if (generator) setMode(false);
   setup.querySelector<HTMLElement>('[data-action="start"]')?.focus({ preventScroll: true });
   scrollTo(0, 0);
 }
@@ -170,7 +172,7 @@ function setMode(pick: boolean) {
   if (pick) renderPicker();
 }
 function batchSize() {
-  return home ? (mobile.matches ? 5 : 7) : mobile.matches ? 6 : innerWidth < 1160 ? 9 : 13;
+  return generator ? (mobile.matches ? 5 : 7) : mobile.matches ? 6 : innerWidth < 1160 ? 9 : 13;
 }
 function renderPicker() {
   const n = batchSize();
@@ -182,7 +184,7 @@ function renderPicker() {
     })
     .join('');
   const remaining = sizes[spread] - chosen.length;
-  const prompt = home
+  const prompt = generator
     ? 'Choose one face-down card to reveal it.'
     : remaining === 1
       ? 'Choose one more card.'
@@ -191,8 +193,8 @@ function renderPicker() {
  <button data-action="prev" aria-label="Previous cards">${icon('left')}</button>
  <span aria-live="polite">${prompt}<small>${offset + 1}–${Math.min(offset + n, pile.length)} / ${pile.length}</small></span>
  <button data-action="next" aria-label="Next cards">${icon('right')}</button></div>`;
-  const row = `<div class="${home ? 'fan' : 'row'}">${backs}</div>`;
-  (home ? picker : el('#choice')).innerHTML = home ? row + nav : nav + row;
+  const row = `<div class="${generator ? 'fan' : 'row'}">${backs}</div>`;
+  (generator ? picker : el('#choice')).innerHTML = generator ? row + nav : nav + row;
 }
 function shiftDeck(forward: boolean) {
   const n = batchSize();
@@ -253,7 +255,7 @@ function draw() {
           : tool === 'six-card'
             ? 'six'
             : 'one';
-  if (home || spread === 'yes' || daily) {
+  if (singleDraw || spread === 'yes' || daily) {
     if (daily) {
       try {
         const previous = todaysCard(localStorage, ids);
@@ -274,7 +276,7 @@ function draw() {
 function pick(index: number) {
   clearNotice();
   if (reading || !pile[index]) return;
-  if (home) {
+  if (generator) {
     void reveal({ spread: 'one', cards: [pile[index]] });
     return;
   }
@@ -375,7 +377,7 @@ async function reveal(r: Reading, from: typeof source = 'own') {
             'again',
             pickMode
               ? 'Pick Another Card'
-              : home
+              : singleDraw
                 ? 'Draw Again'
                 : r.spread === 'yes'
                   ? u('yes.again')
@@ -539,8 +541,8 @@ document.addEventListener('click', (event) => {
     case 'again': {
       const wasPicking = pickMode;
       reset();
-      if (home && wasPicking) setMode(true);
-      else if (home) draw();
+      if (generator && wasPicking) setMode(true);
+      else if (singleDraw) draw();
       else question?.focus();
       break;
     }
