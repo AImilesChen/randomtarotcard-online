@@ -74,10 +74,10 @@
   {
     "route": "/three-card-tarot",
     "file": "en/three-card.md",
-    "title": "Three-Card Tarot Reading – Past, Present and Future",
-    "meta_description": "Choose three cards to explore an earlier influence, what you can do now and one possible direction. See how to read the cards together.",
+    "title": "Free Three-Card Tarot Reading – Past, Present & Future",
+    "meta_description": "Pick three tarot cards for a free past, present and future reading. See how they connect, explore reversed meanings and try one practical next step.",
     "h1": "Three-Card Tarot Reading",
-    "primary_action": "Shuffle for Three Cards"
+    "primary_action": "Shuffle & Pick 3 Cards"
   },
   {
     "route": "/six-card-tarot",

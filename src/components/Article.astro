@@ -6,6 +6,7 @@ import LibraryGuide from './LibraryGuide.astro';
 import SpreadGuide from './SpreadGuide.astro';
 import YesGuide from './YesGuide.astro';
 import TopicGuide from './TopicGuide.astro';
+import TimelineGuide from './TimelineGuide.astro';
 import FreeGuide from './FreeGuide.astro';
 import { html, blocks } from '../lib/content';
 interface Props {
@@ -33,6 +34,8 @@ const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 
     <DailyGuide sections={sections} />
   ) : name === 'yes-no' ? (
     <YesGuide sections={sections} />
+  ) : name === 'three-card' ? (
+    <TimelineGuide sections={sections} />
   ) : topic ? (
     <TopicGuide name={name} sections={sections} />
   ) : name === 'free-reading' ? (
@@ -40,7 +43,7 @@ const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 
   ) : (
     <div class="prose" set:html={html(sections.map((s) => '## ' + s).join('\n\n'))} />
   )}
-  <section class="faq" id={topic ? name + '-faq' : undefined}>
+  <section class="faq" id={topic ? name + '-faq' : name === 'three-card' ? 'three-faq' : undefined}>
     <h2>{faq[0]}</h2>
     {faq.map(
       (s, i) =>
@@ -53,7 +56,7 @@ const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 
     )}
     {name === 'generator' && <button class="btn deckReturn" data-action="deck-top">Back to the Deck ↑</button>}
     {(name === 'yes-no' || name === 'daily') && <button class="btn primary" data-action="reading-top">Back to the Card ↑</button>}
-    {topic && <button class="btn primary" data-action="reading-top">Back to the Cards ↑</button>}
+    {(topic || name === 'three-card') && <button class="btn primary" data-action="reading-top">Back to the Cards ↑</button>}
     {name === 'free-reading' && <button class="btn primary" data-action="reading-top">Back to Spreads ↑</button>}
     <div class="endlinks" set:html={html(footer.join('\n\n'))} />
   </section>

@@ -1,0 +1,92 @@
+---
+import { blocks, cards, html } from '../lib/content';
+import { spreads } from '../lib/model';
+
+interface Props { sections: string[] }
+const parts = Astro.props.sections.map(section => {
+  const [head,...subheads] = section.trim().split(/^### /m);
+  const [title,...intro] = blocks(head.trim());
+  return { title, intro: intro.join('\n\n'), groups: subheads.map(s => blocks(s.trim())) };
+});
+const [intro,questions,positions,method,examples,patterns,alternatives] = parts;
+const examplesById = [
+  ['eight-of-pentacles','four-of-cups','page-of-wands'],
+  ['the-empress','knight-of-pentacles','the-fool'],
+  ['two-of-swords','page-of-cups','temperance'],
+];
+const same = cards.find(c => c.id === 'eight-of-pentacles')!;
+const labels = spreads.three.slots;
+if (parts.length !== 7 || questions.groups.length !== 7 || positions.groups.length !== 3 ||
+    examples.groups.length !== 3 || examples.groups.some(row => row.length !== 7)) throw Error('Check timeline guide headings and examples');
+---
+<div class="topicGuide timelineGuide">
+  <nav aria-label="Three-card reading guide">
+    <a class="jumpTopics" href="#three-questions">Questions</a>
+    <a class="jumpTopics" href="#three-positions">Positions</a>
+    <a class="jumpTopics" href="#three-examples">Examples</a>
+    <a class="jumpTopics" href="#three-faq">FAQ</a>
+  </nav>
+  <section class="timelineProse">
+    <h2>{intro.title}</h2><div set:html={html(intro.intro)} />
+  </section>
+  <section id="three-questions" data-clarity-mask="true">
+    <h2>{questions.title}</h2>
+    <div class="timelineProse guidedIntro" set:html={html(questions.intro)} />
+    <div class="guidedGrid">
+      {questions.groups.slice(0,6).map(([heading,...list]) => (
+        <div><h3>{heading}</h3>
+          {list.map(q => <button type="button" data-action="three-prompt">{q}</button>)}
+        </div>
+      ))}
+    </div>
+    <div class="guidedRewrites">
+      <h3>{questions.groups[6][0]}</h3>
+      <div set:html={html(questions.groups[6].slice(1).join('\n\n'))} />
+    </div>
+  </section>
+  <section id="three-positions" class="timelineProse">
+    <h2>{positions.title}</h2>
+    <div set:html={html(positions.intro)} />
+    <div class="timelineLesson">
+      <a href={same.href}><img loading="lazy" src={'/cards/'+same.id+'.webp'} width="136" height="239" alt={same.name} />Full meaning →</a>
+      <div>{positions.groups.map(([title,...body]) => (
+        <div><h3>{title}</h3><div set:html={html(body.join('\n\n'))} /></div>
+      ))}</div>
+    </div>
+  </section>
+  <section class="timelineProse">
+    <h2>{method.title}</h2><div set:html={html(method.intro)} />
+    {method.groups.map(([title,...body]) => <div><h3>{title}</h3><div set:html={html(body.join('\n\n'))} /></div>)}
+  </section>
+  <section id="three-examples">
+    <h2>{examples.title}</h2>
+    <div class="timelineProse" set:html={html(examples.intro)} />
+    {examples.groups.map(([title,question,...text],i) => (
+      <article id={'three-example-'+(i+1)}>
+        <h3>{title}</h3><p>{question}</p>
+        <div class="timelineTrio">
+          {examplesById[i].map((id,j) => {
+            const card = cards.find(c=>c.id === id)!;
+            const reversed = i === 2 || (i === 1 && j > 0);
+            return <div>
+              <a href={card.href}>
+                <img src={'/cards/'+id+'.webp'} width="102" height="179" alt="" loading="lazy" class:list={{reversed}} />
+                <span>{labels[j]} · {reversed ? 'Reversed' : 'Upright'}</span>
+                <b>{card.name}</b>
+              </a>
+              <p>{text[j]}</p>
+            </div>
+          })}
+        </div>
+        <div class="timelineTakeaway" set:html={html(text.slice(3).join('\n\n'))} />
+      </article>
+    ))}
+    <button class="timelineReturn" data-action="reading-top">Back to the Cards ↑</button>
+  </section>
+  {[patterns,alternatives].map(part=>(
+    <section class="timelineProse">
+      <h2>{part.title}</h2><div set:html={html(part.intro)} />
+      {part.groups.map(([title,...body])=><div><h3>{title}</h3><div set:html={html(body.join('\n\n'))} /></div>)}
+    </section>
+  ))}
+</div>

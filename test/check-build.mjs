@@ -376,4 +376,33 @@ assert.equal(generatorMain.match(/src="\/cards\/seven-of-cups.webp"/g)?.length,2
 assert.match(generatorMain,/Seven of Cups, reversed/);
 assert.equal(generatorMain.match(/class="readingLinks"[^]*?<\/section>/)[0].match(/<a href=/g)?.length,6);
 for (const mode of ['pick','random','start','shuffle-deck','deck-top','try-random','try-pick']) assert.ok(generator.includes('data-action="' + mode + '"'));
+{
+  const page = pages.get('/three-card-tarot');
+  const main = page.match(/<main\b[^>]*>(.*?)<\/main>/s)[1].replace(/<noscript.*?<\/noscript>/gs,'');
+  const guide = main.split('<div class="more">')[1];
+  assert.equal(main.match(/data-action="start"/g)?.length,2);
+  assert.doesNotMatch(main,/<textarea|type="text"/);
+  assert.equal(guide.match(/data-action="three-prompt"/g)?.length,18);
+  assert.equal(guide.match(/data-action="reading-top"/g)?.length,2);
+  assert.equal(guide.match(/<h2[ >]/g)?.length,8);
+  assert.equal(guide.match(/<details[ >]/g)?.length,12);
+  assert.equal(guide.match(/<details open/g)?.length,1);
+  assert.equal(guide.match(/loading="lazy"/g)?.length,10);
+  for (const link of hrefs(main).filter(x=>x.startsWith('#'))) assert.ok(main.includes('id="'+link.slice(1)+'"'),link);
+  for (const path of ['/free-tarot-reading','/tarot-spreads','/career-tarot','/money-tarot','/love-tarot']) assert.ok(hrefs(guide).includes(path),path);
+  const stories = [...guide.matchAll(/<article id="three-example-\d">(.*?)<\/article>/gs)];
+  assert.equal(stories.length,3);
+  stories.forEach(([,story],i)=>{
+    const links = hrefs(story);
+    assert.equal(links.length,3);
+    assert.equal(story.match(/class="reversed"/g)?.length ?? 0,[0,2,3][i]);
+    for (const href of links) assert.ok(story.includes('/cards/'+href.split('/').pop()+'.webp'));
+  });
+  const count = html => html.replace(/<[^>]*>|&[a-z]+;/g,' ').match(/[a-z]+(?:[’'-][a-z]+)*/gi).length;
+  const total = count(guide), shown = count(guide.replace(/(<details>.*?<\/summary>).*?<\/details>/gs,'$1'));
+  assert.ok(total>=3840 && total<=4620 && shown>=3100 && shown<=3800);
+  assert.deepEqual(JSON.parse(read('dist/three-context.json')),JSON.parse(read('content/three-card.json')));
+  assert.match(read('dist/_headers'),/\/three-context\.json\s+Cache-Control: no-cache\s+X-Robots-Tag: noindex/);
+  console.log('Three-card guide including navigation:',total,'words,',shown,'shown by default.');
+}
 console.log('Checked', pages.size, 'pages, internal links, metadata, sitemap and both draw modes.');

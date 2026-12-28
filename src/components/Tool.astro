@@ -19,7 +19,8 @@ const generator = name === 'generator',
 const text = blocks(copy);
 const theme = themeFor(name);
 const layout = theme ?? (name === 'six-card' ? 'six' : 'three');
-const guided = !!theme;
+const timeline = name === 'three-card';
+const guided = !!theme || timeline;
 const positions = pickLabels(layout);
 const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' ? 3 : 4];
 ---
@@ -34,7 +35,7 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
       </button>
     </div>
   ) : (
-  <div id="setup" class:list={['scene', generator ? 'home' : name, theme && 'themed', guided && 'guided']}>
+  <div id="setup" class:list={['scene', generator ? 'home' : name, guided && 'themed guided']}>
     {daily && <div class="eyebrow" id="local-day">One card per local day</div>}
     {theme ? (
       <h1>Free <em>{spreads[theme].label}</em> Reading</h1>
@@ -163,8 +164,9 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
       <i class:list={['icon', generator || yn || daily ? 'sparkles' : 'shuffle']}></i>
       {page.primary_action}
     </button>
-    {!free && <p class="trust">{generator ? text[5] : hint}</p>}
-    {guided && <a href={'#' + name + '-questions'} class="jumpTopics">See {name === 'love' ? 'example' : name} questions ↓</a>}
+    {!free && !timeline && <p class="trust">{generator ? text[5] : hint}</p>}
+    {timeline && <a href="#three-questions" class="jumpTopics">Need a question? ↓</a>}
+    {theme && <a href={'#' + name + '-questions'} class="jumpTopics">See {name === 'love' ? 'example' : name} questions ↓</a>}
     {free && <p class="compareSpreads"><a href="#compare-spreads" class="jumpTopics">Compare spreads ↓</a></p>}
   </div>
   )}

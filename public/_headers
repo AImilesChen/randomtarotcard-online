@@ -12,6 +12,10 @@
 /deck.json
   Cache-Control: no-cache
 
+/three-context.json
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+
 /single-readings.json
   Cache-Control: no-cache
   X-Robots-Tag: noindex

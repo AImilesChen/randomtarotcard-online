@@ -1,0 +1,1016 @@
+{
+  "the-fool": {
+    "image": "The traveler carries a tiny bundle into a country we can’t see.",
+    "upright": {
+      "past": "a first attempt made with very little preparation",
+      "present": "trying something before deciding how far to take it",
+      "future": "a short trial makes you curious enough to return"
+    },
+    "reversed": {
+      "past": "a detail missed in the excitement of saying yes",
+      "present": "checking the landing before taking a leap",
+      "future": "a pause brings an overlooked detail to light"
+    }
+  },
+  "the-magician": {
+    "image": "Four different tools lie within reach of the Magician’s hands.",
+    "upright": {
+      "past": "a skill you once learned by improvising",
+      "present": "putting a familiar tool to a new use",
+      "future": "a rough version makes your idea easier to explain"
+    },
+    "reversed": {
+      "past": "a promising experiment that lost its focus",
+      "present": "choosing which of several ideas deserves your attention",
+      "future": "finishing one small piece uncovers a missing skill"
+    }
+  },
+  "the-high-priestess": {
+    "image": "A patterned veil hangs behind the seated figure, keeping part of the scene hidden.",
+    "upright": {
+      "past": "a hunch you kept to yourself",
+      "present": "listening for the question nobody has asked yet",
+      "future": "a little silence gives someone room to add a detail"
+    },
+    "reversed": {
+      "past": "an impression drowned out by other opinions",
+      "present": "separating a private feeling from a repeated rumor",
+      "future": "a fact you can check changes your first impression"
+    }
+  },
+  "the-empress": {
+    "image": "Wheat grows at the Empress’s feet, a visible record of many ordinary days of tending.",
+    "upright": {
+      "past": "the care that helped something grow",
+      "present": "making room for a project or a person to flourish",
+      "future": "regular attention helps a small effort take root"
+    },
+    "reversed": {
+      "past": "a stretch of looking after everyone else",
+      "present": "giving your own needs a place on the calendar",
+      "future": "sharing a task leaves energy for something you enjoy"
+    }
+  },
+  "the-emperor": {
+    "image": "The Emperor’s stone seat gives the figure a firm place to sit.",
+    "upright": {
+      "past": "a boundary that made a difficult time manageable",
+      "present": "agreeing on a clear limit before making plans",
+      "future": "a simple rule makes it easier to work independently"
+    },
+    "reversed": {
+      "past": "a rule you had little say in making",
+      "present": "checking who benefits from the way things are organized",
+      "future": "relaxing one restriction makes honest feedback easier"
+    }
+  },
+  "the-hierophant": {
+    "image": "Two learners face a teacher with a pair of keys at his feet.",
+    "upright": {
+      "past": "a lesson passed down by a teacher or community",
+      "present": "asking what purpose a familiar custom serves",
+      "future": "a shared practice gives newcomers a way to participate"
+    },
+    "reversed": {
+      "past": "an occasion when the usual advice didn’t fit",
+      "present": "finding a personal way to honor an old value",
+      "future": "trying another method exposes a useful exception"
+    }
+  },
+  "the-lovers": {
+    "image": "The two figures stand in the open beneath a single angel.",
+    "upright": {
+      "past": "a promise that expressed something you deeply valued",
+      "present": "choosing which commitment you can sincerely keep",
+      "future": "a choice feels as sound in private as it did in company"
+    },
+    "reversed": {
+      "past": "an agreement made to keep the peace",
+      "present": "naming the difference between willingness and obligation",
+      "future": "a clearer answer changes what others ask of you"
+    }
+  },
+  "the-chariot": {
+    "image": "Two sphinxes face slightly different directions in front of the chariot.",
+    "upright": {
+      "past": "a time when one goal pulled competing efforts together",
+      "present": "setting a destination for the next stretch",
+      "future": "a clear priority makes distractions easier to put aside"
+    },
+    "reversed": {
+      "past": "a rush to move forward without a common destination",
+      "present": "checking which direction your effort is taking you",
+      "future": "a change of pace makes the next turn easier to see"
+    }
+  },
+  "strength": {
+    "image": "A woman bends close to a lion with her hands resting near its jaws.",
+    "upright": {
+      "past": "a difficult moment you met with patience",
+      "present": "making a firm request in a steady voice",
+      "future": "a gentler approach helps you stay with a difficult task"
+    },
+    "reversed": {
+      "past": "a setback that shook your confidence",
+      "present": "loosening a demanding standard you set for yourself",
+      "future": "a kinder way of practicing makes another attempt possible"
+    }
+  },
+  "the-hermit": {
+    "image": "The Hermit’s lantern lights only a small patch of the path.",
+    "upright": {
+      "past": "an answer you found in a quiet moment",
+      "present": "making space to hear your own view",
+      "future": "time alone gives you a more precise question to ask"
+    },
+    "reversed": {
+      "past": "a period when privacy began to feel like isolation",
+      "present": "letting one trusted person into the conversation",
+      "future": "a small invitation brings a useful second perspective"
+    }
+  },
+  "wheel-of-fortune": {
+    "image": "Figures rise and fall around the rim of a turning wheel.",
+    "upright": {
+      "past": "an unexpected change in timing",
+      "present": "recognizing a familiar turning point",
+      "future": "an opening returns in a slightly different form"
+    },
+    "reversed": {
+      "past": "a cycle that kept bringing you back to the start",
+      "present": "finding the moment where you can interrupt a pattern",
+      "future": "one different response changes how a familiar sequence ends"
+    }
+  },
+  "justice": {
+    "image": "Justice holds a set of scales in one hand and a sword in the other.",
+    "upright": {
+      "past": "a decision that set a precedent",
+      "present": "applying the same standard to everyone involved",
+      "future": "a more complete account changes what feels fair"
+    },
+    "reversed": {
+      "past": "a detail left out of an earlier account",
+      "present": "looking for the voice missing from a decision",
+      "future": "a correction changes how responsibility is shared"
+    }
+  },
+  "the-hanged-man": {
+    "image": "The hanging figure sees the landscape from an unfamiliar angle.",
+    "upright": {
+      "past": "a pause that gave you a different perspective",
+      "present": "looking at a delay from another angle",
+      "future": "a different question reveals an option you had missed"
+    },
+    "reversed": {
+      "past": "a sacrifice that gradually became an expectation",
+      "present": "checking what you are still waiting for",
+      "future": "a clear review date makes a delay easier to evaluate"
+    }
+  },
+  "death": {
+    "image": "A rising sun appears between two towers beyond the moving rider.",
+    "upright": {
+      "past": "an ending that changed your daily routine",
+      "present": "deciding what to carry out of a finished chapter",
+      "future": "letting one obligation go creates room for a new interest"
+    },
+    "reversed": {
+      "past": "a goodbye you kept putting off",
+      "present": "recognizing which part of a transition still feels unfinished",
+      "future": "a small farewell makes the change easier to name"
+    }
+  },
+  "temperance": {
+    "image": "The angel pours water between two cups with one foot on land and one in the pool.",
+    "upright": {
+      "past": "a compromise that took several attempts to find",
+      "present": "adjusting the proportions of two competing needs",
+      "future": "a gradual change proves easier to sustain"
+    },
+    "reversed": {
+      "past": "a period of swinging between extremes",
+      "present": "finding a pace that leaves room to recover",
+      "future": "a smaller adjustment gives you more time to respond"
+    }
+  },
+  "the-devil": {
+    "image": "Two figures wear chains that hang loosely around their necks.",
+    "upright": {
+      "past": "a habit that offered a familiar reward",
+      "present": "identifying what keeps drawing you back",
+      "future": "a familiar trigger brings the same choice into view"
+    },
+    "reversed": {
+      "past": "an early attempt to loosen a binding habit",
+      "present": "testing a small alternative to an automatic response",
+      "future": "a moment of choice opens up before an old reflex"
+    }
+  },
+  "the-tower": {
+    "image": "A flash of lightning knocks the crown from the top of a tower.",
+    "upright": {
+      "past": "a surprise that changed what you thought you knew",
+      "present": "checking the assumption your plan depends on",
+      "future": "new information calls for a change to one part of the plan"
+    },
+    "reversed": {
+      "past": "a warning sign you found hard to acknowledge",
+      "present": "taking a closer look at a small crack in a plan",
+      "future": "an early repair makes a larger change less disruptive"
+    }
+  },
+  "the-star": {
+    "image": "The kneeling figure pours water onto the earth and into a pool.",
+    "upright": {
+      "past": "a small sign of hope after a demanding stretch",
+      "present": "returning to something that quietly restores you",
+      "future": "a modest source of encouragement draws you back to an interest"
+    },
+    "reversed": {
+      "past": "a disappointment that made hope feel risky",
+      "present": "looking for one believable sign of progress",
+      "future": "a small improvement makes it easier to imagine a next step"
+    }
+  },
+  "the-moon": {
+    "image": "A winding path disappears into the distance between two towers.",
+    "upright": {
+      "past": "an unanswered question that left room for imagination",
+      "present": "distinguishing a possibility from an observation",
+      "future": "a missing detail supports a different explanation"
+    },
+    "reversed": {
+      "past": "a misunderstanding that slowly became clearer",
+      "present": "checking what remains uncertain after a discovery",
+      "future": "saying what you still don’t know invites a clearer answer"
+    }
+  },
+  "the-sun": {
+    "image": "A child rides in full sunlight with a bright banner held high.",
+    "upright": {
+      "past": "a moment of uncomplicated enjoyment",
+      "present": "letting a small success be visible",
+      "future": "sharing what went well makes it easier to repeat"
+    },
+    "reversed": {
+      "past": "a happy moment overshadowed by comparison",
+      "present": "enjoying something without measuring your performance",
+      "future": "a private pleasure starts to feel rewarding again"
+    }
+  },
+  "judgement": {
+    "image": "The figures on this card turn toward a trumpet call.",
+    "upright": {
+      "past": "a lesson you understood long after the event",
+      "present": "deciding how to answer a familiar call",
+      "future": "an opportunity arises to put an old lesson into practice"
+    },
+    "reversed": {
+      "past": "an old verdict about yourself that still stings",
+      "present": "replacing a harsh judgment with a specific observation",
+      "future": "a different response helps you revise an old opinion"
+    }
+  },
+  "the-world": {
+    "image": "A wreath forms a complete circle around the dancing figure.",
+    "upright": {
+      "past": "a project that brought several parts of life together",
+      "present": "recognizing how far a long effort has come",
+      "future": "marking a finish helps you choose what to carry forward"
+    },
+    "reversed": {
+      "past": "a loose end that kept a chapter open",
+      "present": "deciding what would count as finished",
+      "future": "closing one small gap gives you a clearer sense of completion"
+    }
+  },
+  "ace-of-wands": {
+    "image": "New leaves are already growing from the wand in the cloud.",
+    "upright": {
+      "past": "a sudden idea that made you eager to begin",
+      "present": "giving a spark of interest a first outing",
+      "future": "a small start leaves you wanting another session"
+    },
+    "reversed": {
+      "past": "a burst of enthusiasm that faded before you began",
+      "present": "removing a little friction from the first step",
+      "future": "a change of setting brings back some curiosity"
+    }
+  },
+  "two-of-wands": {
+    "image": "A traveler holds a small globe while standing behind a stone wall.",
+    "upright": {
+      "past": "a choice between familiar ground and a wider horizon",
+      "present": "comparing two possible directions",
+      "future": "looking beyond familiar options changes the scale of your plans"
+    },
+    "reversed": {
+      "past": "a plan that stayed on paper",
+      "present": "making a distant possibility easier to test",
+      "future": "a small trial reveals which part of the plan needs work"
+    }
+  },
+  "three-of-wands": {
+    "image": "A figure watches ships from a high stretch of shore.",
+    "upright": {
+      "past": "a step you took before you could see the outcome",
+      "present": "looking for a response to something already set in motion",
+      "future": "news from farther afield changes your view of the next step"
+    },
+    "reversed": {
+      "past": "an answer that arrived later than expected",
+      "present": "checking what a delay actually depends on",
+      "future": "a revised estimate gives you a reason to adjust the timetable"
+    }
+  },
+  "four-of-wands": {
+    "image": "A garland hangs between four poles while two people lift bouquets.",
+    "upright": {
+      "past": "a celebration that made you feel at home",
+      "present": "sharing a milestone with the people who helped",
+      "future": "a small gathering renews a sense of belonging"
+    },
+    "reversed": {
+      "past": "a gathering where you felt on the outside",
+      "present": "finding a form of welcome that feels genuine",
+      "future": "a quieter invitation makes participation easier"
+    }
+  },
+  "five-of-wands": {
+    "image": "Five people lift their staffs at different angles across the same patch of ground.",
+    "upright": {
+      "past": "a lively clash of competing approaches",
+      "present": "letting different ideas compete on equal terms",
+      "future": "a disagreement exposes a useful alternative"
+    },
+    "reversed": {
+      "past": "a disagreement smoothed over too quickly",
+      "present": "separating a real difference from the urge to win",
+      "future": "a calmer exchange reveals what still needs settling"
+    }
+  },
+  "six-of-wands": {
+    "image": "The rider wears a wreath while other people walk alongside the horse.",
+    "upright": {
+      "past": "a moment when someone recognized your effort",
+      "present": "giving credit for work that has become visible",
+      "future": "a public thank you encourages another contribution"
+    },
+    "reversed": {
+      "past": "an effort that went unnoticed",
+      "present": "choosing your own measure of a good result",
+      "future": "private satisfaction holds up even without applause"
+    }
+  },
+  "seven-of-wands": {
+    "image": "One figure stands on a hill above six approaching staffs.",
+    "upright": {
+      "past": "a position you had to defend",
+      "present": "deciding which point is worth standing up for",
+      "future": "a consistent boundary reduces repeated requests"
+    },
+    "reversed": {
+      "past": "a stretch of defending too many things at once",
+      "present": "choosing where to conserve your energy",
+      "future": "letting a minor point go frees attention for a larger one"
+    }
+  },
+  "eight-of-wands": {
+    "image": "Eight staffs cross the sky on nearly parallel paths.",
+    "upright": {
+      "past": "several developments that arrived together",
+      "present": "responding while information is still fresh",
+      "future": "one quick reply sets several other things in motion"
+    },
+    "reversed": {
+      "past": "a message delayed or misunderstood",
+      "present": "checking the order in which things need to happen",
+      "future": "a clearer handoff prevents another delay"
+    }
+  },
+  "nine-of-wands": {
+    "image": "A bandaged figure leans on a staff beside a row of eight more.",
+    "upright": {
+      "past": "a setback that taught you to stay alert",
+      "present": "protecting the progress you have already made",
+      "future": "a well-timed pause helps you finish the last stretch"
+    },
+    "reversed": {
+      "past": "a period of being constantly on guard",
+      "present": "putting down a precaution that may have outlived its use",
+      "future": "sharing the watch helps you rest more easily"
+    }
+  },
+  "ten-of-wands": {
+    "image": "The bundle of staffs blocks the carrier’s view of the road ahead.",
+    "upright": {
+      "past": "responsibilities that accumulated one at a time",
+      "present": "counting the full weight of your commitments",
+      "future": "a growing workload starts crowding out a priority"
+    },
+    "reversed": {
+      "past": "a task you finally allowed someone else to carry",
+      "present": "deciding what you can hand over completely",
+      "future": "a clear division of effort makes the load lighter"
+    }
+  },
+  "page-of-wands": {
+    "image": "The Page studies a sprouting staff against a stretch of open desert.",
+    "upright": {
+      "past": "an invitation that awakened your curiosity",
+      "present": "following one idea just far enough to learn something",
+      "future": "a small experiment leads to an unexpected invitation"
+    },
+    "reversed": {
+      "past": "an idea you abandoned after an awkward start",
+      "present": "giving a playful idea a little structure",
+      "future": "a modest second attempt holds your interest longer"
+    }
+  },
+  "knight-of-wands": {
+    "image": "A restless horse lifts its front legs as the rider looks ahead.",
+    "upright": {
+      "past": "a bold move made on the strength of excitement",
+      "present": "putting fresh energy into a specific adventure",
+      "future": "a burst of activity opens an unfamiliar route"
+    },
+    "reversed": {
+      "past": "a decision made in a rush",
+      "present": "letting an urgent impulse settle before acting",
+      "future": "a brief delay changes what feels urgent"
+    }
+  },
+  "queen-of-wands": {
+    "image": "The Queen holds a sunflower while a small black cat sits at her feet.",
+    "upright": {
+      "past": "an occasion when your enthusiasm drew others in",
+      "present": "making room for someone else to shine",
+      "future": "a warm invitation brings out a quieter contribution"
+    },
+    "reversed": {
+      "past": "a comparison that made you hide your enthusiasm",
+      "present": "making something for your own pleasure",
+      "future": "time away from an audience restores some confidence"
+    }
+  },
+  "king-of-wands": {
+    "image": "The King sits facing sideways with a living branch in his hand.",
+    "upright": {
+      "past": "a long view that helped you take the lead",
+      "present": "explaining the purpose behind a decision",
+      "future": "a clearly stated goal helps others act independently"
+    },
+    "reversed": {
+      "past": "a push for results that left someone behind",
+      "present": "asking what pace everyone can sustain",
+      "future": "slowing down brings a neglected concern into the conversation"
+    }
+  },
+  "ace-of-cups": {
+    "image": "Streams of water spill from a single cup into the pool below.",
+    "upright": {
+      "past": "a feeling you welcomed for the first time",
+      "present": "giving a new feeling a little room",
+      "future": "one honest expression makes a warmer exchange possible"
+    },
+    "reversed": {
+      "past": "a feeling you held back for safekeeping",
+      "present": "naming an emotion privately before sharing it",
+      "future": "a moment of privacy helps you find the right words"
+    }
+  },
+  "two-of-cups": {
+    "image": "Two figures stand facing each other with a cup apiece.",
+    "upright": {
+      "past": "a meeting where both people felt heard",
+      "present": "checking what each person wants to exchange",
+      "future": "a reciprocal gesture strengthens a connection"
+    },
+    "reversed": {
+      "past": "an exchange that left one person giving more",
+      "present": "bringing an uneven expectation into the open",
+      "future": "a clearer agreement changes the balance of effort"
+    }
+  },
+  "three-of-cups": {
+    "image": "Three figures lift their cups above a scattering of fruit.",
+    "upright": {
+      "past": "a moment of shared delight",
+      "present": "recognizing the people who make good news sweeter",
+      "future": "a reason to celebrate brings friends back together"
+    },
+    "reversed": {
+      "past": "a time when group expectations felt tiring",
+      "present": "choosing a more comfortable way to connect",
+      "future": "a smaller gathering makes a more honest conversation possible"
+    }
+  },
+  "four-of-cups": {
+    "image": "A hand offers another cup to someone sitting beneath a tree.",
+    "upright": {
+      "past": "an offer that once failed to interest you",
+      "present": "taking a second look at a neglected possibility",
+      "future": "a quiet offer becomes easier to recognize"
+    },
+    "reversed": {
+      "past": "a period of withdrawal that began to lift",
+      "present": "noticing the first return of interest",
+      "future": "an ordinary invitation starts to feel appealing again"
+    }
+  },
+  "five-of-cups": {
+    "image": "Three cups have fallen near the cloaked figure while two still stand behind.",
+    "upright": {
+      "past": "a disappointment that took time to absorb",
+      "present": "giving a loss its proper place",
+      "future": "something worth keeping comes into view alongside a loss"
+    },
+    "reversed": {
+      "past": "a first glimpse of what remained after a disappointment",
+      "present": "letting a source of comfort back in",
+      "future": "a small reconnection changes the way you remember an ending"
+    }
+  },
+  "six-of-cups": {
+    "image": "A larger child offers a smaller one a cup filled with flowers.",
+    "upright": {
+      "past": "a kindness you remember from a simpler time",
+      "present": "bringing a familiar pleasure into today",
+      "future": "an old interest creates a new point of connection"
+    },
+    "reversed": {
+      "past": "an idealized version of how things used to be",
+      "present": "comparing a memory with what you need today",
+      "future": "a familiar setting feels different on a second visit"
+    }
+  },
+  "seven-of-cups": {
+    "image": "Several tempting objects float above the figure in a bank of clouds.",
+    "upright": {
+      "past": "a moment when every possibility looked tempting",
+      "present": "distinguishing an attractive picture from a workable option",
+      "future": "one practical detail narrows the field of choices"
+    },
+    "reversed": {
+      "past": "a choice that became clearer when you ruled something out",
+      "present": "testing the option that still holds your attention",
+      "future": "a concrete test separates a preference from a passing wish"
+    }
+  },
+  "eight-of-cups": {
+    "image": "A traveler walks away from a carefully arranged group of cups.",
+    "upright": {
+      "past": "a departure from something that once mattered",
+      "present": "acknowledging what a familiar situation no longer offers",
+      "future": "a little distance changes what you want to return to"
+    },
+    "reversed": {
+      "past": "a return to something you thought you had left",
+      "present": "asking what would make staying worthwhile",
+      "future": "an old reason for leaving comes up again"
+    }
+  },
+  "nine-of-cups": {
+    "image": "Nine cups stand in a row behind a seated figure.",
+    "upright": {
+      "past": "a wish you had the pleasure of fulfilling",
+      "present": "taking time to enjoy something you chose",
+      "future": "a moment of satisfaction tells you what is enough"
+    },
+    "reversed": {
+      "past": "a reward that felt different from what you imagined",
+      "present": "naming the need behind a wish",
+      "future": "a simpler pleasure turns out to meet the need more closely"
+    }
+  },
+  "ten-of-cups": {
+    "image": "A rainbow of cups stretches over a household with arms raised.",
+    "upright": {
+      "past": "a glimpse of what belonging could feel like",
+      "present": "defining a good day together in ordinary terms",
+      "future": "a shared ritual makes everyday support more visible"
+    },
+    "reversed": {
+      "past": "a gap between a happy image and a private experience",
+      "present": "letting people describe happiness in their own words",
+      "future": "a difference of expectations becomes easier to discuss"
+    }
+  },
+  "page-of-cups": {
+    "image": "A fish looks out of the cup as the Page looks in.",
+    "upright": {
+      "past": "an unexpected gesture that touched you",
+      "present": "giving a tender idea a simple form",
+      "future": "a curious response opens a surprisingly personal conversation"
+    },
+    "reversed": {
+      "past": "a message that felt too vulnerable to send",
+      "present": "drafting a thought before deciding whether to share it",
+      "future": "a second reading changes how you want to express a feeling"
+    }
+  },
+  "knight-of-cups": {
+    "image": "A rider carries a cup carefully toward a stream.",
+    "upright": {
+      "past": "an invitation that spoke to your imagination",
+      "present": "giving a sincere feeling a practical expression",
+      "future": "a thoughtful gesture creates an opening for conversation"
+    },
+    "reversed": {
+      "past": "a beautiful promise that proved difficult to keep",
+      "present": "matching an appealing offer to what is possible",
+      "future": "a request for specifics changes the appeal of a promise"
+    }
+  },
+  "queen-of-cups": {
+    "image": "The Queen studies an ornate covered cup beside the water.",
+    "upright": {
+      "past": "a time when someone listened without interrupting",
+      "present": "making space to hear a feeling fully",
+      "future": "patient listening brings out an important nuance"
+    },
+    "reversed": {
+      "past": "a time when another person’s feelings filled the room",
+      "present": "distinguishing your feelings from someone else’s",
+      "future": "a little distance helps you recognize your own needs"
+    }
+  },
+  "king-of-cups": {
+    "image": "The King sits on a solid seat surrounded by waves.",
+    "upright": {
+      "past": "an example of composure in a difficult conversation",
+      "present": "acknowledging an emotion while choosing a response",
+      "future": "a steady tone makes a sensitive subject easier to revisit"
+    },
+    "reversed": {
+      "past": "a strong feeling hidden behind a calm appearance",
+      "present": "taking a pause before speaking for someone else",
+      "future": "an unspoken feeling starts to shape the tone of an exchange"
+    }
+  },
+  "ace-of-swords": {
+    "image": "A single blade rises through a crown above distant mountains.",
+    "upright": {
+      "past": "a sentence that cut through confusion",
+      "present": "putting the main question into precise words",
+      "future": "a clear distinction makes a decision easier to explain"
+    },
+    "reversed": {
+      "past": "a word that meant different things to different people",
+      "present": "checking what a key term actually means",
+      "future": "one definition clears up a surprising amount of confusion"
+    }
+  },
+  "two-of-swords": {
+    "image": "A seated figure balances two blades with a blindfold over her eyes.",
+    "upright": {
+      "past": "a choice you set aside to keep things steady",
+      "present": "acknowledging both sides of a difficult choice",
+      "future": "a missing fact tips the balance between two options"
+    },
+    "reversed": {
+      "past": "a series of decisions postponed under pressure",
+      "present": "separating a real deadline from the discomfort of deciding",
+      "future": "a decision becomes harder to defer"
+    }
+  },
+  "three-of-swords": {
+    "image": "Rain falls around a heart pierced by three swords.",
+    "upright": {
+      "past": "a painful truth you had to take in",
+      "present": "finding words for a specific hurt",
+      "future": "an honest account makes the source of a hurt clearer"
+    },
+    "reversed": {
+      "past": "a hurt you gradually learned to speak about",
+      "present": "recognizing which part still feels tender",
+      "future": "a difficult memory becomes easier to describe"
+    }
+  },
+  "four-of-swords": {
+    "image": "A resting figure lies beneath three swords with another by its side.",
+    "upright": {
+      "past": "a pause that gave you time to recover",
+      "present": "setting aside a quiet interval before deciding",
+      "future": "a break changes how the problem looks"
+    },
+    "reversed": {
+      "past": "an attempt to resume too much too soon",
+      "present": "checking your readiness to pick things up again",
+      "future": "a shorter session leaves more energy for the next one"
+    }
+  },
+  "five-of-swords": {
+    "image": "One person gathers swords as two others walk toward the water.",
+    "upright": {
+      "past": "a win that came at a personal cost",
+      "present": "weighing the value of winning an argument",
+      "future": "a disagreement leaves a trace even after the point is settled"
+    },
+    "reversed": {
+      "past": "a chance to settle a lingering disagreement",
+      "present": "finding a way to put down an old argument",
+      "future": "a small concession makes another conversation possible"
+    }
+  },
+  "six-of-swords": {
+    "image": "Passengers share a narrow boat with six upright swords.",
+    "upright": {
+      "past": "a gradual move away from difficult circumstances",
+      "present": "identifying what helps you through a transition",
+      "future": "a change in surroundings gives you breathing room"
+    },
+    "reversed": {
+      "past": "a change complicated by unfinished business",
+      "present": "naming what still pulls you toward familiar ground",
+      "future": "an unresolved task asks for attention again"
+    }
+  },
+  "seven-of-swords": {
+    "image": "A figure carries five blades away while two remain behind.",
+    "upright": {
+      "past": "a situation you had to navigate discreetly",
+      "present": "deciding what information needs to be shared",
+      "future": "a shortcut creates a question about trust"
+    },
+    "reversed": {
+      "past": "a moment when keeping something private became difficult",
+      "present": "finding a straightforward way to correct an omission",
+      "future": "a fuller explanation changes how a choice is understood"
+    }
+  },
+  "eight-of-swords": {
+    "image": "The blindfolded figure stands among blades with gaps between them.",
+    "upright": {
+      "past": "a limit you once had good reason to respect",
+      "present": "checking which restrictions still apply",
+      "future": "one exception reveals more room to move"
+    },
+    "reversed": {
+      "past": "a first experience of testing an old limit",
+      "present": "using a choice you recently discovered",
+      "future": "a small independent move makes another option visible"
+    }
+  },
+  "nine-of-swords": {
+    "image": "Nine blades hang on the wall above a figure sitting up in bed.",
+    "upright": {
+      "past": "a worry that seemed larger in the quiet hours",
+      "present": "separating a troubling thought from the evidence",
+      "future": "a recurring worry points to a question you can actually answer"
+    },
+    "reversed": {
+      "past": "a worry you finally shared with someone",
+      "present": "giving a persistent concern a manageable shape",
+      "future": "putting a concern into words makes support easier to request"
+    }
+  },
+  "ten-of-swords": {
+    "image": "A narrow band of light appears along the horizon beyond the swords.",
+    "upright": {
+      "past": "an ending that left little room for negotiation",
+      "present": "recognizing the point where an effort has run its course",
+      "future": "an ending frees up attention for a different task"
+    },
+    "reversed": {
+      "past": "a slow return to ordinary life after a setback",
+      "present": "choosing a manageable first step back",
+      "future": "one everyday task starts to feel possible again"
+    }
+  },
+  "page-of-swords": {
+    "image": "The Page looks to one side while the wind bends the trees.",
+    "upright": {
+      "past": "a question that made you look more closely",
+      "present": "checking a source before repeating a claim",
+      "future": "a follow-up question turns up a useful detail"
+    },
+    "reversed": {
+      "past": "a conclusion reached on incomplete information",
+      "present": "slowing down the passage from hearing to repeating",
+      "future": "a careful rereading changes the story"
+    }
+  },
+  "knight-of-swords": {
+    "image": "The rider leans forward with the sword pointing into the wind.",
+    "upright": {
+      "past": "a moment when speed helped you cut through delay",
+      "present": "directing your energy toward one clear objective",
+      "future": "a focused push brings a long discussion to a decision"
+    },
+    "reversed": {
+      "past": "a rushed exchange that left little time to listen",
+      "present": "giving the other side time to finish",
+      "future": "a slower reply changes the direction of a debate"
+    }
+  },
+  "queen-of-swords": {
+    "image": "The Queen holds a sword upright and extends her free hand.",
+    "upright": {
+      "past": "a boundary you learned to put into words",
+      "present": "making a precise request without unnecessary explanation",
+      "future": "a candid answer clarifies where you stand"
+    },
+    "reversed": {
+      "past": "a sharp remark that kept echoing",
+      "present": "separating a useful criticism from its delivery",
+      "future": "a change of wording makes the same point easier to hear"
+    }
+  },
+  "king-of-swords": {
+    "image": "The seated King faces forward with a sword held in clear view.",
+    "upright": {
+      "past": "a decision grounded in a consistent principle",
+      "present": "checking the reasoning behind a conclusion",
+      "future": "a clear standard helps resolve a second question"
+    },
+    "reversed": {
+      "past": "a judgment delivered with little room for questions",
+      "present": "asking what evidence could change a firm opinion",
+      "future": "a second opinion exposes a gap in the reasoning"
+    }
+  },
+  "ace-of-pentacles": {
+    "image": "A hand holds a single coin above a garden path.",
+    "upright": {
+      "past": "a modest opportunity that gave you something tangible to build on",
+      "present": "finding a practical use for a new resource",
+      "future": "a small investment of effort produces a visible first result"
+    },
+    "reversed": {
+      "past": "an opportunity that arrived before you had room for it",
+      "present": "checking what a new commitment would require",
+      "future": "a hidden practical requirement changes the timetable"
+    }
+  },
+  "two-of-pentacles": {
+    "image": "A loop connects the two coins while ships ride the waves behind them.",
+    "upright": {
+      "past": "a season of keeping two priorities in motion",
+      "present": "adjusting the rhythm between competing demands",
+      "future": "a shift in timing makes two commitments easier to manage"
+    },
+    "reversed": {
+      "past": "a stretch of juggling more than you could comfortably hold",
+      "present": "choosing which demand can wait",
+      "future": "a task slips when too many things need attention at once"
+    }
+  },
+  "three-of-pentacles": {
+    "image": "Three figures gather around a piece of work under a stone arch.",
+    "upright": {
+      "past": "a collaboration that improved your work",
+      "present": "bringing a second set of skills into the process",
+      "future": "specific feedback improves the next version"
+    },
+    "reversed": {
+      "past": "a shared task complicated by unclear roles",
+      "present": "clarifying who is responsible for which part",
+      "future": "a missed handoff reveals where roles overlap"
+    }
+  },
+  "four-of-pentacles": {
+    "image": "The seated figure holds a coin close with two more beneath the feet.",
+    "upright": {
+      "past": "a time when holding something back gave you security",
+      "present": "deciding what deserves protection",
+      "future": "a useful reserve gives you more choice about timing"
+    },
+    "reversed": {
+      "past": "a first attempt to loosen a tight grip",
+      "present": "letting go of something you no longer need to guard",
+      "future": "sharing a resource creates room for a different use"
+    }
+  },
+  "five-of-pentacles": {
+    "image": "Two travelers pass beneath a bright window on a snowy street.",
+    "upright": {
+      "past": "a time when support seemed out of reach",
+      "present": "looking for a practical form of help",
+      "future": "an overlooked source of assistance becomes visible"
+    },
+    "reversed": {
+      "past": "a small offer that eased a difficult period",
+      "present": "taking a first step back toward support",
+      "future": "a simple request makes it easier to accept help"
+    }
+  },
+  "six-of-pentacles": {
+    "image": "A standing figure holds scales while handing out coins.",
+    "upright": {
+      "past": "a generous exchange that made a difference",
+      "present": "matching an offer to what is actually needed",
+      "future": "a clear request helps someone offer useful support"
+    },
+    "reversed": {
+      "past": "a favor that came with unspoken expectations",
+      "present": "making the terms of an exchange clear",
+      "future": "an expectation attached to a favor comes to light"
+    }
+  },
+  "seven-of-pentacles": {
+    "image": "A gardener leans on a tool and looks over the crop.",
+    "upright": {
+      "past": "an effort whose results took time to appear",
+      "present": "choosing a fair point to review progress",
+      "future": "a later comparison reveals a change too small to see each day"
+    },
+    "reversed": {
+      "past": "a period of waiting without a clear measure of progress",
+      "present": "reconsidering how much more time to give an effort",
+      "future": "a different measure changes your sense of what is working"
+    }
+  },
+  "eight-of-pentacles": {
+    "image": "A craftsperson works on one coin with a row of finished pieces nearby.",
+    "upright": {
+      "past": "a skill built through regular practice",
+      "present": "paying attention to one part of a repeated task",
+      "future": "a small improvement becomes visible after several attempts"
+    },
+    "reversed": {
+      "past": "a habit of repeating a task after it was good enough",
+      "present": "distinguishing useful practice from unnecessary polish",
+      "future": "another round of revision adds very little"
+    }
+  },
+  "nine-of-pentacles": {
+    "image": "A figure stands among ripe grapes with a bird perched on one hand.",
+    "upright": {
+      "past": "a milestone you reached through your own efforts",
+      "present": "enjoying a freedom you worked to create",
+      "future": "a skill you can rely on gives you more independence"
+    },
+    "reversed": {
+      "past": "a period when maintaining appearances took considerable effort",
+      "present": "checking what your independence actually costs you",
+      "future": "asking for help makes a familiar task more sustainable"
+    }
+  },
+  "ten-of-pentacles": {
+    "image": "Several generations appear together beneath a stone archway.",
+    "upright": {
+      "past": "a custom that helped a group stay connected",
+      "present": "considering what you would like to pass along",
+      "future": "a habit you share becomes a useful tradition"
+    },
+    "reversed": {
+      "past": "an inherited expectation that no longer suited you",
+      "present": "asking whose definition of lasting success you are using",
+      "future": "a difference between generations becomes easier to name"
+    }
+  },
+  "page-of-pentacles": {
+    "image": "The Page lifts a single coin to eye level in an open field.",
+    "upright": {
+      "past": "a first lesson that turned interest into practice",
+      "present": "trying one concrete exercise as a beginner",
+      "future": "a small assignment reveals what you want to learn next"
+    },
+    "reversed": {
+      "past": "a project that stalled after the planning stage",
+      "present": "making the first exercise small enough to finish",
+      "future": "a specific starting time makes a first attempt more likely"
+    }
+  },
+  "knight-of-pentacles": {
+    "image": "A still horse stands beside the straight lines of a plowed field.",
+    "upright": {
+      "past": "a routine that earned someone’s trust",
+      "present": "following through on an ordinary commitment",
+      "future": "a series of small promises kept begins to build confidence"
+    },
+    "reversed": {
+      "past": "a routine that gradually became an obligation",
+      "present": "testing which part of a routine still helps",
+      "future": "a familiar method starts costing more time than it saves"
+    }
+  },
+  "queen-of-pentacles": {
+    "image": "The Queen cradles a coin in a garden crowded with leaves and flowers.",
+    "upright": {
+      "past": "a practical kindness that made life easier",
+      "present": "making a shared space more welcoming",
+      "future": "one small comfort helps someone settle in"
+    },
+    "reversed": {
+      "past": "a stretch of putting everyone else’s comfort first",
+      "present": "including your own needs in a practical plan",
+      "future": "a shared responsibility leaves more room to rest"
+    }
+  },
+  "king-of-pentacles": {
+    "image": "The King sits among vines with a castle visible in the distance.",
+    "upright": {
+      "past": "an example of careful stewardship",
+      "present": "using a resource in a way you can sustain",
+      "future": "a dependable arrangement makes long-term planning easier"
+    },
+    "reversed": {
+      "past": "a time when keeping control came at a cost",
+      "present": "reconsidering how much control a commitment requires",
+      "future": "a demand for certainty gets in the way of a useful change"
+    }
+  }
+}

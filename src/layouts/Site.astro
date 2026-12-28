@@ -66,7 +66,7 @@ const active = detail ? destinations.library[0] : route;
     {route === '/tarot-spreads' && <link rel="stylesheet" href={spreadStyles} />}
     {(route === '/daily-tarot' || route === '/') && <link rel="stylesheet" href={dailyStyles} />}
     {(yes || route === '/') && <link rel="stylesheet" href={yesStyles} />}
-    {(route === '/love-tarot' || route === '/career-tarot' || route === '/money-tarot' || route === '/') && <link rel="stylesheet" href={topicStyles} />}
+    {(free || route === '/three-card-tarot' || route === '/love-tarot' || route === '/career-tarot' || route === '/money-tarot' || route === '/') && <link rel="stylesheet" href={topicStyles} />}
     {free && <link rel="stylesheet" href={freeStyles} />}
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0C0D21" />
