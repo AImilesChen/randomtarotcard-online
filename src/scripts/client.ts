@@ -18,6 +18,7 @@ import {
 import type { Entry, Picked, Reading, Spread, ThemeReadings } from '../lib/model';
 import type { Deck } from '../lib/content';
 import { validateGuides, type SingleGuide } from '../lib/one-card';
+import { loveReading, validateLove } from '../lib/love';
 import { undoLastPick, readTogether } from '../lib/free-reading';
 import { pageOffset, browseDeck, selectedCard } from '../lib/generator';
 import { enableMeaningReturn, setupMeaningGuide } from './meaning';
@@ -58,6 +59,9 @@ const question = el<HTMLInputElement | HTMLTextAreaElement>('#question');
 const pickPositions: number[] = [];
 const yesTool = tool === 'yes-no';
 const freeReading = tool === 'free-reading';
+const loveTool = tool === 'love';
+const guidedPicks = freeReading || loveTool;
+const lovePrompts = ['What helps you feel close to someone?', 'What keeps happening between you?', 'What could you say or do next?'];
 const readingTop = el('[data-action="reading-top"]');
 const home = tool === 'home',
   generator = tool === 'generator',
@@ -95,6 +99,11 @@ let savedEntry: Entry | undefined;
 let pendingDelete = '',
   messageTimer = 0;
 const themeRequests = new Map<string, Promise<ThemeReadings>>();
+async function loadLove() {
+  const response = await fetch('/love-context.json', { signal: AbortSignal.timeout(6500) });
+  if (!response.ok) throw Error('Love notes unavailable');
+  return validateLove(await response.json(), ids);
+}
 function loadTheme(kind: Spread) {
   const layout = spreads[kind];
   if (!('readings' in layout)) return;
@@ -180,6 +189,11 @@ function observeReading() {
 function show(markup: string, focus = true) {
   depth?.disconnect();
   endReplay();
+  if (loveTool) {
+    el('#loveFocus').hidden = true;
+    el('#loveFocus span').textContent = '';
+    document.querySelectorAll<HTMLButtonElement>('[data-action="love-prompt"]').forEach(b => b.disabled = true);
+  }
   setup.hidden = true;
   stage.hidden = false;
   stage.innerHTML = markup;
@@ -203,6 +217,11 @@ function reset() {
   reading = undefined;
   savedEntry = undefined;
   source = 'own';
+  if (loveTool) {
+    el('#loveStatus').textContent = '';
+    readingTop.textContent = 'Back to the Cards ↑';
+    document.querySelectorAll<HTMLButtonElement>('[data-action="love-prompt"]').forEach(b => b.disabled = false);
+  }
   if (daily) readingTop.textContent = 'Back to the Card ↑';
   stage.hidden = true;
   stage.replaceChildren();
@@ -322,18 +341,18 @@ function renderPicker() {
   const remaining = sizes[spread] - chosen.length;
   const prompt = generator || spread === 'one'
     ? 'Pick one card'
-    : freeReading
+    : guidedPicks
       ? `Pick card ${chosen.length + 1} of ${sizes[spread]} · ${spreads[spread].slots[chosen.length]}`
       : remaining === 1
         ? 'Choose one more card.'
         : `Choose ${remaining} more cards.`;
   const end = Math.min(offset + n, pile.length);
-  const range = (generator || freeReading) && offset + 1 === end
+  const range = (generator || guidedPicks) && offset + 1 === end
     ? `Card ${end} of ${pile.length}`
     : `${generator ? 'Cards ' : ''}${offset + 1}–${end}${generator ? ' of ' : ' / '}${pile.length}`;
   const nav = `<div class="pager">
  <button data-action="prev" aria-label="Previous cards">${icon('left')}</button>
- <span aria-live="polite">${prompt}<small>${range}</small></span>
+ <span${loveTool ? '' : ' aria-live="polite"'}>${prompt}<small${loveTool ? ' aria-live="polite"' : ''}>${range}</small></span>
  <button data-action="next" aria-label="Next cards">${icon('right')}</button></div>`;
   const row = `<div class="${generator ? 'fan' : 'row'}">${backs}</div>`;
   (generator ? picker : el('#choice')).innerHTML = generator ? row + nav : nav + row;
@@ -351,8 +370,10 @@ window.addEventListener('resize', () => {
   if (n === lastBatch) return;
   lastBatch = n;
   if ((pickMode && !reading) || (selecting && chosen.length < sizes[spread])) {
-    offset = Math.floor(offset / n) * n;
+    const active = loveTool ? (document.activeElement as HTMLElement)?.dataset?.index : undefined;
+    offset = Math.floor((active !== undefined ? Number(active) : offset) / n) * n;
     renderPicker();
+    if (active !== undefined) el('[data-index="' + active + '"]')?.focus({ preventScroll: true });
   }
 });
 el('#reverse')?.addEventListener('change', () => {
@@ -363,16 +384,17 @@ function selectScreen(restoredIndex?: number) {
     ready = chosen.length === total;
   const slots = spreads[spread].slots
     .map(
-      (s, i) => `<div${freeReading && i === chosen.length ? ' aria-current="step"' : ''}>
+      (s, i) => `<div${guidedPicks && i === chosen.length ? ' aria-current="step"' : ''}>
  ${i < chosen.length ? '<span class="back filled">' + icon('check') + '</span>' : '<span class="slot">' + (i + 1) + '</span>'}<em>${s}</em></div>`,
     )
     .join('');
   const title = spreads[spread].title;
   const progress = `${chosen.length} of ${total} cards selected.`;
-  const undo = freeReading ? `<button class="undoPick" data-action="undo-pick" ${chosen.length ? '' : 'disabled'}>Undo Last Pick</button>` : '';
+  const reflection = loveTool && !ready ? ' ' + lovePrompts[chosen.length] : '';
+  const undo = guidedPicks ? `<button class="undoPick" data-action="undo-pick" ${chosen.length ? '' : 'disabled'}>Undo Last Pick</button>` : '';
   show(
     `<section class="scene selecting"><h1>${title} Tarot Reading</h1>
- ${total === 1 ? '' : '<p class="progress" role="status">' + progress + '</p>'}
+ ${total === 1 ? '' : '<p class="progress"' + (loveTool ? '' : ' role="status"') + '>' + progress + reflection + '</p>'}
  <div class="slots ${spread}${'readings' in spreads[spread] ? ' themed' : ''}">${slots}</div>
  ${ready ? '<p class="ready" role="status">' + (total === 1 ? 'Your card is in place.' : 'All your cards are in place.') + '</p>' : '<div id="choice"></div>'}
  ${undo}
@@ -381,10 +403,12 @@ function selectScreen(restoredIndex?: number) {
     !chosen.length && restoredIndex === undefined,
   );
   if (!ready) renderPicker();
+  if (loveTool) el('#loveStatus').textContent = ready ? progress + ' Ready to reveal.' :
+    progress + ' ' + spreads[spread].slots[chosen.length] + '.' + reflection;
   if (restoredIndex !== undefined || chosen.length) {
     const next = el(ready ? '[data-action="reveal"]' : restoredIndex !== undefined ? `[data-index="${restoredIndex}"]` : '[data-index]');
     next.focus({ preventScroll: true });
-    if (freeReading) next.scrollIntoView({ block: 'nearest' });
+    if (guidedPicks) next.scrollIntoView({ block: 'nearest' });
   }
 }
 let measuring = false,
@@ -420,7 +444,7 @@ if (yesTool && question instanceof HTMLTextAreaElement) {
   });
 }
 function draw() {
-  if ((yesTool || daily) && (reading || setup.hidden || !setup.isConnected)) return;
+  if ((yesTool || daily || loveTool) && (reading || setup.hidden || !setup.isConnected)) return;
   if (generator) return generatorDraw(0);
   if (!fresh()) return;
   if (daily) {
@@ -450,7 +474,7 @@ function pick(index: number) {
   if (reading || !pile[index]) return;
   if (generator) return generatorDraw(index);
   if (!selecting || chosen.length >= sizes[spread]) return;
-  if (freeReading) pickPositions.push(index);
+  if (guidedPicks) pickPositions.push(index);
   chosen.push(pile.splice(index, 1)[0]);
   if (offset >= pile.length) offset = 0;
   selectScreen();
@@ -580,7 +604,7 @@ function single(c: Picked) {
  <h1>${a.name}</h1><span class="badge">${display(c)}</span>
  ${intro}<hr><b>A question to consider</b><em>${a.question}</em>${detail(c)}</div></div>`;
 }
-function multi(r: Reading, theme?: ThemeReadings) {
+function multi(r: Reading, theme?: ThemeReadings, love?: ReturnType<typeof loveReading>) {
   const layout = spreads[r.spread];
   const slots = r.cards
     .map(
@@ -592,9 +616,11 @@ function multi(r: Reading, theme?: ThemeReadings) {
     .map((c, i) => {
       if (theme) {
         const text = theme[c.id + ':' + direction(c)][i];
+        const extra = love ? `<p>${love.notes[i].scene}</p><em>${love.notes[i].prompt}</em>` : '';
+        const back = love ? '<a class="jumpTopics" href="#love-together">Back to the three cards ↑</a>' : '';
         return `<article id="pos-${i + 1}">${face(c)}
           <div class="cardHeading"><b>${i + 1} / ${layout.slots[i]}</b><h2>${side(c).name}</h2>${display(c)}</div>
-          <div class="explanation"><p>${text}</p>${detail(c)}</div></article>`;
+          <div class="explanation"><p>${text}</p>${extra}${detail(c)}${back}</div></article>`;
       }
       const p = data.positions.filter((pos) => pos.spread === r.spread)[i],
         a = side(c);
@@ -606,7 +632,11 @@ function multi(r: Reading, theme?: ThemeReadings) {
     .join('');
   const heading = theme ? 'Your ' + layout.title.toLowerCase() + ' reading' : `Your <span class="cardCount">${r.cards.length}-card</span> reading`;
   const pairs = (freeReading || home) && !theme ? readTogether(r.cards.map(c => side(c))) : [];
-  const connection = pairs.length ? `<section class="freeConnections"><h2>Reading your cards together</h2>
+  const connection = love ? `<section class="loveTogether" id="love-together">
+    <h2>Your three cards together</h2><p>${love.together}</p>
+    <h3>One thing to try</h3><p>${love.action}</p></section>`
+    : r.spread === 'love3' ? '<p>Only the individual meanings loaded.</p>' + button('reload', 'Retry Combined Reading')
+    : pairs.length ? `<section class="freeConnections"><h2>Reading your cards together</h2>
     ${pairs.map(([label, prompt]) => `<p><strong>${label}</strong> ${prompt}</p>`).join('')}</section>` : '';
   return `<h1>${heading}</h1><div class="summary ${r.spread}">${slots}</div>${connection}<div class="rows">${rows}</div>`;
 }
@@ -614,6 +644,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   reading = r;
   source = from;
   selecting = false;
+  if (loveTool) el('#loveStatus').textContent = '';
   if (question) question.value = '';
   if (selected && !reducedMotion.matches) {
     setup.inert = true;
@@ -625,15 +656,17 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   }
   show('<div class="scene" role="status">Revealing your cards…</div>');
   let theme: ThemeReadings | undefined;
+  let love: ReturnType<typeof loveReading> | undefined;
   let guide: SingleGuide | undefined;
   let answer: AnswerNote | undefined;
   let dayNote: DailyGuide | undefined;
   try {
     const card = r.cards[0];
-    const [, themed, singles, answers, dailyNotes] = await Promise.all([
+    const [, themed, singles, answers, dailyNotes, context] = await Promise.all([
       load(), loadTheme(r.spread), r.spread === 'one' ? loadSingles() : undefined,
       r.spread === 'yes' ? import('../../content/yes-next.json') : undefined,
       r.spread === 'daily' ? import('../../content/daily-guide.json') : undefined,
+      r.spread === 'love3' ? loadLove().catch(() => undefined) : undefined,
     ]);
     if (dailyNotes) {
       const notes: Record<string, DailyGuide> = dailyNotes.default;
@@ -646,6 +679,9 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
       if (!answer?.consider || !answer.next) throw Error('Missing answer note');
     }
     theme = themed;
+    if (context) love = loveReading(r.cards.map(c => ({
+      key: c.id + ':' + direction(c), name: side(c).name,
+    })), context);
     if (singles) guide = singles[card.id + ':' + direction(card)];
   } catch {
     if (reading === r)
@@ -692,9 +728,10 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
       ? answerResult(r.cards[0], answer)
       : r.cards.length === 1
         ? single(r.cards[0])
-        : multi(r, theme);
-  show(`<section class="scene result">${lead}${body}
-    <div class="actions">${guide ? '' : money || (dayNote && from === 'own') ? controls + next : next + controls}
+        : multi(r, theme, love);
+  const isLove = r.spread === 'love3';
+  show(`<section class="scene result${isLove ? ' loveResult' : ''}">${lead}${body}
+    <div class="actions">${guide ? '' : isLove ? controls + next + '<a href="/tarot-spreads">Try Another Spread →</a>' : money || (dayNote && from === 'own') ? controls + next : next + controls}
     <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div></section>`);
   if (guide && from === 'own' && measuring) observeReading();
   if (from === 'own' && measuring) {
@@ -875,15 +912,24 @@ document.addEventListener('click', (event) => {
       question.value = target.textContent.trim();
       question.focus();
       break;
+    case 'love-prompt':
+    case 'love-clear':
+      if (!loveTool || setup.hidden) break;
+      endReplay();
+      el('#loveFocus span').textContent = target.dataset.action === 'love-clear' ? '' : target.textContent.trim();
+      el('#loveFocus').hidden = target.dataset.action === 'love-clear';
+      el('#setup .primary').focus({ preventScroll: true });
+      el('#setup .primary').scrollIntoView({ block: 'center', behavior: 'instant' });
+      break;
     case 'reading-top':
       if (setup.hidden) focusStage();
       else {
-        el(daily ? '.dailyBack' : yesTool ? '.answerCard' : '[name="spread"]:checked').focus({ preventScroll: true });
+        el(loveTool ? '.loveDeck' : daily ? '.dailyBack' : yesTool ? '.answerCard' : '[name="spread"]:checked').focus({ preventScroll: true });
         scrollTo(0, 0);
       }
       break;
     case 'undo-pick': {
-      if (!freeReading || !selecting || reading) break;
+      if (!guidedPicks || !selecting || reading) break;
       const restored = undoLastPick(pile, chosen, pickPositions, batchSize());
       if (restored) {
         offset = restored.offset;

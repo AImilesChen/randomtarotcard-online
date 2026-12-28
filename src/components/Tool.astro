@@ -132,7 +132,13 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
         </details>
       </>
     )}
-    {!generator && !free && !yn && !daily && (
+    {theme === 'love3' ? (
+      <button class="loveDeck" type="button" data-action="start" aria-label="Shuffle the deck to pick three cards">
+        {positions.map((s, i) => (
+          <span><span class="back"></span><b>0{i + 1}</b><em>{s}</em></span>
+        ))}
+      </button>
+    ) : !generator && !free && !yn && !daily && (
       <div class:list={['slots', layout, theme && 'themed']}>
         {positions.map((s) => (
           <div>
@@ -142,6 +148,9 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
         ))}
       </div>
     )}
+    {theme === 'love3' && <div id="loveFocus" data-clarity-mask="true" role="status" hidden>
+      <span></span><button type="button" data-action="love-clear" aria-label="Clear example question">×</button>
+    </div>}
     {!daily && !generator && (
       <label class="switch">
         <input type="checkbox" role="switch" id="reverse" checked />
@@ -154,10 +163,12 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
       {page.primary_action}
     </button>
     {!free && <p class="trust">{generator ? text[5] : hint}</p>}
+    {theme === 'love3' && <a href="#love-questions" class="jumpTopics">See example questions ↓</a>}
     {free && <p class="compareSpreads"><a href="#compare-spreads" class="jumpTopics">Compare spreads ↓</a></p>}
   </div>
   )}
   <div id="stage" data-clarity-mask="true" hidden tabindex="-1"></div>
+  {theme === 'love3' && <div id="loveStatus" role="status" aria-atomic="true"></div>}
   <noscript>
     Enable JavaScript to draw a card, or <a href="/tarot-card-meanings">browse all 78 meanings</a>.
   </noscript>

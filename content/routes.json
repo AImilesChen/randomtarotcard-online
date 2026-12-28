@@ -35,9 +35,9 @@
     "route": "/love-tarot",
     "file": "en/love.md",
     "title": "Free Love Tarot Reading – A Three-Card Relationship Spread",
-    "meta_description": "Choose three cards to explore what you need, a pattern in your relationships and one small step you can take. Free to use, with no sign-up.",
+    "meta_description": "Pick 3 cards from a full 78-card deck for a free love tarot reading. Explore your needs, relationship patterns and one next step. No sign-up required.",
     "h1": "Free Love Tarot Reading",
-    "primary_action": "Shuffle for Love"
+    "primary_action": "Shuffle & Pick 3 Cards"
   },
   {
     "route": "/career-tarot",
