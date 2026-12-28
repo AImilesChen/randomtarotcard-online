@@ -90,10 +90,10 @@
   {
     "route": "/yes-or-no-tarot",
     "file": "en/yes-no.md",
-    "title": "Yes or No Tarot – Draw One Card and Read the Reason",
-    "meta_description": "Think of a yes-or-no question. Draw one card and see why its meaning leans toward Yes, No or Maybe, with a question to help you think it through.",
+    "title": "Yes or No Tarot – Free One-Card Reading With a Reason",
+    "meta_description": "Draw one tarot card for a free Yes, No or Maybe reading. See why the card leans that way, what a reversal changes and what to consider next.",
     "h1": "Yes or No Tarot",
-    "primary_action": "Draw One Card"
+    "primary_action": "Reveal My Answer"
   },
   {
     "route": "/tarot-card-meanings",

@@ -1,0 +1,626 @@
+{
+  "the-fool:upright": {
+    "consider": "A trial can teach you something even if you decide to stop.",
+    "next": "Which part could you try once and easily undo?"
+  },
+  "the-fool:reversed": {
+    "consider": "Excitement can hide a gap between starting and landing safely.",
+    "next": "Name one thing you would need in place before taking that leap."
+  },
+  "the-magician:upright": {
+    "consider": "You may already have the skill that makes this possible.",
+    "next": "What could you make or show today with what you have?"
+  },
+  "the-magician:reversed": {
+    "consider": "A polished pitch can leave the hardest part unexplained.",
+    "next": "Try the smallest working version. Which promise does it actually keep?"
+  },
+  "the-high-priestess:upright": {
+    "consider": "The quietest detail may be the one you have yet to ask about.",
+    "next": "Which part of the story have you only heard secondhand?"
+  },
+  "the-high-priestess:reversed": {
+    "consider": "Other people’s enthusiasm can sound like your own conviction.",
+    "next": "Write down your preference before asking anyone else for theirs."
+  },
+  "the-empress:upright": {
+    "consider": "The idea has a better chance if there is a place for it in your routine.",
+    "next": "When could you give it regular attention?"
+  },
+  "the-empress:reversed": {
+    "consider": "You may be counting time you usually need to recharge as spare time.",
+    "next": "What would you have to give up to keep this going?"
+  },
+  "the-emperor:upright": {
+    "consider": "A promise is easier to judge when you know who owns each part.",
+    "next": "Name the person responsible for the first handoff."
+  },
+  "the-emperor:reversed": {
+    "consider": "A condition set by one person may give everyone else little choice.",
+    "next": "Which term would need to be open to discussion?"
+  },
+  "the-hierophant:upright": {
+    "consider": "Someone has probably faced a similar first step before.",
+    "next": "Whose example could you follow for one attempt?"
+  },
+  "the-hierophant:reversed": {
+    "consider": "A custom can outlive the problem it once solved.",
+    "next": "What purpose did the rule serve, and does it still apply here?"
+  },
+  "the-lovers:upright": {
+    "consider": "A choice can feel right when it reflects something you both care about.",
+    "next": "What could each of you agree to protect?"
+  },
+  "the-lovers:reversed": {
+    "consider": "Saying yes to one value might ask you to compromise another.",
+    "next": "Which two priorities need to fit into the same plan?"
+  },
+  "the-chariot:upright": {
+    "consider": "Two competing demands may have a destination in common.",
+    "next": "Describe the outcome both efforts could serve in one sentence."
+  },
+  "the-chariot:reversed": {
+    "consider": "Pushing harder can pull people further apart when they want different things.",
+    "next": "Where did the two plans first diverge?"
+  },
+  "strength:upright": {
+    "consider": "A gentle approach may give you more staying power.",
+    "next": "What would a firm but kind first response sound like?"
+  },
+  "strength:reversed": {
+    "consider": "A task you could handle with help might be too much alone.",
+    "next": "Who could take one specific part, and are they available?"
+  },
+  "the-hermit:upright": {
+    "consider": "Your answer may shift once you have some quiet.",
+    "next": "What do you want when no one is waiting for your reply?"
+  },
+  "the-hermit:reversed": {
+    "consider": "Time away has a cost if a conversation goes silent indefinitely.",
+    "next": "When would a brief check-in help you tell whether the pause is useful?"
+  },
+  "wheel-of-fortune:upright": {
+    "consider": "An outside event could move your plans forward or hold them up.",
+    "next": "Which date or reply would give you a better moment to decide?"
+  },
+  "wheel-of-fortune:reversed": {
+    "consider": "A familiar result may come from a familiar first move.",
+    "next": "Trace the last two attempts back to the first choice they had in common."
+  },
+  "justice:upright": {
+    "consider": "One piece of evidence could carry more weight than several impressions.",
+    "next": "What would count as fair evidence for either answer?"
+  },
+  "justice:reversed": {
+    "consider": "An exception for one person may leave someone else carrying the cost.",
+    "next": "Would you accept the same terms if your roles were reversed?"
+  },
+  "the-hanged-man:upright": {
+    "consider": "A change of viewpoint could reveal a benefit or a cost you missed.",
+    "next": "How would this look to the person most affected by your choice?"
+  },
+  "the-hanged-man:reversed": {
+    "consider": "A delay is useful only if something can change during it.",
+    "next": "What are you waiting to learn, and when could you learn it?"
+  },
+  "death:upright": {
+    "consider": "Starting this may mean letting a familiar role come to an end.",
+    "next": "Which part of your current routine are you willing to retire?"
+  },
+  "death:reversed": {
+    "consider": "A loose end can keep drawing your attention back to an old commitment.",
+    "next": "What still needs a final reply, return or handover?"
+  },
+  "temperance:upright": {
+    "consider": "A smaller version could leave enough room for both priorities.",
+    "next": "What could you adjust in each plan to make them fit together?"
+  },
+  "temperance:reversed": {
+    "consider": "The pace that suits one part of the plan might strain another.",
+    "next": "Try a shorter session and notice where you start to rush."
+  },
+  "the-devil:upright": {
+    "consider": "A quick payoff may make tomorrow’s choice harder to make freely.",
+    "next": "What would it take to opt out after the first time?"
+  },
+  "the-devil:reversed": {
+    "consider": "Noticing the moment a habit starts gives you a choice about what follows.",
+    "next": "What could you do differently when that cue comes up again?"
+  },
+  "the-tower:upright": {
+    "consider": "The whole plan may depend on one untested belief.",
+    "next": "If that belief proved wrong, what would still work?"
+  },
+  "the-tower:reversed": {
+    "consider": "One weak connection may be fixable without rebuilding everything.",
+    "next": "Which part could you test on its own before you start again?"
+  },
+  "the-star:upright": {
+    "consider": "A modest sign of progress can help you trust the next step.",
+    "next": "Which encouraging sign could you follow up on this week?"
+  },
+  "the-star:reversed": {
+    "consider": "A difficult day can make gradual improvement hard to notice.",
+    "next": "Compare today with a month ago. Has anything become easier?"
+  },
+  "the-moon:upright": {
+    "consider": "You may be filling a gap in the picture with a vivid guess.",
+    "next": "Write down one thing you saw and one thing you inferred."
+  },
+  "the-moon:reversed": {
+    "consider": "A new fact may settle only part of the uncertainty.",
+    "next": "Which question does the new information still leave open?"
+  },
+  "the-sun:upright": {
+    "consider": "A simple explanation could make it easy for others to join in.",
+    "next": "How would you describe the benefit in a single clear sentence?"
+  },
+  "the-sun:reversed": {
+    "consider": "The most appealing part of the offer may be getting all the attention.",
+    "next": "What everyday detail would you check after the excitement fades?"
+  },
+  "judgement:upright": {
+    "consider": "A lesson from last time can change the way you begin this time.",
+    "next": "Which past mistake has taught you a specific adjustment to make?"
+  },
+  "judgement:reversed": {
+    "consider": "An old opinion of yourself may have fallen behind your experience.",
+    "next": "What have you done recently that your earlier self could not do?"
+  },
+  "the-world:upright": {
+    "consider": "You can carry a finished piece of work into a new setting.",
+    "next": "What proof of completion could help you take the next step?"
+  },
+  "the-world:reversed": {
+    "consider": "One last task may stand between finishing and starting again.",
+    "next": "Whose confirmation, if any, would let you call this complete?"
+  },
+  "ace-of-wands:upright": {
+    "consider": "The part that excites you most could give the idea a starting point.",
+    "next": "What could you sketch in ten minutes while the idea is fresh?"
+  },
+  "ace-of-wands:reversed": {
+    "consider": "A deadline may have turned a creative interest into a chore.",
+    "next": "Would you still want to try this if you could choose your own pace?"
+  },
+  "two-of-wands:upright": {
+    "consider": "The two paths may look different once you picture an ordinary day on each.",
+    "next": "What would your first Monday look like in either case?"
+  },
+  "two-of-wands:reversed": {
+    "consider": "The familiar option has details you have yet to learn about the other.",
+    "next": "Find one comparable fact about the less familiar path."
+  },
+  "three-of-wands:upright": {
+    "consider": "Something you have already built may be ready for a new audience.",
+    "next": "Who could give you a useful first reaction outside your usual circle?"
+  },
+  "three-of-wands:reversed": {
+    "consider": "Waiting for a reply can affect more than the first date on your calendar.",
+    "next": "Which parts could still happen if the answer came a week late?"
+  },
+  "four-of-wands:upright": {
+    "consider": "An agreement is easier to celebrate when everyone knows what it involves.",
+    "next": "Who else would need to agree for this step to work?"
+  },
+  "four-of-wands:reversed": {
+    "consider": "An occasion that feels simple to you may ask a lot of someone else.",
+    "next": "What would make the invitation easier to accept or decline?"
+  },
+  "five-of-wands:upright": {
+    "consider": "People may agree on the goal and still compete over how to get there.",
+    "next": "Where would a shared ground rule help most?"
+  },
+  "five-of-wands:reversed": {
+    "consider": "The end of an argument can leave the original concern untouched.",
+    "next": "Which objection has gone quiet without getting an answer?"
+  },
+  "six-of-wands:upright": {
+    "consider": "A result others can see gives you something concrete to point to.",
+    "next": "What recent success could you use to support your request?"
+  },
+  "six-of-wands:reversed": {
+    "consider": "A compliment can feel encouraging while leaving the real goal out of view.",
+    "next": "What has improved in the work itself since the last round of feedback?"
+  },
+  "seven-of-wands:upright": {
+    "consider": "A boundary can protect the part of the plan that matters most.",
+    "next": "What is the one condition you would stand up for?"
+  },
+  "seven-of-wands:reversed": {
+    "consider": "Holding every line at once can leave you too tired to hold the important one.",
+    "next": "Which demand could you step back from first?"
+  },
+  "eight-of-wands:upright": {
+    "consider": "A timely message could bring several people or tasks into sync.",
+    "next": "Who needs the latest information so the next step can happen?"
+  },
+  "eight-of-wands:reversed": {
+    "consider": "A quick exchange may have left two different versions of the plan in circulation.",
+    "next": "Check which date, place or instruction everyone is using."
+  },
+  "nine-of-wands:upright": {
+    "consider": "You know how hard the last stretch can be. The distance left matters.",
+    "next": "How many steps are still ahead, and what would each take?"
+  },
+  "nine-of-wands:reversed": {
+    "consider": "A promise of backup may be too vague to count on yet.",
+    "next": "Who could cover the hardest stretch, and for how long?"
+  },
+  "ten-of-wands:upright": {
+    "consider": "Even a small extra task can be the one that tips a full schedule over.",
+    "next": "Which existing commitment would lose your attention?"
+  },
+  "ten-of-wands:reversed": {
+    "consider": "A real handoff can free you to focus on what only you can do.",
+    "next": "Which task could someone else own from start to finish?"
+  },
+  "page-of-wands:upright": {
+    "consider": "A beginner’s question may take you further than a detailed plan.",
+    "next": "What is the first thing you would like to find out by trying?"
+  },
+  "page-of-wands:reversed": {
+    "consider": "Several new ideas may be competing for the same burst of energy.",
+    "next": "Which idea would you still want to explore tomorrow morning?"
+  },
+  "knight-of-wands:upright": {
+    "consider": "A short window of motivation may be enough to get moving.",
+    "next": "What can you begin and finish in a single sitting?"
+  },
+  "knight-of-wands:reversed": {
+    "consider": "A quick yes may commit you long after the excitement wears off.",
+    "next": "What would you still owe someone a month from now?"
+  },
+  "queen-of-wands:upright": {
+    "consider": "Your own enthusiasm can make it easier to extend a warm invitation.",
+    "next": "How could you ask directly while leaving room for a different answer?"
+  },
+  "queen-of-wands:reversed": {
+    "consider": "You may be picturing the reaction more clearly than the experience itself.",
+    "next": "Would you choose this if nobody else found out?"
+  },
+  "king-of-wands:upright": {
+    "consider": "People can contribute more easily when they can picture the finish.",
+    "next": "What would you show someone to explain where you want to go?"
+  },
+  "king-of-wands:reversed": {
+    "consider": "A strong preference may be crowding out the most useful criticism.",
+    "next": "Whose concern has yet to change any part of the plan?"
+  },
+  "ace-of-cups:upright": {
+    "consider": "A feeling you are ready to acknowledge could open a new possibility.",
+    "next": "What would be a comfortable way to express a little of it?"
+  },
+  "ace-of-cups:reversed": {
+    "consider": "Your willingness to give may change after some time to yourself.",
+    "next": "How much could you offer today without feeling emptied out?"
+  },
+  "two-of-cups:upright": {
+    "consider": "A small effort in each direction can tell you a lot about a partnership.",
+    "next": "What contribution could you offer and what would you ask in return?"
+  },
+  "two-of-cups:reversed": {
+    "consider": "Two people might hear different promises in the same words.",
+    "next": "How would each of you describe what you are agreeing to?"
+  },
+  "three-of-cups:upright": {
+    "consider": "Time with friends can make an ordinary milestone feel meaningful.",
+    "next": "Who would you enjoy sharing this moment with?"
+  },
+  "three-of-cups:reversed": {
+    "consider": "Group enthusiasm can make it awkward for one person to hesitate.",
+    "next": "How could someone opt out without needing to explain why?"
+  },
+  "four-of-cups:upright": {
+    "consider": "An offer may be easy to miss when your attention is elsewhere.",
+    "next": "Which part of the invitation deserves a second look?"
+  },
+  "four-of-cups:reversed": {
+    "consider": "Something that felt unappealing before may suit you better now.",
+    "next": "What has changed enough to make you curious again?"
+  },
+  "five-of-cups:upright": {
+    "consider": "A recent disappointment may be setting the terms for an unrelated choice.",
+    "next": "Which part of this decision belongs to the earlier loss?"
+  },
+  "five-of-cups:reversed": {
+    "consider": "A small repair might be possible even if the original plan has ended.",
+    "next": "What would you genuinely like to restore?"
+  },
+  "six-of-cups:upright": {
+    "consider": "A kind gesture you once received could suggest a way to begin.",
+    "next": "What small kindness could you pass on in this situation?"
+  },
+  "six-of-cups:reversed": {
+    "consider": "Your memory of how things felt then may be stronger than what you know now.",
+    "next": "Which detail about the present would you want to confirm?"
+  },
+  "seven-of-cups:upright": {
+    "consider": "Each option may look appealing for a different reason.",
+    "next": "Choose one everyday need and compare how well each option meets it."
+  },
+  "seven-of-cups:reversed": {
+    "consider": "One clear requirement can narrow a long list quickly.",
+    "next": "Which option still fits after you remove the tempting extras?"
+  },
+  "eight-of-cups:upright": {
+    "consider": "Leaving could create space, but the use you make of that space matters.",
+    "next": "What would you move toward if you stepped away?"
+  },
+  "eight-of-cups:reversed": {
+    "consider": "The comfort of staying may be pulling against a need for change.",
+    "next": "What would have to change for staying to feel worthwhile?"
+  },
+  "nine-of-cups:upright": {
+    "consider": "You may already have enough of what you wanted to enjoy it.",
+    "next": "Which part of the experience would you choose to savor?"
+  },
+  "nine-of-cups:reversed": {
+    "consider": "An appealing reward can leave the original wish unanswered.",
+    "next": "How would you like to feel the day after you get it?"
+  },
+  "ten-of-cups:upright": {
+    "consider": "A choice that brings people together can draw on their shared hopes.",
+    "next": "Which everyday moment would everyone involved like to make more room for?"
+  },
+  "ten-of-cups:reversed": {
+    "consider": "A happy outcome in your mind may look quite different to someone close to you.",
+    "next": "Ask what a good outcome would look like in their own words."
+  },
+  "page-of-cups:upright": {
+    "consider": "A little openness may make an unexpected exchange possible.",
+    "next": "Which sincere question would you feel comfortable asking first?"
+  },
+  "page-of-cups:reversed": {
+    "consider": "A hint can be read in more than one way.",
+    "next": "How could you put the feeling into a sentence that leaves less to guess?"
+  },
+  "knight-of-cups:upright": {
+    "consider": "A specific invitation can give a warm intention a time and place.",
+    "next": "What simple plan could you offer without assuming a yes?"
+  },
+  "knight-of-cups:reversed": {
+    "consider": "A thoughtful gesture leaves some practical details unsettled.",
+    "next": "What follow-through would make the offer meaningful a week later?"
+  },
+  "queen-of-cups:upright": {
+    "consider": "Listening carefully might reveal what kind of response would help.",
+    "next": "What could you ask before offering a solution?"
+  },
+  "queen-of-cups:reversed": {
+    "consider": "Caring about someone can make it hard to see where your responsibility ends.",
+    "next": "Which part of this belongs to the other person to decide?"
+  },
+  "king-of-cups:upright": {
+    "consider": "A steady tone can give you room to share something important.",
+    "next": "How could you express the feeling and the request in two separate sentences?"
+  },
+  "king-of-cups:reversed": {
+    "consider": "A calm surface can hide a concern you have yet to name.",
+    "next": "Which feeling keeps coming back when you imagine saying yes?"
+  },
+  "ace-of-swords:upright": {
+    "consider": "A precise question can cut through several smaller uncertainties.",
+    "next": "Which single fact would let you take the first step?"
+  },
+  "ace-of-swords:reversed": {
+    "consider": "A vague term can hide a real difference of opinion.",
+    "next": "What would words like “soon” or “enough” mean in this particular case?"
+  },
+  "two-of-swords:upright": {
+    "consider": "The two options may look equally convincing because one fact is missing.",
+    "next": "Which detail would change your answer if you knew it today?"
+  },
+  "two-of-swords:reversed": {
+    "consider": "A rushed decision can give the loudest concern too much weight.",
+    "next": "When is an answer actually due, and what can you check before then?"
+  },
+  "three-of-swords:upright": {
+    "consider": "An old hurt may be making a new request feel especially sharp.",
+    "next": "What would you want acknowledged before taking on anything else?"
+  },
+  "three-of-swords:reversed": {
+    "consider": "You might be ready to hear someone out before you are ready to agree.",
+    "next": "What kind of conversation would feel manageable right now?"
+  },
+  "four-of-swords:upright": {
+    "consider": "The decision might look different after a quiet break.",
+    "next": "When could you revisit it with a clearer head?"
+  },
+  "four-of-swords:reversed": {
+    "consider": "The urge to catch up can make it difficult to judge your capacity.",
+    "next": "What would a gentle return look like for the first hour?"
+  },
+  "five-of-swords:upright": {
+    "consider": "Getting the last word could make the next conversation harder.",
+    "next": "What would you risk losing if you won this point?"
+  },
+  "five-of-swords:reversed": {
+    "consider": "A sincere apology can open a door, but the response matters too.",
+    "next": "What change would each person need to see before moving on?"
+  },
+  "six-of-swords:upright": {
+    "consider": "A little help with the transition could ease the hardest part.",
+    "next": "Who could guide you through the first unfamiliar step?"
+  },
+  "six-of-swords:reversed": {
+    "consider": "Changing the setting may leave the original disagreement intact.",
+    "next": "Which issue would you take with you if you moved on today?"
+  },
+  "seven-of-swords:upright": {
+    "consider": "Some details are yours to keep private while others affect a shared decision.",
+    "next": "What would the other person need to know to make an informed choice?"
+  },
+  "seven-of-swords:reversed": {
+    "consider": "A detail left out earlier might change the agreement.",
+    "next": "Which part of your account would you want to clarify before anyone acts?"
+  },
+  "eight-of-swords:upright": {
+    "consider": "A limit may be real even when you wish you could choose freely.",
+    "next": "Which restriction can you verify, and who has the power to change it?"
+  },
+  "eight-of-swords:reversed": {
+    "consider": "An option you once ruled out may now be within reach.",
+    "next": "Which earlier assumption about what you can do could you test again?"
+  },
+  "nine-of-swords:upright": {
+    "consider": "Imagining a painful outcome can make it seem more likely than the evidence suggests.",
+    "next": "What have you observed that supports or challenges the worry?"
+  },
+  "nine-of-swords:reversed": {
+    "consider": "Saying a worry aloud might show you where a guess crept in.",
+    "next": "Who could listen and help you separate the facts from the fear?"
+  },
+  "ten-of-swords:upright": {
+    "consider": "Another attempt using the same approach may cost more than it can teach.",
+    "next": "What would let you close this attempt without adding a new demand?"
+  },
+  "ten-of-swords:reversed": {
+    "consider": "A first sign of relief may come before you feel ready for a fresh start.",
+    "next": "What would tell you that you have room for a new commitment?"
+  },
+  "page-of-swords:upright": {
+    "consider": "A question about a small inconsistency could uncover something useful.",
+    "next": "Which two details would you like to compare more closely?"
+  },
+  "page-of-swords:reversed": {
+    "consider": "An interesting claim may have changed as it passed from person to person.",
+    "next": "Can you trace it back to someone who saw it firsthand?"
+  },
+  "knight-of-swords:upright": {
+    "consider": "A tightly defined task can put a burst of urgency to good use.",
+    "next": "What is the clearest task you could finish before the next interruption?"
+  },
+  "knight-of-swords:reversed": {
+    "consider": "A fast reply could lock you into a position before all the facts arrive.",
+    "next": "What information might still come in if you waited to answer?"
+  },
+  "queen-of-swords:upright": {
+    "consider": "A simple standard can help you explain your choice honestly.",
+    "next": "What would you require of any option, regardless of who suggested it?"
+  },
+  "queen-of-swords:reversed": {
+    "consider": "One sharp first impression may be doing too much of the work.",
+    "next": "Which example would challenge the opinion you formed at first?"
+  },
+  "king-of-swords:upright": {
+    "consider": "An explanation others can follow makes a decision easier to review.",
+    "next": "How would you connect your strongest piece of evidence to your conclusion?"
+  },
+  "king-of-swords:reversed": {
+    "consider": "A confident speaker may have little direct experience of this particular issue.",
+    "next": "What evidence could you check independently of the person making the claim?"
+  },
+  "ace-of-pentacles:upright": {
+    "consider": "A small resource already in hand could turn a plan into a first attempt.",
+    "next": "Where could you put that resource to use this week?"
+  },
+  "ace-of-pentacles:reversed": {
+    "consider": "A missing practical detail can change whether a good idea is workable.",
+    "next": "Which tool, permission or block of time would you need to confirm first?"
+  },
+  "two-of-pentacles:upright": {
+    "consider": "Two promises may be compatible if their busiest moments fall at different times.",
+    "next": "Put both deadlines on one calendar. Where do they overlap?"
+  },
+  "two-of-pentacles:reversed": {
+    "consider": "A plan with no spare time leaves little room for an ordinary delay.",
+    "next": "Which commitment would slip if one task took an extra hour?"
+  },
+  "three-of-pentacles:upright": {
+    "consider": "Different skills can fit together when everyone knows where to contribute.",
+    "next": "Who could handle the part that falls outside your experience?"
+  },
+  "three-of-pentacles:reversed": {
+    "consider": "Two people may be working hard toward different versions of the finished task.",
+    "next": "Could you agree on a sample of what “finished” looks like?"
+  },
+  "four-of-pentacles:upright": {
+    "consider": "Holding something in reserve can protect you while limiting what you can try.",
+    "next": "What would you gain or give up by keeping things exactly as they are?"
+  },
+  "four-of-pentacles:reversed": {
+    "consider": "Letting someone share a resource may feel easier with a clear limit.",
+    "next": "How much access would feel comfortable, and for how long?"
+  },
+  "five-of-pentacles:upright": {
+    "consider": "A new demand could take time or support away from a basic need.",
+    "next": "What would go without enough attention if you took this on?"
+  },
+  "five-of-pentacles:reversed": {
+    "consider": "Support that seemed out of reach might be available under particular conditions.",
+    "next": "Which offer could you confirm before counting on it?"
+  },
+  "six-of-pentacles:upright": {
+    "consider": "An exchange is easier to sustain when both sides can describe the terms.",
+    "next": "What would each person give, receive and be free to decline?"
+  },
+  "six-of-pentacles:reversed": {
+    "consider": "A favor may carry an expectation that nobody has voiced.",
+    "next": "What, if anything, would the other person expect you to do later?"
+  },
+  "seven-of-pentacles:upright": {
+    "consider": "A slow result can be hard to judge without a point of comparison.",
+    "next": "What change would you look for at the next review?"
+  },
+  "seven-of-pentacles:reversed": {
+    "consider": "A disappointing result might tell you more about the method than the goal.",
+    "next": "Which single change could help you compare a new approach with the old one?"
+  },
+  "eight-of-pentacles:upright": {
+    "consider": "Repeating one small skill can make a larger task more approachable.",
+    "next": "What could you practice for a few minutes on a regular day?"
+  },
+  "eight-of-pentacles:reversed": {
+    "consider": "Repeating the same task may be reinforcing a mistake you cannot see.",
+    "next": "Who could watch one attempt and point out a useful adjustment?"
+  },
+  "nine-of-pentacles:upright": {
+    "consider": "A result you earned may give you the freedom to choose on your own terms.",
+    "next": "Which part of that independence would you like to enjoy now?"
+  },
+  "nine-of-pentacles:reversed": {
+    "consider": "An effortless appearance may depend on hours of upkeep.",
+    "next": "How much work would it take to maintain this on a busy week?"
+  },
+  "ten-of-pentacles:upright": {
+    "consider": "A dependable network can support a commitment beyond its early stages.",
+    "next": "Which existing arrangement could you build on over time?"
+  },
+  "ten-of-pentacles:reversed": {
+    "consider": "A long agreement may mean different things to people at different stages of life.",
+    "next": "Which expectation about the coming year needs a conversation now?"
+  },
+  "page-of-pentacles:upright": {
+    "consider": "A small hands-on lesson can make a new interest feel real.",
+    "next": "What could you try once with materials you already have?"
+  },
+  "page-of-pentacles:reversed": {
+    "consider": "Another round of preparation might leave the central question unanswered.",
+    "next": "What could you learn from a rough first attempt today?"
+  },
+  "knight-of-pentacles:upright": {
+    "consider": "A familiar routine can carry you through the less exciting parts.",
+    "next": "Where would this fit in a week when motivation is low?"
+  },
+  "knight-of-pentacles:reversed": {
+    "consider": "A reliable method can become awkward when circumstances change.",
+    "next": "Which step takes longer now than it used to?"
+  },
+  "queen-of-pentacles:upright": {
+    "consider": "A practical adjustment could make daily life easier for someone.",
+    "next": "What small change to the space or schedule would help most?"
+  },
+  "queen-of-pentacles:reversed": {
+    "consider": "Work that happens quietly in the background still uses your time.",
+    "next": "Which regular task needs to be counted before you offer more help?"
+  },
+  "king-of-pentacles:upright": {
+    "consider": "Your experience with a similar commitment gives you a useful starting point.",
+    "next": "Which habit helped you keep the last promise over time?"
+  },
+  "king-of-pentacles:reversed": {
+    "consider": "Control of a shared resource may be concentrated in one pair of hands.",
+    "next": "Who would need a real say before this arrangement could feel fair?"
+  }
+}

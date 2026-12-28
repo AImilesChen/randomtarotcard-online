@@ -13,7 +13,7 @@ const browser = window as Window & {
 
 // Decide once, before routing can remove a private fragment or replace the page.
 const landing = new URL(location.href);
-const privateTool = ['/birth-tarot-card','/free-tarot-reading'].includes(location.pathname.replace(/\/$/, '')) ||
+const privateTool = ['/birth-tarot-card','/free-tarot-reading','/yes-or-no-tarot','/yes-no-tarot'].includes(location.pathname.replace(/\/$/, '')) ||
   Boolean(document.querySelector('[data-private-tool]'));
 const campaign =
   Boolean(landing.search) &&
@@ -208,7 +208,8 @@ export function setupAnalytics(whenReady?: () => void) {
         location.reload();
       }
     }
-    render(choice === null);
+    // Reading links are ineligible for analytics. Keep settings accessible without covering the result.
+    render(choice === null && !/^#(saved|reading)=/.test(landing.hash));
   }
   function choose(value: boolean) {
     choice = value;

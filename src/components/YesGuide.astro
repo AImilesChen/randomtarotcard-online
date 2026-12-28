@@ -1,0 +1,78 @@
+---
+import { blocks, cards, deck, html } from '../lib/content';
+interface Props { sections: string[] }
+const { sections } = Astro.props;
+const split = (s: string) => s.trim().split(/^### /m).map(p => blocks(p.trim()));
+const [intro, meanings, example, questions, reversal, again] = sections.map(split);
+const [how, ...howCopy] = intro[0];
+const [[types], ...answers] = meanings;
+const [[exampleTitle, prompt, context], ...examples] = example;
+const [questionTitle, lead, ...lines] = questions[0];
+const pairs = lines.slice(0, -1).map(s => s.split(' | '));
+const [[reverseTitle, reverseLead], ...directions] = reversal;
+const [againTitle, againCopy] = again[0];
+const illustrations = ['the-sun', 'eight-of-swords', 'two-of-swords'].map(id => cards.find(card => card.id === id)!);
+if (answers.length !== 3 || examples.length !== 3 || directions.length !== 2 ||
+    pairs.length !== 3 || pairs.some(p => p.length !== 3) ||
+    illustrations.some(({id, name}, i) => examples[i][0] !== name || deck.sides[id + ':upright'].answer !== answers[i][0]))
+  throw Error('Check the examples and answers in yes-no.md');
+---
+<div class="answerChapters">
+  <section class="answerProse">
+    <h2>{how}</h2>
+    <div set:html={html(howCopy.join('\n\n'))} />
+  </section>
+  <section>
+    <h2>{types}</h2>
+    <div class="answerColumns">
+      {answers.map(([label, body]) => <article><h3>{label}</h3><p>{body}</p></article>)}
+    </div>
+  </section>
+  <section>
+    <div class="eyebrow">Example readings</div>
+    <h2>{exampleTitle}</h2>
+    <blockquote>“{prompt}”</blockquote>
+    <p class="answerProse">{context}</p>
+    <div class="answerColumns illustrated">
+      {illustrations.map((card, i) => (
+        <article>
+          <a href={card.href} class="answerArt" aria-label={'Read the meaning of ' + card.name}>
+            <img src={'/cards/' + card.id + '.webp'} width="150" height="264" loading="lazy" alt={card.name + ', upright'} />
+          </a>
+          <div class="eyebrow">{answers[i][0]} · Upright</div>
+          <h3><a href={card.href}>{card.name}</a></h3>
+          <p>{examples[i][1]}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="answerQuestions">
+    <h2>{questionTitle}</h2>
+    <p class="answerProse">{lead}</p>
+    <dl>{pairs.map(([topic, old, replacement]) => (
+      <div><dt set:html={html(topic)} /><dd>{old}</dd><dd><span aria-hidden="true">→</span>{replacement}</dd></div>
+    ))}</dl>
+    <p class="answerProse">{lines.at(-1)}</p>
+  </section>
+  <section>
+    <h2>{reverseTitle}</h2>
+    <p class="answerProse">{reverseLead}</p>
+    <div class="answerDirections">
+      {directions.map(([label, body]) => (
+        <article>
+          <img class:list={['face', label.toLowerCase()]} src="/cards/eight-of-swords.webp" alt={'Eight of Swords, ' + label} width="106" height="186" loading="lazy" />
+          <div>
+            <div class="eyebrow">Eight of Swords</div>
+            <h3>{label} · {deck.sides['eight-of-swords:' + label.toLowerCase()].answer}</h3>
+            <p>{body}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="answerProse" set:html={html(directions[1][2])} />
+  </section>
+  <section class="answerProse">
+    <h2>{againTitle}</h2>
+    <div set:html={html(againCopy)} />
+  </section>
+</div>

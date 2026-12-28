@@ -53,8 +53,9 @@ setupAnalytics(() => {
   else if (directory) metric('tool_view', 'spreads');
   else if (tool || el('#library')) metric('tool_view', tool || 'library');
 });
-const question = el<HTMLInputElement>('#question');
+const question = el<HTMLInputElement | HTMLTextAreaElement>('#question');
 const pickPositions: number[] = [];
+const yesTool = tool === 'yes-no';
 const freeReading = tool === 'free-reading';
 const readingTop = el('[data-action="reading-top"]');
 const home = tool === 'home',
@@ -224,7 +225,11 @@ function reset() {
   stage.hidden = true;
   stage.replaceChildren();
   setup.hidden = false;
-  if (freeReading) {
+  if (yesTool) {
+    readingTop.textContent = 'Back to the Card ↑';
+    syncExamples();
+    el('.answerCard').focus({ preventScroll: true });
+  } else if (freeReading) {
     el<HTMLDetailsElement>('#readingQuestion').open = false;
     readingTop.textContent = 'Back to Spreads ↑';
     el('[name="spread"]:checked').focus({ preventScroll: true });
@@ -411,7 +416,29 @@ function begin(kind: Spread, method: typeof mode) {
   if (measuring && (sizes[kind] > 1 || tool === 'free-reading'))
     metric('spread_selected', tool, kind, method);
 }
+const yesExamples = [
+  'Should I reach out today?',
+  'Should I ask for time?',
+  'Am I ready to start?'
+];
+let nextExample = 0;
+function syncExamples() {
+  const example = setup.querySelector<HTMLButtonElement>('[data-action="yes-example"]')!;
+  const hasText = !!question.value.trim();
+  example.hidden = hasText && !yesExamples.includes(question.value);
+  example.textContent = hasText ? 'Next example' : 'Try an example';
+  setup.querySelector<HTMLButtonElement>('[data-action="yes-clear"]')!.hidden = !question.value;
+}
+if (yesTool && question instanceof HTMLTextAreaElement) {
+  question.addEventListener('input', syncExamples);
+  question.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.shiftKey || event.isComposing || event.repeat) return;
+    event.preventDefault();
+    draw();
+  });
+}
 function draw() {
+  if (yesTool && (reading || setup.hidden || !setup.isConnected)) return;
   if (generator) return generatorDraw(0);
   if (!fresh()) return;
   if (daily) {
@@ -511,17 +538,35 @@ function extended(c: Picked, guide: SingleGuide, actions: string) {
   </section>`;
 }
 
-function single(c: Picked, yes: boolean, isDaily: boolean) {
+type AnswerNote = { consider: string; next: string };
+function answerResult(c: Picked, note: AnswerNote) {
   const a = side(c);
-  const intro = yes
-    ? `<em class="lean">This card leans toward “${a.answer}”.</em><b>Why this card leans that way</b><p>${a.reason}</p>`
-    : `<b class="keywords">${a.keywords
+  return `<div class="answerResult">
+    <button class="answerZoom" type="button" data-action="answer-zoom" aria-label="Enlarge ${a.name}, ${direction(c)}">
+      ${face(c)}<span>Enlarge card</span>
+    </button>
+    <div class="answerHeading">
+      <div class="eyebrow">Your card leans toward</div>
+      <h1>${a.answer}</h1>
+      <h2>${a.name}</h2><span class="badge">${display(c)}</span>
+    </div>
+    <div class="answerDetails">
+      <h3>Why this card</h3><p>${a.reason}</p>
+      <h3>What to consider</h3><p>${note.consider}</p>
+      <div class="answerStep"><h3>Your next step</h3><p>${note.next}</p></div>
+      ${detail(c)}
+    </div>
+  </div>`;
+}
+function single(c: Picked, isDaily: boolean) {
+  const a = side(c);
+  const intro = `<b class="keywords">${a.keywords
         .split(', ')
         .map((s: string) => s.charAt(0).toUpperCase() + s.slice(1))
         .join(' · ')}</b><p>${a.meaning}</p>`;
   return `<div class="single">
  <div class="orbit"><span></span>${face(c)}</div>
- <div class="explanation"><div class="eyebrow">${yes ? 'Yes or No Tarot' : 'Your card'}</div>
+ <div class="explanation"><div class="eyebrow">Your card</div>
  <h1>${a.name}</h1><span class="badge">${display(c)}</span>
  ${intro}<hr>${isDaily ? '<b>Try this today</b><p>' + data.daily[c.id + ':' + direction(c)] + '</p>' : ''}
  <b>${isDaily ? 'This evening' : 'A question to consider'}</b><em>${a.question}</em>${detail(c)}</div></div>`;
@@ -572,11 +617,18 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   show('<div class="scene" role="status">Revealing your cards…</div>');
   let theme: ThemeReadings | undefined;
   let guide: SingleGuide | undefined;
+  let answer: AnswerNote | undefined;
   try {
     const card = r.cards[0];
-    const [, themed, singles] = await Promise.all([
+    const [, themed, singles, answers] = await Promise.all([
       load(), loadTheme(r.spread), r.spread === 'one' ? loadSingles() : undefined,
+      r.spread === 'yes' ? import('../../content/yes-next.json') : undefined,
     ]);
+    if (answers) {
+      const notes: Record<string, AnswerNote> = answers.default;
+      answer = notes[card.id + ':' + direction(card)];
+      if (!answer?.consider || !answer.next) throw Error('Missing answer note');
+    }
     theme = themed;
     if (singles) guide = singles[card.id + ':' + direction(card)];
   } catch {
@@ -599,7 +651,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
           : '';
   const next =
     from !== 'own'
-      ? `<a class="btn primary" href="${theme ? spreads[r.spread].url : '/free-tarot-reading'}">Start My Own Reading</a>`
+      ? `<a class="btn primary" href="${theme || r.spread === 'yes' ? spreads[r.spread].url : '/free-tarot-reading'}">Start My Own Reading</a>`
       : daily
         ? '<p>' + u('daily.later') + '</p><a class="btn primary" href="/">Draw a Separate Card</a>'
         : button(
@@ -622,9 +674,11 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   const body = guide
     ? extended(r.cards[0], guide, controls + next + (generator && from === 'own'
         ? '<button class="changeSettings" data-action="settings">Change Draw Settings</button>' : ''))
-    : r.cards.length === 1
-      ? single(r.cards[0], r.spread === 'yes', daily || r.spread === 'daily')
-      : multi(r, theme);
+    : answer
+      ? answerResult(r.cards[0], answer)
+      : r.cards.length === 1
+        ? single(r.cards[0], daily || r.spread === 'daily')
+        : multi(r, theme);
   show(`<section class="scene result">${lead}${body}
     <div class="actions">${guide ? '' : money ? controls + next : next + controls}
     <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div></section>`);
@@ -784,6 +838,22 @@ document.addEventListener('click', (event) => {
     return;
   }
   switch (target.dataset.action) {
+    case 'answer-zoom':
+      if (reading?.spread === 'yes') {
+        const card = reading.cards[0];
+        modal(side(card).name + ' · ' + display(card), '<div class="answerLarge">' + face(card) + '</div>');
+      }
+      break;
+    case 'yes-example':
+      question.value = yesExamples[nextExample];
+      nextExample = (nextExample + 1) % yesExamples.length;
+      syncExamples();
+      break;
+    case 'yes-clear':
+      question.value = '';
+      syncExamples();
+      question.focus();
+      break;
     case 'example-question':
       question.value = target.textContent.trim();
       question.focus();
@@ -791,7 +861,7 @@ document.addEventListener('click', (event) => {
     case 'reading-top':
       if (setup.hidden) focusStage();
       else {
-        el('[name="spread"]:checked').focus({ preventScroll: true });
+        el(yesTool ? '.answerCard' : '[name="spread"]:checked').focus({ preventScroll: true });
         scrollTo(0, 0);
       }
       break;
@@ -843,7 +913,6 @@ document.addEventListener('click', (event) => {
       reset();
       if (generator && (pickMode || dialog.open)) break;
       if (singleDraw) draw();
-      else if (!freeReading) question?.focus();
       break;
     }
     case 'restart':
@@ -1035,7 +1104,10 @@ window.addEventListener('pagehide', () => {
   if (question) question.value = '';
 });
 window.addEventListener('pageshow', (e) => {
-  if (e.persisted && question) question.value = '';
+  if (e.persisted && question) {
+    question.value = '';
+    if (yesTool) syncExamples();
+  }
   if (e.persisted && source === 'saved') syncHash();
 });
 window.addEventListener('storage', () => {

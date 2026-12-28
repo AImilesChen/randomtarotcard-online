@@ -1,6 +1,7 @@
 ---
 import GeneratorGuide from './GeneratorGuide.astro';
 import HomeGuide from './HomeGuide.astro';
+import YesGuide from './YesGuide.astro';
 import FreeGuide from './FreeGuide.astro';
 import { html, blocks } from '../lib/content';
 interface Props {
@@ -14,11 +15,13 @@ const home = name === 'home';
 const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 1]?.startsWith('### '));
 ---
 
-<div class:list={['more', {'freeGuide': name === 'free-reading'}]}>
+<div class:list={['more', {'freeGuide': name === 'free-reading', 'yesGuide': name === 'yes-no'}]}>
   {home ? (
     <HomeGuide sections={sections} />
   ) : name === 'generator' ? (
     <GeneratorGuide sections={sections} />
+  ) : name === 'yes-no' ? (
+    <YesGuide sections={sections} />
   ) : name === 'free-reading' ? (
     <FreeGuide sections={sections} />
   ) : (
@@ -36,6 +39,7 @@ const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 
         ),
     )}
     {name === 'generator' && <button class="btn deckReturn" data-action="deck-top">Back to the Deck ↑</button>}
+    {name === 'yes-no' && <button class="btn primary" data-action="reading-top">Back to the Card ↑</button>}
     {name === 'free-reading' && <button class="btn primary" data-action="reading-top">Back to Spreads ↑</button>}
     <div class="endlinks" set:html={html(footer.join('\n\n'))} />
   </section>

@@ -3,6 +3,7 @@ import { origin, language as ui, ids } from '../lib/content';
 import '../styles/site.css';
 import '../styles/reading.css';
 import '../styles/generator.css';
+import yesStyles from '../styles/yes.css?url';
 import freeStyles from '../styles/free-reading.css?url';
 interface Props {
   page: Record<string, string>;
@@ -12,7 +13,8 @@ const { route, title, meta_description: description } = page;
 const canonical = origin + route;
 const birth = route === '/birth-tarot-card';
 const free = route === '/free-tarot-reading';
-const privatePage = birth || free;
+const yes = route === '/yes-or-no-tarot';
+const privatePage = birth || free || yes;
 const detail = route.startsWith('/tarot-card-meanings/');
 const nav = [
   ['/tarot-card-generator', 'Tarot Card Generator'],
@@ -80,6 +82,7 @@ const active = detail ? nav[2][0] : route;
     {birth && <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {(yes || route === '/') && <link rel="stylesheet" href={yesStyles} />}
     {free && <link rel="stylesheet" href={freeStyles} />}
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0C0D21" />
@@ -115,7 +118,7 @@ const active = detail ? nav[2][0] : route;
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structured)}></script>
   </head>
-  <body data-ids={ids.join(',')} data-private-tool={birth ? 'birth' : free ? 'free-reading' : undefined}>
+  <body data-ids={ids.join(',')} data-private-tool={birth ? 'birth' : free ? 'free-reading' : yes ? 'yes-no' : undefined}>
     <a href="#main" class="skip">
       {ui['nav.skip']}
     </a>

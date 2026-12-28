@@ -166,6 +166,11 @@ test('Private tools never initializes analytics, even with stored consent, campa
     { url: site + 'birth-tarot-card' },
     { url: site + 'birth-tarot-card?utm_source=campaign' },
     { url: site + 'birth-tarot-card/' },
+    { url: site + 'yes-or-no-tarot' },
+    { url: site + 'yes-or-no-tarot/' },
+    { url: site + 'yes-or-no-tarot?utm_source=campaign' },
+    { url: site + 'yes-or-no-tarot', preference: null },
+    { url: site + 'yes-no-tarot' },
     { url: site + 'free-tarot-reading' },
     { url: site + 'free-tarot-reading/' },
     { url: site + 'free-tarot-reading?utm_source=campaign' },
@@ -236,6 +241,19 @@ test('only after opt-in, one script per vendor, no ads, revoke stops collection'
   assert.ok(window.reloaded);
   assert.ok(cookies.some((c) => c.startsWith('_clsk=; Max-Age=0')));
   assert.ok(!cookies.some((c) => c.includes('other')));
+});
+
+test('Restored readings keep analytics off and settings available without a banner', () => {
+  for (const suffix of ['#reading=v1.yes.the-sun~u', '#saved=example', '?view=saved#saved=example']) {
+    const {nodes, scripts} = visit({url:site + suffix});
+    assert.equal(nodes['#analytics'].hidden, true);
+    assert.equal(nodes['#privacy-settings'].hidden, false);
+    nodes['#privacy-settings'].onclick();
+    assert.equal(nodes['#analytics'].hidden, false);
+    nodes['#allow'].onclick();
+    assert.equal(scripts.length, 0);
+  }
+  assert.equal(visit({}).nodes['#analytics'].hidden, false);
 });
 
 test('remember opt-in only on clean public production visits', () => {

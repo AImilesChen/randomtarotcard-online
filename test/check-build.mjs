@@ -26,6 +26,29 @@ for (const [route, html] of pages) {
     assert.match(html, /enable JavaScript/);
     assert.doesNotMatch(html, /<(?:input|select|form)\b[^>]*(?:name|action)=/);
     assert.match(html, /Two more cards to explore/);
+  } else if (route === '/yes-or-no-tarot') {
+    assert.match(html, /data-private-tool="yes-no"/);
+    assert.doesNotMatch(html, /ahrefs-tag|id="analytics"|id="privacy-settings"|analytics\.ahrefs|clarity\.ms|googletagmanager/);
+    const setup = html.split('id="setup"')[1].split('id="stage"')[0];
+    assert.doesNotMatch(setup, /<details|<summary|Privacy Policy|privacy-policy/i);
+    assert.match(setup, /id="yesQuestion" data-clarity-mask="true"/);
+    assert.match(setup, /<label for="question".*?Your question/);
+    assert.match(setup, /<textarea id="question" rows="3"[^>]+autocomplete="off"/);
+    assert.match(setup, /class="answerOptions"[\s\S]*?>Yes<[\s\S]*?>No<[\s\S]*?>Maybe</);
+    assert.match(setup, /Reveal My Answer/);
+    assert.match(html.split('class="faq"')[1], /href="\/privacy-policy"/);
+    assert.match(html, /class="answerCard" data-action="start"/);
+    assert.doesNotMatch(html, /class="miniFan"/);
+    assert.match(setup, /data-action="yes-example"/);
+    assert.match(setup, /data-action="yes-clear"/);
+    assert.equal(html.match(/class="answerArt"/g)?.length, 3);
+    assert.equal(html.match(/src="\/cards\/eight-of-swords.webp"/g)?.length, 3);
+    assert.equal(html.split('class="faq"')[1].match(/<summary[ >]/g)?.length, 7);
+    assert.match(html, /data-action="reading-top"/);
+    for (const path of ['/yes-no-tarot', '/yes-no-tarot/']) {
+      assert.ok(read('dist/_redirects').split(/\r?\n/).includes(path + ' /yes-or-no-tarot 301'));
+      assert.ok(!sitemap.includes(origin + path));
+    }
   } else if (route === '/free-tarot-reading') {
     assert.match(html, /data-private-tool="free-reading"/);
     assert.doesNotMatch(html, /ahrefs-tag|id="analytics"|id="privacy-settings"|analytics\.ahrefs|clarity\.ms|googletagmanager/);

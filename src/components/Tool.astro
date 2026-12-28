@@ -20,7 +20,7 @@ const text = blocks(copy);
 const theme = themeFor(name);
 const layout = theme ?? (name === 'six-card' ? 'six' : 'three');
 const positions = spreads[layout].slots;
-const hint = yn ? text[6] : daily || theme ? text[3] : text[name === 'six-card' ? 3 : 4];
+const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' ? 3 : 4];
 ---
 
 <section id="workspace" data-tool={name}>
@@ -75,29 +75,26 @@ const hint = yn ? text[6] : daily || theme ? text[3] : text[name === 'six-card' 
     )}
     {daily && <button class="dailyBack" type="button" data-action="start" aria-label="Reveal today’s card"><span class="back"></span></button>}
     {yn && (
-      <div class="miniFan" aria-hidden="true">
-          {[-1, 1, 0].map((n) => (
-          <span class="back" style={`--n:${n}`}></span>
-        ))}
-      </div>
-    )}
-    {yn && (
-      <div class="question">
-        <label for="question">{ui['question.label']}</label>
-        <input
-          type="text"
-          id="question"
-          placeholder={text[3]}
-          autocomplete="off"
-          spellcheck="false"
-          aria-describedby="hint"
-        />
-        <div id="hint">
-          <span class="long">{text[4]}</span>
-          {' '}
-          <a href="/privacy-policy">Privacy Policy</a>
+      <>
+        <div class="answerOptions" role="group" aria-label="Possible answers">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>Yes</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>No</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8a5 4.5 0 1 1 7 4.2q-2 .8-2 3M12 19v.2" /></svg>Maybe</span>
         </div>
-      </div>
+        <button class="answerCard" data-action="start" type="button" aria-label="Tap the card to draw your answer">
+          <span class="answerOrbit" aria-hidden="true"></span>
+          <span class="back" aria-hidden="true"></span>
+        </button>
+        <div id="yesQuestion" data-clarity-mask="true">
+          <div class="questionLabel">
+            <label for="question">Your question <span>(optional)</span></label>
+            <button type="button" data-action="yes-example">Try an example</button>
+          </div>
+          <textarea id="question" rows="3" placeholder="Should I take the next step?"
+            autocomplete="off" spellcheck="false" enterkeyhint="go" aria-keyshortcuts="Enter"></textarea>
+          <button type="button" data-action="yes-clear" aria-label="Clear question" hidden>×</button>
+        </div>
+      </>
     )}
     {free && (
       <>
