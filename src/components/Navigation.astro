@@ -1,0 +1,68 @@
+---
+import { destinations, layoutLinks, mobileGroups, toolLinks } from '../lib/navigation';
+interface Props { active: string }
+const { active } = Astro.props;
+const link = (key: keyof typeof destinations) => ({
+  href: destinations[key][0],
+  'aria-current': destinations[key][0] === active ? 'page' as const : undefined,
+});
+---
+<header>
+  <a class="brand" href="/">
+    <img src="/horizontal.svg" alt="Random Tarot Card" width="260" height="36" />
+  </a>
+  <nav id="links" aria-label="Main">
+    <a {...link('generator')}>Generator</a>
+    <a {...link('free')}>Free Reading</a>
+    <div class="navGroup">
+      <a {...link('spreads')}>Tarot Spreads</a>
+      <button class="spreadToggle" aria-label="Spread options" popovertarget="nav-spreads">
+        <span class="navChevron" aria-hidden="true"></span>
+      </button>
+      <div class="navPanel" id="nav-spreads" popover="auto">
+        <div class="navTitle">Tarot Spreads</div>
+        {layoutLinks.map(([key, count, hint]) => (
+          <a {...link(key)}>
+            <span class="navDeck" aria-hidden="true">
+              {Array.from({ length: count }, () => <i></i>)}
+            </span>
+            <span>{key === 'home' ? 'One Card' : destinations[key][1]}<small>{hint}</small></span>
+          </a>
+        ))}
+        <a href={destinations.spreads[0]} class="navAll">View All Spreads <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    {(['library', 'yes', 'daily'] as const).map(key => <a {...link(key)}>{destinations[key][1]}</a>)}
+    <div class="navGroup">
+      <button popovertarget="nav-tools">More Tools <span class="navChevron" aria-hidden="true"></span></button>
+      <div class="navPanel" id="nav-tools" popover="auto">
+        <div class="navTitle">Explore Tarot</div>
+        {toolLinks.map(([key, hint, path]) => (
+          <a {...link(key)}>
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d={path} /></svg>
+            <span>{destinations[key][1]}<small>{hint}</small></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+  <button class="savedBtn" data-action="history" aria-label="Saved Readings">
+    <i class="icon bookmark"></i>
+    <span>Saved Readings</span>
+  </button>
+  <button id="menu" popovertarget="mobile-links" aria-label="Open menu"><i class="icon menu"></i></button>
+  <nav id="mobile-links" aria-label="Main" popover="auto">
+    {mobileGroups.map(([title, items]) => (
+      <div class="navBlock">
+        <div class="navTitle">{title}</div>
+        {items.map(key => (
+          <a {...link(key)}>
+            {key === 'spreads' ? 'All Tarot Spreads' : destinations[key][1]}
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    ))}
+    <div class="navInfo"><a {...link('about')}>About</a><a {...link('contact')}>Contact</a></div>
+  </nav>
+</header>

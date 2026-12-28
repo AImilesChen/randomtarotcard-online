@@ -21,6 +21,7 @@ import { validateGuides, type SingleGuide } from '../lib/one-card';
 import { undoLastPick, readTogether } from '../lib/free-reading';
 import { pageOffset, browseDeck, selectedCard } from '../lib/generator';
 import { enableMeaningReturn, setupMeaningGuide } from './meaning';
+import { setupNavigation } from './navigation';
 import { endReplay, setupAnalytics, metric } from './analytics';
 
 if (location.search === '?view=saved' && location.hash.startsWith('#saved=')) {
@@ -63,7 +64,7 @@ const home = tool === 'home',
   singleDraw = home || generator,
   daily = tool === 'daily';
 const mobile = matchMedia('(max-width: 760px)');
-const menu = el('#menu');
+setupNavigation();
 if (tool || el('#library'))
   enableMeaningReturn(
     () => {
@@ -121,28 +122,6 @@ const face = (c: Picked) =>
 const detail = (c: Picked) => `<a class="moreLink" data-orientation="${direction(c)}" href="/tarot-card-meanings/${c.id}">View Full Meaning</a>`;
 const u = (key: string) => data.language[key];
 
-function toggleMenu(open: boolean) {
-  menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  menu.firstElementChild!.className = 'icon ' + (open ? 'close' : 'menu');
-  el('#links').classList.toggle('open', open);
-  if (open) el('#links a').focus({ preventScroll: true });
-}
-el('#links').addEventListener('focusout', (e) => {
-  const next = e.relatedTarget;
-  if (next instanceof Node && next !== menu && !el('#links').contains(next)) toggleMenu(false);
-});
-matchMedia('(max-width:960px)').addEventListener('change', () => toggleMenu(false));
-menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true');
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    toggleMenu(false);
-    menu.focus();
-  }
-});
-document.addEventListener('click', (e) => {
-  if (!(e.target as Element).closest('#menu,#links')) toggleMenu(false);
-});
 document.addEventListener(
   'error',
   (e) => {

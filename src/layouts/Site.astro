@@ -1,6 +1,9 @@
 ---
 import { origin, language as ui, ids } from '../lib/content';
+import Navigation from '../components/Navigation.astro';
+import { destinations, footerGroups } from '../lib/navigation';
 import '../styles/site.css';
+import '../styles/navigation.css';
 import '../styles/reading.css';
 import '../styles/generator.css';
 import dailyStyles from '../styles/daily.css?url';
@@ -19,34 +22,7 @@ const free = route === '/free-tarot-reading';
 const yes = route === '/yes-or-no-tarot';
 const privatePage = birth || free || yes;
 const detail = route.startsWith('/tarot-card-meanings/');
-const nav = [
-  ['/tarot-card-generator', 'Tarot Card Generator'],
-  ['/free-tarot-reading', 'Free Reading'],
-  ['/tarot-card-meanings', 'Card Meanings'],
-  ['/yes-or-no-tarot', 'Yes or No'],
-  ['/daily-tarot', 'Daily Tarot'],
-];
-const extra = [
-  ['/tarot-spreads', 'Tarot Spreads'],
-  ['/love-tarot', 'Love Tarot'],
-  ['/career-tarot', 'Career Tarot'],
-  ['/money-tarot', 'Money Tarot'],
-  ['/birth-tarot-card', 'Birth Card'],
-  ['/three-card-tarot', 'Three Cards'],
-  ['/six-card-tarot', 'Six Cards'],
-];
-const info = [
-  ['/about', 'About'],
-  ['/about#sources-and-credits', 'Sources and Credits'],
-  ['/contact', 'Contact'],
-];
-const legal = [
-  ['/privacy-policy', 'Privacy Policy'],
-  ['/terms', 'Terms of Use'],
-  ['/disclaimer', 'Tarot Disclaimer'],
-  ['/cookie-policy', 'Cookie and Browser Storage Policy'],
-];
-const crumbs = [['/', 'Home'], ...(detail ? [nav[2]] : []), ...(route === '/' ? [] : [[route, page.h1]])];
+const crumbs = [['/', 'Home'], ...(detail ? [destinations.library] : []), ...(route === '/' ? [] : [[route, page.h1]])];
 const structured = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -75,7 +51,7 @@ const structured = {
         ]),
   ],
 };
-const active = detail ? nav[2][0] : route;
+const active = detail ? destinations.library[0] : route;
 ---
 
 <!doctype html>
@@ -128,25 +104,7 @@ const active = detail ? nav[2][0] : route;
     <a href="#main" class="skip">
       {ui['nav.skip']}
     </a>
-    <header>
-      <a class="brand" href="/">
-        <img src="/horizontal.svg" alt="Random Tarot Card" width="260" height="36" />
-      </a>
-      <nav id="links" aria-label="Main">
-        {[...nav, ['/', 'Draw One Card'], ...extra, info[0]].map(([url, s], i) => (
-          <a class:list={{ smallOnly: i >= nav.length }} aria-current={url === active ? 'page' : undefined} href={url}>
-            {s}
-          </a>
-        ))}
-      </nav>
-      <button class="savedBtn" data-action="history" aria-label="Saved Readings">
-        <i class="icon bookmark"></i>
-        <span>Saved Readings</span>
-      </button>
-      <button id="menu" class="smallOnly" aria-expanded="false" aria-controls="links" aria-label="Open menu">
-        <i class="icon menu"></i>
-      </button>
-    </header>
+    <Navigation active={active} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
@@ -158,13 +116,13 @@ const active = detail ? nav[2][0] : route;
           </a>
           <p>{ui['footer.tagline']}</p>
           <p>{ui['footer.operator']}</p>
+          <small>© {new Date().getUTCFullYear()} Random Tarot Card</small>
         </div>
-        {[[['/', 'Draw One Card'], nav[0], nav[4], nav[1], ...extra, nav[3], nav[2]], info, legal].map((group, i) => (
-          <nav aria-label={['Readings', 'Information', 'Policies'][i]}>
-            {group.map(([url, s]) => (
-              <a href={url}>{s}</a>
-            ))}
-            {i === 2 && !privatePage && <button id="privacy-settings" aria-controls="analytics" hidden>Analytics settings</button>}
+        {footerGroups.map(([title, items]) => (
+          <nav aria-label={title}>
+            <div class="navTitle">{title}</div>
+            {items.map(key => <a href={destinations[key][0]}>{destinations[key][1]}</a>)}
+            {title === 'Legal' && !privatePage && <button id="privacy-settings" aria-controls="analytics" hidden>Analytics settings</button>}
           </nav>
         ))}
       </div>

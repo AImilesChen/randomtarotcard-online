@@ -46,9 +46,12 @@ export function setupMeaningGuide(article: HTMLElement, from?: HTMLAnchorElement
 // The history marker contains no question or reading. Reloads use static pages.
 export function enableMeaningReturn(onRestore: () => void, onOpen: () => void) {
   const main = document.querySelector('main')!;
-  const nav = document.querySelector('#links')!;
-  const parent = nav.querySelector('[aria-current]');
-  const guide = nav.querySelector('a[href="/tarot-card-meanings"]')!;
+  const originalLinks = document.querySelectorAll('header nav a[aria-current]');
+  const guides = document.querySelectorAll('header nav a[href="/tarot-card-meanings"]');
+  function highlight(links: NodeListOf<Element>) {
+    document.querySelectorAll('header nav a[aria-current]').forEach(a => a.removeAttribute('aria-current'));
+    links.forEach(a => a.setAttribute('aria-current', 'page'));
+  }
   const meta =
     'title,link[rel=canonical],meta[name=description],meta[property^="og:"],script[type="application/ld+json"]';
   const cachedHead = Array.from(document.head.querySelectorAll(meta));
@@ -60,8 +63,7 @@ export function enableMeaningReturn(onRestore: () => void, onOpen: () => void) {
     main.replaceChildren(...original);
     document.head.querySelectorAll(meta).forEach((n) => n.remove());
     document.head.append(...cachedHead);
-    guide.removeAttribute('aria-current');
-    parent?.setAttribute('aria-current', 'page');
+    highlight(originalLinks);
     current.from.focus({ preventScroll: true });
     scrollTo(0, current.scroll);
     onRestore();
@@ -74,8 +76,7 @@ export function enableMeaningReturn(onRestore: () => void, onOpen: () => void) {
     link.onclick = () => history.back();
     const article = document.importNode(current.page.querySelector<HTMLElement>('article.meaningGuide')!, true);
     setupMeaningGuide(article, current.from, link);
-    parent?.removeAttribute('aria-current');
-    guide.setAttribute('aria-current', 'page');
+    highlight(guides);
     document.head.querySelectorAll(meta).forEach((n) => n.remove());
     current.page.head.querySelectorAll(meta).forEach((n) => document.head.append(n.cloneNode(true)));
     main.replaceChildren(article);

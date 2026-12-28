@@ -212,34 +212,6 @@ header nav,
   align-items: center;
   justify-content: center;
 }
-header {
-  position: relative;
-  z-index: 40;
-  height: 82px;
-  padding: 0 clamp(24px, 4.4vw, 92px);
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  background: var(--nav);
-  font-size: 16px;
-}
-.brand img {
-  width: clamp(216px, 19.7vw, 284px);
-}
-header nav {
-  gap: clamp(14px, 2.1vw, 42px);
-  height: 100%;
-}
-header a,
-footer a {
-  text-decoration: none;
-  color: inherit;
-}
-header nav a {
-  display: grid;
-  align-items: center;
-  height: 100%;
-  position: relative;
-}
 [aria-current='page'],
 header a:hover,
 .savedBtn i,
@@ -251,21 +223,6 @@ header a:hover,
 .overview b {
   color: var(--gold);
 }
-header [aria-current='page']:after {
-  content: '';
-  position: absolute;
-  width: 48px;
-  height: 2px;
-  bottom: -1px;
-  left: calc(50% - 24px);
-  background: var(--gold);
-}
-.savedBtn {
-  gap: 12px;
-  color: var(--ivory);
-  min-height: 44px;
-}
-.smallOnly,
 .short {
   display: none;
 }
@@ -594,32 +551,6 @@ header [aria-current='page']:after {
   text-shadow: 1px 2px 4px black;
 }
 .home .pager small {
-  color: var(--ivory);
-}
-footer {
-  background: var(--nav);
-  border-top: 1px solid var(--line);
-  padding: 40px 0;
-  margin-top: 70px;
-  font-size: 15px;
-}
-footer .shell {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1.3fr;
-  gap: 24px;
-}
-footer .brand {
-  justify-content: flex-start;
-  margin-bottom: 18px;
-}
-footer p + p {
-  margin-top: 38px;
-  font-size: 14px;
-}
-footer nav a {
-  display: block;
-  line-height: 1.4;
-  padding: 7px 0;
   color: var(--ivory);
 }
 .more h2,
@@ -1060,11 +991,6 @@ legend {
   --deg: 13deg;
   height: 214px;
   margin: 20px auto 34px;
-}
-@media (min-width: 961px) and (max-width: 1240px) {
-  header { padding-inline: 20px; font-size: 15px; }
-  header nav { gap: 14px; }
-  header .savedBtn span { display: none; }
 }
 .yes-no .question {
   max-width: 585px;
@@ -1647,73 +1573,8 @@ body:has(#analytics:not([hidden])) {
   .information nav {
     display: none;
   }
-  .savedBtn span {
-    display: none;
-  }
-  .savedBtn {
-    width: 44px;
-  }
 }
 @media (max-width: 960px) {
-  header {
-    height: 68px;
-    padding: 0 18px;
-  }
-  .brand img {
-    width: 229px;
-  }
-  .savedBtn {
-    margin-left: auto;
-    margin-right: 6px;
-  }
-  .smallOnly {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  #menu {
-    width: 44px;
-    height: 44px;
-  }
-  header nav {
-    display: none;
-  }
-  header nav.open {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    height: auto;
-    display: block;
-    padding: 0 22px 14px;
-    background: var(--panel);
-    box-shadow: 0 25px 50px #07071aaa;
-  }
-  header nav a,
-  header nav .smallOnly {
-    display: flex;
-    justify-content: space-between;
-    min-height: 56px;
-    border-bottom: 1px solid var(--line);
-    font: 540 24px var(--serif);
-    color: var(--ivory);
-  }
-  header nav a:after,
-  header [aria-current='page']:after {
-    position: static;
-    background: none;
-    content: '→';
-    color: var(--gold);
-    font-size: 20px;
-    width: auto;
-    height: auto;
-  }
-  footer .shell {
-    grid-template-columns: 1fr 1fr;
-  }
-  footer .brand {
-    justify-content: start;
-  }
   .triplet {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -1743,12 +1604,6 @@ body:has(#analytics:not([hidden])) {
   }
   body {
     font-size: 16px;
-  }
-  header {
-    padding: 0 10px 0 18px;
-  }
-  header .brand {
-    max-width: calc(100% - 98px);
   }
   h1,
   .information h1 {
@@ -1890,33 +1745,6 @@ body:has(#analytics:not([hidden])) {
   }
   .triplet article {
     padding: 22px;
-  }
-  footer {
-    padding-top: 28px;
-    margin-top: 50px;
-  }
-  footer .shell {
-    gap: 12px 24px;
-    grid-template-columns: 1fr 1.15fr;
-  }
-  footer .shell > div,
-  footer nav:last-child {
-    grid-column: 1/-1;
-  }
-  footer nav:last-child {
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 0 24px;
-  }
-  footer p + p {
-    margin-top: 10px;
-  }
-  footer nav:last-child a:last-child {
-    grid-column: 1/-1;
-  }
-  footer a {
-    font-size: 14px;
-    min-height: 40px;
   }
   .question {
     font-size: 14px;
@@ -2209,9 +2037,6 @@ body:has(#analytics:not([hidden])) {
 }
 
 /* Keep the visual mark small but make the whole link touchable. */
-header .brand,
-footer .brand,
-footer nav a,
 .record a,
 .triplet article a,
 .explore a,
@@ -2222,12 +2047,6 @@ footer nav a,
   min-width: 44px;
   min-height: 44px;
   align-items: center;
-}
-header .brand {
-  flex-shrink: 1;
-}
-footer nav a {
-  display: flex;
 }
 .returnToReading {
   margin: 12px var(--gutter) 0;
@@ -2271,20 +2090,6 @@ footer nav a {
 }
 .selecting .slots > div {
   max-width: 100%;
-}
-@media (max-width: 960px) {
-  body:has(#analytics:not([hidden])) header nav.open {
-    max-height: max(140px, calc(100dvh - 210px - env(safe-area-inset-bottom)));
-  }
-  header nav.open {
-    max-height: calc(100dvh - 68px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-  .savedBtn,
-  #menu {
-    flex-shrink: 0;
-  }
 }
 @media (max-width: 760px) {
   #setup.three-card h1 {

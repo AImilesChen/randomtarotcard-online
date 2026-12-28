@@ -14,6 +14,41 @@ assert.match(read('dist/robots.txt'), /^User-agent: \*\s+Allow: \/\s+Sitemap: ht
 assert.match(read('dist/_headers'), /workers\.dev\/\*\s+X-Robots-Tag: noindex/);
 assert.match(read('dist/404.html'), /noindex/);
 const titles = new Set();
+const tools = [
+  '/', '/tarot-card-generator', '/free-tarot-reading', '/tarot-spreads', '/three-card-tarot',
+  '/six-card-tarot', '/tarot-card-meanings', '/yes-or-no-tarot', '/daily-tarot',
+  '/love-tarot', '/career-tarot', '/money-tarot', '/birth-tarot-card',
+];
+const mobileTools = [...tools, '/about', '/contact'];
+const footerPages = [...mobileTools, '/about#sources-and-credits', '/privacy-policy', '/terms', '/disclaimer', '/cookie-policy'];
+const hrefs = text => [...text.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]);
+for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
+  const header = doc.match(/<header>(.*?)<\/header>/s)[1];
+  const footer = doc.match(/<footer>(.*?)<\/footer>/s)[1];
+  const desktop = header.match(/<nav id="links".*?<\/nav>/s)[0];
+  const mobile = header.match(/<nav id="mobile-links".*?<\/nav>/s)[0];
+  const active = route.startsWith('/tarot-card-meanings/') ? '/tarot-card-meanings' : route;
+  for (const [markup, links] of [[desktop, tools], [mobile, mobileTools]]) {
+    assert.deepEqual(new Set(hrefs(markup)), new Set(links), route);
+    const current = markup.match(/<a\b[^>]*aria-current="page"[^>]*>/g) ?? [];
+    assert.deepEqual(hrefs(current.join('')), links.includes(active) ? [active] : [], route);
+  }
+  assert.equal(hrefs(mobile).length, mobileTools.length);
+  assert.deepEqual(new Set(hrefs(footer)), new Set(footerPages), route);
+  assert.equal(footer.match(/<nav /g)?.length, 4);
+  assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card'].includes(route), route);
+  assert.equal(header.match(/data-action="history"/g)?.length, 1);
+  for (const id of ['nav-spreads','nav-tools','mobile-links']) {
+    assert.ok(header.includes('popovertarget="' + id + '"'), route);
+    assert.ok(header.includes('id="' + id + '"'), route);
+  }
+  if (route.startsWith('/tarot-card-meanings/')) {
+    const graph = JSON.parse(doc.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+    const trail = graph.find(row => row['@type'] === 'BreadcrumbList');
+    assert.equal(trail.itemListElement[1].item, origin + '/tarot-card-meanings');
+  }
+}
+console.log('Verified both menus, footer, active links and privacy controls across all pages including 404.');
 for (const [route, html] of pages) {
   if (route === '/birth-tarot-card') {
     assert.match(html, /data-private-tool="birth"/);
