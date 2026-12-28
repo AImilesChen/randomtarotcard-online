@@ -1,6 +1,6 @@
 import {
   sizes,
-  careerLabels,
+  pickLabels,
   spreads,
   themeFor,
   validateTheme,
@@ -60,12 +60,13 @@ const question = el<HTMLInputElement | HTMLTextAreaElement>('#question');
 const pickPositions: number[] = [];
 const yesTool = tool === 'yes-no';
 const freeReading = tool === 'free-reading';
-const careerTool = tool === 'career';
-const guidedTool = tool === 'love' || careerTool;
-const careerPrompts = ['What have you handled well before?', 'Where does this task usually get stuck?', 'What could you test once, on a small scale?'];
-const pickLabels = (kind: Spread) => kind === 'career3' ? careerLabels : spreads[kind].slots;
-const guidedPicks = freeReading || guidedTool;
-const lovePrompts = ['What helps you feel close to someone?', 'What keeps happening between you?', 'What could you say or do next?'];
+const guidedTool = themeFor(tool);
+const guidedPicks = freeReading || !!guidedTool;
+const prompts = {
+  love3: ['What helps you feel close to someone?', 'What keeps happening between you?', 'What could you say or do next?'],
+  career3: ['What have you handled well before?', 'Where does this task usually get stuck?', 'What could you test once, on a small scale?'],
+  money3: ['What caught your attention first?', 'What two things mattered to you?', 'What could you notice without spending anything?'],
+};
 const readingTop = el('[data-action="reading-top"]');
 const home = tool === 'home',
   generator = tool === 'generator',
@@ -109,15 +110,20 @@ type Combined = {
   check?: string;
   notes: { scene: string; prompt: string; lead?: string }[];
 };
-const guidedSpread = (kind: Spread) => kind === 'career3' || kind === 'love3';
-async function loadContext(kind: Spread) {
-  const career = kind === 'career3';
-  const response = await fetch(career ? '/career-context.json' : '/love-context.json', {
+const contextUrls = { career3: '/career-context.json', money3: '/money-context.json', love3: '/love-context.json' };
+const guidedSpread = (kind: Spread): kind is keyof typeof contextUrls => Object.hasOwn(contextUrls, kind);
+async function loadContext(kind: keyof typeof contextUrls) {
+  const response = await fetch(contextUrls[kind], {
     signal: AbortSignal.timeout(6500),
   });
   if (!response.ok) throw Error('Spread notes unavailable');
   const value = await response.json();
-  if (career) {
+  if (kind === 'money3') {
+    const { validateMoney, moneyReading } = await import('../lib/money');
+    const context = validateMoney(value, ids);
+    return (cards: {key: string, name: string}[], theme: ThemeReadings) => moneyReading(cards, context, theme);
+  }
+  if (kind === 'career3') {
     const { validateCareer, careerReading } = await import('../lib/career');
     const context = validateCareer(value, ids);
     return (cards: {key: string, name: string}[], theme: ThemeReadings) =>
@@ -214,7 +220,7 @@ function show(markup: string, focus = true) {
   if (guidedTool) {
     el('#guidedFocus').hidden = true;
     el('#guidedFocus span').textContent = '';
-    document.querySelectorAll<HTMLButtonElement>('[data-action="love-prompt"],[data-action="career-prompt"]').forEach(b => b.disabled = true);
+    document.querySelectorAll<HTMLButtonElement>('.topicGuide [data-action$="-prompt"]').forEach(b => b.disabled = true);
   }
   setup.hidden = true;
   stage.hidden = false;
@@ -242,7 +248,7 @@ function reset() {
   if (guidedTool) {
     el('#guidedStatus').textContent = '';
     readingTop.textContent = 'Back to the Cards ↑';
-    document.querySelectorAll<HTMLButtonElement>('[data-action="love-prompt"],[data-action="career-prompt"]').forEach(b => b.disabled = false);
+    document.querySelectorAll<HTMLButtonElement>('.topicGuide [data-action$="-prompt"]').forEach(b => b.disabled = false);
   }
   if (daily) readingTop.textContent = 'Back to the Card ↑';
   stage.hidden = true;
@@ -401,24 +407,29 @@ window.addEventListener('resize', () => {
 el('#reverse')?.addEventListener('change', () => {
   if (generator) metric('reversal_toggled', tool, 'one', pickMode ? 'pick' : 'random');
 });
+function positionLabel(kind: Spread, i: number) {
+  const label = pickLabels(kind)[i];
+  if (kind !== 'money3' || i === 0) return label;
+  return '<i class="fullPosition">' + label + '</i><i class="shortPosition">' + (i === 1 ? 'Trade-off' : 'One Step') + '</i>';
+}
 function selectScreen(restoredIndex?: number) {
   const total = sizes[spread],
     ready = chosen.length === total;
   const slots = pickLabels(spread)
     .map(
-      (s, i) => `<div${guidedPicks && i === chosen.length ? ' aria-current="step"' : ''}>
- ${i < chosen.length ? '<span class="back filled">' + icon('check') + '</span>' : '<span class="slot">' + (i + 1) + '</span>'}<em>${s}</em></div>`,
+      (_, i) => `<div${guidedPicks && i === chosen.length ? ' aria-current="step"' : ''}>
+ ${i < chosen.length ? '<span class="back filled">' + icon('check') + '</span>' : '<span class="slot">' + (i + 1) + '</span>'}<em>${positionLabel(spread, i)}</em></div>`,
     )
     .join('');
   const title = spreads[spread].title;
   const progress = `${chosen.length} of ${total} cards selected.`;
-  const reflection = guidedTool && !ready ? ' ' + (careerTool ? careerPrompts : lovePrompts)[chosen.length] : '';
+  const reflection = guidedTool && !ready ? ' ' + prompts[guidedTool][chosen.length] : '';
   const undo = guidedPicks ? `<button class="undoPick" data-action="undo-pick" ${chosen.length ? '' : 'disabled'}>Undo Last Pick</button>` : '';
   show(
     `<section class="scene selecting"><h1>${title} Tarot Reading</h1>
  ${total === 1 ? '' : '<p class="progress"' + (guidedTool ? '' : ' role="status"') + '>' + progress + reflection + '</p>'}
  <div class="slots ${spread}${'readings' in spreads[spread] ? ' themed' : ''}">${slots}</div>
- ${ready ? '<p class="ready" role="status">' + (total === 1 ? 'Your card is in place.' : 'All your cards are in place.') + '</p>' : '<div id="choice"></div>'}
+ ${ready ? '<p class="ready"' + (guidedTool ? '' : ' role="status"') + '>' + (total === 1 ? 'Your card is in place.' : 'All your cards are in place.') + '</p>' : '<div id="choice"></div>'}
  ${undo}
  <button class="btn primary" data-action="reveal" ${ready ? '' : 'disabled'}>${icon('sparkles')}Reveal My ${total === 1 ? 'Card' : 'Reading'}</button>
  <button class="text" data-action="restart">Choose a Different Spread</button></section>`,
@@ -628,12 +639,11 @@ function single(c: Picked) {
 }
 function multi(r: Reading, theme?: ThemeReadings, combined?: Combined) {
   const layout = spreads[r.spread];
-  const slots = r.cards
-    .map(
-      (c, i) =>
-        `<a href="#pos-${i + 1}">${face(c)}<b>${r.spread === 'career3' ? '<small>0' + (i + 1) + '</small>' : (i + 1) + ' · '}${pickLabels(r.spread)[i]}</b><span>${side(c).name}</span></a>`,
-    )
-    .join('');
+  const slots = r.cards.map((c, i) => {
+    const index = r.spread === 'career3' || r.spread === 'money3' ? '<small>0' + (i + 1) + '</small>' : (i + 1) + ' · ';
+    const orientation = r.spread === 'money3' ? '<small class="orientation" aria-hidden="true">' + display(c) + '</small>' : '';
+    return `<a href="#pos-${i + 1}">${face(c)}<b>${index}${positionLabel(r.spread, i)}</b><span>${side(c).name}</span>${orientation}</a>`;
+  }).join('');
   const rows = r.cards
     .map((c, i) => {
       if (theme) {
@@ -658,8 +668,8 @@ function multi(r: Reading, theme?: ThemeReadings, combined?: Combined) {
   const pairs = (freeReading || home) && !theme ? readTogether(r.cards.map(c => side(c))) : [];
   const connection = combined ? `<section class="guidedTogether" id="cards-together">
     <h2>Your three cards together</h2><p>${combined.together}</p>
-    <h3>One thing to try</h3><p>${combined.action}</p>
-    ${combined.check ? '<h3>What to look for</h3><p>' + combined.check + '</p>' : ''}</section>`
+    <h3>${r.spread === 'money3' ? 'Try this without spending' : 'One thing to try'}</h3><p>${combined.action}</p>
+    ${combined.check ? '<h3>' + (r.spread === 'money3' ? 'What to notice' : 'What to look for') + '</h3><p>' + combined.check + '</p>' : ''}</section>`
     : guidedSpread(r.spread) ? '<p>Only the individual meanings loaded.</p>' + button('reload', 'Retry Combined Reading')
     : pairs.length ? `<section class="freeConnections"><h2>Reading your cards together</h2>
     ${pairs.map(([label, prompt]) => `<p><strong>${label}</strong> ${prompt}</p>`).join('')}</section>` : '';
@@ -756,7 +766,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
         : multi(r, theme, combined);
   const isGuided = guidedSpread(r.spread);
   show(`<section class="scene result${isGuided ? ' guidedResult' : ''}">${lead}${body}
-    <div class="actions">${guide ? '' : isGuided ? controls + next + '<a href="/tarot-spreads">Try Another Spread →</a>' : money || (dayNote && from === 'own') ? controls + next : next + controls}
+    <div class="actions">${guide ? '' : isGuided ? controls + next + '<a href="/tarot-spreads">Try Another Spread →</a>' : (dayNote && from === 'own') ? controls + next : next + controls}
     <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div></section>`);
   if (guide && from === 'own' && measuring) observeReading();
   if (from === 'own' && measuring) {
@@ -937,6 +947,7 @@ document.addEventListener('click', (event) => {
       question.value = target.textContent.trim();
       question.focus();
       break;
+    case 'money-prompt':
     case 'career-prompt':
     case 'love-prompt':
     case 'clear-prompt':

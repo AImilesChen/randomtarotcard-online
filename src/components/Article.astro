@@ -16,7 +16,7 @@ const { name, copy } = Astro.props;
 const sections = copy.split(/^## /m).slice(1);
 const faq = blocks(sections.pop()!);
 const home = name === 'home';
-const topic = name === 'love' || name === 'career';
+const topic = name === 'love' || name === 'career' || name === 'money';
 const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 1]?.startsWith('### '));
 ---
 

@@ -10,6 +10,11 @@ export const spreads = {
   money3: { label: 'Money Tarot', title: 'Money', slots: ['Your Current Habit', 'The Trade-off', 'One Small Change'], url: '/money-tarot', readings: '/money-readings.json' },
 } as const;
 export const careerLabels = ['Your Strength', 'The Challenge', 'What to Try'] as const;
+export const moneyLabels = ['Your Habit', 'The Trade-off', 'One Small Step'] as const;
+export function pickLabels(kind: Spread) {
+  if (kind === 'money3') return moneyLabels;
+  return kind === 'career3' ? careerLabels : spreads[kind].slots;
+}
 export type Spread = keyof typeof spreads;
 export const sizes = Object.fromEntries(Object.entries(spreads).map(([key, value]) => [key, value.slots.length])) as Record<Spread, number>;
 

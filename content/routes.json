@@ -50,10 +50,10 @@
   {
     "route": "/money-tarot",
     "file": "en/money.md",
-    "title": "Free Money Tarot Reading – A Three-Card Spread for Spending Habits",
-    "meta_description": "Pick three tarot cards to explore a spending habit, weigh a trade-off and try one small change. Free, with no sign-up or financial details required.",
+    "title": "Free Money Tarot Reading – 3 Cards for Spending Habits",
+    "meta_description": "Pick three cards to explore a spending habit, a trade-off and one small step to try without spending. Free, with no sign-up or financial details required.",
     "h1": "Free Money Tarot Reading",
-    "primary_action": "Shuffle for Money"
+    "primary_action": "Shuffle & Pick 3 Cards"
   },
   {
     "route": "/birth-tarot-card",

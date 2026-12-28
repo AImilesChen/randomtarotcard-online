@@ -1,6 +1,6 @@
 ---
 import { blocks, language as ui } from '../lib/content';
-import { careerLabels, spreads, themeFor } from '../lib/model';
+import { pickLabels, spreads, themeFor } from '../lib/model';
 interface Props {
   name: string;
   copy: string;
@@ -19,8 +19,8 @@ const generator = name === 'generator',
 const text = blocks(copy);
 const theme = themeFor(name);
 const layout = theme ?? (name === 'six-card' ? 'six' : 'three');
-const guided = theme === 'love3' || theme === 'career3';
-const positions = theme === 'career3' ? careerLabels : spreads[layout].slots;
+const guided = !!theme;
+const positions = pickLabels(layout);
 const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' ? 3 : 4];
 ---
 
@@ -164,7 +164,7 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
       {page.primary_action}
     </button>
     {!free && <p class="trust">{generator ? text[5] : hint}</p>}
-    {guided && <a href={'#' + name + '-questions'} class="jumpTopics">See {name === 'career' ? 'career' : 'example'} questions ↓</a>}
+    {guided && <a href={'#' + name + '-questions'} class="jumpTopics">See {name === 'love' ? 'example' : name} questions ↓</a>}
     {free && <p class="compareSpreads"><a href="#compare-spreads" class="jumpTopics">Compare spreads ↓</a></p>}
   </div>
   )}

@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spreads, themeFor, validateTheme, encode, decode, entries, save, forget, dailyKey } from '../src/lib/model.ts';
 
+import { validateMoney, moneyReading } from '../src/lib/money.ts';
+
 const ids = new Set(JSON.parse(readFileSync('content/cards.json')).map(c => c.id));
 const money = JSON.parse(readFileSync('public/money-readings.json'));
 const career = JSON.parse(readFileSync('public/career-readings.json'));
@@ -49,4 +51,70 @@ test('Money, career, love and timeline retain independent history and link ident
     link.replace('money3','money'),link.split('.').slice(0,-1).join('.'),link+'.strength~r']) {
     assert.equal(decode(invalid,ids),null);
   }
+});
+
+const context = JSON.parse(readFileSync('public/money-context.json'));
+const sides = JSON.parse(readFileSync('content/deck.json')).sides;
+const face = key => ({key, name:sides[key].name});
+const interpret = r => moneyReading(r.cards.map(c => face(c.id+(c.reversed?':reversed':':upright'))),context,money);
+const words = text => text.match(/[a-z]+(?:['’-][a-z]+)*/gi).length;
+
+test('Money themes, exercises and imagery cover both orientations with no unsafe or missing fields',()=>{
+  const rows = Object.values(validateMoney(context,ids));
+  for(let i=3;i<9;i++) assert.equal(new Set(rows.map(row=>row[i])).size,156);
+  assert.equal(new Set(rows.flatMap(row=>row.slice(3,6))).size,468);
+  const key='the-star:upright';
+  const {[key]:row,...partial}=context;
+  assert.throws(()=>validateMoney(partial,ids));
+  for(const invalid of [null,[],money[key],['unknown',...row.slice(1)],[...row.slice(0,8),'  '],[...row.slice(0,8),'<br>']])
+    assert.throws(()=>validateMoney({...partial,[key]:invalid},ids));
+});
+
+test('780 combinations preserve three distinct positions, both directions, one exercise and a check',()=>{
+  const output=new Set(), keys=Object.keys(money);
+  for(let i=0;i<keys.length;i++) for(const step of [3,19,41,95,144]){
+    const cards=[0,1,2].map(j=>face(keys[(i+step*j)%keys.length]));
+    assert.equal(new Set(cards.map(c=>c.key.split(':')[0])).size,3);
+    const r=moneyReading(cards,context,money);
+    output.add(r.together);
+    assert.ok(words(r.together)>=55 && words(r.together)<=90);
+    assert.ok(words(r.action+' '+r.check)>=32 && words(r.action+' '+r.check)<=60);
+    assert.match(r.check,/\?$/);
+    assert.equal(new Set([r.check,...r.notes.map(n=>n.prompt)]).size,4);
+    assert.doesNotMatch(JSON.stringify(r),/undefined|\b(?:guaranteed?|windfall|profit|bankruptcy|debt|borrow|invest|gamble|lottery|you will|you must|buy now|sell now)\b|[$€£]/i);
+    let total=words([r.together,r.action,r.check].join(' '));
+    cards.forEach(({key,name},pos)=>{
+      assert.ok(r.together.includes(name+(key.endsWith(':reversed')?' reversed':'')));
+      assert.ok(r.together.includes(context[key][[3,4,8][pos]]));
+      const n=r.notes[pos];
+      assert.equal(n.scene,context[key][6]);
+      const length=words(Object.values(n).join(' '));
+      assert.ok(length>=43 && length<=68);
+      total+=length;
+    });
+    assert.ok(total>=230 && total<=320);
+  }
+  assert.equal(output.size,780);
+});
+
+test('A premium product, a concrete use and a personal connection do not turn into a gift exercise',()=>{
+  const r=interpret(decode('v1.money3.king-of-pentacles~r.ace-of-pentacles~u.page-of-cups~u',ids));
+  assert.match(r.together,/sturdiest/);
+  assert.match(r.action,/I can picture myself using this/);
+  assert.doesNotMatch(JSON.stringify(r),/gift|present for|spontaneous gesture/i);
+});
+
+test('Guide cases reproduce all nine original lines and keep the selected question out of links and storage',()=>{
+  const copy=readFileSync('content/en/money.md','utf8').split('## Three Example Money Tarot Readings')[1].split('## Ten Tarot Cards')[0].split('### ').slice(1);
+  const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};
+  const links=[link,'v1.money3.ten-of-wands~u.six-of-pentacles~u.justice~r','v1.money3.eight-of-pentacles~u.four-of-pentacles~u.the-hermit~u'];
+  assert.equal(copy.length,3);
+  links.forEach((key,i)=>{
+    const r={...decode(key,ids),question:'private question'};
+    r.cards.forEach(({id,reversed},j)=>assert.ok(copy[i].includes(money[id+(reversed?':reversed':':upright')][j])));
+    assert.equal(encode(r),key);
+    assert.ok(save(storage,ids,r));
+    assert.doesNotMatch([...map.values()].join(''),/private question/);
+    assert.deepEqual(interpret(r),interpret(decode(entries(storage,ids)[0].key,ids)));
+  });
 });

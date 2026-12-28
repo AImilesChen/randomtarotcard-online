@@ -1,4 +1,4 @@
-/* Love and Career spreads. Keep the deck together, including at tablet widths. */
+/* Three guided topic spreads. Keep the deck together, including at tablet widths. */
 #guidedStatus { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #setup.guided.themed {
   padding-block: clamp(20px, 4svh, 48px) 24px;
@@ -33,7 +33,7 @@
   .guidedDeck .back { transition: translate .2s; }
   .guidedDeck > span:hover .back { translate: 0 -5px; }
 }
-.guidedDeck b, .guidedSteps b, :is(#love-examples,#career-examples) article > b {
+.guidedDeck b, .guidedSteps b, :is(#love-examples,#career-examples,#money-examples) article > b {
   display: block;
   font: 600 13px/1.4 DM, sans-serif;
   letter-spacing: .12em;
@@ -65,29 +65,29 @@
   font-size: 16px;
 }
 #guidedFocus button { flex: none; width: 44px; height: 44px; color: var(--gold); font-size: 24px; }
-:is([data-tool="love"],[data-tool="career"]) #stage .selecting { padding-block: 24px; min-height: auto; }
-:is([data-tool="love"],[data-tool="career"]) #stage .slots { margin-block: 18px; }
-:is([data-tool="love"],[data-tool="career"]) #stage .slots > div { width: 160px; }
-:is([data-tool="love"],[data-tool="career"]) #stage .slots :is(.slot,.back) { max-width: min(12svh,96px); }
-:is([data-tool="love"],[data-tool="career"]) #stage .slots em { font-size: 21px; }
-:is([data-tool="love"],[data-tool="career"]) #stage .progress { margin: 10px auto; text-wrap: balance; }
-:is([data-tool="love"],[data-tool="career"]) #stage .pager { margin: 12px auto; }
-:is([data-tool="love"],[data-tool="career"]) #stage .row { margin-block: 16px 8px; max-width: min(100%, 116svh); }
-:is([data-tool="love"],[data-tool="career"]) #stage .slots [aria-current] .slot {
+:is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .selecting { padding-block: 24px; min-height: auto; }
+:is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .slots { margin-block: 18px; }
+:is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .slots > div { width: 160px; }
+:is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .slots :is(.slot,.back) { max-width: min(12svh,96px); }
+:is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .slots em { font-size: 21px; }
+:is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .progress { margin: 10px auto; text-wrap: balance; }
+:is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .pager { margin: 12px auto; }
+:is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .row { margin-block: 16px 8px; max-width: min(100%, 116svh); }
+:is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .slots [aria-current] .slot {
   border-color: var(--gold);
   background: var(--plum);
   box-shadow: 0 0 16px #f3d39224;
 }
-:is([data-tool="love"],[data-tool="career"]) .undoPick { display: block; margin: 0 auto 6px; min-height: 44px; font-size: 16px; color: var(--gold); }
-:is([data-tool="love"],[data-tool="career"]) .undoPick:disabled { color: var(--mist); }
-:is([data-tool="love"],[data-tool="career"]) .undoPick:enabled:hover { text-decoration: underline; }
+:is([data-tool="love"],[data-tool="career"],[data-tool="money"]) .undoPick { display: block; margin: 0 auto 6px; min-height: 44px; font-size: 16px; color: var(--gold); }
+:is([data-tool="love"],[data-tool="career"],[data-tool="money"]) .undoPick:disabled { color: var(--mist); }
+:is([data-tool="love"],[data-tool="career"],[data-tool="money"]) .undoPick:enabled:hover { text-decoration: underline; }
 
 /* Also used on saved and shared readings at the root URL. */
 #stage .guidedResult { padding-top: clamp(24px,4svh,48px); }
 .guidedResult .summary { margin-top: 26px; }
 .guidedResult .summary img { max-width: min(13svh,124px); }
 .guidedResult .summary b { min-height: 3em; text-wrap: balance; }
-.guidedTogether, .guidedRewrites, :is(#love-examples,#career-examples) article {
+.guidedTogether, .guidedRewrites, :is(#love-examples,#career-examples,#money-examples) article {
   background: linear-gradient(135deg,#281e3cdd,#15152bf2);
   border: 1px solid #51415f;
   border-radius: 16px;
@@ -122,14 +122,14 @@
   padding: 8px 0;
 }
 .topicGuide nav a { margin: 0; }
-.topicGuide a:hover, :is(#love-questions,#career-questions) button:enabled:hover { text-decoration: underline; color: white; }
-.topicGuide section, :is(#love-faq,#career-faq) { scroll-margin-top: 26px; }
+.topicGuide a:hover, :is(#love-questions,#career-questions,#money-questions) button:enabled:hover { text-decoration: underline; color: white; }
+.topicGuide section, :is(#love-faq,#career-faq,#money-faq) { scroll-margin-top: 26px; }
 .topicGuide strong { color: var(--ivory); }
 .topicGuide h3 { font-size: clamp(26px,2.3vw,32px); }
 .guidedSteps, .guidedGrid { display: grid; gap: 32px; grid-template-columns: repeat(3,1fr); font-size: 17px; }
 .guidedSteps b { margin-bottom: 10px; }
 .guidedPositions, .guidedConflict, .topicGuide .guidedIntro { max-width: 720px; margin-inline: auto; }
-.guidedPositions > div, :is(#love-meanings,#career-meanings) .guidedGrid > div {
+.guidedPositions > div, :is(#love-meanings,#career-meanings,#money-meanings) .guidedGrid > div {
   display: grid;
   grid-template-columns: 80px 1fr;
   gap: 24px;
@@ -139,9 +139,9 @@
 .guidedPositions > div + div { margin-top: 32px; }
 .guidedGrid { grid-template-columns: repeat(2,1fr); gap: 32px 48px; }
 .guidedGrid > div { border-top: 1px solid var(--line); padding-top: 22px; }
-:is(#love-questions,#career-questions) .guidedIntro { margin-bottom: 28px; }
-:is(#love-questions,#career-questions) h3 { margin-bottom: 12px; }
-:is(#love-questions,#career-questions) button {
+:is(#love-questions,#career-questions,#money-questions) .guidedIntro { margin-bottom: 28px; }
+:is(#love-questions,#career-questions,#money-questions) h3 { margin-bottom: 12px; }
+:is(#love-questions,#career-questions,#money-questions) button {
   color: var(--gold);
   display: block;
   text-align: left;
@@ -149,24 +149,26 @@
   padding: 10px 0;
   min-height: 44px;
 }
-:is(#love-questions,#career-questions) button:disabled { color: var(--mist); }
-:is([data-tool="love"],[data-tool="career"]):has(#setup[hidden]) ~ .more :is(#love-questions,#career-questions) .guidedIntro { display: none; }
+:is(#love-questions,#career-questions,#money-questions) button:disabled { color: var(--mist); }
+:is([data-tool="love"],[data-tool="career"],[data-tool="money"]):has(#setup[hidden]) ~ .more :is(#love-questions,#career-questions,#money-questions) .guidedIntro { display: none; }
 .guidedRewrites { font-size: 16px; max-width: none; }
-:is(#love-examples,#career-examples) h3 { margin-top: 8px; }
-:is(#love-examples,#career-examples) p strong { display: block; margin-top: 16px; color: var(--gold); font-size: 16px; }
+:is(#love-examples,#career-examples,#money-examples) h3 { margin-top: 8px; }
+:is(#love-examples,#career-examples,#money-examples) p strong { display: block; margin-top: 16px; color: var(--gold); font-size: 16px; }
 .guidedTrio { display: flex; justify-content: space-evenly; gap: 12px; text-align: center; margin: 28px auto; }
 .guidedTrio a { width: 30%; text-decoration: none; font-weight: 550; font-size: 16px; }
 .guidedTrio img { width: 118px; margin: 0 auto 12px; }
 .guidedTrio img.reversed { transform: rotate(180deg); }
 .guidedTrio small { display: block; color: var(--mist); font-size: 14px; }
+#money-examples .guidedTrio a { display: flex; flex-direction: column; }
+#money-examples .guidedTrio small { margin-top: auto; }
 .topicGuide blockquote { margin: 24px 0 0; border-left: 2px solid var(--gold); padding-left: 18px; }
-:is(#love-meanings,#career-meanings) h3 a { text-decoration: none; }
-:is(#love-faq,#career-faq) .primary { display: flex; margin: 32px auto 0; }
+:is(#love-meanings,#career-meanings,#money-meanings) h3 a { text-decoration: none; }
+:is(#love-faq,#career-faq,#money-faq) .primary { display: flex; margin: 32px auto 0; }
 
 @media (max-width: 960px) {
   .guidedSteps, .guidedGrid { grid-template-columns: 1fr; }
   .topicGuide { max-width: min(710px,100% - 2 * var(--gutter)); }
-  :is([data-tool="love"],[data-tool="career"]) #stage .slots em { font-size: 18px; }
+  :is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .slots em { font-size: 18px; }
 }
 @media (max-width: 760px) {
   #setup.guided.themed { padding: clamp(22px,5svh,48px) 12px 18px; min-height: auto; }
@@ -177,18 +179,18 @@
   .guidedDeck em { font-size: clamp(16px,4.55vw,22px); max-width: 7em; margin: auto; }
   .guidedDeck b { margin-top: 12px; }
   #setup.guided .trust { font-size: 14px; }
-  :is([data-tool="love"],[data-tool="career"]) #stage .selecting { padding: 16px 12px; }
-  :is([data-tool="love"],[data-tool="career"]) #stage .slots { gap: 8px; }
-  :is([data-tool="love"],[data-tool="career"]) #stage .slots :is(.slot,.back) { max-width: min(9svh,70px); }
-  :is([data-tool="love"],[data-tool="career"]) #stage .slots em { font-size: clamp(14px,3.8vw,18px); }
-  :is([data-tool="love"],[data-tool="career"]) #stage .row { max-width: min(100%,460px); }
-  :is([data-tool="love"],[data-tool="career"]) #stage .pager { gap: 6px; font-size: 14px; }
-  :is([data-tool="love"],[data-tool="career"]) #stage .progress { font-size: 15px; }
+  :is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .selecting { padding: 16px 12px; }
+  :is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .slots { gap: 8px; }
+  :is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .slots :is(.slot,.back) { max-width: min(9svh,70px); }
+  :is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .slots em { font-size: clamp(14px,3.8vw,18px); }
+  :is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .row { max-width: min(100%,460px); }
+  :is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .pager { gap: 6px; font-size: 14px; }
+  :is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .progress { font-size: 15px; }
   .guidedResult .summary { gap: 8px; }
   .guidedResult .summary img { max-width: min(22vw,96px); }
   .guidedResult .summary span { display: block; font-size: 16px; }
   .topicGuide .guidedGrid, .topicGuide .guidedSteps { font-size: 16px; gap: 22px; }
-  .guidedPositions > div, :is(#love-meanings,#career-meanings) .guidedGrid > div { grid-template-columns: 58px 1fr; gap: 14px; }
+  .guidedPositions > div, :is(#love-meanings,#career-meanings,#money-meanings) .guidedGrid > div { grid-template-columns: 58px 1fr; gap: 14px; }
   .topicGuide nav { gap: 0 12px; }
   .topicGuide nav a { font-size: 14px; }
   .guidedTrio { gap: 8px; }
@@ -200,9 +202,9 @@
   #setup.guided.themed .switch { margin: 6px auto; }
   #setup.guided.themed .guidedDeck .back { width: min(24vw,18svh); }
   .guidedDeck b { margin-top: 10px; }
-  :is([data-tool="love"],[data-tool="career"]) #stage .slots { margin-block: 10px; }
-  :is([data-tool="love"],[data-tool="career"]) #stage .selecting h1 { font-size: 30px; }
-  :is([data-tool="love"],[data-tool="career"]) #stage .row { margin-block: 8px 0; }
+  :is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .slots { margin-block: 10px; }
+  :is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .selecting h1 { font-size: 30px; }
+  :is([data-tool="love"],[data-tool="career"],[data-tool="money"]) #stage .row { margin-block: 8px 0; }
 }
 @media (max-height:740px) and (max-width:960px) {
   body:has(#analytics:not([hidden])) #setup.guided.themed .guidedDeck .back { width: min(22vw,12svh); }
@@ -219,44 +221,70 @@
     linear-gradient(#ab845c,#ab845c) left center/39% 1px no-repeat,
     linear-gradient(#ab845c,#ab845c) right center/39% 1px no-repeat;
 }
-#setup.career .guidedDeck {
+#setup:is(.career,.money) .guidedDeck {
   background: radial-gradient(ellipse,#7658ad55,transparent 70%);
 }
-#setup.career .guidedDeck em { text-wrap: balance; }
-#setup.career .guidedDeck b { color: var(--gold); }
-#setup.career .guidedDeck > span { min-width: 0; }
-#setup.career .guidedDeck > span:hover em { color: var(--gold); }
+#setup:is(.career,.money) .guidedDeck em { text-wrap: balance; }
+#setup:is(.career,.money) .guidedDeck b { color: var(--gold); }
+#setup:is(.career,.money) .guidedDeck > span { min-width: 0; }
+#setup:is(.career,.money) .guidedDeck > span:hover em { color: var(--gold); }
 @media (min-width:761px) and (max-width:960px) {
-  #setup.career.guided .guidedDeck .back { max-width: 164px; }
+  #setup:is(.career,.money).guided .guidedDeck .back { max-width: 164px; }
 }
 .guidedPractice { max-width: 720px; margin: auto; }
 .guidedPractice strong { color: var(--gold); }
-#career-questions button:enabled::after { content: ' ↗'; font-size: .85em; }
-#career-questions button + button { border-top: 1px solid #39365188; }
-#career-examples blockquote { font-size: clamp(22px,1.9vw,26px); }
-.summary.career3 + .guidedTogether h3 { font: 600 17px/1.4 DM,sans-serif; }
-.summary.career3 + .guidedTogether p:last-child { font-size: clamp(23px,2vw,27px); }
-.guidedResult .summary.career3 small { display: block; font-size: 13px; letter-spacing: .12em; }
+:is(#career-questions,#money-questions) button:enabled::after { content: ' ↗'; font-size: .85em; }
+:is(#career-questions,#money-questions) button + button { border-top: 1px solid #39365188; }
+:is(#career-examples,#money-examples) blockquote { font-size: clamp(22px,1.9vw,26px); }
+.summary:is(.career3,.money3) + .guidedTogether h3 { font: 600 17px/1.4 DM,sans-serif; }
+.summary:is(.career3,.money3) + .guidedTogether p:last-child { font-size: clamp(23px,2vw,27px); }
+.guidedResult .summary:is(.career3,.money3) b small { display: block; font-size: 13px; letter-spacing: .12em; }
 @media(max-width:760px) {
-  #setup.career.guided .guidedDeck em { font-size: clamp(15px,4.3vw,22px); max-width: none; }
-  #setup.career.guided:not(.home) h1 { font-size: clamp(23px,7vw,40px); }
-  #setup.career.guided .lead { max-width: 30ch; text-wrap: balance; }
-  #setup.career .trust { max-width: 32ch; }
-  .guidedResult .summary.career3 b { margin-inline: 0; }
-  #stage .selecting .slots.career3 em { font-size: clamp(14px,3.9vw,18px); }
+  #setup:is(.career,.money).guided .guidedDeck em { font-size: clamp(15px,4.3vw,22px); max-width: none; }
+  #setup:is(.career,.money).guided:not(.home) h1 { font-size: clamp(23px,7vw,40px); }
+  #setup:is(.career,.money).guided .lead { max-width: 30ch; text-wrap: balance; }
+  #setup:is(.career,.money) .trust { max-width: 32ch; }
+  .guidedResult .summary:is(.career3,.money3) b { margin-inline: 0; }
+  #stage .selecting .slots:is(.career3,.money3) em { font-size: clamp(14px,3.9vw,18px); }
 }
 @media(max-width:370px) {
   .guidedResult .summary.career3 b { min-height: 4.5em; }
 }
 @media (max-height:740px) and (max-width:960px) {
-  body:has(#analytics:not([hidden])) #setup.guided.career .guidedDeck .back {
+  body:has(#analytics:not([hidden])) #setup.guided:is(.career,.money) .guidedDeck .back {
     width: min(22vw,11svh);
     max-width: none;
   }
-  body:has(#analytics:not([hidden])) #setup.guided.career .lead { max-width: 30ch; }
+  body:has(#analytics:not([hidden])) #setup.guided:is(.career,.money) .lead { max-width: 30ch; }
 }
 @media (max-height:610px) and (max-width:760px) {
-  body:has(#analytics:not([hidden])) #setup.guided.career { padding-top: 8px; }
-  body:has(#analytics:not([hidden])) #setup.guided.career .switch { margin-block: 2px; }
-  body:has(#analytics:not([hidden])) #setup.guided.career .trust { margin-top: 6px; line-height: 1.3; }
+  body:has(#analytics:not([hidden])) #setup.guided:is(.career,.money) { padding-top: 8px; }
+  body:has(#analytics:not([hidden])) #setup.guided:is(.career,.money) .switch { margin-block: 2px; }
+  body:has(#analytics:not([hidden])) #setup.guided:is(.career,.money) .trust { margin-top: 6px; line-height: 1.3; }
+}
+
+/* A pentacle marks the money spread in the same space as the compass. */
+#setup.guided.money h1:before {
+  content: '';
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none' stroke='%23f3d392' stroke-width='1.4'%3E%3Ccircle cx='18' cy='18' r='16'/%3E%3Cpath d='M18 5 25.64 28.52 5.64 13.99 30.36 13.99 10.36 28.52Z'/%3E%3C/svg%3E") center/26px no-repeat,
+    linear-gradient(#ab845c,#ab845c) left center/39% 1px no-repeat,
+    linear-gradient(#ab845c,#ab845c) right center/39% 1px no-repeat;
+}
+@media (max-width: 430px) {
+  #setup.money.guided .guidedDeck em { font-size: clamp(14px,4vw,17px); }
+  #setup.money.guided .guidedDeck { gap: 6px; }
+}
+
+.money3 :is(.fullPosition,.shortPosition) { font: inherit; }
+.money3 .shortPosition { display: none; }
+.summary.money3 .orientation { display: block; margin-top: 4px; color: var(--mist); font: 500 14px/1.4 DM,sans-serif; }
+@media (max-width:760px) {
+  .guidedResult .summary.money3 a { display: flex; flex-direction: column; }
+  .guidedResult .summary.money3 a span { flex: 1; }
+  .guidedResult .summary.money3 img { margin-block: 0; }
+}
+@media (max-width:390px) {
+  .money3 .fullPosition { display: none; }
+  .money3 .shortPosition { display: inline; }
 }

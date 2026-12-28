@@ -1,30 +1,40 @@
 ---
 import { blocks, cards, html } from '../lib/content';
-import { spreads } from '../lib/model';
-interface Props { sections: string[]; name: 'love' | 'career' }
+import { spreads, themeFor } from '../lib/model';
+interface Props { sections: string[]; name: 'love' | 'career' | 'money' }
 const { name } = Astro.props;
-const career = name === 'career';
+const layout = spreads[themeFor(name)!];
 const [steps, positions, situations, questions, examples, meanings, conflict, practice] = Astro.props.sections.map(section => {
   const [intro, ...entries] = section.trim().split(/^### /m);
   const [title, ...text] = blocks(intro.trim());
   return { title, text, items: entries.map(item => blocks(item.trim())) };
 });
-const illustrations = (career ? [
-  ['three-of-pentacles', 'two-of-swords', 'the-emperor'],
-  ['judgement', 'strength', 'the-world'],
-  ['page-of-pentacles', 'seven-of-cups', 'two-of-wands'],
-] : [
-  ['the-lovers', 'two-of-swords', 'page-of-cups'],
-  ['the-hermit', 'two-of-pentacles', 'temperance'],
-]).map((example, i) => example.map((id,j) => ({
+// Each example stores the reversed position explicitly (zero based).
+const examplesByTopic = {
+  love: [
+    { ids: ['the-lovers', 'two-of-swords', 'page-of-cups'], reversed: 1 },
+    { ids: ['the-hermit', 'two-of-pentacles', 'temperance'], reversed: 1 },
+  ],
+  career: [
+    { ids: ['three-of-pentacles', 'two-of-swords', 'the-emperor'], reversed: 1 },
+    { ids: ['judgement', 'strength', 'the-world'], reversed: -1 },
+    { ids: ['page-of-pentacles', 'seven-of-cups', 'two-of-wands'], reversed: -1 },
+  ],
+  money: [
+    { ids: ['seven-of-cups', 'four-of-pentacles', 'temperance'], reversed: 1 },
+    { ids: ['ten-of-wands', 'six-of-pentacles', 'justice'], reversed: 2 },
+    { ids: ['eight-of-pentacles', 'four-of-pentacles', 'the-hermit'], reversed: -1 },
+  ],
+};
+const illustrations = examplesByTopic[name].map(example => example.ids.map((id,j) => ({
   ...cards.find(card => card.id === id)!,
-  reversed: j === 1 && (!career || i === 0),
+  reversed: j === example.reversed,
 })));
-const slots = spreads[career ? 'career3' : 'love3'].slots;
+const slots = layout.slots;
 const rewrites = questions.items.pop()!;
 ---
 <div class="topicGuide">
-  <nav aria-label={career ? 'Career reading guide' : 'Love reading guide'}>
+  <nav aria-label={layout.title + ' reading guide'}>
     <a class="jumpTopics" href={'#' + name + '-questions'}>Questions</a>
     <a class="jumpTopics" href={'#' + name + '-examples'}>Examples</a>
     <a class="jumpTopics" href={'#' + name + '-meanings'}>Card Meanings</a>

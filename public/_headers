@@ -16,6 +16,10 @@
   Cache-Control: no-cache
   X-Robots-Tag: noindex
 
+/money-context.json
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+
 /money-readings.json
   Cache-Control: no-cache
   X-Robots-Tag: noindex
