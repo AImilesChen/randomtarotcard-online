@@ -89,6 +89,18 @@ export function metric(event: Metric, tool?: string, spread?: string, mode?: str
   }
 }
 
+// Capture consent when the visitor searches, then recheck it after typing settles.
+export function scheduleLibrarySearch(count: number) {
+  if (!running || location.search || location.hash || landing.pathname !== '/tarot-card-meanings') return;
+  const bucket = count === 0 ? 'none' : count === 1 ? 'one' : count <= 4 ? 'two_to_four' : 'five_plus';
+  return window.setTimeout(() => {
+    if (!running || location.search || location.hash || !document.querySelector('#library')) return;
+    try {
+      browser.gtag?.('event', 'library_search', { tool: 'library', result_bucket: bucket, send_to: ga });
+    } catch { /* A blocked analytics tag should not affect lookup. */ }
+  }, 750);
+}
+
 export function endReplay() {
   if (!replayAllowed) return;
   replayAllowed = false;

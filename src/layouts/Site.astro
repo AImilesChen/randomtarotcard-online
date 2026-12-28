@@ -4,6 +4,7 @@ import '../styles/site.css';
 import '../styles/reading.css';
 import '../styles/generator.css';
 import dailyStyles from '../styles/daily.css?url';
+import libraryStyles from '../styles/library.css?url';
 import yesStyles from '../styles/yes.css?url';
 import freeStyles from '../styles/free-reading.css?url';
 interface Props {
@@ -83,6 +84,7 @@ const active = detail ? nav[2][0] : route;
     {birth && <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {route === '/tarot-card-meanings' && <link rel="stylesheet" href={libraryStyles} />}
     {(route === '/daily-tarot' || route === '/') && <link rel="stylesheet" href={dailyStyles} />}
     {(yes || route === '/') && <link rel="stylesheet" href={yesStyles} />}
     {free && <link rel="stylesheet" href={freeStyles} />}

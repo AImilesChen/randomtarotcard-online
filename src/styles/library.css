@@ -1,0 +1,189 @@
+#library {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  padding-top: 20px;
+  scroll-margin-top: 90px;
+}
+main:has(#library) {
+  background: linear-gradient(to bottom, #0c0d2150, var(--night) 610px),
+    url(/night-lake.webp) center top / max(100%, 1050px) 620px no-repeat;
+}
+#library h1::before { height: 20px; margin-bottom: 6px; background-size: 19px,10px,10px,84px 1px,84px 1px; }
+#library h1 { font-size: clamp(42px,4vw,54px); }
+.libLead { margin: 6px auto 18px; }
+.libSearch { margin: auto; max-width: 660px; position: relative; }
+.libSearch i { position: absolute; left: 18px; top: 16px; pointer-events: none; }
+#find { background: #14142bef; padding: 0 46px 0 50px; height: 52px; }
+#find:focus { border-color: var(--gold); }
+#find::-webkit-search-cancel-button { display: none; }
+#clear-query { position: absolute; inset: 4px 4px 4px auto; width: 44px; color: var(--gold); font-size: 24px; }
+#library .filters { flex-wrap: wrap; gap: 8px; margin: 12px auto 0; }
+.filters button, .faces button {
+  padding: 0 18px; min-height: 44px; font-size: 15px; border-radius: 26px;
+  background: #101025bd; border: 1px solid #534969; color: var(--ivory);
+}
+#library button:hover { color: var(--gold); border-color: var(--gold); }
+#library .libTools {
+  display: flex; align-items: center; gap: 24px; justify-content: end;
+  position: relative; z-index: 1; float: right; margin-top: 26px;
+}
+.libTools a, .libHeading a, .libReturn, #all-suits { font-size: 14px; text-decoration: none; font-weight: 570; }
+.libTools a, .libHeading a, .libReturn { display: inline-flex; align-items: center; min-height: 44px; }
+.faces { display: flex; padding: 3px; background: #0c0c1ee0; border: 1px solid var(--line); border-radius: 28px; }
+.faces button { padding: 0 14px; min-height: 40px; border-color: transparent; color: var(--mist); white-space: nowrap; }
+.libTools a span + span { display: none; }
+.faces button[aria-pressed=true] { color: var(--gold); background: var(--plum); border-color: #957957; }
+.faces span { font-size: 17px; }
+.libHeading,.libStatus {
+  display: flex; align-items: center; justify-content: space-between; text-align: left;
+  min-height: 48px; margin: 26px 0 18px; gap: 12px;
+}
+#library:not(.searching) .libStatus,.searching .libHeading,
+#library:is(.bySuit,.searching) .libMinor { display: none; }
+.libStatus { justify-content: flex-start; color: var(--ivory); font-size: 17px; }
+#all-suits,#try-cards button { color: var(--gold); min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+#library.bySuit .libHeading a { display: none; }
+.libHeading :is(h2,h3), #library .libMinor { font-size: 34px; }
+#library small { font: 500 15px/1 DM,sans-serif; color: var(--gold); vertical-align: middle; margin-left: 5px; }
+#library [data-group] { scroll-margin-top: 22px; }
+#library [data-group] + [data-group], .libMinor {
+  border-top: 1px solid var(--line); margin-top: 42px; padding-top: 14px;
+}
+#library.bySuit [data-group] { border: none; margin: 0; padding: 0; }
+#library.searching [data-group], #library.searching .grid { display: contents; }
+#library .grid, #library.searching #groups {
+  clear: both; display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 30px 14px;
+}
+#library .grid a { text-align: center; text-decoration: none; color: var(--ivory); }
+#library .grid img { margin: 0 auto 12px; width: min(94%,128px); aspect-ratio: 128/225; object-fit: cover; }
+#library .grid a:is(:hover,:focus-visible) img { box-shadow: 0 0 22px #f3d39254; border-color: var(--gold); }
+@media (prefers-reduced-motion:no-preference) {
+  #library .grid img { transition: translate .18s, box-shadow .18s; }
+  #library .grid a:is(:hover,:focus-visible) img { translate: 0 -4px; }
+}
+.libName { display: block; font: 610 16px/1.3 DM,sans-serif; text-wrap: balance; }
+.libKeywords { display: block; color: var(--gold); font-size: 13px; margin-top: 4px; text-wrap: balance; }
+#library[data-direction=upright] [data-face=reversed],
+#library[data-direction=reversed] [data-face=upright] { display: none; }
+#library .libReturn { margin-top: 22px; }
+#library.searching .libReturn,#library.bySuit .libReturn { display: none; }
+.libEmpty { clear: both; padding: 14px 0 24px; }
+.libEmpty .btn { margin: auto; }
+.libSingle {
+  clear: both; display: grid; grid-template-columns: 184px 1fr; gap: 42px; align-items: center;
+  margin: 0 auto 28px; max-width: 820px; padding: 26px 38px; text-align: left;
+  background: linear-gradient(120deg,#2b2342ee,#14142bf5); border: 1px solid #61536a; border-radius: 18px;
+}
+.libSingle img,.libCompare img { border-radius: 6% / 3.4%; border: 1px solid #b69769; box-shadow: 0 6px 22px #050516; }
+.libSingle h2 { margin-bottom: 16px; }
+.libSingle h3 { font: 650 16px/1.4 DM,sans-serif; color: var(--mist); }
+.libSingle p { font-size: 17px; margin: 4px 0 14px; }
+#library[data-direction=upright] [data-summary=upright] h3,
+#library[data-direction=reversed] [data-summary=reversed] h3 { color: var(--gold); }
+.libFull { display: inline-block; font-size: 16px; font-weight: 620; padding: 8px 0; }
+.libraryGuide { border-top: 1px solid var(--line); margin-top: 34px; }
+#learn,.libLessons,.libSuits > p { max-width: 760px; margin: auto; line-height: 1.7; }
+#learn { scroll-margin-top: 24px; }
+.libraryGuide h2 { margin: 56px 0 20px; }
+.libSuits > p { text-align: center; text-wrap: balance; }
+.libCompare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 32px; margin: 28px auto; }
+.libCompare article { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 22px; background: var(--panel); padding: 22px; border: 1px solid var(--line); border-radius: 16px; }
+.libCompare p { font-size: 16px; margin: 10px 0 0; }
+.libCompare article { position: relative; }
+.libCompare strong { display: block; color: var(--mist); margin-bottom: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.libCompare h3 a { text-decoration: none; }
+.libCompare h3 a::after { content: ''; position: absolute; inset: 0; }
+.libCompare article:has(a:hover) { border-color: var(--gold); }
+@media(max-width:1150px) {
+  #library .grid, #library.searching #groups { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .libCompare { gap: 16px; }
+  .libCompare article { padding: 16px; gap: 16px; grid-template-columns: 74px 1fr; }
+}
+@media(max-width:950px) {
+  #library .grid, #library.searching #groups { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .libCompare { grid-template-columns: 1fr; max-width: 690px; }
+  .libCompare h3 { font-size: 25px; }
+  #library .libTools { gap: 12px; }
+  .libTools a span:first-child { display: none; }
+  .libTools a span + span { display: inline; }
+}
+@media(max-width:760px) {
+  #library { padding-top: 16px; width: min(560px,100% - 28px); }
+  #library h1 { font-size: clamp(29px,8.65vw,40px); }
+  .libLead { font-size: 15px; margin: 8px 0 14px; }
+  #find { padding-left: 39px; height: 48px; padding-right: 40px; }
+  .libSearch i { top: 14px; left: 12px; }
+  #clear-query { inset: 2px 0 2px auto; }
+  #library .filters { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 6px; margin-top: 10px; max-width: 420px; }
+  #library .filters button { padding: 0 2px; font-size: 14px; }
+  #library .libTools { float: none; justify-content: space-between; margin: 12px auto 0; max-width: 420px; gap: 4px; }
+  .libTools a { display: inline-flex; font-size: 13px; }
+  .faces button { padding: 0 10px; font-size: 14px; }
+  .libHeading, .libStatus { margin: 12px 0; min-height: 38px; }
+  .libHeading :is(h2,h3),#library .libMinor { font-size: 28px; }
+  .libStatus { justify-content: space-between; font-size: 15px; }
+  #all-suits { flex-shrink: 0; }
+  #library .grid, #library.searching #groups { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px 9px; }
+  #library .grid img { max-width: 108px; margin-bottom: 9px; }
+  .libName { display: grid; align-items: center; font-size: 14px; min-height: 2.6em; }
+  .libKeywords { font-size: 13px; }
+  .libKeywords span { display: none; }
+  .libSingle { grid-template-columns: 1fr; gap: 14px; padding: 18px; }
+  .libSingle img { width: 94px; margin: auto; }
+  .libSingle h2 { text-align: center; font-size: 32px; }
+  .libSingle p { font-size: 16px; }
+  .libraryGuide h2 { margin: 38px 0 14px; font-size: 30px; }
+  .libCompare article { grid-template-columns: 64px 1fr; padding: 14px; gap: 14px; }
+  .libCompare h3 { font-size: 23px; }
+  .libCompare p { font-size: 15px; }
+}
+@media(max-width:374px) {
+  #library .grid, #library.searching #groups { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .libLead, #library .filters button { font-size: 13px; }
+  .faces button { padding: 0 7px; }
+  .libTools a { font-size: 12px; }
+}
+@media(min-width:761px) and (max-height:800px) {
+  .libSingle { grid-template-columns: 148px 1fr; padding-block: 16px; }
+  .libSingle h2 { font-size: 34px; margin-bottom: 10px; }
+  .libSingle p { font-size: 16px; margin-bottom: 8px; }
+}
+@media(min-width:761px) and (max-height:740px) {
+  #library { padding-top: 12px; }
+  #library .libTools, .libHeading, .libStatus { margin-top: 16px; }
+  .libHeading, .libStatus { margin-bottom: 12px; }
+  .libLead { margin-bottom: 12px; }
+}
+@media(min-width:761px) and (max-height:890px) {
+  body:has(#analytics:not([hidden])) #library {
+    padding-top: 12px;
+    h1::before { display: none; }
+    h1 { font-size: 42px; }
+    .libTools, .libHeading, .libStatus { margin-top: 12px; }
+    .libHeading, .libStatus, .libLead { margin-bottom: 10px; }
+    .grid img { max-width: clamp(82px, calc(55svh - 329px), 128px); }
+  }
+}
+@media(max-width:760px) and (max-height:740px) {
+  #library { padding-top: 10px; }
+  #library h1::before { display: none; }
+  .libLead { margin: 4px auto 10px; }
+  #library .grid img { max-width: 90px; }
+  #library .libHeading { margin: 8px 0; }
+}
+@media(max-width:760px) and (max-height:880px) {
+  body:has(#analytics:not([hidden])) #library {
+    h1::before { display: none; }
+    .libLead { margin: 4px auto 8px; }
+  }
+}
+@media(max-width:760px) and (max-height:640px) {
+  #library .libLead { display: none; }
+  #library .libSearch { margin-top: 10px; }
+  #library .grid img { max-width: 74px; }
+  #library .grid .libName { min-height: 1.3em; }
+  #library .grid .libKeywords { margin-top: 2px; }
+  #library .libHeading { margin: 4px 0; }
+  #library .libTools { margin-top: 6px; }
+}

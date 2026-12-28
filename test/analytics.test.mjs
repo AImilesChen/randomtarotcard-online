@@ -54,12 +54,13 @@ test('Single reading depth is opt-in and carries no reading content', () => {
 });
 
 function visit({ url = site, privatePage = false, privateTool = false, preference = null, blocked = false } = {}) {
-  const scripts = [],
+  const timers = [], scripts = [],
     listeners = {},
     nodes = {},
     cookies = [];
   const location = new URL(url);
   const window = {
+    setTimeout(fn) { return timers.push(fn); },
     addEventListener(name, cb) {
       listeners[name] = cb;
     },
@@ -95,7 +96,7 @@ function visit({ url = site, privatePage = false, privateTool = false, preferenc
     querySelector(selector) {
       if (selector === '[data-private-tool]') return privateTool;
       if (selector.includes('#question')) return privatePage;
-      if (selector === '#find') return null;
+      if (selector === '#find') return location.pathname === '/tarot-card-meanings' ? {} : null;
       if (selector.startsWith('link')) return { href: location.origin + location.pathname };
       if (selector === '#ahrefs-tag')
         return {
@@ -120,7 +121,7 @@ function visit({ url = site, privatePage = false, privateTool = false, preferenc
       location.href = new URL(path, site).href;
     },
   };
-  const metric = runInNewContext(source + '\nsetupAnalytics(); metric;', {
+  const {metric,scheduleLibrarySearch} = runInNewContext(source + '\nsetupAnalytics(); ({metric,scheduleLibrarySearch});', {
     window,
     document,
     localStorage,
@@ -128,8 +129,33 @@ function visit({ url = site, privatePage = false, privateTool = false, preferenc
     URL,
     history,
   });
-  return { window, nodes, scripts, cookies, listeners, metric, location };
+  return { window, nodes, scripts, cookies, listeners, metric, location, scheduleLibrarySearch, timers };
 }
+
+test('Directory searches only send result ranges with consent and never start replay', () => {
+  const url = site + 'tarot-card-meanings';
+  const {window, nodes, scripts, scheduleLibrarySearch, timers} = visit({url});
+  scheduleLibrarySearch(1);
+  assert.equal(timers.length,0);
+  nodes['#allow'].onclick();
+  assert.equal(window.clarity,undefined);
+  assert.equal(scripts.length,2);
+  for (const [n,label] of [[0,'none'],[1,'one'],[2,'two_to_four'],[4,'two_to_four'],[5,'five_plus'],[78,'five_plus']]) {
+    scheduleLibrarySearch(n);
+    timers.shift()();
+    const [,event,payload] = window.dataLayer.at(-1);
+    assert.equal(event,'library_search');
+    assert.deepEqual(Object.keys(payload).sort(),['result_bucket','send_to','tool']);
+    assert.equal(payload.result_bucket,label);
+  }
+  scheduleLibrarySearch(0);
+  nodes['#decline'].onclick();
+  const len = window.dataLayer.length;
+  timers.shift()();
+  scheduleLibrarySearch(1);
+  assert.equal(timers.length,0);
+  assert.equal(window.dataLayer.length,len);
+});
 
 test('Money has consent-gated category events without session replay, and private links stay excluded', () => {
   const url = site + 'money-tarot';

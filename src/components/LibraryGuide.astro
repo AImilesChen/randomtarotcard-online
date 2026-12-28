@@ -1,0 +1,28 @@
+---
+import { blocks, cards, html } from '../lib/content';
+interface Props { sections: string[] }
+const {sections} = Astro.props;
+const [intro, arcana, comparison, ...lessons] = sections;
+const [heading, ...suitNotes] = comparison.split(/^### /m);
+const [title, lead] = blocks(heading.trim());
+if (suitNotes.length !== 4 || lessons.length !== 3) throw Error('Check library guide headings');
+---
+<div class="libraryGuide shell">
+  <div id="learn" tabindex="-1" set:html={html('## ' + intro + '## ' + arcana)} />
+  <section class="libSuits">
+    <h2>{title}</h2>
+    <p>{lead}</p>
+    <div class="libCompare">
+      {suitNotes.map(note => {
+        const [label, copy] = blocks(note.trim());
+        const [suit,theme] = label.split(' · ');
+        const card = cards.find(c => c.name === 'Two of ' + suit)!;
+        return <article>
+          <img src={'/cards/' + card.id + '.webp'} width="92" height="162" loading="lazy" alt="" />
+          <div><strong>{theme}</strong><h3><a href={card.href}>{card.name} →</a></h3><p>{copy}</p></div>
+        </article>
+      })}
+    </div>
+  </section>
+  <div class="libLessons" set:html={html(lessons.map(s => '## ' + s).join('\n\n'))} />
+</div>

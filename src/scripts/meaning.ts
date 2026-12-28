@@ -70,7 +70,7 @@ export function enableMeaningReturn(onRestore: () => void, onOpen: () => void) {
     if (!current) return;
     const link = document.createElement('button');
     link.className = 'returnToReading';
-    link.textContent = current.from.closest('#library') ? '← Back to Card Meanings' : '← Back to My Reading';
+    link.textContent = current.from.closest('#library,.libraryGuide') ? '← Back to Card Meanings' : '← Back to My Reading';
     link.onclick = () => history.back();
     const article = document.importNode(current.page.querySelector<HTMLElement>('article.meaningGuide')!, true);
     setupMeaningGuide(article, current.from, link);
@@ -83,26 +83,29 @@ export function enableMeaningReturn(onRestore: () => void, onOpen: () => void) {
     scrollTo(0, 0);
   }
   document.addEventListener('click', async (e) => {
-    const a = (e.target as Element).closest<HTMLAnchorElement>('.result .moreLink,#library .grid a');
+    const a = (e.target as Element).closest<HTMLAnchorElement>('.result .moreLink,#library .grid a,#library .libFull,.libraryGuide a[href^="/tarot-card-meanings/"]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey)
       return;
     e.preventDefault();
     pending?.abort();
     const control = new AbortController();
     pending = control;
+    const href = a.href;
+    const stillCurrent = () => a.isConnected && !control.signal.aborted &&
+      (!a.closest('#library') || (a.getClientRects().length > 0 && href === a.href));
     a.setAttribute('aria-busy', 'true');
     try {
-      const res = await fetch(a.href, { signal: control.signal });
+      const res = await fetch(href, { signal: control.signal });
       if (!res.ok) throw Error();
       const page = new DOMParser().parseFromString(await res.text(), 'text/html');
       if (!page.querySelector('article.meaningGuide')) throw Error();
-      if (!a.isConnected || control.signal.aborted) return;
+      if (!stillCurrent()) return;
       current = { page, from: a, scroll: scrollY, url: a.href };
       history.pushState({ meaning: true }, '', a.href);
       open();
       onOpen();
     } catch {
-      if (!control.signal.aborted && a.isConnected) location.assign(a.href);
+      if (stillCurrent()) location.assign(href);
     } finally {
       a.removeAttribute('aria-busy');
     }

@@ -91,6 +91,24 @@ assert.ok(daily.includes('src="/cards/ten-of-swords.webp"') && daily.includes('d
 assert.ok(daily.includes('href="/three-card-tarot"') && daily.includes('href="/tarot-card-generator"'));
 assert.ok(!daily.includes('id="reverse"'));
 assert.equal(pages.size, 97);
+const library = pages.get('/tarot-card-meanings');
+const directoryCards = library.split('id="groups"')[1].split('class="libSingle"')[0];
+const libraryDeck = JSON.parse(read('content/deck.json')).sides;
+assert.equal(directoryCards.match(/data-name="/g)?.length, 78);
+assert.equal(library.match(/<summary[ >]/g)?.length, 7);
+for (const suit of ['major-arcana','wands','cups','swords','pentacles'])
+  assert.ok(directoryCards.includes('id="' + suit + '"'));
+for (const {id, name, href} of JSON.parse(read('content/cards.json'))) {
+  const card = directoryCards.split('href="' + href + '"')[1]?.split('</a>')[0];
+  assert.ok(card?.includes('data-name="' + name + '"'), name);
+  for (const face of ['upright','reversed']) {
+    const side = libraryDeck[id + ':' + face];
+    assert.ok(card.includes('data-' + face + '="' + side.meaning + '"'), id + ':' + face);
+    const keywords = card.split('data-face="' + face + '">')[1].split('</span>')[0]
+      .replace('<span> · ', ', ').toLowerCase();
+    assert.equal(keywords, side.keywords.split(', ').slice(0,2).join(', '), id + ':' + face);
+  }
+}
 for (const [path, page] of pages) assert.ok(page.includes('href="/birth-tarot-card"'), path);
 assert.ok(pages.get('/privacy-policy').includes('How does the birth card calculator'));
 assert.ok(pages.get('/terms').includes('fixed calculation'));

@@ -1,0 +1,85 @@
+---
+import { cards, deck, suits } from '../lib/content';
+import { majorIds } from '../lib/birth';
+import type { Direction } from '../lib/library';
+interface Props { title: string; lead: string }
+const { title, lead } = Astro.props;
+const directions = ['upright','reversed'] as const;
+const side = (id: string, direction: Direction) => deck.sides[id + ':' + direction];
+const themes = (id: string, direction: Direction) =>
+  side(id, direction).keywords.split(', ').map(w => w[0].toUpperCase() + w.slice(1));
+---
+<section id="library" class="shell" data-direction="upright">
+  <h1>{title}</h1>
+  <p class="libLead">{lead}</p>
+  <div class="lookup" hidden>
+    <div class="libSearch">
+      <i class="icon searchIcon" aria-hidden="true"></i>
+      <input type="search" id="find" autocomplete="off" spellcheck="false" maxlength="100"
+        placeholder="Search by name or number" aria-label="Find a card by name or number" />
+      <button id="clear-query" hidden aria-label="Clear search">×</button>
+    </div>
+    <div class="filters" role="group" aria-label="Filter by suit">
+      {['All 78', ...suits].map((label,i) => <button data-suit={i ? label : ''} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+    </div>
+  </div>
+  <div class="libTools" hidden>
+    <a href="#learn"><span>How to read the cards ↓</span><span>Card guide ↓</span></a>
+    <div class="faces" role="group" aria-label="Show keywords for">
+      <button data-direction="upright" aria-pressed="true"><span aria-hidden="true">↑</span> Upright</button>
+      <button data-direction="reversed" aria-pressed="false"><span aria-hidden="true">↓</span> Reversed</button>
+    </div>
+  </div>
+  <div class="libStatus">
+    <span role="status" id="count"></span>
+    <button id="all-suits" hidden>Reset filter</button>
+  </div>
+  <div class="libEmpty" hidden>
+    <button class="btn" id="show-elsewhere" hidden></button>
+    <div id="try-cards">Try <button>The Moon</button> or <button>2 of Cups</button></div>
+  </div>
+  <div id="groups">
+    {suits.map((suit,i) => {
+      const group = cards.filter(c => c.suit === suit);
+      const Tag = i ? 'h3' : 'h2';
+      return <>
+        {i === 1 && <h2 class="libMinor">Minor Arcana <small>(56)</small></h2>}
+        <section data-group={suit} id={suit.toLowerCase().replace(' ','-')}>
+          <div class="libHeading">
+            <Tag>{suit} <small>({group.length})</small></Tag>
+            {i > 0 && <a href="#library">Back to search ↑</a>}
+          </div>
+          <div class="grid">
+            {group.map(({id,name,href},j) => <a href={href} data-name={name}
+              data-number={i === 0 ? majorIds.findIndex(n => n === id) : undefined}
+              data-upright={side(id,'upright').meaning} data-reversed={side(id,'reversed').meaning}>
+              <img src={'/cards/' + id + '.webp'} width="128" height="225" alt="" loading={!i && j < 7 ? 'eager' : 'lazy'} />
+              <span class="libName">{name}</span>
+              {directions.map(d => {
+                const [first,second] = themes(id,d);
+                return <span class="libKeywords" data-face={d}>{first}<span> · {second}</span></span>
+              })}
+            </a>)}
+          </div>
+        </section>
+      </>
+    })}
+  </div>
+  <article class="libSingle" hidden>
+    <img width="184" height="324" alt="" />
+    <div>
+      <h2></h2>
+      {directions.map(d => <div data-summary={d}>
+        <h3>{d === 'upright' ? '↑ Upright' : '↓ Reversed'}</h3>
+        <p></p>
+      </div>)}
+      <a class="libFull"></a>
+    </div>
+  </article>
+  <a class="libReturn" href="#library">Back to search ↑</a>
+</section>
+<script>
+  import { setupLibrary } from '../scripts/library';
+  const root = document.getElementById('library');
+  if (root) setupLibrary(root);
+</script>

@@ -28,7 +28,6 @@ if (location.search === '?view=saved' && location.hash.startsWith('#saved=')) {
 }
 
 const el = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
-const all = (s: string) => Array.from(document.querySelectorAll<HTMLElement>(s));
 const ids = new Set(document.body.dataset.ids!.split(','));
 const dialog = el<HTMLDialogElement>('#dialog');
 const stage = el('#stage'),
@@ -1024,51 +1023,6 @@ document.addEventListener('click', (event) => {
       break;
   }
 });
-if (el('#library')) {
-  const field = el<HTMLInputElement>('#find');
-  const original = field.placeholder;
-  const adaptHint = () => {
-    field.placeholder = mobile.matches ? 'Find a Card' : original;
-  };
-  mobile.addEventListener('change', adaptHint);
-  adaptHint();
-  let suit = '';
-  const filter = () => {
-    let count = 0;
-    const q = field.value.trim().toLowerCase().replace(/\s+/g, ' ');
-    el('#groups').classList.toggle('filtered', !!q || !!suit);
-    for (const group of all('[data-group]')) {
-      let visible = 0;
-      for (const link of group.querySelectorAll<HTMLElement>('[data-name]')) {
-        link.hidden =
-          !!(suit && suit !== group.dataset.group) || !link.dataset.name!.toLowerCase().includes(q);
-        if (!link.hidden) visible++;
-      }
-      group.hidden = !visible;
-      count += visible;
-    }
-    for (const b of all('[data-suit]')) b.setAttribute('aria-pressed', String(b.dataset.suit === suit));
-    el('#count').textContent = !count
-      ? 'No cards match. Check the spelling or try another suit.'
-      : count === 1
-        ? '1 card found'
-        : count + ' cards found';
-    el('#clear').hidden = !q && !suit;
-    el('#groups').classList.toggle('few', count <= 4);
-  };
-  for (const b of all('[data-suit]'))
-    b.onclick = () => {
-      suit = b.dataset.suit!;
-      filter();
-    };
-  field.oninput = filter;
-  el('#clear').onclick = () => {
-    suit = '';
-    field.value = '';
-    filter();
-    field.focus();
-  };
-}
 let temporaryDaily = false;
 let day = localDate(),
   drawing = false;
