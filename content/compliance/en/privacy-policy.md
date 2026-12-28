@@ -32,7 +32,7 @@ The website has no account database or server-side reading history. I have not e
 
 ## Optional analytics
 
-With permission, we count tool views, draw modes, spread types, choices in the spread guide, completed readings, whether the topic and practice sections of a single reading come into view, visits to card meanings, successful saves and copies of sharing links. Copying a link does not tell us whether you sent it. Daily Tarot distinguishes a same-day restore from a new draw after a previous date in this browser. These events omit your card selection, the stored date, your question and the link itself. We distinguish visits with common campaign tags from ordinary visits without passing their values to analytics.
+With permission, we count tool views, draw modes, spread types, choices in the spread guide, completed readings, whether the topic and practice sections of a single reading come into view, visits to card meanings, successful saves and copies of sharing links. In the generator, we also count mode changes, manual shuffles, browsing through the deck, changes to the reversals switch and returns to draw settings. These counts omit card positions and the switch value. Copying a link does not tell us whether you sent it. Daily Tarot distinguishes a same-day restore from a new draw after a previous date in this browser. These events omit your card selection, the stored date, your question and the link itself. We distinguish visits with common campaign tags from ordinary visits without passing their values to analytics.
 
 If you choose **Allow analytics**, I use three services to see how visitors find the site and where the tools are hard to use. You can decline and still use every feature.
 

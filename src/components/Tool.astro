@@ -50,12 +50,22 @@ const hint = free ? text[19] : yn ? text[6] : daily || theme ? text[3] : text[na
             <i class="icon pick"></i>Pick a Card
           </button>
         </div>
-        <div id="fan" class="fan" aria-hidden="true">
+        <button id="fan" type="button" class="fan" data-action="start" aria-label="Tap the deck to draw a random card">
           {[-3, -2, -1, 3, 2, 1, 0].map((n) => (
             <span class="back" style={`--n:${n};--sq:${n * n}`}></span>
           ))}
-        </div>
+        </button>
         <div id="picker" hidden></div>
+        <div class="deckSettings">
+          <button type="button" data-action="shuffle-deck" aria-label="Shuffle Deck">
+            <i class="icon shuffle" aria-hidden="true"></i>
+            <span class="shuffleLabel">Shuffle Deck</span><span class="deckStatus" role="status"></span>
+          </button>
+          <label class="switch">
+            <input type="checkbox" role="switch" id="reverse" checked />
+            <span></span>{ui['draw.reversals']}
+          </label>
+        </div>
       </>
     )}
     {daily && <button class="dailyBack" type="button" data-action="start" aria-label="Reveal today’s card"><span class="back"></span></button>}
@@ -122,14 +132,14 @@ const hint = free ? text[19] : yn ? text[6] : daily || theme ? text[3] : text[na
         ))}
       </div>
     )}
-    {!daily && (
+    {!daily && !generator && (
       <label class="switch">
         <input type="checkbox" role="switch" id="reverse" checked />
         <span></span>
         {ui['draw.reversals']}
       </label>
     )}
-    <button class="btn primary" data-action="start">
+    <button class="btn primary" data-action="start" type="button">
       <i class:list={['icon', generator || yn || daily ? 'sparkles' : 'shuffle']}></i>
       {page.primary_action}
     </button>

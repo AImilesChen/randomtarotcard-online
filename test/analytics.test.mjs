@@ -24,6 +24,21 @@ test('Spread choices use categories only and respect consent and private links',
   assert.equal(visit({ preference: saved, url: site + '#reading=x' }).metric('tool_view', 'love'), false);
 });
 
+test('Generator interaction events require permission and carry no selection or switch value', () => {
+  for (const event of ['draw_mode_selected','deck_shuffled','deck_browsed','reversal_toggled','draw_settings_opened']) {
+    const url = site + 'tarot-card-generator';
+    const opted = visit({url,preference:saved});
+    assert.equal(visit({url}).metric(event,'generator','one','pick'),false);
+    assert.ok(opted.metric(event,'generator','one','pick'));
+    const fields = opted.window.dataLayer.at(-1)[2];
+    assert.deepEqual(Object.keys(fields).sort(),['draw_mode','entry_type','send_to','spread','tool']);
+    assert.equal(fields.tool,'generator');
+    assert.equal(fields.draw_mode,'pick');
+    opted.nodes['#decline'].onclick();
+    assert.equal(opted.metric(event,'generator','one','pick'),false);
+  }
+});
+
 test('Single reading depth is opt-in and carries no reading content', () => {
   for (const event of ['single_topics_viewed','single_practice_viewed']) {
     for (const options of [{}, {privatePage:true,preference:saved}, {preference:saved,url:site+'#reading=v1.one.the-fool~u'},

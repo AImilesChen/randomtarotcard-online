@@ -11,7 +11,7 @@
     "route": "/tarot-card-generator",
     "file": "en/generator.md",
     "title": "Tarot Card Generator – Random Draw or Pick a Card",
-    "meta_description": "Shuffle all 78 tarot cards, choose a card yourself or let the generator pick. Switch reversed cards on or off and explore the meaning of your draw.",
+    "meta_description": "Draw a random tarot card or pick one from a shuffled deck of 78. Turn reversals on or off and read the meaning right away. Free, no sign-up.",
     "h1": "Tarot Card Generator",
     "primary_action": "Draw a Card"
   },

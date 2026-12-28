@@ -17,6 +17,7 @@ import {
 import type { Picked, Reading, Spread, ThemeReadings } from '../lib/model';
 import type { Deck } from '../lib/content';
 import { validateGuides, type SingleGuide } from '../lib/one-card';
+import { pageOffset, browseDeck, selectedCard } from '../lib/generator';
 import { enableMeaningReturn } from './meaning';
 import { endReplay, setupAnalytics, metric } from './analytics';
 
@@ -215,14 +216,19 @@ function reset() {
   stage.hidden = true;
   stage.replaceChildren();
   setup.hidden = false;
-  if (generator) setMode(false);
-  setup.querySelector<HTMLElement>('[data-action="start"]')?.focus({ preventScroll: true });
+  if (generator) {
+    const resumePick = pickMode;
+    pickMode = false;
+    setMode(false);
+    if (resumePick) setMode(true);
+    if (!dialog.open) focusMode();
+  } else setup.querySelector<HTMLElement>('[data-action="start"]')?.focus({ preventScroll: true });
   scrollTo(0, 0);
 }
-function fresh(manual = false) {
+function fresh(retry = 'retry-shuffle') {
   const reversed = el<HTMLInputElement>('#reverse')?.checked ?? true;
   try {
-    pile = shuffle([...ids], reversed);
+    pile = shuffle([...ids], generator || reversed);
     chosen = [];
     offset = 0;
     return true;
@@ -230,21 +236,76 @@ function fresh(manual = false) {
     modal(
       'Shuffle the Deck',
       '<p>We couldn’t shuffle the deck. Please try again.</p>' +
-        button(manual ? 'pick' : 'retry-shuffle', 'Try Again', 'primary'),
+        button(retry, 'Try Again', 'primary'),
       'shuffle',
     );
     return false;
   }
 }
 function setMode(pick: boolean) {
-  if (pick && !fresh(true)) return;
+  if (pick && !pile.length && !fresh('pick')) return;
   pickMode = pick;
   fan.hidden = pick;
   picker.hidden = !pick;
-  el('[data-action="start"]').hidden = pick;
+  el('.home .primary[data-action="start"]').hidden = pick;
   el('[data-action="random"]').setAttribute('aria-pressed', String(!pick));
   el('[data-action="pick"]').setAttribute('aria-pressed', String(pick));
   if (pick) renderPicker();
+}
+
+function focusMode() {
+  setup.querySelector<HTMLElement>('.modes [aria-pressed=true]')?.focus({ preventScroll: true });
+}
+
+function changeMode(pick: boolean) {
+  if (pick === pickMode) return;
+  setMode(pick);
+  if (pickMode === pick) metric('draw_mode_selected', tool, 'one', pick ? 'pick' : 'random');
+}
+
+function shuffleDeck() {
+  if (!fresh('shuffle-deck')) return;
+  if (pickMode) renderPicker();
+  metric('deck_shuffled', tool, 'one', pickMode ? 'pick' : 'random');
+  const status = el('.deckStatus');
+  status.textContent = 'Shuffled ✓';
+  clearTimeout(shuffleTimer);
+  shuffleTimer = window.setTimeout(() => (status.textContent = ''), 1800);
+  if (reducedMotion.matches || !fan.animate) return;
+  for (const back of (pickMode ? picker : fan).querySelectorAll<HTMLElement>('.back')) {
+    back.animate([{transform: 'translateY(6px) rotate(-4deg)', offset: .42},
+      {transform: 'translateY(6px) rotate(4deg)', offset: .58}], {duration: 420, easing:'ease-in-out'});
+  }
+}
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let shuffleTimer = 0;
+function generatorDraw(index: number) {
+  if (reading || setup.hidden || (!pile.length && !fresh()) || !pile[index]) return;
+  begin('one', pickMode ? 'pick' : 'random');
+  const card = selectedCard(pile[index], el<HTMLInputElement>('#reverse').checked);
+  const selected = pickMode ? picker.querySelector<HTMLElement>('[data-index="' + index + '"]') : fan;
+  void reveal({ spread: 'one', cards: [card] }, 'own', selected);
+}
+
+function openGenerator(action: string) {
+  if (reading) reset();
+  if (action !== 'deck-top') changeMode(action === 'try-pick');
+  focusMode();
+  scrollTo({top: 0, behavior: 'instant'});
+}
+
+if (generator) {
+  browseDeck(picker, window, forward => {
+    if (!reading && pickMode) shiftDeck(forward);
+  });
+  picker.addEventListener('keydown', e => {
+    if (reading || e.altKey || e.ctrlKey || e.metaKey || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    const onCard = (e.target as Element).closest('[data-index]');
+    shiftDeck(e.key === 'ArrowRight');
+    if (onCard) picker.querySelector<HTMLElement>('[data-index]')?.focus({preventScroll:true});
+  });
 }
 function batchSize() {
   return generator ? (mobile.matches ? 5 : 7) : mobile.matches ? 6 : innerWidth < 1160 ? 9 : 13;
@@ -260,26 +321,25 @@ function renderPicker() {
     .join('');
   const remaining = sizes[spread] - chosen.length;
   const prompt = generator
-    ? 'Choose one face-down card to reveal it.'
+    ? 'Pick one card'
     : remaining === 1
       ? 'Choose one more card.'
       : `Choose ${remaining} more cards.`;
+  const end = Math.min(offset + n, pile.length);
+  const range = generator && offset + 1 === end
+    ? `Card ${end} of ${pile.length}`
+    : `${generator ? 'Cards ' : ''}${offset + 1}–${end}${generator ? ' of ' : ' / '}${pile.length}`;
   const nav = `<div class="pager">
  <button data-action="prev" aria-label="Previous cards">${icon('left')}</button>
- <span aria-live="polite">${prompt}<small>${offset + 1}–${Math.min(offset + n, pile.length)} / ${pile.length}</small></span>
+ <span aria-live="polite">${prompt}<small>${range}</small></span>
  <button data-action="next" aria-label="Next cards">${icon('right')}</button></div>`;
   const row = `<div class="${generator ? 'fan' : 'row'}">${backs}</div>`;
   (generator ? picker : el('#choice')).innerHTML = generator ? row + nav : nav + row;
 }
 function shiftDeck(forward: boolean) {
   const n = batchSize();
-  offset = forward
-    ? offset + n >= pile.length
-      ? 0
-      : offset + n
-    : offset === 0
-      ? Math.floor((pile.length - 1) / n) * n
-      : Math.max(0, offset - n);
+  offset = pageOffset(offset, n, pile.length, forward);
+  if (generator) metric('deck_browsed', tool, 'one', 'pick');
   renderPicker();
   el('[data-action="' + (forward ? 'next' : 'prev') + '"]').focus({ preventScroll: true });
 }
@@ -294,7 +354,7 @@ window.addEventListener('resize', () => {
   }
 });
 el('#reverse')?.addEventListener('change', () => {
-  if (pickMode) setMode(true);
+  if (generator) metric('reversal_toggled', tool, 'one', pickMode ? 'pick' : 'random');
 });
 function selectScreen() {
   const total = sizes[spread],
@@ -330,6 +390,7 @@ function begin(kind: Spread, method: typeof mode) {
     metric('spread_selected', tool, kind, method);
 }
 function draw() {
+  if (generator) return generatorDraw(0);
   if (!fresh()) return;
   if (daily) {
     void drawToday(pile[0]);
@@ -356,11 +417,7 @@ function draw() {
 function pick(index: number) {
   clearNotice();
   if (reading || !pile[index]) return;
-  if (generator) {
-    begin('one', 'pick');
-    void reveal({ spread: 'one', cards: [pile[index]] });
-    return;
-  }
+  if (generator) return generatorDraw(index);
   if (!selecting || chosen.length >= sizes[spread]) return;
   chosen.push(pile.splice(index, 1)[0]);
   if (offset >= pile.length) offset = 0;
@@ -406,7 +463,7 @@ function extended(c: Picked, guide: SingleGuide, actions: string) {
   return `<div class="single extended">
     <div class="orbit"><span></span>${face(c)}</div>
     <div class="explanation">
-      <div class="eyebrow">Your card</div>
+      <div class="eyebrow">${generator && source === 'own' ? (pickMode ? 'Hand-picked' : 'Random draw') : 'Your card'}</div>
       <h1>${a.name}</h1><span class="badge">${display(c)}</span>
       <b class="keywords">${keywords}</b>
       <p class="takeaway">${a.meaning}</p><p>${guide.story}</p>
@@ -473,11 +530,19 @@ function multi(r: Reading, theme?: ThemeReadings) {
   const heading = theme ? 'Your ' + layout.title.toLowerCase() + ' reading' : 'Your ' + r.cards.length + '-card reading';
   return `<h1>${heading}</h1><div class="summary ${r.spread}">${slots}</div><div class="rows">${rows}</div>`;
 }
-async function reveal(r: Reading, from: typeof source = 'own') {
+async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLElement | null) {
   reading = r;
   source = from;
   selecting = false;
   if (question) question.value = '';
+  if (selected && !reducedMotion.matches) {
+    setup.inert = true;
+    selected.classList.add('lifting');
+    await new Promise(resolve => setTimeout(resolve, 220));
+    selected.classList.remove('lifting');
+    setup.inert = false;
+    if (reading !== r) return;
+  }
   show('<div class="scene" role="status">Revealing your cards…</div>');
   let theme: ThemeReadings | undefined;
   let guide: SingleGuide | undefined;
@@ -529,7 +594,8 @@ async function reveal(r: Reading, from: typeof source = 'own') {
     ? 'This reading is for reflection and entertainment. It can’t predict gains or losses or tell you how to manage your money.'
     : u('result.limit');
   const body = guide
-    ? extended(r.cards[0], guide, controls + next)
+    ? extended(r.cards[0], guide, controls + next + (generator && from === 'own'
+        ? '<button class="changeSettings" data-action="settings">Change Draw Settings</button>' : ''))
     : r.cards.length === 1
       ? single(r.cards[0], r.spread === 'yes', daily || r.spread === 'daily')
       : multi(r, theme);
@@ -696,11 +762,22 @@ document.addEventListener('click', (event) => {
       draw();
       break;
     case 'random':
-      setMode(false);
-      break;
     case 'pick':
       dialog.close();
-      setMode(true);
+      changeMode(target.dataset.action === 'pick');
+      break;
+    case 'shuffle-deck':
+      dialog.close();
+      shuffleDeck();
+      break;
+    case 'settings':
+      metric('draw_settings_opened', tool, 'one', mode);
+      reset();
+      break;
+    case 'try-pick':
+    case 'try-random':
+    case 'deck-top':
+      openGenerator(target.dataset.action);
       break;
     case 'retry-shuffle':
       dialog.close();
@@ -717,10 +794,9 @@ document.addEventListener('click', (event) => {
       if (reading) void reveal(reading, source);
       break;
     case 'again': {
-      const wasPicking = pickMode;
       reset();
-      if (generator && wasPicking) setMode(true);
-      else if (singleDraw) draw();
+      if (generator && (pickMode || dialog.open)) break;
+      if (singleDraw) draw();
       else question?.focus();
       break;
     }

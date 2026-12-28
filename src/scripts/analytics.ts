@@ -30,6 +30,11 @@ let replayAllowed = landing.pathname.replace(/\/$/, '') !== '/money-tarot' && !d
 let running = false;
 let onStart: (() => void) | undefined;
 type Metric =
+  | 'draw_mode_selected'
+  | 'deck_shuffled'
+  | 'deck_browsed'
+  | 'reversal_toggled'
+  | 'draw_settings_opened'
   | 'spread_opened'
   | 'tool_view'
   | 'draw_started'

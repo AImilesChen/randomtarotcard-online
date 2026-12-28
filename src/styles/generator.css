@@ -1,0 +1,217 @@
+/* The two modes share a silhouette. Only the pick mode exposes individual cards. */
+#fan { width: min(100%, 740px); border-radius: 36%; }
+#fan .back { transition: translate .22s ease, box-shadow .22s; }
+#fan:is(:focus-visible,:hover) .back, #fan.lifting .back {
+  translate: 0 -7px;
+  box-shadow: 0 0 15px #ffd99349;
+}
+#picker .fan { touch-action: pan-y pinch-zoom; user-select: none; }
+#picker .fan .back.lifting, #fan.lifting .back:last-child {
+  z-index: 35 !important;
+  translate: 0 -23px;
+  border-color: var(--gold);
+  box-shadow: 0 0 24px #efbd7199;
+}
+#setup.home .pager {
+  display:flex;
+  width: min(100%, 315px);
+  justify-content: space-between;
+  margin: 15px auto 0;
+  border-radius: 36px;
+  background: #0c0d21eb;
+  padding: 4px;
+  line-height: 1.36;
+  font-size: 15px;
+}
+#setup.home .pager small { color: var(--lav); font-size: 13px; }
+#setup.home .deckSettings {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(14px, 3vw, 32px);
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px auto 8px;
+  color: var(--ivory);
+  font-size: 15px;
+  border: 1px solid #79698a80;
+  background: #121126e6;
+  padding: 0 18px;
+  border-radius: 26px;
+}
+#setup.home .deckSettings .switch, .deckSettings button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  height: auto;
+  margin: 0;
+  font-size: inherit;
+}
+.deckSettings button, .modePair button, .changeSettings { color: var(--gold); font-weight: 600; }
+.deckSettings button:hover, .modePair button:hover, .changeSettings:hover { color: white; text-decoration: underline; }
+.deckSettings .switch span { flex-shrink:0; }
+.deckSettings button { position:relative; }
+.deckSettings button:has(.deckStatus:not(:empty)) :is(.icon,.shuffleLabel) { visibility:hidden; }
+.deckStatus {
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  color:var(--gold);
+  font-size: 0.95em;
+  white-space: nowrap;
+  pointer-events:none;
+}
+.deckSettings button, #setup.home .deckSettings .switch { white-space:nowrap; }
+#setup.home .trust { margin-top: 12px; }
+#setup.home:before { height:100%; }
+.changeSettings { min-height: 44px; flex-basis: 100%; font-size: 15px; }
+.quickActions:has(.changeSettings) { row-gap: 5px; }
+.deckGuide { max-width: 1040px; font-size: 17px; line-height: 1.62; }
+.deckGuide strong { color: var(--ivory); }
+.deckGuide p:last-child { margin-bottom: 0; }
+.modePair, .deckSteps, .deckLesson {
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0,1fr));
+  gap: 24px;
+}
+.modePair article {
+  border-radius: 18px;
+  background: radial-gradient(circle at top right,#342547,#16152c 70%);
+  border: 1px solid #584869;
+  padding: clamp(20px, 3vw, 34px);
+  display:flex;
+  flex-direction:column;
+}
+.modePair h3 { display: flex; gap: 14px; align-items: center; }
+.modePair h3 i { color:var(--gold); width:25px; height:25px; }
+.modePair article div { flex:1; margin-bottom: 14px; }
+.modePair button { min-height:44px; text-align:left; font-size:16px; align-self:start; }
+.deckSteps { grid-template-columns: repeat(4, minmax(0,1fr)); list-style:none; counter-reset:step; padding:0; }
+.deckSteps li { border-top:1px solid var(--line); padding-top: 15px; counter-increment:step; }
+.deckSteps li:before { content:counter(step,decimal-leading-zero); color:var(--gold); font:italic 520 34px var(--serif); }
+.deckSteps h3 { font-size:25px; margin-top: 10px; }
+.deckSteps p { font-size:16px; }
+.deckGuide .deckLesson {
+  grid-template-columns: 38% 1fr;
+  gap: 7%;
+  align-items:center;
+  padding-block: clamp(30px, 4vw, 56px);
+  margin-block:0;
+  border-block:1px solid var(--line);
+}
+.deckGuide .deckLesson h2, .deckGuide + .faq h2 { text-align:left; }
+.deckGuide .practiceLesson { grid-template-columns: 1fr 38%; border-top:0; }
+.suitFan { display:grid; place-items:center; isolation:isolate; padding-bottom:28px; }
+.suitFan img {
+  grid-area:1/1;
+  width: 37%;
+  transform: translate(calc(var(--i)*45%), calc(var(--i)*var(--i)*5%)) rotate(calc(var(--i)*13deg));
+}
+.practiceImage { order:1; text-align:center; }
+.practiceImage a { display:inline-block; font-size:16px; text-decoration:none; }
+.practiceImage img { display:block; margin:0 auto 18px; rotate:5deg; }
+.deckGuide .orientationPair p:last-child { margin-top:14px; color:var(--lav); }
+.deckReturn { display:flex; margin:32px auto 0; }
+@media (max-width: 1000px) {
+  .deckSteps { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .modePair, .deckGuide .deckLesson, .deckGuide .orientationPair { grid-template-columns: 1fr; gap:20px; }
+  .deckGuide { font-size:16px; }
+  .practiceImage { order:0; }
+  .practiceImage img { width:108px; }
+  .suitFan { width: min(260px,90%); margin:auto; }
+  .deckGuide .orientationPair article { display:block; }
+  .deckGuide .orientationPair img { float:left; width:27%; max-width:100px; margin:0 19px 12px 0; }
+  .deckGuide .orientationPair p { font-size:16px; }
+  #setup.home .pager { margin-top: 6px; }
+  #setup.home .deckSettings { font-size:14px; gap:16px; margin:8px auto; padding:0 12px; }
+  #setup.home .deckSettings :is(button,.switch) { gap:6px; }
+  #setup.home .lead { text-wrap:balance; }
+  #setup.home .fan { width:100%; }
+}
+@media (max-width: 520px) {
+  .deckSteps { grid-template-columns:1fr; gap:18px; }
+  .deckSteps li { padding-left:46px; position:relative; }
+  .deckSteps li:before { position:absolute; left:0; top:11px; }
+  .deckSteps h3 { margin:0 0 6px; }
+}
+@media (max-width: 400px), (max-height:520px) {
+  #setup.home .deckSettings { font-size: 13px; gap:12px; padding:0 8px; }
+  .deckSettings .icon { display:none; }
+}
+@media (max-width: 359px) {
+  #setup.home { padding-inline:12px; }
+  #setup.home .modes button { font-size:13px; gap:5px; }
+  #setup.home .deckSettings { padding:0 5px; gap:10px; font-size:12.5px; }
+  #setup.home .deckSettings .switch { gap:4px; }
+}
+@media (max-height:520px) and (min-width:550px) {
+  #setup.home .deckSettings { grid-column:2; grid-row:3; }
+  #setup.home .fan { margin:auto; }
+  #setup.home .pager { margin-top:24px; }
+  #setup.home .primary { max-width:100%; }
+}
+@media (min-width:761px) and (min-height:521px) {
+  #setup.home .fan { --dip:5px; }
+}
+@media (min-width:761px) and (max-width:1130px) and (max-height:900px) and (min-height:521px) {
+  body:has(#analytics:not([hidden])) #setup.home { padding-top:12px; }
+  body:has(#analytics:not([hidden])) #setup.home h1:before { display:none; }
+  body:has(#analytics:not([hidden])) #setup.home h1 { font-size:42px; }
+  body:has(#analytics:not([hidden])) #setup.home .lead { font-size:16px; margin:10px auto 14px; }
+  body:has(#analytics:not([hidden])) #setup.home .fan {
+    --cw:clamp(75px, calc(27svh - 100px), 124px);
+    --step:calc(var(--cw) * .56);
+    --dip:4px;
+    height:calc(var(--cw)*2.35);
+    margin-bottom:0;
+  }
+}
+@media (max-width: 760px) and (min-height: 521px) {
+  body:has(#analytics:not([hidden])) #setup.home {
+    padding-top: 12px;
+    min-height:0;
+    padding-bottom:145px;
+  }
+  body:has(#analytics:not([hidden])) #setup.home h1 { font-size:clamp(26px,7.75vw,38px); }
+  body:has(#analytics:not([hidden])) #setup.home h1 em { display:inline; font-size:inherit; }
+  body:has(#analytics:not([hidden])) #setup.home .lead { margin: 7px auto 12px; font-size:15px; }
+  body:has(#analytics:not([hidden])) #setup.home .fan {
+    --cw: min(25vw,clamp(60px,calc(22svh - 76px),112px));
+    --dip: 5px;
+    height: calc(var(--cw) * 2.45);
+    margin: 0 auto;
+  }
+}
+@media (max-width:760px) and (max-height:620px) {
+  body:has(#analytics:not([hidden])) #setup.home .lead { display:none; }
+  body:has(#analytics:not([hidden])) #setup.home .modes { margin-top:9px; }
+}
+@media (max-height:520px) and (min-width:550px) {
+  body:has([data-tool="generator"]) #analytics {
+    width:min(740px, 100% - 16px);
+    grid-template-columns: 1fr 100px 128px;
+    padding: 7px 10px;
+    gap:6px;
+    align-items:center;
+    font-size:13px;
+  }
+  body:has([data-tool="generator"]) #analytics p { grid-column:1; }
+  body:has([data-tool="generator"]) #analytics small:not([hidden]) { grid-row:2; }
+  body:has(#analytics:not([hidden])) #setup.home { padding-block:5px 74px; gap:3px 12px; }
+  body:has(#analytics:not([hidden])) #setup.home .fan {
+    --cw:min(8.6vw,67px);
+    --dip:2px;
+    height:115px;
+  }
+  body:has(#analytics:not([hidden])) #setup.home .pager { margin:14px auto 0; }
+  body:has(#analytics:not([hidden])) #setup.home .deckSettings { margin:0; justify-self:center; }
+  body:has(#analytics:not([hidden])) #setup.home .trust { margin:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #setup.home .fan .back { transition:none; translate:none; }
+}

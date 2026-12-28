@@ -1,0 +1,71 @@
+---
+import { blocks, html } from '../lib/content';
+interface Props { sections: string[] }
+const { sections } = Astro.props;
+const [modes, steps, shuffle, practice, example, tools] = sections.map(section => {
+  const [intro, ...items] = section.split(/^### /m);
+  const [title, ...body] = blocks(intro.trim());
+  return { title, text: html(body.join('\n\n')), items: items.map(s => {
+    const [name, ...body] = blocks(s.trim());
+    return { name, text: html(body.join('\n\n')) };
+  }) };
+});
+const paths = [
+  ['/', 'the-star'], ['/daily-tarot','the-sun'], ['/free-tarot-reading','the-high-priestess'],
+  ['/three-card-tarot','three-of-cups'], ['/tarot-spreads','the-magician'], ['/tarot-card-meanings','the-world']
+];
+---
+<div class="shell homeGuide deckGuide">
+  <section>
+    <h2>{modes.title}</h2>
+    <div class="modePair">
+      {modes.items.map(({name,text}, i) => <article>
+        <h3><i class:list={['icon', i ? 'pick' : 'shuffle']} aria-hidden="true"></i>{name}</h3>
+        <div set:html={text} />
+        <button data-action={i ? 'try-pick' : 'try-random'}>{i ? 'Choose pick mode' : 'Choose random mode'} ↑</button>
+      </article>)}
+    </div>
+  </section>
+  <section>
+    <h2>{steps.title}</h2>
+    <ol class="deckSteps">{steps.items.map(({name,text}) =>
+      <li><h3>{name}</h3><div set:html={text} /></li>)}</ol>
+  </section>
+  <section class="deckLesson">
+    <div class="suitFan" aria-hidden="true">
+      {['wands','cups','swords','pentacles'].map((suit,i) =>
+        <img class="face" loading="lazy" width="130" height="229" src={'/cards/ace-of-' + suit + '.webp'} style={'--i:'+(i-1.5)} alt="" />)}
+    </div>
+    <div><h2>{shuffle.title}</h2><div set:html={shuffle.text} /></div>
+  </section>
+  <section class="deckLesson practiceLesson">
+    <div class="practiceImage">
+      <a href="/tarot-card-meanings/the-hermit">
+        <img class="face" loading="lazy" width="157" height="276" src="/cards/the-hermit.webp" alt="The Hermit, upright" />
+        The Hermit →
+      </a>
+    </div>
+    <div><h2>{practice.title}</h2><div set:html={practice.text} /></div>
+  </section>
+  <section>
+    <h2>{example.title}</h2>
+    <div class="plainGuide" set:html={example.text} />
+    <div class="orientationPair">{example.items.map(({name,text},i) =>
+      <article>
+        <img class:list={['face', i === 1 && 'reversed']} width="103" height="181" loading="lazy" src="/cards/seven-of-cups.webp"
+          alt={i ? 'Seven of Cups, reversed' : 'Seven of Cups, upright'} />
+        <div><h3>{name}</h3><div set:html={text} /></div>
+      </article>)}
+    </div>
+    <a class="guideJump" href="/tarot-card-meanings/seven-of-cups">Explore the Seven of Cups →</a>
+  </section>
+  <section>
+    <h2>{tools.title}</h2>
+    <div class="readingLinks">{tools.items.map(({name,text},i) =>
+      <a href={paths[i][0]}>
+        <img class="face" width="62" height="109" loading="lazy" src={'/cards/'+paths[i][1]+'.webp'} alt="" />
+        <div><h3>{name} <span>→</span></h3><div set:html={text} /></div>
+      </a>)}
+    </div>
+  </section>
+</div>

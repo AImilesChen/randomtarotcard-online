@@ -1,4 +1,5 @@
 ---
+import GeneratorGuide from './GeneratorGuide.astro';
 import HomeGuide from './HomeGuide.astro';
 import { html, blocks } from '../lib/content';
 interface Props {
@@ -15,6 +16,8 @@ const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 
 <div class="more">
   {home ? (
     <HomeGuide sections={sections} />
+  ) : name === 'generator' ? (
+    <GeneratorGuide sections={sections} />
   ) : (
     <div class="prose" set:html={html(sections.map((s) => '## ' + s).join('\n\n'))} />
   )}
@@ -29,6 +32,7 @@ const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 
           </details>
         ),
     )}
+    {name === 'generator' && <button class="btn deckReturn" data-action="deck-top">Back to the Deck ↑</button>}
     <div class="endlinks" set:html={html(footer.join('\n\n'))} />
   </section>
   <slot />
