@@ -20,6 +20,10 @@
   Cache-Control: no-cache
   X-Robots-Tag: noindex
 
+/career-context.json
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+
 /career-readings.json
   Cache-Control: no-cache
   X-Robots-Tag: noindex

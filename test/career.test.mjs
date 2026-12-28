@@ -1,12 +1,80 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { validateCareer, careerReading } from '../src/lib/career.ts';
 import { spreads, themeFor, validateTheme, encode, decode, entries, save, forget, dailyKey } from '../src/lib/model.ts';
 
 const ids = new Set(JSON.parse(readFileSync('content/cards.json')).map(c => c.id));
 const career = JSON.parse(readFileSync('public/career-readings.json'));
 const love = JSON.parse(readFileSync('public/love-readings.json'));
 const link = 'v1.career3.three-of-pentacles~u.two-of-swords~r.the-emperor~u';
+const context = JSON.parse(readFileSync('public/career-context.json'));
+const sides = JSON.parse(readFileSync('content/deck.json')).sides;
+const words = s => s.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g).length;
+const face = key => ({key, name:sides[key].name});
+const combine = cards => careerReading(cards, context, career[cards[2].key][2]);
+
+test('Career context is complete, unique and safe to render', () => {
+  const rows = Object.values(validateCareer(context, ids));
+  assert.equal(new Set(rows.flatMap(row => row.slice(1,4))).size,468);
+  for (const i of [4,5]) assert.equal(new Set(rows.map(row=>row[i])).size,156);
+  const key = 'the-star:upright';
+  const { [key]: row, ...rest } = context;
+  assert.throws(() => validateCareer(rest, ids));
+  for (const value of [null, [], career[key], ['unknown',...row.slice(1)],
+    [...row.slice(0,5),'<br>'], [...row.slice(0,5),' ']])
+    assert.throws(() => validateCareer({...rest,[key]:value}, ids));
+});
+
+test('Every direction in each slot contributes to the reading, action and check across 780 distinct spreads', () => {
+  const keys = Object.keys(career);
+  const output = new Set();
+  for (let i=0; i<keys.length; i++) for (const step of [3,19,41,95,144]) {
+    const cards = [0,1,2].map(p => face(keys[(i+p*step)%keys.length]));
+    assert.equal(new Set(cards.map(c=>c.key.split(':')[0])).size,3);
+    const r = combine(cards);
+    output.add(r.together);
+    assert.equal(r.action,career[cards[2].key][2]);
+    assert.equal(r.check,context[cards[2].key][5]);
+    assert.ok(r.action && r.check && r.notes.every(note=>note.scene && note.prompt));
+    assert.match(r.check,/\?$/);
+    assert.doesNotMatch(JSON.stringify(r), /undefined|\bguarantee[ds]?\b|you will (get|earn|be hired)|you should (resign|quit)/i);
+    assert.ok(words(r.together)>=55 && words(r.together)<=82);
+    let total = words(r.together)+words(r.action)+words(r.check);
+    cards.forEach(({key,name},p)=>{
+      const note = r.notes[p];
+      assert.ok(r.together.includes(name+(key.endsWith(':reversed')?' reversed':'')));
+      assert.ok(r.together.includes(context[key][p+1]));
+      assert.equal(note.scene,context[key][4]);
+      assert.match(note.prompt,/\?$/);
+      assert.equal(!!note.lead,p===2);
+      const n = words([note.lead??career[key][p],note.scene,note.prompt].join(' '));
+      assert.ok(n>=45 && n<=65);
+      total += n;
+    });
+    assert.ok(total>=225 && total<=320);
+  }
+  assert.equal(output.size,780);
+});
+
+test('All three editorial cases use real position text and restore the same combined reading', () => {
+  const sections=readFileSync('content/en/career.md','utf8').split('## Three Example Career Tarot Readings')[1].split('## Ten Tarot Cards')[0].split('### ').slice(1);
+  const store = new Map();
+  const storage = {getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+  const faces = reading=>reading.cards.map(c=>face(c.id+(c.reversed?':reversed':':upright')));
+  const keys=[link, 'v1.career3.judgement~u.strength~u.the-world~u',
+    'v1.career3.page-of-pentacles~u.seven-of-cups~u.two-of-wands~u'];
+  assert.equal(sections.length,3);
+  keys.forEach((key,i)=>{
+    const reading=decode(key,ids);
+    const cards=faces(reading);
+    cards.forEach((card,j)=>assert.ok(sections[i].includes(career[card.key][j])));
+    assert.ok(save(storage,ids,{...reading,question:'private prompt'}));
+    assert.doesNotMatch([...store.values()].join(''),/private prompt/);
+    assert.deepEqual(combine(faces(decode(entries(storage,ids)[0].key,ids))),combine(cards));
+    assert.deepEqual(combine(faces(decode(encode(reading),ids))),combine(cards));
+  });
+});
 
 test('All 468 work prompts are specific to the spread and the example matches live positions', () => {
   assert.equal(ids.size,78);

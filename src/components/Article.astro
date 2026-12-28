@@ -5,7 +5,7 @@ import DailyGuide from './DailyGuide.astro';
 import LibraryGuide from './LibraryGuide.astro';
 import SpreadGuide from './SpreadGuide.astro';
 import YesGuide from './YesGuide.astro';
-import LoveGuide from './LoveGuide.astro';
+import TopicGuide from './TopicGuide.astro';
 import FreeGuide from './FreeGuide.astro';
 import { html, blocks } from '../lib/content';
 interface Props {
@@ -16,6 +16,7 @@ const { name, copy } = Astro.props;
 const sections = copy.split(/^## /m).slice(1);
 const faq = blocks(sections.pop()!);
 const home = name === 'home';
+const topic = name === 'love' || name === 'career';
 const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 1]?.startsWith('### '));
 ---
 
@@ -32,14 +33,14 @@ const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 
     <DailyGuide sections={sections} />
   ) : name === 'yes-no' ? (
     <YesGuide sections={sections} />
-  ) : name === 'love' ? (
-    <LoveGuide sections={sections} />
+  ) : topic ? (
+    <TopicGuide name={name} sections={sections} />
   ) : name === 'free-reading' ? (
     <FreeGuide sections={sections} />
   ) : (
     <div class="prose" set:html={html(sections.map((s) => '## ' + s).join('\n\n'))} />
   )}
-  <section class="faq" id={name === 'love' ? 'love-faq' : undefined}>
+  <section class="faq" id={topic ? name + '-faq' : undefined}>
     <h2>{faq[0]}</h2>
     {faq.map(
       (s, i) =>
@@ -52,7 +53,7 @@ const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 
     )}
     {name === 'generator' && <button class="btn deckReturn" data-action="deck-top">Back to the Deck ↑</button>}
     {(name === 'yes-no' || name === 'daily') && <button class="btn primary" data-action="reading-top">Back to the Card ↑</button>}
-    {name === 'love' && <button class="btn primary" data-action="reading-top">Back to the Cards ↑</button>}
+    {topic && <button class="btn primary" data-action="reading-top">Back to the Cards ↑</button>}
     {name === 'free-reading' && <button class="btn primary" data-action="reading-top">Back to Spreads ↑</button>}
     <div class="endlinks" set:html={html(footer.join('\n\n'))} />
   </section>

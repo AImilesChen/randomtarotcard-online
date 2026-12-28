@@ -9,6 +9,7 @@ export const spreads = {
   career3: { label: 'Career Tarot', title: 'Career', slots: ['Strength to Use', 'What Gets in the Way', 'A Small Experiment'], url: '/career-tarot', readings: '/career-readings.json' },
   money3: { label: 'Money Tarot', title: 'Money', slots: ['Your Current Habit', 'The Trade-off', 'One Small Change'], url: '/money-tarot', readings: '/money-readings.json' },
 } as const;
+export const careerLabels = ['Your Strength', 'The Challenge', 'What to Try'] as const;
 export type Spread = keyof typeof spreads;
 export const sizes = Object.fromEntries(Object.entries(spreads).map(([key, value]) => [key, value.slots.length])) as Record<Spread, number>;
 

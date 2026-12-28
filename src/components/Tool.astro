@@ -1,6 +1,6 @@
 ---
 import { blocks, language as ui } from '../lib/content';
-import { spreads, themeFor } from '../lib/model';
+import { careerLabels, spreads, themeFor } from '../lib/model';
 interface Props {
   name: string;
   copy: string;
@@ -19,7 +19,8 @@ const generator = name === 'generator',
 const text = blocks(copy);
 const theme = themeFor(name);
 const layout = theme ?? (name === 'six-card' ? 'six' : 'three');
-const positions = spreads[layout].slots;
+const guided = theme === 'love3' || theme === 'career3';
+const positions = theme === 'career3' ? careerLabels : spreads[layout].slots;
 const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' ? 3 : 4];
 ---
 
@@ -33,7 +34,7 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
       </button>
     </div>
   ) : (
-  <div id="setup" class:list={['scene', generator ? 'home' : name, theme && 'themed']}>
+  <div id="setup" class:list={['scene', generator ? 'home' : name, theme && 'themed', guided && 'guided']}>
     {daily && <div class="eyebrow" id="local-day">One card per local day</div>}
     {theme ? (
       <h1>Free <em>{spreads[theme].label}</em> Reading</h1>
@@ -132,8 +133,8 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
         </details>
       </>
     )}
-    {theme === 'love3' ? (
-      <button class="loveDeck" type="button" data-action="start" aria-label="Shuffle the deck to pick three cards">
+    {guided ? (
+      <button class="guidedDeck" type="button" data-action="start" aria-label="Shuffle the deck to pick three cards">
         {positions.map((s, i) => (
           <span><span class="back"></span><b>0{i + 1}</b><em>{s}</em></span>
         ))}
@@ -148,8 +149,8 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
         ))}
       </div>
     )}
-    {theme === 'love3' && <div id="loveFocus" data-clarity-mask="true" role="status" hidden>
-      <span></span><button type="button" data-action="love-clear" aria-label="Clear example question">×</button>
+    {guided && <div id="guidedFocus" data-clarity-mask="true" role="status" hidden>
+      <span></span><button type="button" data-action="clear-prompt" aria-label="Clear example question">×</button>
     </div>}
     {!daily && !generator && (
       <label class="switch">
@@ -163,12 +164,12 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
       {page.primary_action}
     </button>
     {!free && <p class="trust">{generator ? text[5] : hint}</p>}
-    {theme === 'love3' && <a href="#love-questions" class="jumpTopics">See example questions ↓</a>}
+    {guided && <a href={'#' + name + '-questions'} class="jumpTopics">See {name === 'career' ? 'career' : 'example'} questions ↓</a>}
     {free && <p class="compareSpreads"><a href="#compare-spreads" class="jumpTopics">Compare spreads ↓</a></p>}
   </div>
   )}
   <div id="stage" data-clarity-mask="true" hidden tabindex="-1"></div>
-  {theme === 'love3' && <div id="loveStatus" role="status" aria-atomic="true"></div>}
+  {guided && <div id="guidedStatus" role="status" aria-atomic="true"></div>}
   <noscript>
     Enable JavaScript to draw a card, or <a href="/tarot-card-meanings">browse all 78 meanings</a>.
   </noscript>

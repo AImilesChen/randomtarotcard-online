@@ -42,10 +42,10 @@
   {
     "route": "/career-tarot",
     "file": "en/career.md",
-    "title": "Free Career Tarot Reading – Three Cards for Work and Job Searches",
-    "meta_description": "Pick three cards to explore a strength, a work challenge and a small experiment. Reflect on teamwork, a job search or a new responsibility. No sign-up required.",
+    "title": "Free Career Tarot Reading – 3 Cards for Work & Job Search",
+    "meta_description": "Pick three cards for a free career tarot reading. Explore a strength, a work challenge and one step to try in your job search or current role. No sign-up.",
     "h1": "Free Career Tarot Reading",
-    "primary_action": "Shuffle for Career"
+    "primary_action": "Shuffle & Pick 3 Cards"
   },
   {
     "route": "/money-tarot",
