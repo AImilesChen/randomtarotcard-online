@@ -1,17 +1,86 @@
 ---
-import { birthCards } from '../lib/content';
+import { birthCards, blocks, html } from '../lib/content';
+
+interface Props { copy: string }
+const { copy } = Astro.props;
+const sections = copy.split(/^## /m).slice(1);
+const anchors = ['birth-about', 'birth-calculation', 'birth-methods', 'birth-meanings', 'birth-practice', 'birth-tools'];
+const [faq, ...questions] = sections.pop()!.split(/^### /m);
+if (sections.length !== anchors.length || questions.length !== 12) throw Error('Check birth guide sections and questions');
+const chart = birthCards.map(card => ({ ...card, total: card.number || 22 })).sort((a,b) => a.total - b.total);
+const groups = [
+  { start: 3, end: 9, name: '3–9' },
+  { start: 10, end: 16, name: '10–16' },
+  { start: 17, end: 22, name: '17–22' },
+  { start: 1, end: 2, name: 'Two more cards to explore' },
+];
+const samples = [21,0,6].map(n => chart.find(card => card.number === n)!);
 ---
-<section class="faq">
-  <h2>Two more cards to explore</h2>
-  <p>You won’t get these two cards with our method. If you found them in a different birth card system, you can still try their prompts here.</p>
-  {birthCards.filter(c => c.number === 1 || c.number === 2).map(c => (
-    <details>
-      <summary>{c.number === 1 ? 'I' : 'II'} · {c.name}</summary>
-      <p class="keywords">{c.themes}</p>
-      <p>{c.meaning}</p>
-      <h3>A question to sit with</h3><p>{c.question}</p>
-      <h3>Try this</h3><p>{c.action}</p>
-      <p><a href={c.href}>Read the full meaning of {c.name}</a></p>
-    </details>
-  ))}
-</section>
+<article class="birthGuide">
+  <nav aria-label="Birth card guide">
+    <a href="#birth-examples">Examples</a>
+    <a href="#birth-methods">Methods</a>
+    <a href="#birth-meanings">Meanings</a>
+    <a href="#birth-faq">FAQ</a>
+  </nav>
+  {sections.map((part,i) => {
+    const [intro,...subsections] = part.split(/^### /m);
+    const [heading,...body] = blocks(intro.trim());
+    return (
+      <section id={anchors[i]} class:list={{birthWide: i === 1 || i === 3}}>
+        <h2>{heading}</h2>
+        <div class="birthProse" set:html={html(body.join('\n\n'))} />
+        {i === 1 ? (
+          <div class="birthExamples" id="birth-examples" tabindex="-1">
+            {subsections.map((text,j) => (
+              <div>
+                <img src={'/cards/'+samples[j].id+'.webp'} width="94" height="165" alt="" loading="lazy" />
+                <div set:html={html('### '+text)} />
+              </div>
+            ))}
+          </div>
+        ) : subsections.length > 0 && <div class="birthProse" set:html={html(subsections.map(s=>'### '+s).join('\n'))} />}
+        {i === 3 && (
+          <>
+            <nav aria-label="Jump to a birth card number">
+              {groups.map(g => <a href={g.start === 1 ? '#birth-comparison' : '#birth-range-'+g.start}>{g.start === 1 ? 'Other methods' : g.name}</a>)}
+            </nav>
+            {groups.map(g => (
+              <section class="birthGroup" id={g.start === 1 ? 'birth-comparison' : 'birth-range-'+g.start}>
+                <h3>{g.start === 1 ? g.name : 'Totals '+g.name}</h3>
+                {g.start === 1 && <p>These two cards can appear in other systems. Our single-card calculation starts at three.</p>}
+                <div class="birthList">
+                  {chart.filter(c=>c.total >= g.start && c.total <= g.end).map(c => (
+                    <div class="birthItem">
+                      <h4><span>{c.total}</span><a href={c.href}>{c.name}{c.number === 0 && ' (0)'}</a></h4>
+                      <p>{c.guide}</p>
+                      {g.start === 1 && (
+                        <details>
+                          <summary>Explore {c.name}</summary>
+                          <p>{c.themes}</p><p>{c.meaning}</p><p>{c.example}</p>
+                          <p><strong>{c.question}</strong></p><p>{c.action}</p>
+                        </details>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </>
+        )}
+        {(i === 1 || i === 3) && <a class="birthBack" href="#birth">Back to calculator ↑</a>}
+      </section>
+    )
+  })}
+  <section id="birth-faq">
+    <h2>{faq.trim()}</h2>
+    {questions.map((text,i) => {
+      const [question,...answer] = blocks(text.trim());
+      return <details open={i === 0}>
+        <summary>{question}</summary>
+        <div set:html={html(answer.join('\n\n'))} />
+      </details>
+    })}
+    <a class="birthBack" href="#birth">Back to calculator ↑</a>
+  </section>
+</article>

@@ -1,7 +1,7 @@
 ---
 import { blocks, source, pages } from '../lib/content';
 import Site from '../layouts/Site.astro';
-import Article from '../components/Article.astro';
+import '../styles/birth.css';
 import BirthCard from '../components/BirthCard.astro';
 import BirthNotes from '../components/BirthNotes.astro';
 
@@ -11,5 +11,5 @@ const copy = source(page);
 ---
 <Site page={page}>
   <BirthCard lead={blocks(copy)[1]} action={page.primary_action} />
-  <Article name="birth" copy={copy}><BirthNotes /></Article>
+  <BirthNotes copy={copy} />
 </Site>

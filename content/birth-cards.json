@@ -5,7 +5,9 @@
     "themes": "Curiosity · Trust · Beginnings",
     "meaning": "The Fool carries a small bundle toward the edge of familiar ground. Think of the last time you let yourself be a beginner. You may have noticed details that an expert would walk right past. Bring that openness to something you have been postponing while you wait to feel ready.",
     "question": "What would you try if the first attempt could stay private?",
-    "action": "Give a new interest ten minutes today and leave the result unfinished."
+    "action": "Give a new interest ten minutes today and leave the result unfinished.",
+    "example": "A community choir lets visitors sit in on a rehearsal. You can listen from the back row, hum a few bars or ask about the music afterward. Any of those choices would teach you something that reading the sign outside never could.",
+    "guide": "Notice the small bundle the traveler carries. A blank sketchbook can feel precious until you draw on the first page. The Fool gives you a way to think about crossing that little threshold. A crooked line might be all it takes to make the next one easier. Where could you give yourself permission to make a wonderfully ordinary start?"
   },
   {
     "number": 1,
@@ -13,7 +15,9 @@
     "themes": "Skill · Intention · Initiative",
     "meaning": "The Magician has a table full of tools, each suited to a different task. Think of a time you got something moving with what you already had. A skill you take for granted, a contact or an hour of quiet could be enough to turn your next idea into a first draft.",
     "question": "Which ability do people ask you for that you rarely use for yourself?",
-    "action": "Pick one tool you already know how to use and make a rough version of an idea."
+    "action": "Pick one tool you already know how to use and make a rough version of an idea.",
+    "example": "You want to record a family story and keep comparing microphones. A quick voice memo of someone describing the kitchen they grew up in could help you decide which sounds and details you actually want to capture.",
+    "guide": "Consider the four different objects on the table. The Magician connects an idea to the means of expressing it. Think of someone who can turn a few notes on a napkin into a plan the whole group understands. What do you already know how to do that could help another person see what you have in mind?"
   },
   {
     "number": 2,
@@ -21,7 +25,9 @@
     "themes": "Silence · Attention · Intuition",
     "meaning": "Between two pillars, the High Priestess holds a partly covered scroll. Some thoughts become easier to hear when you wait before explaining them. Think back to a moment when your first impression and the available facts seemed to disagree. Each might point to a different question worth asking.",
     "question": "What are you still curious about after everyone else has offered an opinion?",
-    "action": "Write down one impression and one fact you could check before drawing a conclusion."
+    "action": "Write down one impression and one fact you could check before drawing a conclusion.",
+    "example": "Everyone at a meeting nods at a proposed schedule. You notice that the person doing most of the work has stayed quiet. Asking what they would need to make those dates work leaves space for an answer you couldn’t have guessed.",
+    "guide": "Look at the space between the two pillars. The High Priestess leaves part of her scroll covered. Think of a conversation you understood differently a day later, once you had time to hear your own reaction. What did you notice in that quieter moment, and what would you still want to ask before trusting your first impression?"
   },
   {
     "number": 3,
@@ -29,7 +35,9 @@
     "themes": "Care · Creativity · Growth",
     "meaning": "The wheat around the Empress grows a little at a time. A creative practice, a friendship or a welcoming home develops through small acts of care repeated over many days. Consider the conditions that make it easy for you to give that attention, including the care you receive yourself.",
     "question": "What grows more easily when you give yourself room to enjoy it?",
-    "action": "Set out something tonight that will make a favorite activity easier to begin tomorrow."
+    "action": "Set out something tonight that will make a favorite activity easier to begin tomorrow.",
+    "example": "Imagine trying to grow herbs on a dark kitchen shelf. Watering more often may do very little. Moving a pot to the window changes what the plant has to work with, and putting it near the kettle helps you remember it each morning.",
+    "guide": "The wheat at her feet took time to ripen. An invitation can be a small act of cultivation. A friend mentions missing the long conversations you used to have, and you suggest a regular walk. The Empress brings the conditions for growth into focus. What could you make easier to return to, and what would make it enjoyable for you too?"
   },
   {
     "number": 4,
@@ -37,7 +45,9 @@
     "themes": "Structure · Responsibility · Boundaries",
     "meaning": "The stone throne of the Emperor suggests a structure sturdy enough to rely on. Think about the rules that keep your days running smoothly. A good boundary can give you the freedom to concentrate. A rule left over from another season of life might be taking up more energy than it saves.",
     "question": "Which agreement would make it easier for you to protect your time?",
-    "action": "Choose a clear stopping time for one routine task and see what happens when you keep it."
+    "action": "Choose a clear stopping time for one routine task and see what happens when you keep it.",
+    "example": "A shared studio has one workbench. A simple sign showing when each person needs it might spare everyone a dozen awkward interruptions. The useful test comes when someone needs to swap a day and the agreement still works.",
+    "guide": "The stone throne suggests the value of consistency. Consider the difference between hosting a dinner with a time to meet and asking everyone to arrive whenever they like. One clear decision can save a lot of guessing. The Emperor asks you to look at who sets the terms. Which rule gives people more freedom once everyone knows it?"
   },
   {
     "number": 5,
@@ -45,7 +55,9 @@
     "themes": "Tradition · Learning · Belonging",
     "meaning": "Two students sit before the Hierophant. Picture a lesson you learned from a teacher, family member or community. You may still hear their words when you face a familiar choice. Exploring why that lesson mattered to them can help you decide which parts you want to pass along.",
     "question": "What tradition feels more meaningful now that you can choose it for yourself?",
-    "action": "Tell someone about one useful lesson and give an example of how you have adapted it."
+    "action": "Tell someone about one useful lesson and give an example of how you have adapted it.",
+    "example": "Perhaps your family always cooked a particular dish together. Now you live far apart. Trading photographs of everyone’s version on the same evening might preserve the part you miss most, even if the ingredients have changed.",
+    "guide": "Two students share a teacher and a tradition. The Hierophant raises a question about what travels from one generation to the next. You might teach a new colleague the same careful way of checking work that someone once taught you. Which part of the lesson has earned your trust through experience, and which part would you teach differently?"
   },
   {
     "number": 6,
@@ -53,7 +65,9 @@
     "themes": "Connection · Choice · Values",
     "meaning": "Think about a promise you made because it felt easy to say yes. Would you make the same choice today? The Lovers invites you to notice where your commitments reflect your values, especially when someone else wants a different answer. A little time to think can make your next yes more honest.",
     "question": "Which choice would still feel right if nobody praised you for it?",
-    "action": "Before agreeing to a request, pause and say what you can comfortably offer."
+    "action": "Before agreeing to a request, pause and say what you can comfortably offer.",
+    "example": "A friend asks you to help with a move. You want to show up, and you also need a quiet weekend. Offering two hours in the morning might express both commitments more honestly than promising the whole day.",
+    "guide": "The two figures stand beneath a single angel. Think of two things you value that sometimes pull in different directions, like loyalty to a friend and time for your own work. The Lovers gives you a way to name both before you decide. What would a choice that respects both values look like this week, in the words you would actually use?"
   },
   {
     "number": 7,
@@ -61,7 +75,9 @@
     "themes": "Direction · Drive · Coordination",
     "meaning": "The two sphinxes in front of the Chariot face slightly different ways. You might recognize that feeling when two goals compete for the same afternoon. Choosing a direction for a limited stretch of time can let both goals matter without forcing you to pursue them at the same speed.",
     "question": "Where would one clear priority make the next hour simpler?",
-    "action": "Write down two things that want your attention and give one of them the next fifteen minutes."
+    "action": "Write down two things that want your attention and give one of them the next fifteen minutes.",
+    "example": "You sit down to work on a presentation and remember the messages waiting in your inbox. Finishing the opening slide before you check them gives you a small destination and a natural place to decide where your attention goes next.",
+    "guide": "The driver holds a wand, with no visible reins. A long journey gets easier to picture when you choose the first place to stop. The Chariot invites you to set a direction for a manageable stretch of time. If two ambitions keep pulling you in different directions, what would count as reaching the first stop on the route you choose today?"
   },
   {
     "number": 8,
@@ -69,7 +85,9 @@
     "themes": "Patience · Courage · Gentleness",
     "meaning": "The figure beside the lion keeps a gentle hand near its mouth. Think about a situation where you stayed present through frustration. Perhaps you took a breath, lowered your voice or asked for a moment. Strength invites you to recognize the effort in those quiet choices, especially when nobody else noticed.",
     "question": "How would you speak to yourself through a difficult first attempt?",
-    "action": "Replace one harsh instruction you give yourself with words you would use to encourage a friend."
+    "action": "Replace one harsh instruction you give yourself with words you would use to encourage a friend.",
+    "example": "You stumble over the same phrase each time you practice another language. Slowing it down enough to hear the sounds separately can turn a frustrating minute into a useful one. A patient voice makes it easier to try once more.",
+    "guide": "Notice the gentle hands beside the lion’s teeth. When a dog pulls hard on a lead, sometimes the most effective move is to stand still and wait for the tension to ease. Strength invites that kind of patient attention. Where are you putting in more effort each time, and what might you notice if you softened your approach for a moment?"
   },
   {
     "number": 9,
@@ -77,7 +95,9 @@
     "themes": "Solitude · Inquiry · Wisdom",
     "meaning": "The Hermit’s lantern lights a small patch of ground. When advice arrives from every direction, a little distance can help you find your own words for a question. You might only need enough quiet to see the next step, then a trusted person to help you think it through.",
     "question": "Which question deserves a little time before you ask anyone for an answer?",
-    "action": "Spend five minutes away from incoming messages and finish the sentence “I keep wondering about…” on paper."
+    "action": "Spend five minutes away from incoming messages and finish the sentence “I keep wondering about…” on paper.",
+    "example": "Imagine coming home from an open day with a bag of brochures and several enthusiastic recommendations. Before comparing the lists, you might write down the one room you can still picture clearly and what made you want to stay.",
+    "guide": "The lantern lights only a few steps ahead. After a lively weekend, an hour alone might help you work out which conversations you want to continue. The Hermit offers a picture of solitude with a purpose. What do you tend to hear more clearly on your own, and who would you like to bring that thought back to when you’re ready?"
   },
   {
     "number": 10,
@@ -85,7 +105,9 @@
     "themes": "Cycles · Timing · Adaptability",
     "meaning": "The figures around the turning wheel offer different views of change. Think of something that has come around again in your life, perhaps a busy season or a chance to learn. The circumstances may look familiar, yet you bring experience and resources you did not have the first time.",
     "question": "What can you do differently this time because you have been here before?",
-    "action": "Make a short list of what changed since the last time you faced this situation."
+    "action": "Make a short list of what changed since the last time you faced this situation.",
+    "example": "The first week of a new term tends to leave you searching for things. This year you know which papers people ask for on the first morning. Putting them together beforehand changes one familiar part of a busy week.",
+    "guide": "The figures at the corners watch the wheel turn. Look for a pattern with a recognizable beginning, such as the rush before a holiday. The Wheel of Fortune invites you to see where the pattern repeats and where it varies. At what point in the cycle do you have the most room to try something different, even if the timing changes?"
   },
   {
     "number": 11,
@@ -93,7 +115,9 @@
     "themes": "Fairness · Evidence · Accountability",
     "meaning": "The scales in Justice invite a second look at how you weigh a decision. You might be quick to explain your own circumstances while overlooking someone else’s, or unusually strict with yourself. Imagine applying the same standard to everyone involved and see which details suddenly matter more.",
     "question": "What would a fair account of this situation include about your own part in it?",
-    "action": "Describe one disagreement in two sentences, giving each person’s concern equal space."
+    "action": "Describe one disagreement in two sentences, giving each person’s concern equal space.",
+    "example": "Two housemates agree to take turns cooking. Only one of them plans the meals, writes the list and shops. Once those tasks appear alongside the cooking, both people have a fuller picture of the work they are dividing.",
+    "guide": "The scales give each side a place to rest. Think of a time you changed your mind after hearing how an agreement worked out for someone else. Justice draws attention to the distance between intentions and effects. If everyone involved could add one detail to the story of what happened, whose detail would you most like to hear before deciding what feels fair?"
   },
   {
     "number": 12,
@@ -101,7 +125,9 @@
     "themes": "Pause · Perspective · Surrender",
     "meaning": "The Hanged Man sees a familiar landscape from an unusual angle. When repeated efforts keep giving you the same answer, it may help to change the question. A pause can reveal a constraint you assumed was fixed or a possibility you missed while hurrying toward a particular outcome.",
     "question": "What would look different if you let go of your usual definition of progress?",
-    "action": "Rewrite one stalled goal as a question that begins with “What else could work if…” and add a possible answer."
+    "action": "Rewrite one stalled goal as a question that begins with “What else could work if…” and add a possible answer.",
+    "example": "You have been trying to fit six friends around a table on the same Friday night. Asking when people are free for a walk instead might reveal that the fixed part of the plan was the chance to catch up.",
+    "guide": "Notice the calm expression on the suspended figure’s face. A photographer who steps away from a crowded viewpoint may find a quieter picture reflected in a window. The Hanged Man invites you to change where you stand. Which part of a familiar problem have you been treating as fixed, and how would the question sound from another person’s point of view?"
   },
   {
     "number": 13,
@@ -109,7 +135,9 @@
     "themes": "Endings · Release · Change",
     "meaning": "A sunrise appears between two towers in this card. Death can be a way to think about the space a change leaves behind. An old role may still shape your calendar long after you have stepped away from it. You can appreciate what that chapter gave you and still make room for something else.",
     "question": "Which part of a past routine would you like to keep by choice?",
-    "action": "Name one thing you learned from a chapter that has ended and one obligation you can set down."
+    "action": "Name one thing you learned from a chapter that has ended and one obligation you can set down.",
+    "example": "You finish a course and find yourself keeping Tuesday evenings free out of habit. You might miss the conversations more than the assignments. Recognizing that difference gives you a clue about what belongs in that space now.",
+    "guide": "The rising sun offers a glimpse beyond the scene. An ending can show up in small objects, like a key you no longer need or a uniform at the back of a cupboard. Death is a symbolic way to explore that transition. Which reminder of an old role still feels worth keeping, and what are you ready to put away?"
   },
   {
     "number": 14,
@@ -117,7 +145,9 @@
     "themes": "Balance · Blending · Practice",
     "meaning": "Temperance pours water between two cups, adjusting the mixture as it flows. You may find a useful rhythm by bringing together two parts of your day that usually feel separate. A walk can make room for a conversation. A short break can give a difficult idea time to settle.",
     "question": "Which two parts of your routine could support each other with a small adjustment?",
-    "action": "Try pairing a familiar task with a short pause and notice how the pace feels."
+    "action": "Try pairing a familiar task with a short pause and notice how the pace feels.",
+    "example": "A long evening of study leaves little time to draw. A page of illustrated notes lets you test a visual idea while reviewing something you want to remember. After a few pages you can judge which subjects suit that approach.",
+    "guide": "Watch the stream of water between the two cups. A cook tastes a sauce after each addition because the right balance depends on what is already in the pan. Temperance offers a similar approach to routines. Where could you make one small adjustment, give it enough time to settle and notice the effect before you decide whether to change anything else?"
   },
   {
     "number": 15,
@@ -125,7 +155,9 @@
     "themes": "Habits · Desire · Freedom",
     "meaning": "Look at the loose chains around the two figures. The Devil offers a useful image for a habit that feels automatic. A familiar reward can make a routine hard to question, even when you want to spend your time differently. Start by noticing what the habit gives you, without judging yourself for wanting it.",
     "question": "When do you feel most free to change a familiar routine?",
-    "action": "Before a small habitual choice, pause and name one other way to meet the same need."
+    "action": "Before a small habitual choice, pause and name one other way to meet the same need.",
+    "example": "You open a group chat whenever a task gets difficult. Perhaps the jokes give you a moment of company. Once you recognize that need, you might prefer a short conversation with a friend to another half hour of scrolling.",
+    "guide": "The chains hang loosely around the figures’ necks. An invitation you accepted once can quietly become a standing expectation. The Devil invites you to look at the appeal of a pattern as well as its cost. What do you get from always saying yes to this particular request, and what other ways might there be to find that same feeling?"
   },
   {
     "number": 16,
@@ -133,7 +165,9 @@
     "themes": "Clarity · Disruption · Rebuilding",
     "meaning": "The lightning in the Tower briefly lights up the whole scene. Think of a time a surprising fact changed how you understood a situation. Looking back can help you separate what actually changed from what you feared might follow. Start with one piece of the picture you can verify.",
     "question": "Which assumption could you revisit while keeping the rest of your plans in place?",
-    "action": "Write one thing you know, one thing you are guessing and a question that could help you tell them apart."
+    "action": "Write one thing you know, one thing you are guessing and a question that could help you tell them apart.",
+    "example": "A venue closes just before a gathering. For a moment it feels as though the whole occasion has fallen apart. Then someone offers a garden, and you realize the part everyone cared about was being together for an afternoon.",
+    "guide": "Lightning reveals the shape of the tower in an instant. Finding a mistake in a shared calendar can overturn a carefully arranged week. The Tower points to the moment an assumption gives way to new information. What has actually changed, which parts of your plan are still sound, and who could help you check the piece that now feels uncertain?"
   },
   {
     "number": 17,
@@ -141,7 +175,9 @@
     "themes": "Hope · Openness · Renewal",
     "meaning": "Under the Star, water returns to the pool and the earth. Consider a source of encouragement that quietly replenishes you, perhaps a place, a creative pursuit or the company of a friend. Hope can take the modest form of making room for that experience again on an ordinary day.",
     "question": "What small sign helps you notice that your energy is returning?",
-    "action": "Reserve a few minutes this week for something you enjoy without having to show anyone the result."
+    "action": "Reserve a few minutes this week for something you enjoy without having to show anyone the result.",
+    "example": "You find an old box of paints and remember how much you liked mixing colors. Making a row of blues on a scrap of paper could be a gentle way back to that pleasure, even on a crowded day.",
+    "guide": "Water flows onto the ground and into the pool. A postcard on a desk can remind you of a place where you felt at ease. The Star invites you to look for a small piece of that experience you can bring into an ordinary week. Was it the fresh air, the company, the slower mornings or something else entirely?"
   },
   {
     "number": 18,
@@ -149,7 +185,9 @@
     "themes": "Uncertainty · Imagination · Instinct",
     "meaning": "A winding path disappears into the distance under the Moon. In half light, it is easy for the imagination to fill in what is hard to see. Think about a time when an unanswered question became a whole story in your mind. Other explanations may still fit the same facts.",
     "question": "Where might you be treating a vivid possibility as the only explanation?",
-    "action": "Write two different explanations for an ambiguous moment and leave room for an answer you have yet to hear."
+    "action": "Write two different explanations for an ambiguous moment and leave room for an answer you have yet to hear.",
+    "example": "A short reply arrives after you send a carefully written invitation. You imagine the person is upset. They might also be answering between trains. Looking again at their actual words can help you decide whether you want to ask for clarification.",
+    "guide": "The distant path fades from view between two towers. A sound in another room can become a dozen possible stories before you open the door. The Moon draws attention to how imagination works with incomplete information. Which part of a recent impression came from something you observed, and which part did you supply from a memory or a worry of your own?"
   },
   {
     "number": 19,
@@ -157,7 +195,9 @@
     "themes": "Joy · Visibility · Confidence",
     "meaning": "The open sky and bright sunflowers give this card a sense of ease. Remember something you enjoyed before you wondered how well you were doing it. A moment of uncomplicated pleasure can tell you which activities feel most like your own, even when nobody is keeping score.",
     "question": "What do you love doing enough to forget how it might look to others?",
-    "action": "Share one small thing you enjoyed today with someone who would appreciate the detail."
+    "action": "Share one small thing you enjoyed today with someone who would appreciate the detail.",
+    "example": "You used to sing while washing dishes. Somewhere along the way you started listening for mistakes and stopped singing. Putting on a familiar song in an empty kitchen might bring back the part you liked in the first place.",
+    "guide": "The sunflowers turn toward the child on the horse. A child showing you a new trick often wants a witness to the fun of it. The Sun asks where that uncomplicated wish still lives in you. What small success would you like to tell someone about, and which detail would you include so they could enjoy the moment with you?"
   },
   {
     "number": 20,
@@ -165,7 +205,9 @@
     "themes": "Recognition · Renewal · Response",
     "meaning": "The trumpet in Judgement calls attention to something that has been waiting for a response. Think of a past choice you understand differently today. You can acknowledge its effects, give credit to what you learned and decide how you would like to respond if a similar moment comes again.",
     "question": "Which lesson from an earlier version of yourself are you ready to put into practice?",
-    "action": "Finish the sentence “The next time this comes up, I want to…” with one action you can take."
+    "action": "Finish the sentence “The next time this comes up, I want to…” with one action you can take.",
+    "example": "You remember how lost you felt on your first day in a group. When a new member arrives, you have a chance to make the introduction you once wished someone had made for you. A small welcome can carry a long memory.",
+    "guide": "A trumpet sounds and the figures raise their arms. Think of an apology that meant more because something changed afterward. Judgement invites you to connect a realization with a response. If you could revisit one decision with what you know today, what would you do differently, and where do you have a chance to practice that response in the present?"
   },
   {
     "number": 21,
@@ -173,6 +215,8 @@
     "themes": "Completion · Integration · Perspective",
     "meaning": "The wreath around the World makes a frame for seeing a whole journey at once. Think of a project or stage of life that came to a close. Before moving on, notice the skills, relationships and small discoveries you want to carry into whatever you choose next.",
     "question": "What feels complete even if a few loose ends remain?",
-    "action": "Mark a recent ending by writing down one thing you finished, one thing you learned and one person who helped."
+    "action": "Mark a recent ending by writing down one thing you finished, one thing you learned and one person who helped.",
+    "example": "The last performance ends and the set comes down. You still have a few props to return, but the part you rehearsed for is complete. A photograph of the empty stage might help you remember how much went into that evening.",
+    "guide": "The wreath makes a frame around a dancer. A finished quilt holds pieces of many separate days. The World invites you to look at a completed experience from far enough away to see the pattern. Which moments seemed unrelated while you were living through them, and how do they fit together now that you can look back across the whole stretch?"
   }
 ]

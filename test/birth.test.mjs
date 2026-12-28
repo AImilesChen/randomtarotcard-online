@@ -56,9 +56,31 @@ test('All 39,446 valid dates from 1900 through 2007 reach exactly 20 outcomes', 
 
 test('All 22 readings have distinct themes, text, questions and actions independent of library order', () => {
   checkBirthCards([...rows].reverse(),[...cards].reverse());
-  for(const field of ['themes','meaning','question','action']) assert.equal(new Set(rows.map(row=>row[field])).size,22);
+  for(const field of ['themes','meaning','example','question','action','guide']) assert.equal(new Set(rows.map(row=>row[field])).size,22);
   assert.throws(()=>checkBirthCards(rows.slice(1),cards));
-  for(const invalid of [{number:1},{id:'strength'},{meaning:''},{action:' '}]) {
+  for(const invalid of [{number:1},{id:'strength'},{meaning:''},{action:' '},{guide:''},{example:' '}]) {
     assert.throws(()=>checkBirthCards([{...rows[0],...invalid},...rows.slice(1)],cards));
+  }
+});
+
+test('Birth guide entries and full readings are distinct and complete for all 22 cards', () => {
+  const words = s => s.match(/[a-z]+(?:['’\-][a-z]+)*/gi)?.length || 0;
+  for (const row of rows) {
+    const n = words([row.meaning,row.example,row.question,row.action].join(' '));
+    assert.ok(n >= 110 && n <= 150, row.id + ' reading ' + n);
+    assert.ok(words(row.guide) >= 55 && words(row.guide) <= 65, row.id + ' guide ' + words(row.guide));
+    assert.ok(row.guide.endsWith('?') && !row.guide.includes(row.meaning),row.id);
+  }
+});
+
+test('Invalid dates identify the field and explain the correction', () => {
+  for (const [date,field,reason] of [
+    ['1900-02-29','day',/28 days/], ['2000-02-30','day',/29 days/],
+    ['2000-04-31','day',/30 days/], ['9999-03-01','year',/earlier/],
+    ['2026-12-28','day',/earlier/], ['88-01-01','year',/four-digit/],
+  ]) {
+    const result = calculate(date);
+    assert.equal(result.field,field);
+    assert.match(result.message,reason);
   }
 });

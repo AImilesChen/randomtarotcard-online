@@ -11,14 +11,14 @@ export const majorIds = [
 ] as const;
 
 export function checkBirthCards(
-  rows: {number: number; id: string; themes: string; meaning: string; question: string; action: string}[],
+  rows: {number: number; id: string; themes: string; meaning: string; example: string; question: string; action: string; guide: string}[],
   cards: {id: string; suit: string}[],
 ) {
   const majors = new Set(cards.filter(c => c.suit === 'Major Arcana').map(c => c.id));
   if (rows.length !== 22 || majors.size !== 22 || new Set(rows.map(r => r.number)).size !== 22 ||
       new Set(rows.map(r => r.id)).size !== 22 ||
       rows.some(r => majorIds[r.number] !== r.id || !majors.has(r.id) ||
-        [r.themes, r.meaning, r.question, r.action].some(text => !text?.trim()))) {
+        [r.themes, r.meaning, r.example, r.question, r.action, r.guide].some(text => !text?.trim()))) {
     throw Error('Invalid birth card content or mapping');
   }
 }
@@ -33,15 +33,17 @@ export function calculateBirthCard(input: BirthInput, today = new Date()): Inval
   if (!/^\d{1,2}$/.test(day) || d < 1 || d > 31)
     return { field: 'day', message: 'Enter a day from 1 to 31.' };
   if (!/^\d{4}$/.test(year) || y === 0)
-    return { field: 'year', message: 'Enter a four-digit year from 0001 to 9999.' };
+    return { field: 'year', message: 'Enter a four-digit year, such as 1988.' };
 
   const leap = y % 400 === 0 || (y % 4 === 0 && y % 100 !== 0);
   const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-  if (d > days[m - 1]) return { field: 'day', message: 'That date doesn’t exist. Check the day and month.' };
+  if (d > days[m - 1]) return { field: 'day', message: m === 2
+    ? 'February has ' + days[1] + ' days that year. Check the day or year.'
+    : 'That month has 30 days. Check the day or month.' };
   const digits = year + month.padStart(2, '0') + day.padStart(2, '0');
   if (Number(digits) > today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate())
     return { field: y > today.getFullYear() ? 'year' : m > today.getMonth() + 1 ? 'month' : 'day',
-      message: 'Choose a date that isn’t in the future.' };
+      message: 'Choose today or an earlier date.' };
 
   const sum = digitSum(digits);
   let value = sum;

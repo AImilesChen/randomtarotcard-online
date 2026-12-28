@@ -26,7 +26,8 @@ export function setupBirth(section: HTMLElement) {
     result.hidden = true;
     form.reset();
     clearError();
-    entry.hidden = false;
+    entry.classList.remove('birthComplete');
+    form.hidden = false;
   }
 
   form.addEventListener('input', clearError);
@@ -49,14 +50,13 @@ export function setupBirth(section: HTMLElement) {
     const template = section.querySelector<HTMLTemplateElement>('#birth-card-' + card.number)!;
     result.replaceChildren(template.content.cloneNode(true));
     const sum = String(card.sum);
-    const equation = card.sum > 22 ? ' Then ' + [...sum].join(' + ') + ' = ' + card.number + '.' : '';
-    result.querySelector('.total')!.textContent = 'Your eight digits add up to ' + sum + '.' + equation;
-    const math = result.querySelector<HTMLDetailsElement>('.math')!;
+    const total = result.querySelector('.birthSum span');
+    if (total) total.textContent = card.sum > 22
+      ? sum + ' → ' + [...sum].join(' + ') + ' = ' + card.number
+      : 'Your digits add up to ' + sum;
+    const math = result.querySelector('details')!;
     math.ontoggle = () => {
       math.querySelector('p')!.textContent = math.open ? [...card.digits].join(' + ') + ' = ' + sum : '';
-    };
-    result.querySelector('details')!.ontoggle = event => {
-      if (!(event.currentTarget as HTMLDetailsElement).open) math.open = false;
     };
     result.querySelector('button')!.onclick = () => {
       reset();
@@ -64,7 +64,8 @@ export function setupBirth(section: HTMLElement) {
       window.scrollTo(0, 0);
     };
     form.reset();
-    entry.hidden = true;
+    form.hidden = true;
+    entry.classList.add('birthComplete');
     result.hidden = false;
     result.querySelector('h2')!.focus({preventScroll: true});
     window.scrollTo(0, 0);

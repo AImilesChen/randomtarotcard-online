@@ -62,6 +62,32 @@ for (const [route, html] of pages) {
     assert.match(html, /enable JavaScript/);
     assert.doesNotMatch(html, /<(?:input|select|form)\b[^>]*(?:name|action)=/);
     assert.match(html, /Two more cards to explore/);
+    const guide = html.match(/<article class="birthGuide">[\s\S]*?<\/article>/)[0];
+    const chart = guide.match(/<section id="birth-meanings"[\s\S]*?<section id="birth-practice"/)[0];
+    const rows = JSON.parse(read('content/birth-cards.json'));
+    const links = hrefs(chart).filter(url => url.startsWith('/tarot-card-meanings/'));
+    assert.equal(links.length,22);
+    assert.equal(guide.match(/<summary>/g).length,14);
+    assert.equal(guide.match(/<img /g).length,3);
+    assert.doesNotMatch(html, /class="reflection"/);
+    for (const row of rows) {
+      const route = '/tarot-card-meanings/'+row.id;
+      assert.ok(links.includes(route) && chart.includes(row.guide),row.id);
+      assert.ok(pages.get(route).match(/<main[\s\S]*?<\/main>/)[0].includes('href="/birth-tarot-card"'), route);
+      const template = html.match(new RegExp('<template id="birth-card-'+row.number+'">([\\s\\S]*?)</template>'))?.[1];
+      if (row.number === 1 || row.number === 2) {
+        assert.ok(!template && chart.includes(row.example));
+      } else {
+        assert.ok(template?.includes(row.example) && template.includes(row.question) && template.includes(row.action),row.id);
+        assert.ok(template.includes('href="'+route+'"') && template.includes('class="birthSum"'));
+        assert.equal(template.match(/<details/g).length,1);
+      }
+    }
+    for (const href of hrefs(html).filter(x=>x.startsWith('#'))) assert.ok(html.includes('id="'+href.slice(1)+'"'),href);
+    const count = s => s.replace(/<[^>]*>/g,' ').replace(/&[a-z]+;/gi,' ').match(/[A-Za-z]+(?:[’'\-][A-Za-z]+)*/g).length;
+    const visible = guide.replace(/(<details>.*?<\/summary>).*?<\/details>/gs,'$1');
+    console.log('Birth guide words (static / default)', count(guide), count(visible));
+    assert.ok(count(guide) >= 3460 && count(guide) <= 4100 && count(visible) >= 2700);
   } else if (route === '/yes-or-no-tarot') {
     assert.match(html, /data-private-tool="yes-no"/);
     assert.doesNotMatch(html, /ahrefs-tag|id="analytics"|id="privacy-settings"|analytics\.ahrefs|clarity\.ms|googletagmanager/);
