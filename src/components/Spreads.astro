@@ -13,6 +13,8 @@ const layouts = [
     reason: 'Look at what you need in a connection and find one small step that’s in your hands.', action: 'Start a Love Reading' },
   { key: 'career3', name: 'Career Tarot', question: 'How could I try a new responsibility at work?',
     reason: 'Choose a strength to draw on, spot an obstacle and try one small change in a task or conversation.', action: 'Start a Career Reading' },
+  { key: 'money3', name: 'Money Tarot', question: 'Why do the extras in a bundle catch my eye?',
+    reason: 'Notice a spending habit, weigh two priorities and try a brief exercise without sharing financial details.', action: 'Start a Money Reading' },
 ] as const;
 ---
 <section id="spread-guide" class="scene">
@@ -61,6 +63,7 @@ const layouts = [
   .diagram .back { display: grid; place-items: center; width: 58px; }
   .diagram.six { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 6px 12px; }
   .diagram.six .back { width: 34px; }
+  .diagram.money3 .back:nth-child(2) { transform: translateY(12px); }
   .diagram.love3 .back:nth-child(2) { transform: translateY(-12px); }
   .diagram.career3 .back:first-child { transform: translateY(12px); }
   .diagram.career3 .back:last-child { transform: translateY(-12px); }

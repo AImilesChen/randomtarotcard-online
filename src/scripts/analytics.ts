@@ -26,7 +26,7 @@ const eligible =
   !document.querySelector('#question,meta[name="robots"]') &&
   document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ===
     location.origin + location.pathname;
-let replayAllowed = !document.querySelector('#find');
+let replayAllowed = landing.pathname.replace(/\/$/, '') !== '/money-tarot' && !document.querySelector('#find');
 let running = false;
 let onStart: (() => void) | undefined;
 type Metric =
@@ -54,6 +54,7 @@ export function metric(event: Metric, tool?: string, spread?: string, mode?: str
       'generator',
       'love',
       'career',
+      'money',
       'spreads',
       'free-reading',
       'three-card',
@@ -63,7 +64,7 @@ export function metric(event: Metric, tool?: string, spread?: string, mode?: str
       'library',
       'detail',
     ].includes(tool) ||
-    (spread && !['one', 'three', 'love3', 'career3', 'six', 'daily', 'yes'].includes(spread)) ||
+    (spread && !['one', 'three', 'love3', 'career3', 'money3', 'six', 'daily', 'yes'].includes(spread)) ||
     (mode && !['random', 'pick', 'direct', 'result', 'library'].includes(mode))
   )
     return false;

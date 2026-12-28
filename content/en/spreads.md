@@ -8,6 +8,8 @@ For a quick pause, start with one card. To follow a change over time, choose Pas
 
 For work or a job search, [Career Tarot](/career-tarot) uses three cards to help you try a small change. Choose it when you have a specific task in mind, such as preparing for a conversation.
 
+Thinking about an impulse purchase or a renewal? [Money Tarot](/money-tarot) helps you notice a habit, explore a trade-off and try a short exercise. You can keep the details to yourself.
+
 Using your own deck? Lay your cards face down in the order shown above. Turn them over one at a time and look up each card in the [guide to all 78 cards](/tarot-card-meanings).
 
 ## Questions about spreads

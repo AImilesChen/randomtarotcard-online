@@ -12,7 +12,7 @@ const { page } = Astro.props;
 const copy = source(page);
 const name = page.file.split('/').pop()!.replace('.md', '');
 const text = blocks(copy);
-const tool = ['home', 'generator', 'free-reading', 'three-card', 'six-card', 'yes-no', 'daily', 'love', 'career'].includes(name);
+const tool = ['home', 'generator', 'free-reading', 'three-card', 'six-card', 'yes-no', 'daily', 'love', 'career', 'money'].includes(name);
 const directory = name === 'spreads';
 const detail = page.route.startsWith('/tarot-card-meanings/');
 const library = name === 'library';
@@ -129,6 +129,7 @@ const rest = library
             </div>
             {i === 13 && <a class="startLove" href="/love-tarot">Start a new love reading →</a>}
             {i === 16 && <a class="startCareer" href="/career-tarot">Start a new career reading →</a>}
+            {i === 19 && <a class="startMoney" href="/money-tarot">Start a new money reading →</a>}
           </section>
         ))}
         <section class="explore" set:html={html(text.slice(22).join('\n\n'))} />

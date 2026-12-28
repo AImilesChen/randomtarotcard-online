@@ -1,0 +1,782 @@
+{
+  "the-fool:upright": [
+    "Does a first visit to an unfamiliar market turn into a search for something you’ve never tried before?",
+    "Trying something unfamiliar makes room for surprise. Choosing a familiar favorite brings the comfort of knowing how it fits your day.",
+    "Imagine describing a new find to a friend. Which part sounds appealing even after you leave out the word “new”?"
+  ],
+  "the-fool:reversed": [
+    "You might spend a long time reading beginner guides because choosing the wrong starting kit feels embarrassing.",
+    "More preparation can make a first attempt feel safer, though it can also take some playfulness out of learning.",
+    "Pretend you’re a beginner who’s allowed to be curious. Write one question about the activity itself, apart from its equipment."
+  ],
+  "the-magician:upright": [
+    "When you see a kitchen gadget, do you mentally run through the tools in your own drawer?",
+    "Making do with a versatile tool leaves more space on the counter. A dedicated tool might make a frequent task easier.",
+    "Choose one everyday task and mime the steps. Notice which movement you would most like a tool to simplify."
+  ],
+  "the-magician:reversed": [
+    "A polished demonstration can make a tricky job look effortless. You might picture the result before noticing the preparation.",
+    "A quick demonstration gives you a vivid picture of what’s possible while leaving the learning curve largely invisible.",
+    "Replay a product demonstration from memory. List one step you saw clearly and one the presenter skipped."
+  ],
+  "the-high-priestess:upright": [
+    "You may sense a quiet hesitation about a familiar offer before you can explain what caught your attention.",
+    "Sitting with a hunch gives subtle preferences room to surface. A clear description makes them easier to discuss.",
+    "Complete “Something about this offer felt…” in your head. Find one visible detail that might explain that feeling."
+  ],
+  "the-high-priestess:reversed": [
+    "When a review sounds authoritative, you might set aside a reservation about how the item would fit your routine.",
+    "Borrowing someone else’s confidence can quiet uncertainty while making it harder to hear your own preferences.",
+    "Imagine all the ratings disappearing. Describe the first thing you would want to know for yourself."
+  ],
+  "the-empress:upright": [
+    "The feel of a fabric or the scent of a bakery may shape your choices before you read a label.",
+    "A little everyday luxury brings sensory pleasure. Some beautiful materials also ask for extra care between uses.",
+    "Think of a small comfort already nearby. Describe the texture, sound or smell that makes it feel special."
+  ],
+  "the-empress:reversed": [
+    "When stocking up for guests, do you find it easier to remember everyone else’s favorites than your own?",
+    "Anticipating other people’s needs can feel rewarding, even when the preparation leaves little energy to enjoy their company.",
+    "Picture a table set for people you care about. Add yourself to the scene and name one comfort you’d appreciate."
+  ],
+  "the-emperor:upright": [
+    "You may organize a shopping list by strict categories and feel unsettled when an item belongs in two places.",
+    "Clear rules make routine choices consistent. Flexibility helps when a day unfolds differently from the one you planned.",
+    "Write one personal shopping rule from memory. Add a note about the situation it was originally meant to handle."
+  ],
+  "the-emperor:reversed": [
+    "When a household routine changes, you might keep applying a rule that worked well under very different conditions.",
+    "A firm system cuts down on repeated discussions, but it can give unusual needs too little attention.",
+    "Imagine explaining a household rule to a newcomer. Name one exception they might reasonably ask about."
+  ],
+  "the-hierophant:upright": [
+    "For a wedding or milestone, you might look up what guests usually bring before considering your relationship with the host.",
+    "Following an established custom can ease social uncertainty while leaving less room for a personal gesture.",
+    "Recall a gift custom you know well. Describe the value behind it without naming an object."
+  ],
+  "the-hierophant:reversed": [
+    "When a familiar custom feels uncomfortable, do you look for people who handle the occasion differently?",
+    "Questioning a convention gives you freedom to express yourself. A shared script can make an unfamiliar occasion easier to navigate.",
+    "Invent two ways a fictional family could mark a milestone. What would each version communicate to a guest?"
+  ],
+  "the-lovers:upright": [
+    "Choosing a shared treat may prompt you to picture the other person’s reaction before you check your own preference.",
+    "Agreeing on a favorite makes a choice feel mutual, though a compromise can leave a particular wish unexpressed.",
+    "Imagine each person completing “What matters to me here is…” separately. Leave a blank wherever you’d be guessing."
+  ],
+  "the-lovers:reversed": [
+    "You might hear yourself saying “Either is fine” while hoping someone picks a particular place to eat.",
+    "Easy agreement keeps a plan moving. Speaking up for a preference gives the other person a clearer picture of you.",
+    "Practice naming one preference for a shared outing in a sentence that leaves room for a different answer."
+  ],
+  "the-chariot:upright": [
+    "Once you decide to finish an errand today, do you filter out anything that complicates the route?",
+    "A single destination keeps a busy day manageable, while a detour might meet a need you hadn’t anticipated.",
+    "Draw an imaginary finish line for a recent errand. Label it with the outcome you actually wanted."
+  ],
+  "the-chariot:reversed": [
+    "Competing errands can pull you between shops until the original reason for going out feels distant.",
+    "Combining several errands can make good use of a trip, but juggling them divides your attention.",
+    "Trace a recent trip in your mind. Name the moment when a second goal took over from the first."
+  ],
+  "strength:upright": [
+    "When a treat catches your eye, you may give yourself a moment to enjoy wanting it before making up your mind.",
+    "A gentle pause makes space for intention. Sometimes the pleasure of a small surprise lies in its spontaneity.",
+    "Try saying “It makes sense that I want this.” Notice whether your description of the choice changes afterward."
+  ],
+  "strength:reversed": [
+    "A tiring day may make even a small choice feel like a test of willpower. Does that sound familiar?",
+    "High standards can help you feel consistent, yet treating every exception as a test can wear you out.",
+    "Rewrite one harsh thought about a recent purchase in the voice you’d use with a tired friend."
+  ],
+  "the-hermit:upright": [
+    "You might prefer to think through a purchase alone, somewhere away from reviews, group chats and bright displays.",
+    "Solitude makes personal preferences easier to hear. Another person’s experience might reveal a practical detail you missed.",
+    "Picture a quiet room with just the item in it. What would you want to examine first?"
+  ],
+  "the-hermit:reversed": [
+    "After reading many opinions, you may retreat into another round of private research rather than feeling clearer.",
+    "Working things out privately protects your independence, though it can leave a simple question unanswered for longer.",
+    "Draft a question someone with firsthand experience could answer. Keep it private and notice what you’ve already worked out."
+  ],
+  "wheel-of-fortune:upright": [
+    "A change of weather might bring back the same urge to refresh a wardrobe or rearrange a room.",
+    "A seasonal ritual can make change feel welcome. Following the calendar may overlook what still suits you from last season.",
+    "Picture the last time this season came around. Name something you enjoyed using then that you still remember fondly."
+  ],
+  "wheel-of-fortune:reversed": [
+    "When an offer returns, do you feel drawn to it because you remember missing it the first time?",
+    "A second chance can feel reassuring, but the memory of missing out can compete with your present preferences.",
+    "Imagine seeing a recurring promotion for the very first time. Which detail would you notice without its history?"
+  ],
+  "justice:upright": [
+    "When a group makes plans, you may check whether everyone gets the same say in choosing the activity.",
+    "An identical arrangement is easy to explain. Allowing for individual circumstances can make participation feel fairer to different people.",
+    "Describe a fictional group outing twice, once through the lens of equal treatment and once through the lens of access."
+  ],
+  "justice:reversed": [
+    "You might notice that an arrangement described as fair overlooks the person doing all the planning.",
+    "A simple agreement avoids complicated negotiations while leaving some contributions, like travel time or preparation, less visible.",
+    "List three kinds of effort behind a shared meal. Notice which would be hardest to see from a receipt."
+  ],
+  "the-hanged-man:upright": [
+    "An item sitting in a wish list may gradually start to look different as you picture living with it.",
+    "Leaving a choice open allows a new perspective to emerge. It also leaves a small task competing for attention.",
+    "Imagine borrowing a familiar object for a day. What would you notice if you knew you’d be giving it back?"
+  ],
+  "the-hanged-man:reversed": [
+    "You may revisit a saved item repeatedly even though nothing new has appeared on the page.",
+    "Waiting for complete certainty can feel protective, though keeping every possibility alive takes mental effort.",
+    "Name one detail that could change your view of a familiar option and one detail you’ve already considered enough."
+  ],
+  "death:upright": [
+    "A change in your daily route may have ended a familiar shopping ritual. Notice what has taken its place.",
+    "Leaving an old routine behind can free up attention while taking away a small, welcome point of familiarity.",
+    "Picture an ordinary day before and after a change in routine. Name one everyday need that stayed the same."
+  ],
+  "death:reversed": [
+    "You may still browse supplies for a hobby you rarely practice because the shelves remind you of who you were.",
+    "Keeping a past interest close gives you continuity. It can also occupy space you might enjoy using differently now.",
+    "Finish two sentences in private. “I miss this part of my old routine.” “This part can stay in the past.”"
+  ],
+  "temperance:upright": [
+    "You may mix familiar staples with a few experiments whenever you fill a basket. Which part gets the most thought?",
+    "A familiar routine leaves energy for an occasional experiment. Too much predictability can crowd out the pleasure of discovery.",
+    "On a scrap of paper, draw two columns labeled “I already use this” and “I’d like to try this.” Sort the features of one familiar bundle and see what you notice."
+  ],
+  "temperance:reversed": [
+    "After a busy stretch, you might swing from planning every detail of a meal to choosing whatever takes the least effort.",
+    "An all-or-nothing rule makes exceptions easy to spot, but it leaves little room for days when your energy varies.",
+    "Imagine two versions of a familiar errand, one rushed and one leisurely. Name one detail that would suit both."
+  ],
+  "the-devil:upright": [
+    "You might open a shopping app almost automatically when a task feels frustrating. What tends to happen just before that tap?",
+    "A familiar browsing ritual can offer quick comfort while keeping the source of your frustration out of sight.",
+    "Replay the minute before a recent impulse. Give the feeling a name and notice what you hoped would change."
+  ],
+  "the-devil:reversed": [
+    "Catching yourself halfway through a familiar scroll may give you a first glimpse of what keeps drawing you back.",
+    "Stepping outside a familiar loop can restore a sense of choice. It can also leave an awkward quiet moment.",
+    "Imagine the usual cue appearing again. Rehearse saying “I can notice this feeling without deciding anything yet.”"
+  ],
+  "the-tower:upright": [
+    "When something breaks unexpectedly, the closest replacement may be the first thing you picture, even if your needs have changed.",
+    "Restoring a familiar setup quickly brings relief. Starting from scratch gives you a chance to question how it worked.",
+    "Think of a time a plan fell apart. Separate what actually stopped working from what simply felt unfamiliar."
+  ],
+  "the-tower:reversed": [
+    "After a sudden disruption, you might find yourself looking for a backup each time you see a familiar item.",
+    "A spare can feel reassuring, though keeping track of duplicates takes space and attention of its own.",
+    "Sketch a disrupted morning. Circle the moment you wanted a backup and name the job it would have done."
+  ],
+  "the-star:upright": [
+    "Everyday choices may feel more inviting when you can connect them to a hopeful picture of life ahead.",
+    "A hopeful vision gives routine efforts meaning, though an ideal picture can draw attention away from small comforts available today.",
+    "Describe one ordinary scene from a future you’d enjoy. Find a small part of that scene already present today."
+  ],
+  "the-star:reversed": [
+    "When progress feels hard to see, you may stop looking at a list of things you once felt excited about.",
+    "Taking a break from a distant goal can ease pressure. It can also put a source of encouragement out of sight.",
+    "Recall one quiet improvement in your daily routine. Write a few words about what made it possible."
+  ],
+  "the-moon:upright": [
+    "A softly lit photo may lead you to imagine how a product feels, sounds or fits without much evidence.",
+    "Atmosphere helps you picture an experience, while practical details help you tell whether that picture fits your life.",
+    "Recall a persuasive image. Describe what the camera showed and what your imagination added beyond the frame."
+  ],
+  "the-moon:reversed": [
+    "A confusing label may start to look less mysterious once you find an ordinary example of what it means.",
+    "A simple explanation can calm uncertainty, but an example drawn from someone else’s routine may leave gaps in yours.",
+    "Translate a vague phrase from an offer into a question about a specific day, place or use."
+  ],
+  "the-sun:upright": [
+    "You might reach for bright, familiar things that remind you of a good afternoon with people you enjoy.",
+    "Sharing a little delight can lift the mood of a whole gathering. A quieter pleasure may be easier to repeat.",
+    "Recall a sunny moment from a recent outing. Which detail made you smile before anyone else noticed it?"
+  ],
+  "the-sun:reversed": [
+    "The happiest photos from a day out may come to mind first, even when getting there took considerable effort.",
+    "Remembering the highlights keeps a celebration joyful, though it can hide the effort that went into making it happen.",
+    "Picture the hour before and the hour after a favorite event. Add one detail from each to your memory."
+  ],
+  "judgement:upright": [
+    "Reviewing a drawer of past purchases may bring a pattern into focus that was hard to see one choice at a time.",
+    "Taking stock can reveal a useful pattern. Looking only backward can obscure how much your circumstances have changed.",
+    "Give a past choice a new caption that includes what you knew and what you needed at the time."
+  ],
+  "judgement:reversed": [
+    "Do you find yourself defending an old choice whenever a similar item catches your eye today?",
+    "Standing by an earlier decision protects your confidence, though it can make a fresh assessment feel disloyal.",
+    "Try completing “I can understand that choice and still wonder…” with one question you have today."
+  ],
+  "the-world:upright": [
+    "Finishing a project might prompt you to look for a final accessory that makes the whole thing feel complete.",
+    "A finishing touch can bring real satisfaction, while leaving a project simple can make it easier to use.",
+    "Picture your last completed project in everyday use. Name the moment when it first did what you wanted."
+  ],
+  "the-world:reversed": [
+    "Even with a working setup, you might keep checking a collection for the one matching piece you don’t have.",
+    "A matching collection offers visual harmony. A mix of pieces can better reflect the different ways you use them.",
+    "Imagine displaying a collection exactly as it is. Give it a title that describes what it already offers."
+  ],
+  "ace-of-wands:upright": [
+    "A glimpse of someone making something by hand might send you looking for supplies before the idea has a shape.",
+    "A fresh idea can give you energy to get started. Exploring it slowly leaves space for the idea to change.",
+    "Describe a creative spark in one verb, like “paint” or “build.” Picture the first minute of doing it."
+  ],
+  "ace-of-wands:reversed": [
+    "When an idea feels exciting but vague, browsing starter sets may become the most concrete part of the project.",
+    "Looking at equipment keeps an idea alive on a busy day, but it offers little sense of the activity itself.",
+    "Sketch the smallest version of an idea you’ve been carrying. Mark the part you’re most curious to experience."
+  ],
+  "two-of-wands:upright": [
+    "You might keep two versions of a plan open in different tabs, picturing how each would change your weekend.",
+    "Planning a familiar outing gives you a reliable starting point. An unfamiliar route leaves more room for discovery.",
+    "Give each of two imaginary weekends a headline. Which words capture what you want from the time?"
+  ],
+  "two-of-wands:reversed": [
+    "When the possibilities start to multiply, do you find yourself returning to the same place you always go?",
+    "A familiar plan saves planning effort, though it can keep an appealing alternative just beyond your usual horizon.",
+    "Draw a line between a familiar choice and a new one. Label the point where curiosity turns to hesitation."
+  ],
+  "three-of-wands:upright": [
+    "When arranging a trip, you may picture what happens after arrival long before you consider the journey itself.",
+    "Looking ahead helps the pieces of a larger plan fit together. A looser plan leaves space for unexpected invitations.",
+    "Imagine a future outing from doorstep to destination. Name one everyday step missing from the picture in the brochure."
+  ],
+  "three-of-wands:reversed": [
+    "Waiting for a delivery can put other plans on hold, especially when several activities depend on the same item.",
+    "Coordinating everything around one arrival keeps a plan tidy, but a change in timing can disrupt several routines.",
+    "Picture an afternoon when a package arrives later than expected. Which part of the afternoon would still feel worthwhile?"
+  ],
+  "four-of-wands:upright": [
+    "Preparing to host may draw you toward familiar decorations that signal the start of a special occasion.",
+    "A carefully arranged space can help guests feel welcome. A simpler setup may leave you more time at the door with them.",
+    "Think of a place where you felt welcome. Describe the first thing the host did that helped you settle in."
+  ],
+  "four-of-wands:reversed": [
+    "When a gathering changes size, you might still picture the food and decorations from last year’s larger event.",
+    "Repeating a familiar celebration offers continuity. Adapting it to a smaller gathering makes room for a different kind of closeness.",
+    "Imagine hosting the same occasion for two people and for twelve. Which ritual would you keep in both pictures?"
+  ],
+  "five-of-wands:upright": [
+    "A lively debate about the best deal may turn comparing options into a friendly competition for you.",
+    "A little competition can surface clever ideas, though winning the comparison can distract from how something will actually be used.",
+    "Imagine nobody could win a debate about a recent choice. Name the useful point each side brought up."
+  ],
+  "five-of-wands:reversed": [
+    "When several people suggest different venues, you may back the first one everyone seems willing to accept.",
+    "Settling a disagreement quickly preserves energy. A longer conversation could reveal why a quieter voice preferred another option.",
+    "Draft one neutral question that could bring a missing preference into a group discussion about an outing."
+  ],
+  "six-of-wands:upright": [
+    "After reaching a milestone, you may picture something visible that would help you share the achievement with others.",
+    "A visible reminder invites people to celebrate with you. A private ritual gives you more control over what the moment means.",
+    "Write a sentence about something you’re proud of. Which detail would you want a friend to notice first?"
+  ],
+  "six-of-wands:reversed": [
+    "When a reward gets little reaction, you might wonder whether you chose the right way to mark the occasion.",
+    "Recognition can make hard work feel seen, but depending on a response puts part of the celebration outside your control.",
+    "Recall an achievement that felt good before anyone heard about it. Name what you could feel in that moment."
+  ],
+  "seven-of-wands:upright": [
+    "When someone questions a preference, you might start listing reasons for a choice you felt comfortable with a moment ago.",
+    "Explaining your position can help others understand it. Keeping some reasons private can preserve a sense of independence.",
+    "Practice a response to an offer of extras. Try “Could you tell me what changes with that option?”"
+  ],
+  "seven-of-wands:reversed": [
+    "Repeated suggestions at checkout may wear you down, even when each individual offer seems easy to consider.",
+    "Hearing someone out leaves room for useful information, but repeated explanations can make a simple errand tiring.",
+    "Picture a conversation with three follow-up offers. Notice at which point you would appreciate a pause."
+  ],
+  "eight-of-wands:upright": [
+    "A cluster of sale alerts might have you jumping between tabs before you finish reading the first one.",
+    "Fast updates make a changing selection easy to follow. The interruptions can scatter your attention across several unrelated offers.",
+    "Recall the last alert that caught your eye. Retell its message in a calm voice without the countdown."
+  ],
+  "eight-of-wands:reversed": [
+    "When several confirmations arrive out of order, you might keep reopening messages to piece together what happened.",
+    "Checking every update can restore a sense of order, though it may interrupt the rest of your day.",
+    "Draw a quick timeline of an imaginary delivery. Mark which messages change the plan and which simply repeat it."
+  ],
+  "nine-of-wands:upright": [
+    "One disappointing experience with a fragile item may lead you to examine every seam on the next one.",
+    "Careful inspection can help you feel prepared. Looking for every possible flaw takes energy away from enjoying the design.",
+    "Think of a check you make out of habit. Name the past experience behind it and what’s different today."
+  ],
+  "nine-of-wands:reversed": [
+    "After a long search, even a familiar comparison can start feeling like another obstacle to getting home.",
+    "Pushing through a demanding search can feel satisfying, while a break can give tired eyes a fresh view.",
+    "Recall the end of a long errand. Describe the first physical sign that your attention was running low."
+  ],
+  "ten-of-wands:upright": [
+    "You might volunteer to organize the whole group order because it seems quicker to handle everything together.",
+    "One organizer can make a group plan easier to follow, yet the small tasks can pile up for that person.",
+    "Count the separate jobs hidden in “I’ll sort out dinner.” Which one takes more attention than its name suggests?"
+  ],
+  "ten-of-wands:reversed": [
+    "When a familiar task gets easier, you may notice how much effort you had quietly folded into your routine.",
+    "Sharing the work can make a routine lighter. Explaining how you like things done also takes time.",
+    "Mentally unpack one recurring errand into steps. Imagine describing just one of those steps to a willing helper."
+  ],
+  "page-of-wands:upright": [
+    "A short tutorial might lead you to browse colorful materials and imagine a first attempt of your own.",
+    "Sampling many ideas helps you find unexpected interests, while staying with one reveals how it feels to practice.",
+    "Pretend you’re writing a beginner’s guide. Name the first question you’d ask about the fun part of the activity."
+  ],
+  "page-of-wands:reversed": [
+    "Do new project ideas sometimes lose their appeal when you reach a list of unfamiliar supplies?",
+    "A detailed checklist can give a beginner structure, but it can make a playful experiment feel like an exam.",
+    "Turn one intimidating item on an imaginary supply list into a simple question about what it does."
+  ],
+  "knight-of-wands:upright": [
+    "A burst of excitement about a new activity may send you straight to the gear list before you picture the first session.",
+    "Getting caught up in a new idea can make starting easier. It can leave the routine parts of a hobby invisible.",
+    "Picture the third week of a new hobby. Describe what you would be doing with one piece of equipment."
+  ],
+  "knight-of-wands:reversed": [
+    "You may jump from one exciting offer to the next while the plans behind each one remain unfinished.",
+    "Following your curiosity keeps things lively, but switching directions often can make a genuine favorite harder to recognize.",
+    "Recall two ideas that recently caught your eye. Name the part of each that still sounds fun on a quiet afternoon."
+  ],
+  "queen-of-wands:upright": [
+    "A bold color or unusual shape may catch your attention because it feels like a way to express yourself.",
+    "A distinctive piece can make an everyday routine feel personal, while a quieter one might fit more settings.",
+    "Describe something you love using in three vivid words. Which word feels most like your own style?"
+  ],
+  "queen-of-wands:reversed": [
+    "Browsing a confident creator’s favorites may leave you second-guessing a style you usually enjoy.",
+    "Trying on someone else’s taste can be inspiring. It can also make your own familiar favorites seem less interesting for a while.",
+    "Imagine styling a room for your own comfort. Name one detail you’d choose even if it never appeared in a photo."
+  ],
+  "king-of-wands:upright": [
+    "When a project excites you, you might picture the full setup and start matching tools to a big vision.",
+    "A clear vision helps several choices fit together. Leaving a few details open makes it easier to adapt as you learn.",
+    "Describe your project in one sentence someone else could understand. Circle the part that gives the whole idea direction."
+  ],
+  "king-of-wands:reversed": [
+    "You may volunteer a grand plan for a group event before hearing how much energy others have for it.",
+    "Taking the lead can give a group momentum, though a strong opening idea may crowd out quieter suggestions.",
+    "Imagine introducing a plan as a rough draft. Write one question that would invite another person to reshape it."
+  ],
+  "ace-of-cups:upright": [
+    "A warm exchange with someone may leave you looking for a small way to carry that feeling into the day.",
+    "A spontaneous token can make affection tangible, while a few personal words can say exactly what moved you.",
+    "Think of a recent moment of gratitude. Finish “What stayed with me was…” as if writing a tiny thank-you note."
+  ],
+  "ace-of-cups:reversed": [
+    "Do you sometimes browse comforting things when a full day has left you with little time to yourself?",
+    "A familiar treat offers a moment of relief. A quiet moment with the feeling may tell you what else you need.",
+    "Choose a word for how you felt before a recent treat and another for how you felt afterward."
+  ],
+  "two-of-cups:upright": [
+    "When someone suggests sharing an experience, you might look for a detail that feels special to both of you.",
+    "Choosing together can build closeness. Leaving each person a separate choice makes more room for individual tastes.",
+    "Imagine planning an afternoon for two. Write a question that gives each person an equal chance to suggest something."
+  ],
+  "two-of-cups:reversed": [
+    "You may interpret a quick “sounds good” as agreement even when the details of a shared plan are still vague.",
+    "Trusting a familiar understanding keeps things easy, while spelling out expectations can prevent two different versions of the plan.",
+    "Picture two friends describing the same invitation. Where could their ideas about what’s included reasonably differ?"
+  ],
+  "three-of-cups:upright": [
+    "When the group chat fills with excited replies, you may picture the fun before checking how the plan fits your day.",
+    "Joining the whole celebration offers more shared memories. A shorter visit can leave more energy for conversations you care about.",
+    "Recall a group event you enjoyed. Pick the ten minutes you’d most like to relive and name who was there."
+  ],
+  "three-of-cups:reversed": [
+    "A run of invitations may start to feel like a single obligation, even when you like each person involved.",
+    "Being present for every occasion can strengthen a sense of belonging while leaving little unplanned time for yourself.",
+    "Imagine a friendly reply that expresses enthusiasm for someone’s news without making a commitment to their plans."
+  ],
+  "four-of-cups:upright": [
+    "When your usual lunch starts feeling dull, you may scroll through a long menu without feeling drawn to anything.",
+    "A familiar choice takes little thought on a flat day. Something different gives you a chance to rediscover a preference.",
+    "Picture a routine meal with one detail changed, like the setting or the company. Notice what becomes interesting."
+  ],
+  "four-of-cups:reversed": [
+    "Something you kept passing over may catch your attention when a friend describes an unexpected use for it.",
+    "Giving a familiar option another look can uncover value, though fresh possibilities may feel more energizing.",
+    "Name one thing nearby that you’ve stopped noticing. Describe it as if you’d encountered it for the first time."
+  ],
+  "five-of-cups:upright": [
+    "A disappointing purchase may be the first memory you reach for when you face a similar choice again.",
+    "Remembering disappointment can sharpen your judgment, though it may give a single bad experience more weight than several good ones.",
+    "Recall a choice that fell short. Name the specific expectation it missed and one thing you understand better now."
+  ],
+  "five-of-cups:reversed": [
+    "After disappointment fades, you might start noticing parts of an experience that you enjoyed more than expected.",
+    "Finding something worthwhile in a mixed experience helps you move on. Naming what hurt can still matter.",
+    "Give a mixed experience two honest headlines, one about the letdown and one about what remained useful."
+  ],
+  "six-of-cups:upright": [
+    "A familiar smell or wrapper can bring back an old ritual and put a childhood favorite on your list.",
+    "Returning to a familiar treat can bring comfort, while exploring a newer favorite gives today’s tastes more room.",
+    "Imagine the scene around a childhood treat. Which part of the memory belongs to the people who were there?"
+  ],
+  "six-of-cups:reversed": [
+    "You may find yourself recreating an old celebration even though the people taking part have grown and changed.",
+    "Honoring a memory can connect generations, but repeating every detail may leave current preferences out of the picture.",
+    "Picture a tradition through the eyes of someone joining for the first time. What might they find most inviting?"
+  ],
+  "seven-of-cups:upright": [
+    "A long list of extras can make it easy to picture all the things you might do with a bundle. How many of those possibilities fit an ordinary week?",
+    "Having more options gives you room to imagine different uses. It also takes attention to tell a useful feature from one that simply looks appealing.",
+    "Pick an appealing feature from a familiar offer. Picture an ordinary Tuesday and name a moment when you would actually use it."
+  ],
+  "seven-of-cups:reversed": [
+    "You may narrow a crowded list down to the first option you understand. Notice which detail makes the choice feel settled.",
+    "A shorter list can bring relief. If you used just one rule to narrow it down, another priority may have slipped out of view.",
+    "Look at a choice you made recently. Write down the rule you used, then try describing the same choice through a different priority."
+  ],
+  "eight-of-cups:upright": [
+    "When an activity stops feeling meaningful, you might notice yourself skipping sessions long before you name what changed.",
+    "Moving on makes room for new interests, while staying connected preserves familiar faces and a sense of routine.",
+    "Think of an activity you’ve drifted away from. Complete “The part I would miss most is…” in private."
+  ],
+  "eight-of-cups:reversed": [
+    "You may keep revisiting a membership page because leaving a familiar community feels different from leaving the activity.",
+    "Keeping a connection open can ease a transition, though an unfinished goodbye can make a new beginning harder to picture.",
+    "Draw two overlapping circles for an activity and its community. Place one thing you value in each."
+  ],
+  "nine-of-cups:upright": [
+    "At the end of a demanding week, do you picture a very particular treat as the sign you can relax?",
+    "A carefully chosen indulgence gives you something to anticipate. An unplanned moment leaves room for what feels good that day.",
+    "Recall a small pleasure in slow motion. At which point did anticipation turn into satisfaction?"
+  ],
+  "nine-of-cups:reversed": [
+    "A treat may look better in anticipation than it feels once it becomes part of the everyday routine.",
+    "Repeating a favorite brings dependable comfort, though familiarity can soften the excitement that made it special.",
+    "Compare the memory of wanting a treat with the memory of enjoying it. Give each feeling a different adjective."
+  ],
+  "ten-of-cups:upright": [
+    "When planning a day together, you might picture everyone gathered happily in the same place doing the same thing.",
+    "A shared activity can create a family story. Room for different interests can help more people enjoy the day.",
+    "Imagine asking each person about their favorite moment from an outing. Where would you be curious to hear different answers?"
+  ],
+  "ten-of-cups:reversed": [
+    "A picture of the perfect holiday may keep shaping your plans even when everyone seems to want a quieter day.",
+    "A polished occasion gives people a common memory, while a relaxed one can make it easier to be yourself.",
+    "Describe a good day together without mentioning the venue, decorations or photographs. Which details make it sound like your people?"
+  ],
+  "page-of-cups:upright": [
+    "An unexpected detail in a shop window might remind you of an inside joke and spark a gift idea.",
+    "A playful surprise can show how closely you listen. Asking about a preference gives the recipient more say.",
+    "Imagine the little note that would accompany a spontaneous gift. Write the memory behind the idea in one line."
+  ],
+  "page-of-cups:reversed": [
+    "When you’re unsure how a gesture will land, you may keep browsing for just the right way to express it.",
+    "Fine-tuning a gift can feel thoughtful, but too much editing can hide the warmth of the original impulse.",
+    "Think back to the first moment you wanted to surprise someone. What did you hope they would feel?"
+  ],
+  "knight-of-cups:upright": [
+    "A beautifully described getaway may lead you to picture the conversation you hope to have once you’re there.",
+    "An elaborate setting can make an occasion feel special. A familiar setting can help conversation flow naturally.",
+    "Imagine the same conversation in two very different places. Which part of the experience comes from the company?"
+  ],
+  "knight-of-cups:reversed": [
+    "You might compare real invitations with an ideal scene from a film and find ordinary plans less appealing.",
+    "An ideal picture can clarify a wish, though it can make an imperfect but heartfelt gesture easy to miss.",
+    "Describe a memorable outing in plain words. Include one unplanned detail that made it feel personal."
+  ],
+  "queen-of-cups:upright": [
+    "When someone has a hard day, you might immediately picture their favorite meal or a comforting gift.",
+    "Anticipating a need can feel deeply caring. Leaving space for a request gives the other person room to surprise you.",
+    "Think of someone you wanted to comfort. Draft a gentle question about what would feel supportive to them."
+  ],
+  "queen-of-cups:reversed": [
+    "Another person’s disappointment may linger with you as you look through ways to cheer them up.",
+    "Being sensitive to others helps you notice small needs, though it can blur the line between their hopes and yours.",
+    "Finish “I hope they feel…” and “I’d like to feel…” separately. Notice where the two answers differ."
+  ],
+  "king-of-cups:upright": [
+    "During a tense discussion about a shared outing, you may find yourself slowing the conversation down so everyone can speak.",
+    "A steady tone can make disagreement easier to hear, while naming a strong feeling helps people understand the stakes.",
+    "Practice describing a preference calmly. Include one word for the feeling underneath it and one reason it matters."
+  ],
+  "king-of-cups:reversed": [
+    "You might say everything is fine with a group plan, then notice frustration returning as the day approaches.",
+    "Keeping things pleasant can protect a gathering from tension, but an unspoken concern may be harder to address later.",
+    "Imagine a private rehearsal of a difficult conversation. Give the feeling one sentence and the practical question another."
+  ],
+  "ace-of-swords:upright": [
+    "You might cut through a crowded comparison by asking one direct question about what an item actually does.",
+    "One sharp question can clear away distracting claims, but it may miss a second use that matters occasionally.",
+    "Turn a broad claim like “works anywhere” into a question about one place you know well."
+  ],
+  "ace-of-swords:reversed": [
+    "When two descriptions use the same word differently, you may keep rereading both without finding a clear distinction.",
+    "A short label makes scanning easy. A fuller explanation may reveal where two apparently similar features differ.",
+    "Pick a phrase you’ve seen on a package and explain it in everyday language. Leave any uncertain part blank."
+  ],
+  "two-of-swords:upright": [
+    "Faced with two equally appealing options, do you close both tabs and reopen them in the same order later?",
+    "Giving two possibilities equal attention feels fair, though it can hide how strongly you care about one particular difference.",
+    "Imagine each option disappearing in turn. Which detail would you be most disappointed to lose from each?"
+  ],
+  "two-of-swords:reversed": [
+    "After keeping two options open for a while, you may notice a preference in which one you describe first.",
+    "Trusting a small preference can break a tie, while a second look gives quieter concerns a chance to surface.",
+    "Complete “I keep coming back to this one because…” and listen for the first concrete reason in your answer."
+  ],
+  "three-of-swords:upright": [
+    "A blunt comment about something you enjoyed buying may come back to mind whenever you use it.",
+    "Listening to criticism can reveal a drawback. Giving it too much weight can dull your enjoyment of something useful.",
+    "Write a private description of an item someone criticized. Include one detail from your own experience of using it."
+  ],
+  "three-of-swords:reversed": [
+    "Returning to a place connected with a disappointing outing may feel easier when you can name exactly what hurt.",
+    "Revisiting a letdown can bring clarity, though it may also stir feelings you’d prefer to approach gradually.",
+    "Imagine telling a friend about a disappointing experience. Separate the part about the service from the part about your feelings."
+  ],
+  "four-of-swords:upright": [
+    "After a long stretch of comparisons, you may find that your clearest thoughts come when the screen goes dark.",
+    "A quiet break can refresh your attention, while finishing a small task can free your mind for other things.",
+    "Look away from the options for a few breaths. Which difference can you still describe without looking back?"
+  ],
+  "four-of-swords:reversed": [
+    "You might return to a comparison during a break because leaving the choice open feels strangely tiring.",
+    "Getting an unfinished task out of your head can feel restful. Picking it up again can interrupt a needed pause.",
+    "Give an unfinished comparison a short title and one open question. Notice how it feels to leave it there briefly."
+  ],
+  "five-of-swords:upright": [
+    "During a disagreement about a deal, you may start gathering examples that prove your point instead of exploring the choice.",
+    "Defending your reasoning can protect your confidence, yet winning the argument may leave a shared concern unresolved.",
+    "Retell a disagreement about a purchase from both sides. Give each person one reasonable thing they wanted."
+  ],
+  "five-of-swords:reversed": [
+    "After a tense conversation, you may replay a remark about money and wish you’d asked a question instead.",
+    "Letting a disagreement fade can restore calm. Returning to a specific point may prevent the same misunderstanding next time.",
+    "Draft a gentler version of one sentence from a money conversation. Read it privately and notice what changed."
+  ],
+  "six-of-swords:upright": [
+    "When settling into a new routine, you might choose a familiar service to make the transition feel manageable.",
+    "Familiar tools give you one less thing to learn during a change. A different setup might suit the new setting better.",
+    "Imagine packing for a change of routine. Name one familiar convenience you’d miss and the reason you’d miss it."
+  ],
+  "six-of-swords:reversed": [
+    "You may keep comparing a new shop with the one you used before moving, even when your route has changed.",
+    "An old reference point makes comparison easy, though it can hide an advantage unique to your current surroundings.",
+    "Sketch an errand along your current route. Mark the spot where a habit from your old route still shapes the trip."
+  ],
+  "seven-of-swords:upright": [
+    "You might skip straight to the exceptions in an offer, looking for the detail that changes how it works.",
+    "A clever shortcut can reveal an important exception quickly, but skipping the main description can leave its context unclear.",
+    "Imagine explaining a special offer to a skeptical friend. Include one situation where its headline wouldn’t apply."
+  ],
+  "seven-of-swords:reversed": [
+    "You might notice a useful detail in the ordinary instructions after spending most of your attention on possible catches.",
+    "Looking for hidden conditions can make you feel prepared. Reading the plain description can answer a more immediate question.",
+    "Recall an offer that seemed complicated. Write one thing it clearly included and one thing you simply assumed."
+  ],
+  "eight-of-swords:upright": [
+    "A comparison page with fixed categories can make it seem as though your own way of using something doesn’t count.",
+    "Built-in filters reduce the work of searching, yet they can leave an important personal consideration off the list.",
+    "Invent a filter for a comparison page that reflects one unusual feature of your day. What would you call it?"
+  ],
+  "eight-of-swords:reversed": [
+    "Finding a different way to describe a need might reveal possibilities that were missing from your first search.",
+    "A broader search gives overlooked choices a chance, but it brings more information to sort through.",
+    "Describe a familiar need without using a product name. Notice which words give you more room to think."
+  ],
+  "nine-of-swords:upright": [
+    "At night you may find yourself replaying an ordinary purchase, imagining conversations about it that never actually happened.",
+    "Thinking through what went wrong can offer a useful lesson. Rehearsing every possible criticism can cost you rest.",
+    "Describe a recent choice as a kind observer might. Underline the words that describe something you could actually see."
+  ],
+  "nine-of-swords:reversed": [
+    "After a stretch of worry, you may notice that the same receipt looks quite different in daylight.",
+    "Putting a worry into words can make it easier to examine, though revisiting it may feel tiring.",
+    "Imagine giving a recurring worry a short title. Add one gentle question you could consider when you feel ready."
+  ],
+  "ten-of-swords:upright": [
+    "After a particularly frustrating service experience, you may find yourself using words like “always” or “never” about similar offers.",
+    "A definite ending can bring relief after a difficult experience, while a narrower conclusion leaves room for exceptions.",
+    "Rewrite a sweeping conclusion about a bad experience as a sentence about that particular day and place."
+  ],
+  "ten-of-swords:reversed": [
+    "Once a long search is over, you may notice how tired you were of answering the same questions.",
+    "A fresh start can restore curiosity, though keeping one lesson from the old experience can spare you repeated effort.",
+    "Give a finished search a closing line. Include one thing you learned and one question you’re glad to leave behind."
+  ],
+  "page-of-swords:upright": [
+    "Do you enjoy opening the detailed comparison chart just to find out what an unfamiliar feature means?",
+    "Curiosity can uncover a useful distinction, while chasing every new term can pull you away from the original question.",
+    "Choose one puzzling feature name. Imagine asking for a demonstration of how it changes an everyday task."
+  ],
+  "page-of-swords:reversed": [
+    "One striking review may send you down a trail of comments about a problem you’ve never encountered yourself.",
+    "Other people’s reports can alert you to a possible inconvenience, but vivid stories can overshadow ordinary experiences.",
+    "Recall a memorable review. Name one fact about the reviewer’s routine you’d need to know to compare it with yours."
+  ],
+  "knight-of-swords:upright": [
+    "When you spot a strong claim, you may race through search results looking for a decisive answer.",
+    "A focused search can settle a narrow question quickly. Slowing down gives unexpected details time to register.",
+    "Imagine reading a familiar headline aloud at half speed. Which word makes the biggest promise?"
+  ],
+  "knight-of-swords:reversed": [
+    "A countdown on a page may make you skim faster even if your own plans have plenty of flexibility.",
+    "Moving quickly can make a crowded task feel manageable, but a rushed comparison leaves less space for nuance.",
+    "Picture an offer with its timer covered. Put the reason you were interested into one ordinary sentence."
+  ],
+  "queen-of-swords:upright": [
+    "You might separate the facts in a product description from the adjectives before deciding which details deserve attention.",
+    "Clear standards make a comparison easier to explain. Some qualities, like comfort, are harder to put into a table.",
+    "Take a phrase like “a beautifully easy fit.” Name one observable detail that would help you judge the fit."
+  ],
+  "queen-of-swords:reversed": [
+    "One disappointing feature may be enough for you to dismiss a whole category of products at a glance.",
+    "A strict filter protects your time, though it can give an old frustration more influence than a present need.",
+    "Write one firm preference as a question. What kind of answer would help you understand an exception?"
+  ],
+  "king-of-swords:upright": [
+    "You may create a scorecard in your head and apply the same tests to every service on a shortlist.",
+    "A consistent method makes trade-offs easier to see, but giving every feature equal weight can distort your everyday priorities.",
+    "Imagine a comparison table with room for three columns. Give the widest column to the detail you use most often."
+  ],
+  "king-of-swords:reversed": [
+    "An expert ranking might settle a question for you before you’ve seen how the reviewer chose the winner.",
+    "A trusted ranking saves research time, while knowing the method helps you decide how well it reflects your priorities.",
+    "Invent two reviewers with very different routines. Describe why each could reasonably rank the same feature differently."
+  ],
+  "ace-of-pentacles:upright": [
+    "A practical new possibility may catch your eye when you can picture exactly where it would fit in your home.",
+    "A tangible first step can make an idea feel real, while keeping the idea on paper leaves more room to experiment.",
+    "Picture a new object on its first ordinary morning in your home. Where would it sit between uses?"
+  ],
+  "ace-of-pentacles:reversed": [
+    "A promising tool may look less straightforward when you picture finding space for it in a crowded room.",
+    "An easy start gives a project momentum, but a little preparation can make the space more pleasant to work in.",
+    "Draw a tiny floor plan for an imagined project. Mark the spot you’d need for setting up and clearing away."
+  ],
+  "two-of-pentacles:upright": [
+    "You might alternate between two services depending on how much time you have on a particular day.",
+    "Keeping two routines available gives you flexibility, though remembering when each works best adds a little mental work.",
+    "Imagine two different Tuesdays, one busy and one quiet. Describe how your use of a familiar service changes."
+  ],
+  "two-of-pentacles:reversed": [
+    "When schedules shift, you may lose track of which of two similar subscriptions you used most recently.",
+    "Overlapping services can cover different needs, but similar names and features make their separate roles harder to remember.",
+    "Imagine giving each of two similar subscriptions a nickname based on its last use. How different do those names sound?"
+  ],
+  "three-of-pentacles:upright": [
+    "Before choosing a household item, you may ask the person who cleans or repairs it what they notice.",
+    "Combining different kinds of experience can reveal practical details, though reaching a shared view may take longer.",
+    "Picture a shared appliance through the eyes of the person who uses it and the person who cleans it. What stands out?"
+  ],
+  "three-of-pentacles:reversed": [
+    "You may find that a tool chosen by one person sits unused because others expected it to work differently.",
+    "Letting one person handle the research keeps things simple. A second perspective may catch an everyday obstacle.",
+    "Imagine writing instructions for a shared tool. Mark the step where someone new might need a demonstration."
+  ],
+  "four-of-pentacles:upright": [
+    "You may reach for the same size and brand each time because knowing exactly what to expect feels reassuring.",
+    "A firm routine protects a sense of stability. It also gives unfamiliar possibilities fewer chances to catch your attention.",
+    "Name a familiar choice you like to keep steady. Describe one detail you could imagine varying without losing that comfort."
+  ],
+  "four-of-pentacles:reversed": [
+    "When a familiar rule starts to feel tight, you may give yourself room to explore extras you usually pass over.",
+    "Keeping your options open can feel freeing. It can also make it harder to notice which extras still matter once the excitement fades.",
+    "Recall one exception to a personal rule. Write what felt freeing about it and what you still liked about the rule."
+  ],
+  "five-of-pentacles:upright": [
+    "When friends suggest an outing that feels out of reach, you may go quiet even though you want their company.",
+    "Keeping your circumstances private can feel protective. Staying silent may also hide how much you want to be included.",
+    "Practice a sentence just for yourself. “I’d love to spend time together. Could we think of another way to meet?”"
+  ],
+  "five-of-pentacles:reversed": [
+    "You might notice a small gesture of welcome more readily after a time when it felt difficult to join in.",
+    "Letting someone know what would help can bring connection while making you feel more exposed than you expected.",
+    "Imagine a welcoming invitation that leaves room for different circumstances. Write the one line that puts you at ease."
+  ],
+  "six-of-pentacles:upright": [
+    "When someone treats you to lunch, do you immediately start thinking of a way to return the favor?",
+    "Taking turns can give a friendship a comfortable rhythm, though keeping close track can make a gift feel like a duty.",
+    "Recall a generous gesture you enjoyed. What helped it feel freely given, even before you knew how to respond?"
+  ],
+  "six-of-pentacles:reversed": [
+    "An offer of help may leave you wondering what the other person expects, especially if the arrangement is unfamiliar.",
+    "Accepting a gesture as it comes keeps the moment warm. Clarifying expectations can make the days afterward feel easier.",
+    "Rehearse one gentle question in private. “What did you have in mind for how this would work between us?”"
+  ],
+  "seven-of-pentacles:upright": [
+    "After using a service for a while, you might start judging its value by the small improvements in your routine.",
+    "Giving a new routine time to settle can reveal gradual benefits. A fresh look can catch features you rarely touch.",
+    "Think of a service you know well. Describe one thing that got easier with practice and one thing that stayed awkward."
+  ],
+  "seven-of-pentacles:reversed": [
+    "When a project takes longer than expected, you may start browsing upgrades that promise a quicker result.",
+    "Looking for a shortcut can renew enthusiasm, while patience gives you a clearer view of what practice alone changes.",
+    "Picture the first and most recent attempts at a task. Name a small difference you could see from across the room."
+  ],
+  "eight-of-pentacles:upright": [
+    "As you get better at a hobby, you may notice tiny differences between tools that once looked identical.",
+    "Specialized equipment can make repeated work smoother. A simple setup can make practice easier to start anywhere.",
+    "Mime a task you’ve practiced often. Where would a small change in the tool make the biggest difference to the movement?"
+  ],
+  "eight-of-pentacles:reversed": [
+    "You might keep refining a setup even after the part you use every day works comfortably.",
+    "Fine adjustments can be satisfying in their own right, though they can take time away from the activity you enjoy.",
+    "Describe the last improvement you made to a routine. Which part changed the experience and which changed only the appearance?"
+  ],
+  "nine-of-pentacles:upright": [
+    "You might choose a small everyday convenience because it lets you enjoy an hour entirely on your own terms.",
+    "A private space gives you freedom to set your own pace. A shared space can offer company and unexpected ideas.",
+    "Picture an hour you enjoy spending alone. Name the detail that gives you the most control over your time."
+  ],
+  "nine-of-pentacles:reversed": [
+    "An elegant routine you admire may look different when you imagine fitting its upkeep into your own week.",
+    "A carefully arranged space can feel deeply satisfying, though maintaining that finish can cut into the time you spend relaxing there.",
+    "Imagine a favorite space on a busy morning. Which detail still gives you pleasure when everything is a little untidy?"
+  ],
+  "ten-of-pentacles:upright": [
+    "A family custom may shape what you consider a proper celebration, right down to the food on the table.",
+    "Carrying on a tradition can create a sense of belonging while leaving less room for a household’s changing tastes.",
+    "Picture a favorite gathering. Name the detail you would most want to remember and what made it meaningful."
+  ],
+  "ten-of-pentacles:reversed": [
+    "You may notice that people in the same family have very different ideas about what a generous gift looks like.",
+    "Making a tradition your own can feel honest, even as you miss the ease of everyone knowing what to expect.",
+    "Write a new ending for “In my family we always…” that makes room for a preference you have today."
+  ],
+  "page-of-pentacles:upright": [
+    "You may read the care label or instruction sheet first because you enjoy learning how everyday things work.",
+    "Learning the basics can build confidence with an unfamiliar tool, while hands-on exploration can reveal questions a guide never mentions.",
+    "Look at an object within reach. Explain one feature to an imaginary beginner using only what you can observe."
+  ],
+  "page-of-pentacles:reversed": [
+    "A detailed list of specifications may hold your attention longer than the simple task you first wanted to learn.",
+    "Studying the details gives you a useful vocabulary, but unfamiliar terms can make a basic activity feel more complicated.",
+    "Choose one specification you remember seeing. Turn it into a question about something you could notice during regular use."
+  ],
+  "knight-of-pentacles:upright": [
+    "A familiar delivery schedule might have become the quiet rhythm around which you plan an ordinary week.",
+    "A regular delivery removes a repeated chore, but a fixed schedule may fit some weeks better than others.",
+    "Picture a routine delivery arriving a day early. Name the part of your day that would change most."
+  ],
+  "knight-of-pentacles:reversed": [
+    "Do you still picture the routine you had when you first signed up whenever a renewal notice appears?",
+    "Automatic renewal preserves continuity, though it makes changes in your actual use less noticeable from one cycle to the next.",
+    "Recall the last time you used a recurring service. Compare that moment with what you pictured when you signed up."
+  ],
+  "queen-of-pentacles:upright": [
+    "You may judge household purchases by how much easier they make the busiest part of the day for everyone.",
+    "Having supplies close at hand can ease a hectic morning, while keeping the counter clear gives you space to work.",
+    "Walk through a familiar morning in your head. Name the ordinary object that quietly saves you the most effort."
+  ],
+  "queen-of-pentacles:reversed": [
+    "Stocking up for every possible visitor can leave you rearranging shelves to find the things you use yourself.",
+    "Being ready for guests can feel reassuring. Leaving some space empty makes a changing household easier to manage.",
+    "Imagine opening a cupboard on an ordinary weekday. What would you want within reach, and what belongs to a special occasion?"
+  ],
+  "king-of-pentacles:upright": [
+    "When comparing durable goods, you might picture years of regular use and look for signs of solid construction.",
+    "Something built to last can become a dependable fixture. A more adaptable design may suit changing routines better.",
+    "Think of an item that has served you well for years. Name a design detail that helped it stay useful."
+  ],
+  "king-of-pentacles:reversed": [
+    "You might reach for the premium version because it feels reassuring to have the sturdiest option available.",
+    "Extra capacity offers room for unusual demands, though a larger item may be awkward to handle on ordinary days.",
+    "Imagine a familiar tool on its busiest day and its quietest day. Which features matter in both scenes?"
+  ]
+}

@@ -48,6 +48,14 @@
     "primary_action": "Shuffle for Career"
   },
   {
+    "route": "/money-tarot",
+    "file": "en/money.md",
+    "title": "Free Money Tarot Reading – A Three-Card Spread for Spending Habits",
+    "meta_description": "Pick three tarot cards to explore a spending habit, weigh a trade-off and try one small change. Free, with no sign-up or financial details required.",
+    "h1": "Free Money Tarot Reading",
+    "primary_action": "Shuffle for Money"
+  },
+  {
     "route": "/birth-tarot-card",
     "file": "en/birth.md",
     "title": "Tarot Birth Card Calculator – Find Your Card by Date of Birth",
@@ -59,7 +67,7 @@
     "route": "/tarot-spreads",
     "file": "en/spreads.md",
     "title": "Tarot Spreads – Choose a Layout for Your Question",
-    "meta_description": "Compare five tarot spreads with layouts and example questions. Choose a single card, a timeline, a love or career reading, or a six-card decision spread.",
+    "meta_description": "Compare six tarot spreads with layouts and sample questions. Try one card, a timeline, love, career, money or a six-card decision spread.",
     "h1": "Tarot Spreads",
     "primary_action": "Compare spreads"
   },

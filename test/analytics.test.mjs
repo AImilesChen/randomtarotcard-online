@@ -102,6 +102,36 @@ function visit({ url = site, privatePage = false, privateTool = false, preferenc
   return { window, nodes, scripts, cookies, listeners, metric, location };
 }
 
+test('Money has consent-gated category events without session replay, and private links stay excluded', () => {
+  const url = site + 'money-tarot';
+  const denied = visit({url});
+  denied.nodes['#decline'].onclick();
+  assert.equal(denied.scripts.length,0);
+  assert.equal(denied.metric('tool_view','money'),false);
+  assert.ok(visit({preference:saved}).metric('spread_opened','spreads','money3'));
+  for (const preference of [null,saved]) {
+    const {window,nodes,scripts,metric} = visit({url,preference});
+    if (!preference) {
+      assert.equal(scripts.length,0);
+      nodes['#allow'].onclick();
+    }
+    assert.equal(scripts.length,2);
+    assert.equal(window.clarity,undefined);
+    assert.ok(scripts.every(s=>!s.src.includes('clarity')));
+    for (const event of ['tool_view','draw_started','reading_completed','reading_saved','reading_shared'])
+      assert.ok(metric(event,'money','money3','pick'));
+    assert.equal(metric('reading_completed','money','seven-of-cups','pick'), false);
+    assert.doesNotMatch(JSON.stringify(window.dataLayer), /seven-of-cups|#reading|~u/);
+    nodes['#decline'].onclick();
+    assert.equal(metric('draw_started','money','money3','pick'),false);
+  }
+  for (const base of [site,url]) {
+    const link = visit({url:base+'#reading=v1.money3.seven-of-cups~u.four-of-pentacles~r.temperance~u', preference:saved});
+    assert.equal(link.scripts.length,0);
+    assert.equal(link.metric('tool_view','money'),false);
+  }
+});
+
 test('Birth page never initializes analytics, even with stored consent, campaign tags or a restored page', () => {
   for (const options of [
     { url: site + 'birth-tarot-card' },

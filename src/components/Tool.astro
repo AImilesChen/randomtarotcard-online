@@ -28,7 +28,7 @@ const hint = free ? text[19] : yn ? text[6] : daily || theme ? text[3] : text[na
       </button>
     </div>
   ) : (
-  <div id="setup" class:list={['scene', generator ? 'home' : name]}>
+  <div id="setup" class:list={['scene', generator ? 'home' : name, theme && 'themed']}>
     {daily && <div class="eyebrow" id="local-day">One card per local day</div>}
     {theme ? (
       <h1>Free <em>{spreads[theme].label}</em> Reading</h1>
@@ -113,7 +113,7 @@ const hint = free ? text[19] : yn ? text[6] : daily || theme ? text[3] : text[na
       </fieldset>
     )}
     {!generator && !free && !yn && !daily && (
-      <div class:list={['slots', layout]}>
+      <div class:list={['slots', layout, theme && 'themed']}>
         {positions.map((s) => (
           <div>
             <span class="back"></span>

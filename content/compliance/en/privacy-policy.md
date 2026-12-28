@@ -38,7 +38,7 @@ If you choose **Allow analytics**, I use three services to see how visitors find
 
 - [Google Analytics 4](https://policies.google.com/privacy) measures page views, visits and interactions using browser identifiers.
 - [Ahrefs Web Analytics](https://ahrefs.com/privacy) provides traffic and page statistics without setting analytics cookies.
-- [Microsoft Clarity](https://privacy.microsoft.com/en-us/privacystatement) creates heatmaps and session replays from page layout, clicks, scrolling and pointer movements. I mask the result and dialog areas and stop recording before displaying a result or saved history.
+- [Microsoft Clarity](https://privacy.microsoft.com/en-us/privacystatement) creates heatmaps and session replays from page layout, clicks, scrolling and pointer movements. I mask the result and dialog areas and stop recording before displaying a result or saved history. This site does not load Clarity on the [Money Tarot](/money-tarot) page.
 
 Analytics requests can include your IP address, browser and device information, approximate location, time and the public pages you visit. A card meaning page may reveal which card interests you. The site skips these scripts on question pages and when you open saved or shared links. I do not send questions, saved records or reading links as analytics events. I request analytics storage only and disable advertising consent in the tags.
 

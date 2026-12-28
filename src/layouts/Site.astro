@@ -20,6 +20,7 @@ const extra = [
   ['/tarot-spreads', 'Tarot Spreads'],
   ['/love-tarot', 'Love Tarot'],
   ['/career-tarot', 'Career Tarot'],
+  ['/money-tarot', 'Money Tarot'],
   ['/birth-tarot-card', 'Birth Card'],
   ['/three-card-tarot', 'Three Cards'],
   ['/six-card-tarot', 'Six Cards'],
@@ -153,7 +154,9 @@ const active = detail ? nav[2][0] : route;
       </div>
     </footer>
     {!birth && <aside id="analytics" aria-label="Analytics settings" hidden>
-      <p>Allow optional analytics cookies and masked session recordings? <a href="/cookie-policy">Details</a></p>
+      <p>{route === '/money-tarot'
+        ? 'Allow analytics here and masked replays on other pages?'
+        : 'Allow optional analytics cookies and masked session recordings?'} <a href="/cookie-policy">Details</a></p>
       <small hidden>Turning analytics off reloads this page. Save your reading first.</small>
       <button id="decline">Decline</button>
       <button id="allow">Allow analytics</button>

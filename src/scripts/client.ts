@@ -167,6 +167,12 @@ dialog.addEventListener('click', (e) => {
 });
 function focusStage() {
   stage.focus({ preventScroll: true });
+  // On short screens reserve room above the fixed consent panel for the reveal button.
+  if (stage.querySelector('.selecting .slots.themed') && innerHeight <= 740 &&
+      document.querySelector('#analytics:not([hidden])')) {
+    stage.scrollIntoView({ block: 'start', behavior: 'instant' });
+    return;
+  }
   scrollTo({ top: 0, behavior: 'instant' });
 }
 function show(markup: string, focus = true) {
@@ -287,7 +293,7 @@ function selectScreen() {
   show(
     `<section class="scene selecting"><h1>${title} Tarot Reading</h1>
  <p class="progress" role="status">${chosen.length} of ${total} cards selected.</p>
- <div class="slots ${spread}">${slots}</div>
+ <div class="slots ${spread}${'readings' in spreads[spread] ? ' themed' : ''}">${slots}</div>
  ${ready ? '<p class="ready">All your cards are in place.</p>' : '<div id="choice"></div>'}
  <button class="btn primary" data-action="reveal" ${ready ? '' : 'disabled'}>${icon('sparkles')}Reveal My ${total === 1 ? 'Card' : 'Reading'}</button>
  <button class="text" data-action="restart">Choose a Different Spread</button></section>`,
@@ -447,9 +453,14 @@ async function reveal(r: Reading, from: typeof source = 'own') {
             'primary',
             'shuffle',
           );
+  const money = r.spread === 'money3';
+  const controls = `<div>${button('save', u('history.save'), '', 'bookmark')}${button('share', u('share.open'), '', 'share')}</div>`;
+  const limit = money
+    ? 'This reading is for reflection and entertainment. It can’t predict gains or losses or tell you how to manage your money.'
+    : u('result.limit');
   show(`<section class="scene result">${lead}${r.cards.length === 1 ? single(r.cards[0], r.spread === 'yes', daily || r.spread === 'daily') : multi(r, theme)}
- <div class="actions">${next}<div>${button('save', u('history.save'), '', 'bookmark')}${button('share', u('share.open'), '', 'share')}</div>
- <p>${u('result.limit')} <a href="/disclaimer">Tarot Disclaimer</a></p></div></section>`);
+ <div class="actions">${money ? controls + next : next + controls}
+ <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div></section>`);
   if (from === 'own' && measuring) {
     measuring = false;
     metric('draw_completed', tool, r.spread, mode);
@@ -515,6 +526,11 @@ function confirmSave() {
     );
   }
 }
+function sharingNotice() {
+  return reading?.spread === 'money3'
+    ? 'Anyone with the link can view and forward your Money Tarot spread, including the cards, order and directions.'
+    : u('share.notice');
+}
 async function copyLink() {
   const link = location.origin + '/#reading=' + encode(reading!);
   try {
@@ -522,7 +538,7 @@ async function copyLink() {
     if (source === 'own' && !shared) shared = metric('reading_shared', tool, reading?.spread);
     modal(
       'Share Reading',
-      `<p role="status">${u('share.success')}</p><p>${u('share.notice')}</p>
+      `<p role="status">${u('share.success')}</p><p>${sharingNotice()}</p>
        <input aria-label="Reading link" id="manual" readonly/>` +
         button('close', 'Done', 'primary'),
       'check',
@@ -688,7 +704,7 @@ document.addEventListener('click', (event) => {
     case 'share':
       modal(
         'Share Reading',
-        `<p>${u('share.notice')}</p><p>${u('share.extra')}</p>` +
+        `<p>${sharingNotice()}</p><p>${u('share.extra')}</p>` +
           button('copy', u('share.copy'), 'primary') +
           button('close', 'Done'),
         'share',

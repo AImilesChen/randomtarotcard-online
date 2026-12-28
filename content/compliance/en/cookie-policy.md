@@ -27,7 +27,7 @@ Cloudflare may use cookies for security checks. See [Cloudflare’s cookie infor
 Until you choose **Allow analytics**, the site does not load Google Analytics, Microsoft Clarity or Ahrefs Web Analytics. Declining leaves all reading tools available. If you allow analytics, the following services can run on public pages.
 
 - [Google Analytics 4](https://support.google.com/analytics/answer/11397207) uses _ga and _ga_J8ZPZ2V208 to distinguish browsers and maintain sessions. This site requests a 180-day cookie lifetime, which may renew on visits.
-- [Microsoft Clarity](https://learn.microsoft.com/en-us/clarity/setup-and-installation/cookie-list) uses _clck to recognize a browser and _clsk to group page views into session recordings. These typically last one year and one day respectively. See Microsoft's linked list for other cookies its domains may use.
+- [Microsoft Clarity](https://learn.microsoft.com/en-us/clarity/setup-and-installation/cookie-list) uses _clck to recognize a browser and _clsk to group page views into session recordings. These typically last one year and one day respectively. See Microsoft's linked list for other cookies its domains may use. This site does not load Clarity on the [Money Tarot](/money-tarot) page.
 - [Ahrefs Web Analytics](https://help.ahrefs.com/en/articles/10247870-about-ahrefs-web-analytics) measures traffic without setting analytics cookies.
 
 The [birth card calculator](/birth-tarot-card) does not run these services or save your date. Your browser may independently restore tabs or form fields.

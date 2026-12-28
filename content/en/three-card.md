@@ -36,6 +36,8 @@ Use this timeline to trace a change over time. For a relationship, [try the love
 
 For a work question, the [career spread](/career-tarot) pairs a strength and an obstacle with a small experiment you can try.
 
+For a spending habit, [try the money spread](/money-tarot). The three positions explore a familiar choice, a trade-off and one small change.
+
 ## Questions about this spread
 
 ### How far back does the past card go?
