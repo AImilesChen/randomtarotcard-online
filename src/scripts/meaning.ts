@@ -1,3 +1,47 @@
+export function setupMeaningGuide(article: HTMLElement, from?: HTMLAnchorElement, back?: HTMLButtonElement) {
+  const lightbox = article.querySelector<HTMLDialogElement>('.guideLightbox')!;
+  article.querySelector('.guideZoom')!.addEventListener('click', () => lightbox.showModal());
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) lightbox.close();
+  });
+  if (!from || !back) return;
+  article.querySelector('.guideTrail')!.replaceChildren(back);
+  const end = document.createElement('button');
+  end.className = 'btn primary';
+  end.textContent = back.textContent;
+  end.onclick = () => history.back();
+  article.querySelector('.guideEnd .primary')!.replaceWith(end);
+
+  // Keep the original reading one history step away, even after jumping to a section.
+  article.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      const target = article.querySelector<HTMLElement>(a.hash);
+      if (!target) return;
+      e.preventDefault();
+      target.focus({ preventScroll: true });
+      target.scrollIntoView();
+    });
+  });
+  const face = from.dataset.orientation;
+  if (face !== 'upright' && face !== 'reversed') return;
+  const position = from.closest('article[id^="pos-"]')?.querySelector('.cardHeading b')?.textContent;
+  const drawn = article.querySelector<HTMLElement>('.guideDrawn')!;
+  drawn.hidden = false;
+  drawn.textContent = 'You drew this card ' + face + (position ? ' · ' + position : '');
+  const intro = article.querySelector<HTMLElement>('.guideIntro p')!;
+  intro.textContent = intro.dataset[face]!;
+  article.querySelectorAll<HTMLImageElement>('.guidePortrait img, .guideLightbox img').forEach(img => {
+    img.alt = article.dataset.card + ', ' + face;
+    img.classList.toggle('guideFlipped', face === 'reversed');
+  });
+  article.querySelectorAll('.guideKeys, .guideDuo').forEach(pair => {
+    const selected = pair.querySelector('[data-side="' + face + '"]')!;
+    selected.classList.add('guideSelected');
+    pair.prepend(selected);
+  });
+}
+
 // A detail visit keeps the current draw/search in this document only.
 // The history marker contains no question or reading. Reloads use static pages.
 export function enableMeaningReturn(onRestore: () => void, onOpen: () => void) {
@@ -28,12 +72,13 @@ export function enableMeaningReturn(onRestore: () => void, onOpen: () => void) {
     link.className = 'returnToReading';
     link.textContent = current.from.closest('#library') ? '← Back to Card Meanings' : '← Back to My Reading';
     link.onclick = () => history.back();
-    const article = current.page.querySelector('article.detail')!.cloneNode(true);
+    const article = document.importNode(current.page.querySelector<HTMLElement>('article.meaningGuide')!, true);
+    setupMeaningGuide(article, current.from, link);
     parent?.removeAttribute('aria-current');
     guide.setAttribute('aria-current', 'page');
     document.head.querySelectorAll(meta).forEach((n) => n.remove());
     current.page.head.querySelectorAll(meta).forEach((n) => document.head.append(n.cloneNode(true)));
-    main.replaceChildren(link, article);
+    main.replaceChildren(article);
     link.focus({ preventScroll: true });
     scrollTo(0, 0);
   }
@@ -50,7 +95,7 @@ export function enableMeaningReturn(onRestore: () => void, onOpen: () => void) {
       const res = await fetch(a.href, { signal: control.signal });
       if (!res.ok) throw Error();
       const page = new DOMParser().parseFromString(await res.text(), 'text/html');
-      if (!page.querySelector('article.detail')) throw Error();
+      if (!page.querySelector('article.meaningGuide')) throw Error();
       if (!a.isConnected || control.signal.aborted) return;
       current = { page, from: a, scroll: scrollY, url: a.href };
       history.pushState({ meaning: true }, '', a.href);

@@ -1,0 +1,157 @@
+---
+import { cardDetail, heading } from '../lib/card-details';
+import { deck, cards } from '../lib/content';
+import style from '../styles/card-detail.css?inline';
+
+interface Props { card: typeof cards[number] }
+const {card} = Astro.props;
+const {name,id} = card;
+const {subject, group, directory} = heading(card);
+const copy = cardDetail(card);
+const image = '/cards/' + id + '.webp';
+const faces = ['upright', 'reversed'] as const;
+const side = (face: typeof faces[number]) => deck.sides[id + ':' + face];
+const title = (face: typeof faces[number]) => face === 'upright' ? 'Upright' : 'Reversed';
+const topics = ['love', 'career', 'money'] as const;
+const tools = ['Love Tarot', 'Career Tarot', 'Money Tarot'];
+const classes = ['startLove', 'startCareer', 'startMoney'];
+const icons = [
+  'M12 21 3.8 12.6C-2 5.3 6.7.4 12 6.6 17.3.4 26 5.3 20.2 12.6Z',
+  'M9 6V4h6v2M2 10l10 4 10-4M3 6h18v14H3ZM12 12v4',
+  'M12 2a10 10 0 1 0 .01 0ZM12 5l4 13-10-8h12L8 18Z'
+];
+---
+<article class="detail meaningGuide" data-card={name}>
+  <style is:inline set:html={style} />
+  <div class="guideSky">
+    <div class="guideWrap">
+      <div class="guideTrail">
+        <nav aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span>
+          <a href="/tarot-card-meanings">Card Meanings</a><span aria-hidden="true">/</span>
+          <span aria-current="page">{name}</span>
+        </nav>
+      </div>
+      <div class="guideHero">
+        <div class="guideIntro">
+          <div class="guideKicker">{group.map((label,i) => <>{i > 0 && <span> ✦ </span>}{label}</>)}</div>
+          <h1>{name} <span>Tarot Card Meaning</span></h1>
+          <div class="guideDrawn" hidden></div>
+          <p data-upright={copy.upright.intro} data-reversed={copy.reversed.intro}>{copy.intro}</p>
+        </div>
+        <div class="guidePortrait">
+          <div class="guideHalo" aria-hidden="true"><i>✦</i><i>✦</i></div>
+          <button class="guideZoom" aria-label={'Enlarge ' + name} aria-haspopup="dialog">
+            <img src={image} alt={name + ', upright'} width="248" height="436" fetchpriority="high" />
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+          </button>
+        </div>
+        <div class="guideKeys">
+          {faces.map(face => <a href={'#' + face} data-side={face}>
+            <span class="guideArrow" aria-hidden="true">{face === 'upright' ? '↑' : '↓'}</span>
+            <span><b>{title(face)}</b>{copy[face].summary}
+              <small>{side(face).keywords.split(', ').map(w=>w[0].toUpperCase()+w.slice(1)).join(' · ')}</small>
+            </span>
+          </a>)}
+        </div>
+        <div class="guideShortcuts">
+          <a href="#symbols">Symbols</a><a href="#love">Love</a><a href="#career">Career</a><a href="#money">Money</a><a href="#yes-no">Yes or No</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <dialog class="guideLightbox" aria-label={name + ' enlarged'}>
+    <form method="dialog"><button aria-label="Close enlarged card" autofocus><i class="icon close"></i></button></form>
+    <img src={image} alt={name + ', upright'} width="300" height="527"/>
+  </dialog>
+  <div class="guideWrap guideBody">
+    <section class="guideMeanings">
+      <div class="guideKicker">Reading the card</div>
+      <h2>{name} upright and reversed</h2>
+      {copy.scene && <p class="guideScene">“{copy.scene}”</p>}
+      <div class="guideDuo">
+        {faces.map(face => <section id={face} data-side={face} tabindex="-1">
+          <span class="guideLabel">{title(face)}</span>
+          <h3>{copy[face].title}</h3>
+          {copy[face].copy.map(p => <p>{p}</p>)}
+          <p class="guidePrompt">{copy[face].prompt}</p>
+        </section>)}
+      </div>
+    </section>
+    <section class="guideSymbols" id="symbols" tabindex="-1">
+      <div>
+        <div class="guideKicker">Card symbolism</div>
+        <h2>Inside {subject}</h2>
+      </div>
+      <figure>
+        <img src={image} loading="lazy" alt={copy.alt} width="245" height="430" />
+        {copy.points.map(([x,y],i)=><span aria-hidden="true" style={{'--x': x+'%', '--y': y+'%'}}>0{i+1}</span>)}
+      </figure>
+      <ol>{copy.symbols.map(({title,copy},i)=><li>
+        <span aria-hidden="true">0{i+1}</span><h3>{title}</h3><p>{copy}</p>
+      </li>)}</ol>
+    </section>
+    <section class="guideLife">
+      <div class="guideKicker">Love, career & money</div>
+      <h2>{subject.charAt(0).toUpperCase() + subject.slice(1)} in daily life</h2>
+      {topics.map((key,i)=><section id={key} tabindex="-1">
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d={icons[i]} /></svg>{copy.topics[i].title}</h3>
+        <div class="guideDuo">
+          {faces.map(face=><div data-side={face}>
+            <span class="guideLabel">{title(face)}</span><p>{copy.topics[i][face]}</p>
+          </div>)}
+        </div>
+        <div class="guidePractice">
+          <p><strong>Try this</strong> {copy.topics[i].practice}</p>
+          <a class={classes[i]} href={'/'+key+'-tarot'}>{tools[i]} →</a>
+        </div>
+      </section>)}
+    </section>
+    <section class="guideVerdict" id="yes-no" tabindex="-1">
+      <h2>Is {subject} a yes or no?</h2>
+      {copy.yesNo && <p>{copy.yesNo}</p>}
+      <div class="guideDuo">{faces.map(face=><div data-side={face}>
+        <span class="guideLabel">{title(face)}</span>
+        <h3>{side(face).answer}</h3><p>{side(face).reason}</p>
+      </div>)}</div>
+      <p>These are symbolic leanings for reflection. You decide what fits your situation.</p>
+      <a href="/yes-or-no-tarot">Try a yes or no reading →</a>
+    </section>
+    <section class="guideSpread">
+      <div class="guideKicker">A three-card example</div>
+      <h2>Where does {subject} fall?</h2>
+      <p>{copy.spreadIntro}</p>
+      <ol>{copy.spread.map((position,i)=><li>
+        <div aria-hidden="true">{[0,1,2].map(j => <img loading="lazy" width="54" height="95" alt="" src={i===j ? image : '/iris-back.webp'} />)}</div>
+        <h3>{position.label}</h3>
+        {'reverse' in position ? <>
+          <p><b>Upright</b> {position.copy}</p>
+          <p><b>Reversed</b> {position.reverse}</p>
+        </> : <p>{position.copy}</p>}
+      </li>)}</ol>
+      <a href="/three-card-tarot">Try a three-card reading →</a>
+    </section>
+    <section class="guideRelated">
+      <h2>Cards to compare</h2>
+      <div>{copy.related.map(({id,copy})=>{
+        const card = cards.find(c=>c.id===id)!;
+        return <a href={card.href}>
+          <img src={'/cards/'+id+'.webp'} loading="lazy" width="84" height="148" alt=""/>
+          <div><h3>{card.name} <span>↗</span></h3><p>{copy}</p></div>
+        </a>;
+      })}</div>
+    </section>
+    <section class="guideFaq">
+      <h2>Questions about {subject}</h2>
+      {copy.faq.map(([question,answer,other],i)=><details open={i===0}>
+        <summary>{question}</summary>
+          {other ? <><p><b>Upright</b> {answer}</p><p><b>Reversed</b> {other}</p></> : <p>{answer}</p>}
+      </details>)}
+    </section>
+    <div class="guideEnd">
+      <a class="btn primary" href="/">Draw a Card</a>
+      <a href={directory}>Explore all {card.suit} →</a>
+      <p>For reflection and entertainment. <a href="/about#sources-and-credits">Sources and credits</a> · <a href="/disclaimer">Tarot disclaimer</a></p>
+    </div>
+  </div>
+</article>

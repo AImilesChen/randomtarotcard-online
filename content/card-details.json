@@ -1,0 +1,3313 @@
+{
+  "the-fool": {
+    "intro": "The Fool asks how much you need to know before taking a first step. Think of a door you could open without promising to stay.",
+    "upright": "Permission to begin",
+    "reversed": "A missed detail",
+    "scene": "Could I join the neighborhood choir?",
+    "up": "A borrowed score and one open rehearsal give you a chance to discover how it feels to sing with strangers.",
+    "down": "You agree to the concert before noticing that every rehearsal falls on a night you work.",
+    "points": [
+      [
+        75,
+        80
+      ],
+      [
+        62,
+        17
+      ],
+      [
+        80,
+        40
+      ]
+    ],
+    "detail": "The little dog",
+    "second": {
+      "title": "A bundle on a stick",
+      "copy": "The traveler has packed lightly. A first attempt often needs less equipment than the version you picture once you know the craft."
+    },
+    "third": {
+      "title": "The white rose",
+      "copy": "One hand is free to hold a flower. What would you bring along simply because you like it?"
+    },
+    "question": "Does zero mean starting from nothing?",
+    "answer": "Zero leaves the route open. You still bring a voice, a history and the freedom to try a different part.",
+    "compare": [
+      {
+        "id": "the-star",
+        "copy": "The Fool tries something unfamiliar. The Star finds a reason to try again after discouragement."
+      },
+      {
+        "id": "ace-of-wands",
+        "copy": "The Ace captures the spark of an idea. The Fool steps outside to see where it leads."
+      }
+    ]
+  },
+  "the-magician": {
+    "intro": "The Magician turns intention into something you can demonstrate. What could you make today with the tools already on your table?",
+    "upright": "A working example",
+    "reversed": "The limits of a good show",
+    "scene": "Can I teach a workshop?",
+    "up": "You bring one broken lamp and a working switch. By the end of the hour everyone has watched a repair from start to finish.",
+    "down": "The slides look impressive, but nobody gets to handle the tools. Consider what someone could do after attending.",
+    "points": [
+      [
+        28,
+        54
+      ],
+      [
+        61,
+        20
+      ],
+      [
+        75,
+        68
+      ]
+    ],
+    "detail": "Tools within reach",
+    "second": {
+      "title": "A loop above the head",
+      "copy": "Your eye can follow the line indefinitely. A skill often grows through the quiet cycle of trying, watching and trying again."
+    },
+    "third": {
+      "title": "The pointing hand",
+      "copy": "Trace a line from the lifted wand to the ground. An idea becomes easier to discuss once someone gives it a form you can see."
+    },
+    "question": "Is the Magician a sign of manipulation?",
+    "answer": "A polished demonstration can hide a gap. Ask what you can inspect or repeat yourself before drawing conclusions about anyone’s intentions.",
+    "compare": [
+      {
+        "id": "the-emperor",
+        "copy": "The Magician demonstrates what works once. The Emperor builds the structure that lets it work again."
+      },
+      {
+        "id": "seven-of-pentacles",
+        "copy": "The tools on the table invite action. The gardener invites a later check on what that action produced."
+      }
+    ]
+  },
+  "the-high-priestess": {
+    "intro": "The High Priestess holds space for something you sense but cannot yet explain. Listen closely, then give what you heard time to settle.",
+    "upright": "A useful silence",
+    "reversed": "When quiet closes a door",
+    "scene": "Should I speak during the meeting?",
+    "up": "A moment of quiet lets you hear two colleagues using the same word to mean different things. Your question clears up the confusion.",
+    "down": "Waiting for a perfect opening leaves your concern unspoken long after the discussion moves on.",
+    "points": [
+      [
+        68,
+        24
+      ],
+      [
+        17,
+        37
+      ],
+      [
+        57,
+        88
+      ]
+    ],
+    "detail": "Patterned veil",
+    "second": {
+      "title": "Two pillars",
+      "copy": "The dark and light columns leave an opening between them. Try holding two possible explanations together before giving one the entire space."
+    },
+    "third": {
+      "title": "The crescent",
+      "copy": "A partial moon rests at her feet. Some information is visible now and some may take time to come into view."
+    },
+    "question": "Does this card confirm a secret?",
+    "answer": "Silence tells you that something remains unknown. It gives no evidence of deception. Leave room for a direct answer.",
+    "compare": [
+      {
+        "id": "the-hermit",
+        "copy": "The Priestess sits with a mystery. The Hermit goes looking for a way to understand it."
+      },
+      {
+        "id": "the-moon",
+        "copy": "The veil marks what remains unknown. Moonlight shows how easily imagination can fill the space behind it."
+      }
+    ]
+  },
+  "the-empress": {
+    "intro": "The Empress draws attention to the conditions that let something grow. Who looks after the person doing the nurturing?",
+    "upright": "Room to flourish",
+    "reversed": "Care stretched thin",
+    "scene": "Could I host a Sunday lunch?",
+    "up": "Inviting everyone to bring a dish leaves you time to sit down and enjoy the food while it’s warm.",
+    "down": "You spend the meal in the kitchen anticipating every need. Which part of hosting would you enjoy sharing?",
+    "points": [
+      [
+        69,
+        83
+      ],
+      [
+        29,
+        64
+      ],
+      [
+        32,
+        13
+      ]
+    ],
+    "detail": "Ripe wheat",
+    "second": {
+      "title": "The heart shield",
+      "copy": "The sign on the shield draws attention to what feels lovely or worth protecting. A creative project can begin with a preference as small as a color."
+    },
+    "third": {
+      "title": "A crown of stars",
+      "copy": "Above an earthy scene the crown opens a much wider view. Consider how a small act of care fits a longer season of growth."
+    },
+    "question": "Does the Empress confirm pregnancy?",
+    "answer": "No. Growth here can mean a friendship, a garden or a piece of work. Tarot cannot establish a pregnancy.",
+    "compare": [
+      {
+        "id": "king-of-cups",
+        "copy": "The Empress creates a setting where feelings can grow. The King keeps his footing when feelings grow strong."
+      },
+      {
+        "id": "queen-of-pentacles",
+        "copy": "The garden suggests abundance. The Queen notices the particular comfort one person needs in that garden today."
+      }
+    ]
+  },
+  "the-emperor": {
+    "intro": "The Emperor asks what a rule is for. A good one makes it easier to act when nobody is there to give instructions.",
+    "upright": "A dependable structure",
+    "reversed": "When structure gets in the way",
+    "scene": "Who should run our shared studio?",
+    "up": "A published rota makes it clear who locks up. Everyone knows where the spare key goes and whom to ask for help.",
+    "down": "Every change of shift needs one person’s permission. The person with the key has become the reason nobody can get in.",
+    "points": [
+      [
+        19,
+        70
+      ],
+      [
+        76,
+        15
+      ],
+      [
+        59,
+        79
+      ]
+    ],
+    "detail": "Stone and mountains",
+    "second": {
+      "title": "The ram carvings",
+      "copy": "The same animal appears on both sides of the seat. Determination can give a plan staying power long after the first burst of enthusiasm."
+    },
+    "third": {
+      "title": "Armor under the robe",
+      "copy": "Look below the red folds at the metal covering the legs. Being ready for a challenge can also make it hard to relax."
+    },
+    "question": "Does this card always describe a man?",
+    "answer": "Anyone can occupy the seat of responsibility. Consider who sets the rules, who can change them and who lives with the result.",
+    "compare": [
+      {
+        "id": "justice",
+        "copy": "The Emperor sets the rule. Justice weighs what happens when the same rule reaches different people."
+      },
+      {
+        "id": "king-of-pentacles",
+        "copy": "One throne emphasizes the authority to decide. The other emphasizes responsibility for resources over many seasons."
+      }
+    ]
+  },
+  "the-hierophant": {
+    "intro": "The Hierophant explores what we learn from a community, including the point at which we begin asking why things are done a certain way.",
+    "upright": "Learning by example",
+    "reversed": "A tradition under review",
+    "scene": "Should I follow the family recipe?",
+    "up": "Making the dish alongside an older relative teaches you what the words “until soft” actually feel like under a spoon.",
+    "down": "Your kitchen has different ingredients. A change can keep the point of a tradition alive for another generation.",
+    "points": [
+      [
+        28,
+        77
+      ],
+      [
+        50,
+        69
+      ],
+      [
+        78,
+        22
+      ]
+    ],
+    "detail": "Two students",
+    "second": {
+      "title": "Crossed keys",
+      "copy": "The keys lie between teacher and students. Learning an unfamiliar vocabulary can make a once private conversation easier to enter."
+    },
+    "third": {
+      "title": "The raised staff",
+      "copy": "The staff marks a role that others recognize. Ask what gives someone authority in the subject you want to study."
+    },
+    "question": "Is this a marriage prediction?",
+    "answer": "A ceremony is one way to recognize a commitment. The card can open a conversation about which traditions matter to each of you.",
+    "compare": [
+      {
+        "id": "the-emperor",
+        "copy": "A teacher passes down a way of doing things. The Emperor decides how a group will operate now."
+      },
+      {
+        "id": "three-of-pentacles",
+        "copy": "The students listen to one teacher. The builders learn by putting different kinds of expertise together."
+      }
+    ]
+  },
+  "the-lovers": {
+    "intro": "The Lovers brings a choice into a relationship. What can you agree to with a whole heart while leaving the other person free to choose too?",
+    "upright": "A shared decision",
+    "reversed": "An unspoken difference",
+    "scene": "Are we ready to share a home?",
+    "up": "Talking about quiet mornings reveals that both of you value time alone. You can plan for it together.",
+    "down": "You agree on a neighborhood while avoiding a difference over guests. What would an ordinary weekend look like for each person?",
+    "points": [
+      [
+        29,
+        54
+      ],
+      [
+        37,
+        15
+      ],
+      [
+        50,
+        76
+      ]
+    ],
+    "detail": "Two figures",
+    "second": {
+      "title": "The angel",
+      "copy": "Spread wings shelter both people. Imagine looking at a disagreement from high enough to see what both sides want to protect."
+    },
+    "third": {
+      "title": "The mountain",
+      "copy": "A peak rises between the figures. Even people who feel close may need to agree on how to approach a difficult stretch."
+    },
+    "question": "Does this mean the attraction is mutual?",
+    "answer": "A pair in a picture cannot speak for another person. Mutual interest becomes clearer through what each person freely says and does.",
+    "compare": [
+      {
+        "id": "two-of-cups",
+        "copy": "The Lovers asks what you choose to stand for. Two raised cups show how that choice might be reciprocated."
+      },
+      {
+        "id": "two-of-swords",
+        "copy": "The Lovers brings values into a choice. The crossed swords show how much effort goes into keeping a choice open."
+      }
+    ]
+  },
+  "the-chariot": {
+    "intro": "The Chariot is about directing effort. Two strong impulses can pull you forward if you know where you want them to take you.",
+    "upright": "A common destination",
+    "reversed": "Effort pulling apart",
+    "scene": "Can I finish my first short film?",
+    "up": "A clear deadline helps the writer and editor agree which scenes belong in the final cut.",
+    "down": "The faster you push for a finish, the more often people redo each other’s work. Who decides when a scene is ready?",
+    "points": [
+      [
+        30,
+        77
+      ],
+      [
+        64,
+        13
+      ],
+      [
+        20,
+        44
+      ]
+    ],
+    "detail": "Contrasting sphinxes",
+    "second": {
+      "title": "Starry canopy",
+      "copy": "The roof carries a patch of night sky into daylight. A distant goal can give direction to choices made on a crowded day."
+    },
+    "third": {
+      "title": "City behind the chariot",
+      "copy": "Buildings recede on either side. Leaving a familiar place can require as much attention as choosing a destination."
+    },
+    "question": "Does this predict travel?",
+    "answer": "Movement can be literal, but the driver also offers a picture of coordination. What needs to move in the same direction?",
+    "compare": [
+      {
+        "id": "six-of-wands",
+        "copy": "The driver coordinates effort on the way. The rider in the wreath receives recognition for ground already covered."
+      },
+      {
+        "id": "knight-of-wands",
+        "copy": "The Knight has energy to spare. The charioteer has to keep several sources of energy moving together."
+      }
+    ]
+  },
+  "strength": {
+    "intro": "Strength asks how you respond at the moment your temper rises. A steady boundary and a gentle voice can belong in the same sentence.",
+    "upright": "Courage with a soft touch",
+    "reversed": "The cost of holding back",
+    "scene": "How can I respond to a sharp remark?",
+    "up": "You pause until you can say exactly which words hurt. A steady voice leaves space for an answer.",
+    "down": "You keep smiling to prove you can take it. What would it sound like to say that you need a break?",
+    "points": [
+      [
+        31,
+        45
+      ],
+      [
+        25,
+        22
+      ],
+      [
+        81,
+        69
+      ]
+    ],
+    "detail": "Gentle hands",
+    "second": {
+      "title": "The hovering loop",
+      "copy": "The line has no obvious ending. Patience often means returning to the same response each time a difficult feeling comes back."
+    },
+    "third": {
+      "title": "The lion’s tail",
+      "copy": "The tail curves down beneath the animal. There is strength in noticing the moment a tense situation begins to soften."
+    },
+    "question": "Does patience mean putting up with everything?",
+    "answer": "You can be gentle and still set a firm limit. Sometimes the most courageous response is to step away.",
+    "compare": [
+      {
+        "id": "the-chariot",
+        "copy": "Strength works with a powerful impulse up close. The Chariot directs competing impulses toward a destination."
+      },
+      {
+        "id": "queen-of-cups",
+        "copy": "A gentle hand steadies the lion. A listening ear gives a feeling space to be understood."
+      }
+    ]
+  },
+  "the-hermit": {
+    "intro": "The Hermit explores what becomes audible when you step away from other people’s opinions. How will you know when to bring an idea back into company?",
+    "upright": "Space to think",
+    "reversed": "Too long alone",
+    "scene": "Would a weekend alone help me write?",
+    "up": "A quiet morning lets you hear the sentence that has been buried under everyone else’s comments.",
+    "down": "Another week of private revisions leaves you guessing how the story reads. Perhaps one trusted reader could help.",
+    "points": [
+      [
+        21,
+        29
+      ],
+      [
+        47,
+        54
+      ],
+      [
+        33,
+        84
+      ]
+    ],
+    "detail": "A small lantern",
+    "second": {
+      "title": "The staff",
+      "copy": "A long staff connects the hand to the ground. A regular practice can give shape to hours that would otherwise feel empty."
+    },
+    "third": {
+      "title": "High ground",
+      "copy": "The figure stands above a pale landscape. Distance can reveal the shape of a larger problem even while it hides small details."
+    },
+    "question": "Is withdrawing a sign of rejection?",
+    "answer": "Someone may need quiet for many reasons. Ask when they would like to reconnect instead of filling in the silence for them.",
+    "compare": [
+      {
+        "id": "the-high-priestess",
+        "copy": "The lantern suggests an active search. The seated Priestess shows what you might hear by staying still."
+      },
+      {
+        "id": "four-of-cups",
+        "copy": "The Hermit chooses distance to see better. The seated figure may be too absorbed to notice an offer."
+      }
+    ]
+  },
+  "wheel-of-fortune": {
+    "intro": "The Wheel of Fortune invites you to notice a change in circumstances. Which part of an old plan still works on this turn of the wheel?",
+    "upright": "A new opening",
+    "reversed": "An old pattern",
+    "scene": "What if the venue changes again?",
+    "up": "An unexpected cancellation opens up a smaller room where everyone can hear the musicians without microphones.",
+    "down": "You keep planning around the old seating chart. Which assumptions need another look now that the room has changed?",
+    "points": [
+      [
+        49,
+        55
+      ],
+      [
+        52,
+        26
+      ],
+      [
+        20,
+        81
+      ]
+    ],
+    "detail": "Hub and rim",
+    "second": {
+      "title": "A figure above the wheel",
+      "copy": "The sword stays poised over a moving circle. Consider which decision remains yours even when the timing is beyond your control."
+    },
+    "third": {
+      "title": "Books in the corners",
+      "copy": "The creatures at the edges have reading material. Looking back at a previous turn can reveal a pattern that was hard to see in motion."
+    },
+    "question": "Does the Wheel guarantee good luck?",
+    "answer": "No outcome is guaranteed. A change can feel lucky in one respect and inconvenient in another. Notice what has actually become possible.",
+    "compare": [
+      {
+        "id": "judgement",
+        "copy": "The Wheel changes the circumstances. Judgement asks how your response could change in light of earlier choices."
+      },
+      {
+        "id": "the-world",
+        "copy": "A turning wheel can bring a pattern around again. The wreath frames a cycle you can finally see as complete."
+      }
+    ]
+  },
+  "justice": {
+    "intro": "Justice puts a decision and its consequences side by side. Could you explain your reasoning to the person most affected by it?",
+    "upright": "A fair hearing",
+    "reversed": "A blind spot",
+    "scene": "How do we divide the unpopular shifts?",
+    "up": "A shared record shows who covered the last three weekends. Everyone can see how the next assignment was made.",
+    "down": "A rule that looks even on paper overlooks the person who always stays late to close.",
+    "points": [
+      [
+        76,
+        48
+      ],
+      [
+        23,
+        31
+      ],
+      [
+        50,
+        55
+      ]
+    ],
+    "detail": "Scales and sword",
+    "second": {
+      "title": "An upright blade",
+      "copy": "The edge gives the scene a clear dividing line. At some point weighing an issue gives way to explaining a decision."
+    },
+    "third": {
+      "title": "The central seat",
+      "copy": "The figure faces the viewer directly. Try describing your reasoning to someone affected by the outcome who knows little about your intentions."
+    },
+    "question": "Does Justice predict a legal outcome?",
+    "answer": "No. The scales can prompt reflection on fairness, evidence and responsibility. A tarot card cannot determine how a dispute will be decided.",
+    "compare": [
+      {
+        "id": "the-emperor",
+        "copy": "The Emperor gives a decision authority. Justice asks whether the reasons for it hold up under scrutiny."
+      },
+      {
+        "id": "six-of-swords",
+        "copy": "The scales weigh what has happened. The boat asks what support would make a transition possible afterward."
+      }
+    ]
+  },
+  "the-hanged-man": {
+    "intro": "The Hanged Man asks what a pause lets you see. Look for the point where waiting stops changing your perspective.",
+    "upright": "A different angle",
+    "reversed": "An indefinite delay",
+    "scene": "What could I learn from a postponed launch?",
+    "up": "You sit beside someone using the prototype and finally see why the opening screen confuses people.",
+    "down": "You keep calling the delay useful, yet nobody knows what has to happen for work to resume.",
+    "points": [
+      [
+        36,
+        74
+      ],
+      [
+        26,
+        12
+      ],
+      [
+        68,
+        42
+      ]
+    ],
+    "detail": "A calm face",
+    "second": {
+      "title": "Leaves on the frame",
+      "copy": "Fresh growth appears on the wood supporting the motionless figure. A pause in visible progress may still allow a new idea to form."
+    },
+    "third": {
+      "title": "The bent leg",
+      "copy": "One leg is held while the other bends freely. Which part of the current delay still leaves you a choice?"
+    },
+    "question": "How long should the pause last?",
+    "answer": "The image gives no timetable. Naming a reason to wait and a point to reconsider can make the pause easier to understand.",
+    "compare": [
+      {
+        "id": "the-hermit",
+        "copy": "The Hanged Man sees familiar ground from a strange angle. The Hermit seeks a quieter place to look from."
+      },
+      {
+        "id": "four-of-swords",
+        "copy": "The suspended figure suggests a changed perspective. The resting figure suggests a chance to put the question down."
+      }
+    ]
+  },
+  "death": {
+    "intro": "Death marks a transition. A role, habit or agreement may be finishing even while you still feel connected to what it meant.",
+    "upright": "Making an ending real",
+    "reversed": "A difficult goodbye",
+    "scene": "How do we close a long-running club?",
+    "up": "A final evening gives volunteers room to tell stories, return the keys and decide how they would like to stay in touch.",
+    "down": "You keep putting an empty meeting on the calendar because cancelling it feels like losing the friendships too.",
+    "points": [
+      [
+        29,
+        51
+      ],
+      [
+        64,
+        21
+      ],
+      [
+        87,
+        38
+      ]
+    ],
+    "detail": "A rider in motion",
+    "second": {
+      "title": "A white flower",
+      "copy": "A pale bloom stands out against the dark banner. A meaningful part of an experience can survive the end of the form that once held it."
+    },
+    "third": {
+      "title": "Light between towers",
+      "copy": "A sliver of light appears in the distance. What might slowly become visible once you have said goodbye to a familiar role?"
+    },
+    "question": "Can this card tell me someone will die?",
+    "answer": "No. The image is used here to explore endings and transition. It cannot predict a death or tell you when one will occur.",
+    "compare": [
+      {
+        "id": "the-tower",
+        "copy": "Death focuses on a chapter ending. The Tower emphasizes the moment an assumption suddenly gives way."
+      },
+      {
+        "id": "eight-of-cups",
+        "copy": "The rider marks a passage from one phase to another. The walker explores the personal decision to leave."
+      }
+    ]
+  },
+  "temperance": {
+    "intro": "Temperance explores how two different needs can coexist. A small change in proportion can alter the feel of the whole arrangement.",
+    "upright": "A workable blend",
+    "reversed": "An uneven effort",
+    "scene": "Can two very different voices share a song?",
+    "up": "Lowering the key a little gives both singers a comfortable place to meet. Each voice stays recognizable.",
+    "down": "One singer keeps stretching for every high note. What could change in the arrangement itself?",
+    "points": [
+      [
+        43,
+        37
+      ],
+      [
+        58,
+        77
+      ],
+      [
+        22,
+        56
+      ]
+    ],
+    "detail": "Water in motion",
+    "second": {
+      "title": "One foot on land",
+      "copy": "The angel stands in two environments at once. A familiar habit can give you enough footing to try a new way of doing things."
+    },
+    "third": {
+      "title": "The winding path",
+      "copy": "A path reaches toward a distant glow. Small adjustments can serve a purpose you may only see clearly from farther away."
+    },
+    "question": "Does balance mean equal shares?",
+    "answer": "A blend can change from day to day. Listen for the point at which both voices can be heard without strain.",
+    "compare": [
+      {
+        "id": "two-of-pentacles",
+        "copy": "The angel mixes two streams into a blend. The juggler keeps two separate commitments in motion."
+      },
+      {
+        "id": "strength",
+        "copy": "Temperance adjusts proportions. Strength adjusts the pressure of a hand in contact with something powerful."
+      }
+    ]
+  },
+  "the-devil": {
+    "intro": "The Devil asks what keeps drawing you back to a familiar reward. Notice both the pleasure it offers and the freedom it may be costing you.",
+    "upright": "The pull of a habit",
+    "reversed": "A little more choice",
+    "scene": "Why do I keep checking a conversation?",
+    "up": "Each little notification promises another moment of connection. Notice how quickly the pleasure fades into waiting for the next one.",
+    "down": "Leaving the phone behind during dinner gives you a taste of what else could hold your attention.",
+    "points": [
+      [
+        48,
+        68
+      ],
+      [
+        78,
+        16
+      ],
+      [
+        86,
+        61
+      ]
+    ],
+    "detail": "Loose chains",
+    "second": {
+      "title": "The wings",
+      "copy": "Broad wings fill much of the space. A familiar appetite can occupy so much attention that it becomes difficult to picture another choice."
+    },
+    "third": {
+      "title": "A flame near the figures",
+      "copy": "The bright fire attracts the eye in a dark scene. What immediate reward keeps drawing you back?"
+    },
+    "question": "Is the Devil proof of bad intentions?",
+    "answer": "No. Look at the pull of a habit or agreement and at how freely everyone involved can change their participation.",
+    "compare": [
+      {
+        "id": "four-of-pentacles",
+        "copy": "The chains ask what keeps drawing you back. The coins ask what you fear losing if you loosen your grip."
+      },
+      {
+        "id": "eight-of-swords",
+        "copy": "A reward can keep a habit going. The ring of swords shows how hard it can be to see another option."
+      }
+    ]
+  },
+  "the-tower": {
+    "intro": "The Tower brings a weak assumption into sudden view. Once you can see what gave way, you can ask what deserves rebuilding.",
+    "upright": "A revealing disruption",
+    "reversed": "A repair put off",
+    "scene": "What can we learn from a broken booking system?",
+    "up": "Two bands arrive for one slot. The double booking reveals that two people have been working from separate calendars.",
+    "down": "Everyone works around the clash, leaving the same two calendars in place for next month’s event.",
+    "points": [
+      [
+        70,
+        18
+      ],
+      [
+        30,
+        14
+      ],
+      [
+        58,
+        80
+      ]
+    ],
+    "detail": "A flash of lightning",
+    "second": {
+      "title": "The falling crown",
+      "copy": "What seemed firmly fixed at the top comes loose first. A title or reputation may be the easiest part of a system to see."
+    },
+    "third": {
+      "title": "The narrow rock",
+      "copy": "The structure rises from a small base. A failure can reveal how much depended on one overlooked support."
+    },
+    "question": "Should I expect a catastrophe?",
+    "answer": "The picture dramatizes surprise. It cannot forecast an accident. A small discovery that changes how you understand events can also fit this card.",
+    "compare": [
+      {
+        "id": "death",
+        "copy": "Lightning reveals a weakness in an instant. The rider invites attention to the longer passage through an ending."
+      },
+      {
+        "id": "wheel-of-fortune",
+        "copy": "The Tower pictures a rupture. The Wheel places a change within a larger sequence of turns."
+      }
+    ]
+  },
+  "the-star": {
+    "intro": "The Star is about recovering a sense of possibility. What ordinary act would make tomorrow feel a little more inviting?",
+    "upright": "Hope in practice",
+    "reversed": "A distant light",
+    "scene": "Can I start painting again after a long break?",
+    "up": "Leaving a brush and a glass of water on the table makes the next ten minutes of painting feel possible.",
+    "down": "Comparing a first sketch with a finished exhibition makes a pleasant afternoon feel disappointing.",
+    "points": [
+      [
+        66,
+        67
+      ],
+      [
+        49,
+        27
+      ],
+      [
+        33,
+        78
+      ]
+    ],
+    "detail": "Two streams",
+    "second": {
+      "title": "The large star",
+      "copy": "One light stands out among many smaller lights. When confidence is faint, it can help to keep one reliable point of reference in sight."
+    },
+    "third": {
+      "title": "Ripples in the pool",
+      "copy": "Small circles spread from where the water lands. A modest gesture can change the feel of an ordinary day."
+    },
+    "question": "How is hope useful without certainty?",
+    "answer": "Hope can give you a reason to keep a small promise to yourself while you wait for evidence of progress.",
+    "compare": [
+      {
+        "id": "the-sun",
+        "copy": "The Star gives you a little light to follow. The Sun lets you see what is already going well."
+      },
+      {
+        "id": "ace-of-cups",
+        "copy": "The pitchers suggest care that restores hope. The cup suggests the surprise of a feeling beginning to flow."
+      }
+    ]
+  },
+  "the-moon": {
+    "intro": "The Moon explores the space between a feeling and an explanation. In dim light, several stories can fit the same outline.",
+    "upright": "Living with uncertainty",
+    "reversed": "An outline grows clearer",
+    "scene": "What should I make of a brief reply?",
+    "up": "A single word looks chilly on a screen. Recall how many tones you could give that word if you spoke it aloud.",
+    "down": "Hearing the message read in context loosens an assumption you have carried all afternoon.",
+    "points": [
+      [
+        50,
+        62
+      ],
+      [
+        80,
+        59
+      ],
+      [
+        48,
+        77
+      ]
+    ],
+    "detail": "The winding path",
+    "second": {
+      "title": "Two animals",
+      "copy": "Both animals respond to the same light. Instinct and learned expectations may be speaking at once, each with a different concern."
+    },
+    "third": {
+      "title": "A creature leaving water",
+      "copy": "Something just breaks the surface. A feeling can be real even when the story you attach to it is still a guess."
+    },
+    "question": "Is a dream a warning?",
+    "answer": "Dreams can highlight a feeling or memory. A striking image cannot verify what happened elsewhere or what another person intends.",
+    "compare": [
+      {
+        "id": "the-high-priestess",
+        "copy": "Moonlight leaves shapes open to interpretation. The Priestess is comfortable leaving a question unanswered for a while."
+      },
+      {
+        "id": "seven-of-cups",
+        "copy": "An unclear path can make direction hard to judge. Seven vivid pictures can make every direction look inviting."
+      }
+    ]
+  },
+  "the-sun": {
+    "intro": "The Sun draws attention to a pleasure or success you can actually see. Is there room to enjoy it on your own terms?",
+    "upright": "A visible delight",
+    "reversed": "Pressure to smile",
+    "scene": "How can we celebrate the end of a project?",
+    "up": "Showing the first sketch beside the finished mural lets the whole group see how far the work has come.",
+    "down": "A flawless group photo hides how tired everyone feels. A smaller celebration might leave more room for pleasure.",
+    "points": [
+      [
+        35,
+        58
+      ],
+      [
+        25,
+        18
+      ],
+      [
+        20,
+        47
+      ]
+    ],
+    "detail": "The child",
+    "second": {
+      "title": "Long rays",
+      "copy": "The rays reach in every direction. Imagine explaining what happened in language a newcomer could understand without knowing the whole history."
+    },
+    "third": {
+      "title": "The sunflowers",
+      "copy": "Flowers rise above the wall in a row. Notice the small visible signs that effort has already produced something worth enjoying."
+    },
+    "question": "Can a positive card still raise a concern?",
+    "answer": "Yes. Bright light can make one success so prominent that a quieter contribution goes unnoticed. Who else deserves recognition?",
+    "compare": [
+      {
+        "id": "the-star",
+        "copy": "The Sun celebrates something visible now. The Star holds open a possibility that may still feel far away."
+      },
+      {
+        "id": "four-of-wands",
+        "copy": "The child expresses unguarded delight. The garland gives a community a place to celebrate together."
+      }
+    ]
+  },
+  "judgement": {
+    "intro": "Judgement invites a second look at an old choice. Knowing what you know now, what response would you like to make possible?",
+    "upright": "Answering the call",
+    "reversed": "Caught in regret",
+    "scene": "Is it time to revisit an old apology?",
+    "up": "Reading the message again, you notice the missed promise you never acknowledged. A specific repair becomes imaginable.",
+    "down": "You rehearse every detail of your mistake and lose sight of what the other person actually asked you to change.",
+    "points": [
+      [
+        48,
+        71
+      ],
+      [
+        58,
+        35
+      ],
+      [
+        30,
+        41
+      ]
+    ],
+    "detail": "People rising",
+    "second": {
+      "title": "The trumpet",
+      "copy": "A sound travels across the whole picture. Some messages reach us only when we are ready to hear a familiar story differently."
+    },
+    "third": {
+      "title": "The banner",
+      "copy": "A clear sign hangs beneath the instrument. What could turn private recognition into something another person could see you doing?"
+    },
+    "question": "Does this mean someone from my past will return?",
+    "answer": "The call may be your own wish to revisit unfinished business. Another person’s willingness to reconnect remains theirs to express.",
+    "compare": [
+      {
+        "id": "justice",
+        "copy": "Judgement revisits the story of a choice. Justice looks closely at the evidence and the people affected."
+      },
+      {
+        "id": "death",
+        "copy": "The trumpet calls for a response to the past. The rider asks which part of the past can end."
+      }
+    ]
+  },
+  "the-world": {
+    "intro": "The World brings separate experiences into a recognizable whole. What would let you call a chapter complete and take what you learned with you?",
+    "upright": "A full circle",
+    "reversed": "One loose end",
+    "scene": "What would make graduation feel complete?",
+    "up": "You show a friend how to use a technique you once struggled with. Teaching it brings several years of learning together.",
+    "down": "The ceremony has passed, but the final portfolio is still on your desk. What remains to be handed over?",
+    "points": [
+      [
+        17,
+        46
+      ],
+      [
+        68,
+        39
+      ],
+      [
+        47,
+        74
+      ]
+    ],
+    "detail": "The wreath",
+    "second": {
+      "title": "Two short wands",
+      "copy": "The dancer holds something in each hand with apparent ease. Skills learned separately can become part of one natural movement."
+    },
+    "third": {
+      "title": "A lifted foot",
+      "copy": "Even inside a closed circle the dancer keeps moving. Completing one cycle may give you a rhythm to carry forward."
+    },
+    "question": "Is completion the same as perfection?",
+    "answer": "A piece can fulfill its purpose even when you can still see ways it could improve. Consider what it was meant to do.",
+    "compare": [
+      {
+        "id": "judgement",
+        "copy": "The trumpet asks what you have learned. The dancer shows how several lessons can become one fluent movement."
+      },
+      {
+        "id": "ten-of-cups",
+        "copy": "The wreath frames personal integration. The rainbow draws attention to the people with whom a milestone is shared."
+      }
+    ]
+  },
+  "ace-of-wands": {
+    "intro": "The Ace of Wands captures the instant an idea makes you want to act. Find out which part of the idea gives you that energy.",
+    "upright": "An idea catches fire",
+    "reversed": "A spark without fuel",
+    "scene": "Should I try making a podcast?",
+    "up": "Recording one lively kitchen conversation gives you an opening scene before you even have a title.",
+    "down": "You spend your best hour choosing a name. By the time the microphone is ready you have forgotten the question.",
+    "points": [
+      [
+        31,
+        22
+      ],
+      [
+        50,
+        61
+      ],
+      [
+        17,
+        80
+      ]
+    ],
+    "detail": "New leaves",
+    "second": {
+      "title": "A hand in the cloud",
+      "copy": "The hand grips the wand partway down. An idea may arrive suddenly, but turning it into an activity takes a deliberate grip."
+    },
+    "third": {
+      "title": "A distant castle",
+      "copy": "A small destination appears beyond the hand. What would be the first visible sign that an exciting idea had left the drawing board?"
+    },
+    "question": "Does a spark mean I should commit?",
+    "answer": "Interest can justify an experiment. How you feel while doing the work will tell you more about a longer commitment.",
+    "compare": [
+      {
+        "id": "the-fool",
+        "copy": "The wand is the impulse to create. The traveler shows the willingness to begin without a full itinerary."
+      },
+      {
+        "id": "page-of-wands",
+        "copy": "The Ace offers a spark. The Page turns it around to see which part might be fun to explore."
+      }
+    ]
+  },
+  "two-of-wands": {
+    "intro": "The Two of Wands puts a wide horizon within sight of a familiar home. What would turn an imagined route into a real choice?",
+    "upright": "A route takes shape",
+    "reversed": "Endless planning",
+    "scene": "Where should I spend my study break?",
+    "up": "Two routes fit the calendar. Comparing what you want to learn in each place makes the choice more concrete.",
+    "down": "The map keeps getting larger while your free week gets closer. Which missing detail could actually change the choice?",
+    "points": [
+      [
+        29,
+        31
+      ],
+      [
+        80,
+        18
+      ],
+      [
+        17,
+        64
+      ]
+    ],
+    "detail": "A globe in hand",
+    "second": {
+      "title": "The second staff",
+      "copy": "One wand is fixed to the wall. Something you have already built may give you a secure base from which to imagine a change."
+    },
+    "third": {
+      "title": "Water beyond the wall",
+      "copy": "There is a difference between tracing a route with a finger and traveling it. Which part of the picture needs firsthand information?"
+    },
+    "question": "Does the globe point to travel abroad?",
+    "answer": "The globe suits questions about distance and scope. It can also describe imagining a wider audience for work you already do.",
+    "compare": [
+      {
+        "id": "three-of-wands",
+        "copy": "The globe holds several possible routes. The ships show a plan already moving beyond the shore."
+      },
+      {
+        "id": "two-of-pentacles",
+        "copy": "The globe invites a choice between paths. The moving coins ask how to keep two existing demands going."
+      }
+    ]
+  },
+  "three-of-wands": {
+    "intro": "The Three of Wands follows an effort that has already left your hands. What could you prepare while you wait to see how it lands?",
+    "upright": "Looking beyond the launch",
+    "reversed": "A longer wait",
+    "scene": "What happens after I send my first proposal?",
+    "up": "The proposal is out. Time spent preparing a sample now may help if a reader asks what the idea looks like.",
+    "down": "You plan the entire month around a reply that has no agreed date. What else can move independently?",
+    "points": [
+      [
+        61,
+        78
+      ],
+      [
+        77,
+        38
+      ],
+      [
+        33,
+        38
+      ]
+    ],
+    "detail": "Are the ships leaving or returning?",
+    "second": {
+      "title": "A steady hand",
+      "copy": "The traveler still holds one staff while watching the water. What part of a project stays in your hands after someone else takes the next step?"
+    },
+    "third": {
+      "title": "A turned back",
+      "copy": "We share the figure’s view without seeing a facial expression. Waiting can contain anticipation and uncertainty together."
+    },
+    "question": "Is waiting the same as doing nothing?",
+    "answer": "You can keep watch for a response while preparing for more than one possible outcome. Decide what signal would change your plans.",
+    "compare": [
+      {
+        "id": "two-of-wands",
+        "copy": "The ships are already at sea. The person on the balcony still has time to decide where to send them."
+      },
+      {
+        "id": "seven-of-pentacles",
+        "copy": "Watching ships emphasizes outside responses. Inspecting a crop emphasizes the results of your own cultivation."
+      }
+    ]
+  },
+  "four-of-wands": {
+    "intro": "The Four of Wands marks a moment worth celebrating together. Notice who feels at home under the garland and who is still waiting at the gate.",
+    "upright": "An open invitation",
+    "reversed": "Outside the circle",
+    "scene": "How should we mark the opening of our garden?",
+    "up": "An open gate and a table of seedlings let neighbors join in without knowing anybody first.",
+    "down": "A party organized entirely by regulars leaves newcomers guessing where to stand. Who can greet them at the gate?",
+    "points": [
+      [
+        50,
+        22
+      ],
+      [
+        38,
+        63
+      ],
+      [
+        63,
+        48
+      ]
+    ],
+    "detail": "A garland overhead",
+    "second": {
+      "title": "Raised flowers",
+      "copy": "Two people hold bouquets high enough to be seen from a distance. A small public welcome can help someone feel expected."
+    },
+    "third": {
+      "title": "A roof beyond",
+      "copy": "The gathering takes place outside a more permanent structure. A temporary celebration can give people a glimpse of what belonging might feel like."
+    },
+    "question": "Does this card announce a wedding?",
+    "answer": "It can fit a wedding, a homecoming or a shared milestone. The common thread is having a moment worth marking together.",
+    "compare": [
+      {
+        "id": "ten-of-cups",
+        "copy": "The garland marks an occasion. The rainbow asks what makes a sense of belonging last beyond the party."
+      },
+      {
+        "id": "the-sun",
+        "copy": "The garland welcomes people across a threshold. The Sun highlights the pleasure of being seen once you arrive."
+      }
+    ]
+  },
+  "five-of-wands": {
+    "intro": "The Five of Wands puts different ideas in the same room. The quality of the disagreement may matter as much as who wins.",
+    "upright": "Productive friction",
+    "reversed": "A fragile truce",
+    "scene": "How can a busy rehearsal become useful?",
+    "up": "Each musician gets a turn to try a different ending. Hearing all five versions reveals the strongest idea.",
+    "down": "Everyone agrees to the first suggestion to end the argument. A quiet room can still contain an unresolved difference.",
+    "points": [
+      [
+        52,
+        40
+      ],
+      [
+        75,
+        58
+      ],
+      [
+        30,
+        79
+      ]
+    ],
+    "detail": "Crossing staffs",
+    "second": {
+      "title": "Different colors",
+      "copy": "The figures wear different clothes. Separate interests may be easier to understand once each person has a chance to name theirs."
+    },
+    "third": {
+      "title": "Busy feet",
+      "copy": "Almost every body leans a different way. Before deciding who is right, see whether everyone is trying to play the same game."
+    },
+    "question": "Can competition help a friendship?",
+    "answer": "Friendly rivalry can invite effort when both people enjoy the rules. Check whether either person still feels free to stop.",
+    "compare": [
+      {
+        "id": "seven-of-wands",
+        "copy": "Five participants try out competing positions. One figure on a hill has already chosen a position to defend."
+      },
+      {
+        "id": "five-of-swords",
+        "copy": "Crossed staffs leave the contest open. The abandoned swords reveal how a contest felt to the people leaving."
+      }
+    ]
+  },
+  "six-of-wands": {
+    "intro": "The Six of Wands explores what happens when other people notice your work. What would feel like an honest way to receive credit?",
+    "upright": "A moment of recognition",
+    "reversed": "Counting the applause",
+    "scene": "How do I accept credit for a group effort?",
+    "up": "You describe the part you led and name the people who tested each version. The audience learns how the result happened.",
+    "down": "You watch who gets the loudest applause and miss the person asking how to use your work.",
+    "points": [
+      [
+        22,
+        32
+      ],
+      [
+        60,
+        19
+      ],
+      [
+        76,
+        64
+      ]
+    ],
+    "detail": "A wreath worn",
+    "second": {
+      "title": "A wreath raised",
+      "copy": "A second wreath rides high on the wand. A visible sign of success can help people recognize a result they had little chance to observe."
+    },
+    "third": {
+      "title": "The horse",
+      "copy": "A second living being carries the rider through the crowd. Whose support made the visible achievement possible?"
+    },
+    "question": "Does recognition have to be public?",
+    "answer": "A private message naming the difference you made can carry more meaning than a large audience offering general praise.",
+    "compare": [
+      {
+        "id": "the-sun",
+        "copy": "The wreath depends on an audience. The child’s pleasure would make sense even with nobody watching."
+      },
+      {
+        "id": "nine-of-pentacles",
+        "copy": "The rider receives public recognition. The gardener enjoys the quieter independence that effort has made possible."
+      }
+    ]
+  },
+  "seven-of-wands": {
+    "intro": "The Seven of Wands asks which position deserves your energy when several demands arrive at once. You can choose the ground you defend.",
+    "upright": "Holding a boundary",
+    "reversed": "Too many fronts",
+    "scene": "Can I keep one evening free each week?",
+    "up": "You decline an extra meeting and offer two daytime slots. The team can see which part of your schedule is fixed.",
+    "down": "Each request starts the same argument. A shared calendar might save you from defending the boundary every week.",
+    "points": [
+      [
+        50,
+        83
+      ],
+      [
+        44,
+        34
+      ],
+      [
+        73,
+        68
+      ]
+    ],
+    "detail": "Higher ground",
+    "second": {
+      "title": "A diagonal staff",
+      "copy": "One staff crosses the direction of the others. A clear objection may interrupt a pattern the rest of the group has stopped noticing."
+    },
+    "third": {
+      "title": "A wide stance",
+      "copy": "Both legs are working to hold the position. Consider how much energy your current boundary requires and what could support it."
+    },
+    "question": "Does standing firm mean refusing compromise?",
+    "answer": "You can hold a principle steady while changing how you put it into practice. Decide which part actually needs defending.",
+    "compare": [
+      {
+        "id": "nine-of-wands",
+        "copy": "The figure on the hill meets an immediate challenge. The bandaged figure remembers what previous challenges cost."
+      },
+      {
+        "id": "six-of-swords",
+        "copy": "Holding ground protects a position. Crossing the water explores what might become possible with some distance."
+      }
+    ]
+  },
+  "eight-of-wands": {
+    "intro": "The Eight of Wands describes a spell of rapid movement. When several messages land at once, one small clarification can keep them moving together.",
+    "upright": "Things gather speed",
+    "reversed": "Crossed messages",
+    "scene": "How do we handle a sudden rush of replies?",
+    "up": "Once the date is confirmed, the printer, caterer and musicians can all get started on the same afternoon.",
+    "down": "Three corrected invitations arrive minutes apart. Which one will guests recognize as final?",
+    "points": [
+      [
+        44,
+        51
+      ],
+      [
+        70,
+        27
+      ],
+      [
+        25,
+        80
+      ]
+    ],
+    "detail": "Empty air",
+    "second": {
+      "title": "Parallel lines",
+      "copy": "Several wands travel in almost the same direction. Once people agree on a destination, several separate tasks may move at once."
+    },
+    "third": {
+      "title": "A winding river",
+      "copy": "The river curves under straight lines of flight. Even a fast message may reach someone whose day is moving at a different pace."
+    },
+    "question": "Does this mean a text is coming today?",
+    "answer": "The picture suggests speed without providing a clock or access to someone else’s plans. Consider how ready you are to respond.",
+    "compare": [
+      {
+        "id": "the-chariot",
+        "copy": "The flying wands have momentum already. The driver still needs to keep different forces aligned."
+      },
+      {
+        "id": "knight-of-swords",
+        "copy": "The wands show several events moving quickly. The Knight concentrates urgency on a single point."
+      }
+    ]
+  },
+  "nine-of-wands": {
+    "intro": "The Nine of Wands shows the effort of staying ready after a difficult stretch. Which precautions still help you today?",
+    "upright": "Experience at work",
+    "reversed": "Always on guard",
+    "scene": "Can I manage the final week of rehearsals?",
+    "up": "A checklist from the last production catches a missing cue before anyone has to stay late.",
+    "down": "You double-check every cue alone even after the stage manager offers to split the list. What made trust difficult?",
+    "points": [
+      [
+        55,
+        27
+      ],
+      [
+        24,
+        50
+      ],
+      [
+        78,
+        53
+      ]
+    ],
+    "detail": "The bandage",
+    "second": {
+      "title": "An upright row",
+      "copy": "The staffs behind the figure form a rough fence. Experience can become a useful boundary or a barrier that keeps out welcome help."
+    },
+    "third": {
+      "title": "A staff for support",
+      "copy": "The figure has something to lean on. Persistence can include using support that was missing the last time you faced this task."
+    },
+    "question": "How do I distinguish caution from suspicion?",
+    "answer": "Name the specific sign that would justify concern today. A past surprise can explain vigilance without proving a repeat.",
+    "compare": [
+      {
+        "id": "strength",
+        "copy": "The bandage recalls an earlier test. The hands near the lion show how to meet a powerful feeling now."
+      },
+      {
+        "id": "seven-of-wands",
+        "copy": "A row of staffs suggests accumulated defenses. The hilltop figure shows which position needs defending today."
+      }
+    ]
+  },
+  "ten-of-wands": {
+    "intro": "The Ten of Wands makes the weight of accumulated responsibilities visible. How many of the tasks you carry still need to be yours?",
+    "upright": "An armful of duties",
+    "reversed": "Sharing the load",
+    "scene": "Why does a small event take up my whole week?",
+    "up": "You agreed to arrange chairs and somehow acquired the guest list, lighting and refreshments along the way.",
+    "down": "A volunteer takes the entire guest list, including follow-up calls. You can finally concentrate on setting up the room.",
+    "points": [
+      [
+        56,
+        41
+      ],
+      [
+        27,
+        66
+      ],
+      [
+        86,
+        71
+      ]
+    ],
+    "detail": "An obstructed view",
+    "second": {
+      "title": "A forward lean",
+      "copy": "The carrier bends to keep the bundle together. Sometimes a collection of minor duties changes the shape of an entire day."
+    },
+    "third": {
+      "title": "Buildings ahead",
+      "copy": "The destination is visible to us more easily than to the carrier. Someone outside the task may see a shorter route."
+    },
+    "question": "Does handing work over mean letting people down?",
+    "answer": "A clear handover can protect a promise. Agree who owns the task and what a finished result will look like.",
+    "compare": [
+      {
+        "id": "death",
+        "copy": "The carrier can consider sharing the load. Death raises a further possibility that a duty has run its course."
+      },
+      {
+        "id": "three-of-pentacles",
+        "copy": "One person carries every staff. Three people at the arch show how a task can change when skills are shared."
+      }
+    ]
+  },
+  "page-of-wands": {
+    "intro": "The Page of Wands gives a new interest room to play. Which part would you try even if nobody ever saw the result?",
+    "upright": "Following a spark",
+    "reversed": "A trail of false starts",
+    "scene": "What could I make with a box of scraps?",
+    "up": "A strange shape suggests a puppet. Trying one silly voice gives you the beginning of a character.",
+    "down": "Each new scrap suggests another project. Which one still makes you curious after the first five minutes?",
+    "points": [
+      [
+        69,
+        38
+      ],
+      [
+        48,
+        21
+      ],
+      [
+        80,
+        75
+      ]
+    ],
+    "detail": "An examined wand",
+    "second": {
+      "title": "A bright feather",
+      "copy": "A flash of color above the hat gives the figure a playful air. Which idea makes you want to start talking before you have a plan?"
+    },
+    "third": {
+      "title": "Bare hills",
+      "copy": "An open landscape offers few instructions. Curiosity can give a beginner a direction long before a detailed map exists."
+    },
+    "question": "Is this Page a messenger?",
+    "answer": "It can represent the excitement of sharing an idea. A conversation you initiate yourself fits the picture just as well as incoming news.",
+    "compare": [
+      {
+        "id": "ace-of-wands",
+        "copy": "The Ace catches the first excitement. The Page spends time finding out what is interesting about it."
+      },
+      {
+        "id": "page-of-pentacles",
+        "copy": "The wandering Page follows curiosity. The Page with a coin lingers over a particular skill or object."
+      }
+    ]
+  },
+  "knight-of-wands": {
+    "intro": "The Knight of Wands brings the confidence to act on an exciting invitation. What will carry the adventure beyond its first rush?",
+    "upright": "A bold departure",
+    "reversed": "A promise made in haste",
+    "scene": "Should I take my act on the road?",
+    "up": "A last-minute guest spot gives you a roomful of new listeners and an immediate test of your opening number.",
+    "down": "You promise three venues the same weekend without checking the travel time between them.",
+    "points": [
+      [
+        20,
+        48
+      ],
+      [
+        77,
+        18
+      ],
+      [
+        22,
+        85
+      ]
+    ],
+    "detail": "A rearing horse",
+    "second": {
+      "title": "A flying plume",
+      "copy": "The plume streams behind the helmet. A burst of confidence can be contagious even when the practical details are still catching up."
+    },
+    "third": {
+      "title": "Distant peaks",
+      "copy": "Small peaks mark the horizon. Where would you like that first surge of energy to take you before it fades?"
+    },
+    "question": "Is strong attraction a sign of commitment?",
+    "answer": "Enthusiasm tells you something about this moment. Consistency becomes visible through what happens after the exciting invitation.",
+    "compare": [
+      {
+        "id": "the-chariot",
+        "copy": "The rearing horse captures a rush of initiative. The paired sphinxes ask how to direct it over a longer journey."
+      },
+      {
+        "id": "knight-of-pentacles",
+        "copy": "One horse is already rearing to go. The other stands ready to repeat a dependable route."
+      }
+    ]
+  },
+  "queen-of-wands": {
+    "intro": "The Queen of Wands explores a kind of confidence that makes others feel welcome. How much effort does it take to keep the room lively?",
+    "upright": "Warmth that spreads",
+    "reversed": "Running out of energy",
+    "scene": "How can I help a new group find its voice?",
+    "up": "You introduce two people who share an interest, then step aside as their conversation gathers energy.",
+    "down": "You feel responsible for every pause and fill the silence before quieter guests have time to join in.",
+    "points": [
+      [
+        32,
+        86
+      ],
+      [
+        71,
+        40
+      ],
+      [
+        22,
+        19
+      ]
+    ],
+    "detail": "A black cat",
+    "second": {
+      "title": "The sunflower",
+      "copy": "The open flower faces outward. Confidence can take the form of noticing another person and giving them a warm welcome."
+    },
+    "third": {
+      "title": "Lions on the throne",
+      "copy": "The carved animals give the seat a strong presence. What lets you feel secure enough to encourage someone else to shine?"
+    },
+    "question": "Does the cat mean bad luck?",
+    "answer": "A cat can suggest independence or alertness. Its color gives no basis for expecting harm or distrusting another person.",
+    "compare": [
+      {
+        "id": "strength",
+        "copy": "The sunflower projects warmth into a room. The gentle hold on the lion shows the courage behind a quiet response."
+      },
+      {
+        "id": "the-empress",
+        "copy": "The Queen invites participation through enthusiasm. The Empress tends the conditions that help something grow."
+      }
+    ]
+  },
+  "king-of-wands": {
+    "intro": "The King of Wands turns an ambitious idea into a direction other people can follow. Who has room to shape the idea with you?",
+    "upright": "A vision others can share",
+    "reversed": "Moving ahead alone",
+    "scene": "How do I bring others into a big idea?",
+    "up": "You describe the kind of festival you imagine and invite each organizer to design one part of it.",
+    "down": "You announce the program before asking who has time to run it. A bold idea has outpaced the team.",
+    "points": [
+      [
+        61,
+        82
+      ],
+      [
+        24,
+        35
+      ],
+      [
+        74,
+        20
+      ]
+    ],
+    "detail": "Small salamanders",
+    "second": {
+      "title": "A living staff",
+      "copy": "New leaves appear on a wand held by an established figure. Leadership may involve protecting experiments even after a method has proved successful."
+    },
+    "third": {
+      "title": "The patterned backrest",
+      "copy": "The same motifs repeat around the seat. Notice which habits a group picks up simply by watching its leader."
+    },
+    "question": "Does the King have to be the boss?",
+    "answer": "A person with no formal title can give others direction by articulating a purpose they recognize and want to share.",
+    "compare": [
+      {
+        "id": "the-emperor",
+        "copy": "The King invites people to imagine a destination. The Emperor establishes who is responsible for reaching it."
+      },
+      {
+        "id": "the-magician",
+        "copy": "The King sets a direction for a group. The Magician shows what a first working version could look like."
+      }
+    ]
+  },
+  "ace-of-cups": {
+    "intro": "The Ace of Cups brings a fresh feeling to the surface. It might be affection, relief or the surprise of finding joy in a familiar place.",
+    "upright": "An emotional opening",
+    "reversed": "A need for space",
+    "scene": "How might I reconnect with a friend?",
+    "up": "A song reminds you of a shared journey. Sending it opens a small space for conversation without requiring a long explanation.",
+    "down": "You start a message three times and feel drained each time. A quiet evening might be what you need first.",
+    "points": [
+      [
+        34,
+        56
+      ],
+      [
+        62,
+        13
+      ],
+      [
+        66,
+        79
+      ]
+    ],
+    "detail": "Overflowing water",
+    "second": {
+      "title": "A descending dove",
+      "copy": "A bird approaches the rim from above. Receiving a kind gesture can require as much openness as offering one."
+    },
+    "third": {
+      "title": "Leaves on the pool",
+      "copy": "The falling water reaches a living surface. What already present in your life could flourish with a little more attention?"
+    },
+    "question": "Is this always new love?",
+    "answer": "The opening can be affection, a renewed friendship or delight in making something. Its meaning depends on where you feel newly receptive.",
+    "compare": [
+      {
+        "id": "two-of-cups",
+        "copy": "A single cup overflows before anyone answers. Two cups show the moment another person participates."
+      },
+      {
+        "id": "the-star",
+        "copy": "The cup suggests an opening to feeling. The pitchers suggest a gentler process of restoring hope."
+      }
+    ]
+  },
+  "two-of-cups": {
+    "intro": "The Two of Cups looks at what passes between two people. A small exchange can reveal how much room each has to give and receive.",
+    "upright": "Meeting halfway",
+    "reversed": "An uneven exchange",
+    "scene": "Could we work together as equal partners?",
+    "up": "Each of you describes a skill and a limit. The agreement takes shape through what both people can comfortably offer.",
+    "down": "One person keeps accepting terms set by the other. Where could a real choice enter the conversation?",
+    "points": [
+      [
+        48,
+        50
+      ],
+      [
+        46,
+        20
+      ],
+      [
+        65,
+        71
+      ]
+    ],
+    "detail": "An exchange of cups",
+    "second": {
+      "title": "A winged lion",
+      "copy": "A vivid shape rises above a quiet meeting. Strong feelings can be present even in a conversation that looks quite ordinary from outside."
+    },
+    "third": {
+      "title": "Two separate figures",
+      "copy": "Both people stand on their own feet. A meaningful agreement leaves each person room to say what they can offer."
+    },
+    "question": "Is this proof of a soulmate connection?",
+    "answer": "The picture gives you a way to think about reciprocity. It cannot certify a relationship or tell you what someone else feels.",
+    "compare": [
+      {
+        "id": "the-lovers",
+        "copy": "The raised cups show an exchange already happening. The Lovers asks what values guide the people making it."
+      },
+      {
+        "id": "six-of-pentacles",
+        "copy": "Two people meet at eye level. The scales make differences in resources and power easier to see."
+      }
+    ]
+  },
+  "three-of-cups": {
+    "intro": "The Three of Cups asks how friendship shapes a celebration. Think about the people you turn to when you have news worth sharing.",
+    "upright": "Joy in company",
+    "reversed": "A place at the edge",
+    "scene": "Who should be part of our celebration?",
+    "up": "You invite the people who helped behind the scenes. Someone who usually handles the invitations gets to receive one.",
+    "down": "A private joke dominates the evening. What sounds like affection to old friends can feel excluding to a newcomer.",
+    "points": [
+      [
+        48,
+        20
+      ],
+      [
+        32,
+        56
+      ],
+      [
+        76,
+        79
+      ]
+    ],
+    "detail": "Three raised cups",
+    "second": {
+      "title": "A circle of dancers",
+      "copy": "The figures turn toward each other. It is worth noticing how easy it would be for another person to enter their circle."
+    },
+    "third": {
+      "title": "Fruit underfoot",
+      "copy": "The harvest gives the gathering a tangible occasion. A shared achievement can be a reason to reconnect after a busy stretch."
+    },
+    "question": "Does this card confirm an affair?",
+    "answer": "A group of friends provides no evidence about a partner’s conduct. Specific concerns deserve a conversation based on what you have observed.",
+    "compare": [
+      {
+        "id": "four-of-wands",
+        "copy": "The dancers draw attention to friendship. The garland marks the occasion that brings a group together."
+      },
+      {
+        "id": "ten-of-cups",
+        "copy": "The three friends share a moment of joy. The rainbow asks what belonging looks like across ordinary days."
+      }
+    ]
+  },
+  "four-of-cups": {
+    "intro": "The Four of Cups explores what happens when an offer meets a tired or distracted mind. What would make an invitation feel welcome again?",
+    "upright": "A quiet refusal",
+    "reversed": "Interest returns",
+    "scene": "Why am I ignoring invitations I once enjoyed?",
+    "up": "Every invitation sounds like another late night. A pause helps you name how much you miss quieter conversation.",
+    "down": "When someone suggests a morning walk you notice yourself looking forward to company again.",
+    "points": [
+      [
+        31,
+        38
+      ],
+      [
+        35,
+        69
+      ],
+      [
+        71,
+        22
+      ]
+    ],
+    "detail": "An offered cup",
+    "second": {
+      "title": "Three cups on the ground",
+      "copy": "Earlier options remain within reach. Sometimes it takes a little distance to notice how familiar choices have begun to feel alike."
+    },
+    "third": {
+      "title": "Shade from the tree",
+      "copy": "The figure has found a sheltered place. Rest can be part of finding out whether you are uninterested or simply tired."
+    },
+    "question": "Does declining an offer mean I missed my chance?",
+    "answer": "You can be unavailable for a particular offer and still care about the connection. What kind of invitation would fit better?",
+    "compare": [
+      {
+        "id": "the-hermit",
+        "copy": "The seated figure considers whether to engage. The Hermit steps away with a particular question to explore."
+      },
+      {
+        "id": "ace-of-cups",
+        "copy": "A full cup suggests an emotional opening. The folded arms ask whether this is a welcome time for it."
+      }
+    ]
+  },
+  "five-of-cups": {
+    "intro": "The Five of Cups makes room for disappointment. What you miss and what you still have can matter at the same time.",
+    "upright": "Naming a loss",
+    "reversed": "A way back",
+    "scene": "What did I lose when the trip was cancelled?",
+    "up": "You miss the place, but the sharper disappointment is losing uninterrupted time with a friend you rarely see.",
+    "down": "An afternoon together nearby feels worthwhile even while you still wish the original journey had happened.",
+    "points": [
+      [
+        77,
+        76
+      ],
+      [
+        78,
+        59
+      ],
+      [
+        27,
+        75
+      ]
+    ],
+    "detail": "Two remaining cups",
+    "second": {
+      "title": "A bridge",
+      "copy": "The arch joins the banks behind the figure. A way back into ordinary life may exist before anyone feels ready to cross it."
+    },
+    "third": {
+      "title": "Spilled contents",
+      "copy": "Different colors lie on the ground. A loss may contain several disappointments and each might call for a different response."
+    },
+    "question": "Do I have to look on the bright side?",
+    "answer": "The standing cups can wait. Acknowledging what mattered about the loss can be valuable in its own right.",
+    "compare": [
+      {
+        "id": "death",
+        "copy": "The spilled cups show how a loss feels. The passing rider asks which chapter is closing."
+      },
+      {
+        "id": "the-star",
+        "copy": "Two standing cups leave something to return to. The Star explores how trust in another possibility may grow."
+      }
+    ]
+  },
+  "six-of-cups": {
+    "intro": "The Six of Cups brings an old kindness or familiar place into the present. What part of the memory would you like to keep alive?",
+    "upright": "A familiar pleasure",
+    "reversed": "Seeing the past afresh",
+    "scene": "What should I bring to a reunion?",
+    "up": "A handwritten copy of an old recipe brings back the sound of people talking across a crowded kitchen.",
+    "down": "You remember the kitchen fondly until someone recalls doing all the washing up. How could things work differently now?",
+    "points": [
+      [
+        61,
+        45
+      ],
+      [
+        23,
+        40
+      ],
+      [
+        49,
+        78
+      ]
+    ],
+    "detail": "Flowers in a cup",
+    "second": {
+      "title": "A familiar courtyard",
+      "copy": "High walls give the exchange a sheltered setting. A memory may hold the feeling of a place as strongly as the event itself."
+    },
+    "third": {
+      "title": "More cups in a row",
+      "copy": "Flowers appear in several vessels. A small kindness can belong to a pattern that someone has kept alive over years."
+    },
+    "question": "Does this mean an ex will contact me?",
+    "answer": "A familiar feeling can return without a person returning. Consider whether you miss someone, a place or who you were then.",
+    "compare": [
+      {
+        "id": "judgement",
+        "copy": "The flowers bring back a familiar kindness. The trumpet asks what you understand differently about that time today."
+      },
+      {
+        "id": "ten-of-pentacles",
+        "copy": "The courtyard holds a personal memory. The family archway shows what a whole household might pass down."
+      }
+    ]
+  },
+  "seven-of-cups": {
+    "intro": "The Seven of Cups explores the attraction of several possible futures. What does each one look like on an ordinary weekday?",
+    "upright": "A rich imagination",
+    "reversed": "A choice comes into focus",
+    "scene": "How can I choose an evening class?",
+    "up": "Every description makes a different future feel possible. You catch yourself imagining the finished work before looking at the weekly exercises.",
+    "down": "Seeing a sample lesson narrows the list. One activity feels interesting even when the result is still rough.",
+    "points": [
+      [
+        75,
+        29
+      ],
+      [
+        39,
+        24
+      ],
+      [
+        41,
+        60
+      ]
+    ],
+    "detail": "A cloud of choices",
+    "second": {
+      "title": "A covered figure",
+      "copy": "One shape is hidden beneath a cloth. An option you know little about can become a screen for everything you want it to be."
+    },
+    "third": {
+      "title": "A reaching hand",
+      "copy": "The viewer reaches toward the display without touching it. What could turn admiration from a distance into a useful test?"
+    },
+    "question": "Are all the choices illusions?",
+    "answer": "Several options may be real. The uncertainty lies in how much of each picture comes from evidence and how much you have supplied.",
+    "compare": [
+      {
+        "id": "the-moon",
+        "copy": "The cups offer too many vivid possibilities. The Moon leaves the path itself difficult to see."
+      },
+      {
+        "id": "two-of-wands",
+        "copy": "The floating pictures invite imagination. A globe in the hand helps turn a wish into a route."
+      }
+    ]
+  },
+  "eight-of-cups": {
+    "intro": "The Eight of Cups asks why someone might leave something valuable behind. A chapter can matter deeply and still feel complete.",
+    "upright": "Seeking something different",
+    "reversed": "Between staying and going",
+    "scene": "Should I step away from a weekly group?",
+    "up": "The friendships still matter, yet the meetings no longer offer the kind of challenge that drew you there.",
+    "down": "You alternate between quitting and returning. What would need to be different for another visit to feel worthwhile?",
+    "points": [
+      [
+        35,
+        59
+      ],
+      [
+        30,
+        20
+      ],
+      [
+        81,
+        55
+      ]
+    ],
+    "detail": "Cups left behind",
+    "second": {
+      "title": "A moon with two faces",
+      "copy": "A bright disc overlaps a crescent. You can feel ready for change and attached to a familiar chapter in the very same hour."
+    },
+    "third": {
+      "title": "A walking staff",
+      "copy": "The walker has taken something useful along. What could you carry forward even if you decide to leave an arrangement behind?"
+    },
+    "question": "Is walking away the only reading?",
+    "answer": "A change in the way you participate can also fit. You might leave a role while staying connected to the people.",
+    "compare": [
+      {
+        "id": "death",
+        "copy": "The walker leaves a familiar arrangement by choice. The rider represents the larger transition an ending can bring."
+      },
+      {
+        "id": "the-hermit",
+        "copy": "The walker leaves something behind. The lantern suggests a question that might guide the search ahead."
+      }
+    ]
+  },
+  "nine-of-cups": {
+    "intro": "The Nine of Cups invites you to describe satisfaction in your own words. Which wish would still appeal if nobody else knew it had come true?",
+    "upright": "Enough to enjoy",
+    "reversed": "An empty display",
+    "scene": "What would make my birthday enjoyable?",
+    "up": "You realize that a favorite meal with two friends would feel exactly right. It is a pleasure you can describe in detail.",
+    "down": "The restaurant looks wonderful in pictures but you spend dinner wishing you could hear the conversation.",
+    "points": [
+      [
+        54,
+        30
+      ],
+      [
+        47,
+        50
+      ],
+      [
+        23,
+        72
+      ]
+    ],
+    "detail": "Is this the wish card?",
+    "second": {
+      "title": "Folded arms",
+      "copy": "The seated figure seems settled. Try giving a satisfying moment a little time before deciding what you want to improve next."
+    },
+    "third": {
+      "title": "A simple bench",
+      "copy": "An ordinary seat supports a very public display. Which private pleasure would still be valuable if nobody else ever saw it?"
+    },
+    "question": "Will my wish come true?",
+    "answer": "This image can help you define satisfaction. It cannot promise that events will unfold as imagined or on a particular date.",
+    "compare": [
+      {
+        "id": "nine-of-pentacles",
+        "copy": "The seated figure savors a wish fulfilled. The garden shows the space and independence behind an enjoyable day."
+      },
+      {
+        "id": "ten-of-cups",
+        "copy": "One person sits beneath a display of cups. Under the rainbow, satisfaction includes a sense of belonging together."
+      }
+    ]
+  },
+  "ten-of-cups": {
+    "intro": "The Ten of Cups asks what belonging feels like in daily life. Look beyond the picture of happiness to the habits that make it possible.",
+    "upright": "A shared sense of home",
+    "reversed": "An ideal under strain",
+    "scene": "What makes a place feel like home?",
+    "up": "Someone remembers which mug you like and leaves it within reach. The small routine makes you feel expected.",
+    "down": "An ideal of a perfect family evening leaves little space for someone who needs time alone.",
+    "points": [
+      [
+        47,
+        30
+      ],
+      [
+        33,
+        58
+      ],
+      [
+        73,
+        64
+      ]
+    ],
+    "detail": "A rainbow of cups",
+    "second": {
+      "title": "Uplifted arms",
+      "copy": "The adults point beyond themselves toward a shared sight. What are the people in your circle proud to have built together?"
+    },
+    "third": {
+      "title": "A small house",
+      "copy": "A distant building gives the bright scene an everyday setting. Belonging often depends on what happens long after a celebration is over."
+    },
+    "question": "Can this describe a chosen family?",
+    "answer": "Yes. Friends, neighbors and other people who reliably make room for one another can give this scene its meaning.",
+    "compare": [
+      {
+        "id": "ten-of-pentacles",
+        "copy": "The rainbow illustrates emotional belonging. The archway draws attention to the customs and resources that help it last."
+      },
+      {
+        "id": "three-of-cups",
+        "copy": "A family scene explores a shared life. A small circle of dancers explores the joy of friendship."
+      }
+    ]
+  },
+  "page-of-cups": {
+    "intro": "The Page of Cups meets an unexpected feeling with curiosity. What might happen if you asked one friendly question before deciding what it meant?",
+    "upright": "A welcome surprise",
+    "reversed": "Second thoughts",
+    "scene": "How do I respond to an unexpected compliment?",
+    "up": "You let yourself enjoy the remark and ask which part of the story stayed with the reader.",
+    "down": "You spend the evening wondering whether the praise was sincere. What did the reader actually say?",
+    "points": [
+      [
+        22,
+        39
+      ],
+      [
+        58,
+        45
+      ],
+      [
+        23,
+        71
+      ]
+    ],
+    "detail": "An unexpected fish",
+    "second": {
+      "title": "Flowers on the tunic",
+      "copy": "A playful pattern echoes the lively encounter. A small creative detail can give you a way to express a feeling that is difficult to name."
+    },
+    "third": {
+      "title": "Waves behind the Page",
+      "copy": "Water rises and falls beyond the shore. A surprising feeling may change once it has had a little time to move."
+    },
+    "question": "Does the fish announce a message?",
+    "answer": "The fish suggests an unexpected encounter. The surprise might be your own response to a familiar person or idea.",
+    "compare": [
+      {
+        "id": "ace-of-cups",
+        "copy": "The overflowing cup marks a new feeling. The curious Page begins a conversation with what has appeared."
+      },
+      {
+        "id": "page-of-wands",
+        "copy": "One Page follows a surprising feeling. The other wants to see what can be made from a new idea."
+      }
+    ]
+  },
+  "knight-of-cups": {
+    "intro": "The Knight of Cups explores how a feeling becomes an invitation. Look at the distance between a beautiful gesture and a plan both people can enjoy.",
+    "upright": "A thoughtful approach",
+    "reversed": "A lovely idea on hold",
+    "scene": "What makes an invitation feel sincere?",
+    "up": "You mention a painting someone liked and suggest a particular afternoon at the gallery. The other person has a clear choice.",
+    "down": "You describe a wonderful outing several times without ever checking whether either of you is free.",
+    "points": [
+      [
+        73,
+        31
+      ],
+      [
+        23,
+        20
+      ],
+      [
+        54,
+        79
+      ]
+    ],
+    "detail": "A carried cup",
+    "second": {
+      "title": "Winged helmet",
+      "copy": "Wings add imagination to a carefully paced approach. How much of an invitation lives in the words and how much in the picture you imagine?"
+    },
+    "third": {
+      "title": "A narrow stream",
+      "copy": "A crossing lies ahead of the horse. A lovely offer may need an ordinary detail, such as a time and place, before it can happen."
+    },
+    "question": "Does romance imply a lasting relationship?",
+    "answer": "A thoughtful invitation can be meaningful on its own. A longer pattern becomes visible through mutual choices over time.",
+    "compare": [
+      {
+        "id": "the-lovers",
+        "copy": "The Knight makes an invitation. The Lovers asks how accepting it might fit the commitments you value."
+      },
+      {
+        "id": "knight-of-wands",
+        "copy": "One horse moves carefully to protect a full cup. The other rears with the excitement of setting out."
+      }
+    ]
+  },
+  "queen-of-cups": {
+    "intro": "The Queen of Cups asks what it means to listen closely while staying aware of your own feelings. Where does your responsibility end?",
+    "upright": "Attentive company",
+    "reversed": "Taking too much home",
+    "scene": "How can I listen without taking over?",
+    "up": "You ask whether your friend wants ideas or company. For once there is no need to solve the whole problem before saying goodnight.",
+    "down": "Long after the call ends you are still planning their next move. Which decision belongs to your friend?",
+    "points": [
+      [
+        27,
+        44
+      ],
+      [
+        73,
+        18
+      ],
+      [
+        34,
+        78
+      ]
+    ],
+    "detail": "A closed cup",
+    "second": {
+      "title": "An elaborate seat",
+      "copy": "The throne is carved with small figures. Being a good listener may depend on having support of your own around you."
+    },
+    "third": {
+      "title": "A pebbled shore",
+      "copy": "The water comes right up to a firm edge. Consider where another person’s feelings end and your own response begins."
+    },
+    "question": "Does intuition reveal what someone feels?",
+    "answer": "Empathy can suggest a thoughtful question. The other person remains the best source for how they would describe their experience.",
+    "compare": [
+      {
+        "id": "the-high-priestess",
+        "copy": "The Queen attends to a feeling with care. The Priestess allows some of its meaning to remain private."
+      },
+      {
+        "id": "temperance",
+        "copy": "The closed vessel suggests emotional boundaries. Two open vessels show how much to let flow between them."
+      }
+    ]
+  },
+  "king-of-cups": {
+    "intro": "The King of Cups holds a steady course through strong emotions. Can you show that something matters while leaving the conversation open?",
+    "upright": "Composure with warmth",
+    "reversed": "Feeling out of reach",
+    "scene": "How do I chair a difficult conversation?",
+    "up": "You acknowledge disappointment before explaining the decision. The room has time to respond and the discussion stays specific.",
+    "down": "You sound so calm that nobody realizes you also have concerns. What would honest composure sound like?",
+    "points": [
+      [
+        22,
+        74
+      ],
+      [
+        72,
+        47
+      ],
+      [
+        77,
+        69
+      ]
+    ],
+    "detail": "A seat at sea",
+    "second": {
+      "title": "A scepter and a cup",
+      "copy": "The king holds two objects separately. Having responsibility for a decision can coexist with caring how it will feel to those affected."
+    },
+    "third": {
+      "title": "A passing ship",
+      "copy": "A vessel travels behind the seated figure. People around you may be moving at a different pace even when you feel composed."
+    },
+    "question": "Does a calm manner mean indifference?",
+    "answer": "The surface gives only part of the picture. Notice whether quiet words are followed by attentive, considerate behavior.",
+    "compare": [
+      {
+        "id": "justice",
+        "copy": "The King considers how to hold a difficult feeling. Justice considers how to reach a fair decision in its presence."
+      },
+      {
+        "id": "strength",
+        "copy": "The King stays seated amid the waves. Strength meets a powerful impulse through close, gentle contact."
+      }
+    ]
+  },
+  "ace-of-swords": {
+    "intro": "The Ace of Swords marks a moment when the right question cuts through a confusing discussion. What can you now say precisely?",
+    "upright": "A useful distinction",
+    "reversed": "Clarity still missing",
+    "scene": "How do we untangle a confusing brief?",
+    "up": "One question reveals that the client wants a shorter form while the team has been redesigning the whole site.",
+    "down": "Everyone agrees the form should be simpler, yet each person means something different by that word.",
+    "points": [
+      [
+        47,
+        18
+      ],
+      [
+        36,
+        62
+      ],
+      [
+        43,
+        79
+      ]
+    ],
+    "detail": "A crown on the blade",
+    "second": {
+      "title": "The firm grip",
+      "copy": "A hand emerges from a cloud and closes around the hilt. A clear statement often begins by getting hold of one specific fact."
+    },
+    "third": {
+      "title": "Sharp peaks below",
+      "copy": "A difficult landscape stretches beneath the blade. Seeing a problem clearly is a beginning, even when carrying out the answer will take work."
+    },
+    "question": "Is a sudden insight always true?",
+    "answer": "Clarity is a feeling as well as a quality of evidence. Try explaining what would confirm or challenge the idea.",
+    "compare": [
+      {
+        "id": "justice",
+        "copy": "The Ace gives an idea a clear edge. Justice weighs how that idea should be applied to a real decision."
+      },
+      {
+        "id": "page-of-swords",
+        "copy": "The raised blade marks a moment of clarity. The Page wants to check where an idea came from."
+      }
+    ]
+  },
+  "two-of-swords": {
+    "intro": "The Two of Swords holds two possibilities in balance. Notice what the effort of keeping both available costs you.",
+    "upright": "Time to weigh a choice",
+    "reversed": "Pressure builds",
+    "scene": "Why am I putting off a reply?",
+    "up": "You are waiting for one date that affects both invitations. A short pause gives you time to check it.",
+    "down": "You now have both dates but the wish to please everyone makes even opening the messages uncomfortable.",
+    "points": [
+      [
+        34,
+        39
+      ],
+      [
+        52,
+        53
+      ],
+      [
+        70,
+        21
+      ]
+    ],
+    "detail": "A covered gaze",
+    "second": {
+      "title": "Crossed arms",
+      "copy": "Both arms are occupied keeping the swords in position. Holding two possibilities open can itself become a demanding task."
+    },
+    "third": {
+      "title": "A crescent moon",
+      "copy": "Only part of the moon is bright. A decision may have to leave room for something you cannot yet know."
+    },
+    "question": "Does a pause mean no?",
+    "answer": "A pause could mean uncertainty, a need for information or a wish for more time. Ask what would make an answer possible.",
+    "compare": [
+      {
+        "id": "two-of-wands",
+        "copy": "The crossed swords hold a decision still. The globe invites a closer look at where each route could lead."
+      },
+      {
+        "id": "the-hanged-man",
+        "copy": "The seated figure keeps two options in balance. The hanging figure changes the angle from which both are seen."
+      }
+    ]
+  },
+  "three-of-swords": {
+    "intro": "The Three of Swords gives a hurt a visible shape. Naming the specific disappointment can make it easier to decide what you need next.",
+    "upright": "An honest hurt",
+    "reversed": "The first room for repair",
+    "scene": "What hurt about being left off the list?",
+    "up": "The list was small, but you had understood the invitation as a promise. Naming that expectation makes the hurt more specific.",
+    "down": "You can finally describe what happened without reliving the whole evening. You still get to decide what repair would mean.",
+    "points": [
+      [
+        51,
+        49
+      ],
+      [
+        71,
+        21
+      ],
+      [
+        28,
+        72
+      ]
+    ],
+    "detail": "A pierced heart",
+    "second": {
+      "title": "Low clouds",
+      "copy": "Clouds occupy almost all the space above the heart. During a disappointment it can be hard to imagine how the same scene might look later."
+    },
+    "third": {
+      "title": "Lines of rain",
+      "copy": "The rain falls past the heart toward the edge of the picture. An emotion can change even when the words that prompted it cannot be taken back."
+    },
+    "question": "Can this card confirm a breakup?",
+    "answer": "No. The heart can represent a painful conversation, a disappointment or an old hurt. It cannot decide the future of a relationship.",
+    "compare": [
+      {
+        "id": "five-of-cups",
+        "copy": "The pierced heart names a sharp hurt. The fallen cups show what it feels like to miss what was lost."
+      },
+      {
+        "id": "ten-of-swords",
+        "copy": "Three blades make pain visible. Ten blades mark the point where continuing an approach has become exhausting."
+      }
+    ]
+  },
+  "four-of-swords": {
+    "intro": "The Four of Swords invites a deliberate break from a demanding question. What would give your attention a genuine rest?",
+    "upright": "A protected pause",
+    "reversed": "An uneasy return",
+    "scene": "What would count as a real break?",
+    "up": "An hour away from the inbox gives you enough distance to recognize which replies can wait until tomorrow.",
+    "down": "You spend the whole break composing answers in your head. What could mark a clearer end to the working day?",
+    "points": [
+      [
+        45,
+        83
+      ],
+      [
+        24,
+        32
+      ],
+      [
+        71,
+        53
+      ]
+    ],
+    "detail": "A single sword below",
+    "second": {
+      "title": "A colored window",
+      "copy": "Color enters a very still room from one small area. Even during a deliberate break, a little contact with the outside world can be welcome."
+    },
+    "third": {
+      "title": "Hands at rest",
+      "copy": "The hands meet over the chest without holding a tool. What would it feel like to leave a task genuinely untouched for a while?"
+    },
+    "question": "How do I know when to return?",
+    "answer": "Try imagining the smallest part of the task. Notice whether returning feels possible at a gentler pace and what support would help.",
+    "compare": [
+      {
+        "id": "the-hermit",
+        "copy": "The resting figure sets the issue down. The Hermit uses quiet time to investigate it."
+      },
+      {
+        "id": "the-hanged-man",
+        "copy": "The recumbent figure needs stillness. A suspended figure may need to see an old question from another angle."
+      }
+    ]
+  },
+  "five-of-swords": {
+    "intro": "The Five of Swords brings the aftermath of an argument into focus. What happened to trust while everyone was trying to make a point?",
+    "upright": "The price of winning",
+    "reversed": "Reopening a conversation",
+    "scene": "What did winning the debate cost?",
+    "up": "You get your preferred date, then notice the people who usually volunteer have stopped suggesting ideas.",
+    "down": "Returning to the conversation lets you acknowledge the interruption and hear the concern that got cut short.",
+    "points": [
+      [
+        24,
+        58
+      ],
+      [
+        46,
+        21
+      ],
+      [
+        38,
+        80
+      ]
+    ],
+    "detail": "The departing figures",
+    "second": {
+      "title": "Torn clouds",
+      "copy": "Long strips of cloud pull across the sky. Tension can hang over a room after the words themselves have stopped."
+    },
+    "third": {
+      "title": "Blades on the ground",
+      "copy": "Some weapons are no longer in anyone’s hands. Leaving an argument unfinished can be a meaningful choice when another exchange would only repeat it."
+    },
+    "question": "Who is the person holding the swords?",
+    "answer": "Try the scene from more than one position. You might recognize the person defending a point and the person tired of discussing it.",
+    "compare": [
+      {
+        "id": "five-of-wands",
+        "copy": "The swords show the aftermath of a dispute. The staffs capture the earlier moment when ideas still compete."
+      },
+      {
+        "id": "justice",
+        "copy": "The scattered blades invite attention to the cost of winning. The scales ask what a fair resolution would require."
+      }
+    ]
+  },
+  "six-of-swords": {
+    "intro": "The Six of Swords follows a transition already underway. Some things travel with you even when the surroundings begin to change.",
+    "upright": "Help with a crossing",
+    "reversed": "What still travels with you",
+    "scene": "How can I settle into a new team?",
+    "up": "A colleague walks you through the first handover. One familiar face makes a changed routine easier to navigate.",
+    "down": "The old team still sends every question your way. What part of the earlier role has traveled with you?",
+    "points": [
+      [
+        76,
+        38
+      ],
+      [
+        28,
+        34
+      ],
+      [
+        51,
+        73
+      ]
+    ],
+    "detail": "Swords aboard",
+    "second": {
+      "title": "The long pole",
+      "copy": "The standing figure reaches below the waterline to move the boat. Practical support can be doing important work out of sight."
+    },
+    "third": {
+      "title": "A seated pair",
+      "copy": "The passengers face away from where they started. Even a welcome transition can leave someone with very little to say at first."
+    },
+    "question": "Does the boat mean moving house?",
+    "answer": "A change in surroundings is one possibility. The distance might also come from changing a routine or stepping back from a difficult exchange.",
+    "compare": [
+      {
+        "id": "eight-of-cups",
+        "copy": "Passengers accept help with a crossing. A lone walker explores the decision to leave something familiar."
+      },
+      {
+        "id": "the-chariot",
+        "copy": "The ferry emphasizes support during a transition. The driver emphasizes responsibility for directing the journey."
+      }
+    ]
+  },
+  "seven-of-swords": {
+    "intro": "The Seven of Swords asks how much of a plan to share and when. Where does useful privacy become a problem for someone else?",
+    "upright": "A quiet strategy",
+    "reversed": "Time to explain",
+    "scene": "When should I share my plan?",
+    "up": "Trying an idea on your own gives you the freedom to discard an awkward first version without asking a group to follow every step.",
+    "down": "The experiment now affects a shared deadline. Giving an accurate update becomes more important than keeping the surprise.",
+    "points": [
+      [
+        41,
+        31
+      ],
+      [
+        82,
+        49
+      ],
+      [
+        25,
+        69
+      ]
+    ],
+    "detail": "A backward glance",
+    "second": {
+      "title": "Two upright swords",
+      "copy": "Two blades remain where they were. A clever shortcut can leave a visible remainder that someone will eventually need to address."
+    },
+    "third": {
+      "title": "Quiet steps",
+      "copy": "The figure moves on the balls of the feet. Consider the difference between keeping a draft private and withholding a change that affects others."
+    },
+    "question": "Is this proof that someone lied?",
+    "answer": "No. Consider which facts are missing and whether there is a direct way to check them. Privacy has many possible explanations.",
+    "compare": [
+      {
+        "id": "the-high-priestess",
+        "copy": "The departing figure makes a deliberate choice about disclosure. The veil represents something still unknown."
+      },
+      {
+        "id": "justice",
+        "copy": "The departing figure considers what to reveal. The scales ask how that choice affects other people."
+      }
+    ]
+  },
+  "eight-of-swords": {
+    "intro": "The Eight of Swords pictures how hard it can be to see options under pressure. Which limits are known and which still need checking?",
+    "upright": "A narrow field of view",
+    "reversed": "One opening appears",
+    "scene": "Am I allowed to suggest another approach?",
+    "up": "You have heard the rule repeated for years but have never seen it written down. It feels difficult even to ask about it.",
+    "down": "A colleague shows you where exceptions are considered. You now have a specific question and someone who can answer it.",
+    "points": [
+      [
+        70,
+        49
+      ],
+      [
+        30,
+        50
+      ],
+      [
+        49,
+        82
+      ]
+    ],
+    "detail": "A gap between blades",
+    "second": {
+      "title": "A loose binding",
+      "copy": "The cloth wraps around the figure’s arms. Try distinguishing a limit you can name from one whose extent you have never had a chance to check."
+    },
+    "third": {
+      "title": "Water at the feet",
+      "copy": "Small pools break up the ground. A next step may require attention to footing even when an opening becomes visible."
+    },
+    "question": "Does this mean the obstacle is imaginary?",
+    "answer": "Real constraints deserve recognition. A useful distinction is between what is fixed, what is uncertain and what might change with support.",
+    "compare": [
+      {
+        "id": "two-of-swords",
+        "copy": "A ring of blades makes options hard to see. Two crossed blades keep known options carefully balanced."
+      },
+      {
+        "id": "the-devil",
+        "copy": "The blindfold limits what seems possible. The chains invite a closer look at what keeps a familiar pattern rewarding."
+      }
+    ]
+  },
+  "nine-of-swords": {
+    "intro": "The Nine of Swords explores the way a worry can fill a quiet room. What changes when you put the thought into words?",
+    "upright": "A thought on repeat",
+    "reversed": "Sharing the worry",
+    "scene": "What keeps drawing me back to yesterday’s mistake?",
+    "up": "You keep replaying a sentence from the meeting. Each imagined response starts to sound almost as real as the conversation itself.",
+    "down": "Saying the concern out loud helps you separate the words you remember from the response you were afraid of hearing.",
+    "points": [
+      [
+        43,
+        26
+      ],
+      [
+        58,
+        46
+      ],
+      [
+        71,
+        80
+      ]
+    ],
+    "detail": "Rows in the dark",
+    "second": {
+      "title": "A bowed head",
+      "copy": "The figure’s hands cover their face. An unanswered question can occupy so much attention that the room around it almost disappears."
+    },
+    "third": {
+      "title": "A patterned cover",
+      "copy": "Color and detail remain close to the figure. A familiar object or a conversation with someone you trust can bring an ordinary moment back into view."
+    },
+    "question": "Is worry a prediction?",
+    "answer": "No. An upsetting thought can feel convincing without giving you new evidence. What do you actually know about the situation today?",
+    "compare": [
+      {
+        "id": "the-moon",
+        "copy": "The sleepless figure shows worry repeating itself. The moonlit path shows the uncertainty that can feed it."
+      },
+      {
+        "id": "four-of-swords",
+        "copy": "One bed holds a person wrestling with a thought. Another offers a picture of laying the question aside."
+      }
+    ]
+  },
+  "ten-of-swords": {
+    "intro": "The Ten of Swords marks the limit of an approach. What effort could you stop making once you acknowledge that it has run its course?",
+    "upright": "A clear stopping point",
+    "reversed": "A first step beyond",
+    "scene": "When is a draft finished?",
+    "up": "Several rounds of corrections have started undoing earlier improvements. The current approach has reached the end of its usefulness.",
+    "down": "A day later you recognize one paragraph worth carrying into a much shorter version. The rest can stay in the archive.",
+    "points": [
+      [
+        28,
+        57
+      ],
+      [
+        62,
+        42
+      ],
+      [
+        72,
+        70
+      ]
+    ],
+    "detail": "A strip of light",
+    "second": {
+      "title": "A row of blades",
+      "copy": "The blades fill nearly the entire width of the scene. When a process has reached its limit, one more effort may have little room to help."
+    },
+    "third": {
+      "title": "The distant water",
+      "copy": "The water beyond the figure appears calm. The end of one exhausting task may coexist with parts of your day that continue as usual."
+    },
+    "question": "Does this image predict physical harm?",
+    "answer": "No. The dramatic image speaks to finality and exhaustion. It cannot predict an injury or establish that anyone is in danger.",
+    "compare": [
+      {
+        "id": "death",
+        "copy": "Ten blades emphasize an exhausted approach. The rider explores the transition that can follow an ending."
+      },
+      {
+        "id": "three-of-swords",
+        "copy": "The fallen figure suggests reaching a limit. The pierced heart gives a particular disappointment a name."
+      }
+    ]
+  },
+  "page-of-swords": {
+    "intro": "The Page of Swords asks where a piece of information came from. Curiosity becomes especially useful when a story seems too good to leave unchecked.",
+    "upright": "Following a question",
+    "reversed": "Sharing too soon",
+    "scene": "How do I check a surprising claim?",
+    "up": "Following a quotation back to the original interview reveals the question that prompted it. The answer makes more sense in context.",
+    "down": "You forward a clever headline and only later notice the date. Who might need the correction as well?",
+    "points": [
+      [
+        34,
+        30
+      ],
+      [
+        74,
+        38
+      ],
+      [
+        46,
+        80
+      ]
+    ],
+    "detail": "A sideways glance",
+    "second": {
+      "title": "A blade held high",
+      "copy": "The sword reaches toward the top edge. A question can be ready before the person asking it has chosen the right moment."
+    },
+    "third": {
+      "title": "Uneven ground",
+      "copy": "Both feet adjust to sloping land. A curious reader can change their stance when a better source becomes available."
+    },
+    "question": "Does this Page mean someone is watching me?",
+    "answer": "An alert figure can suggest curiosity. It provides no evidence of surveillance or of another person’s private behavior.",
+    "compare": [
+      {
+        "id": "ace-of-swords",
+        "copy": "The Page follows a question. The Ace captures the instant a useful distinction becomes clear."
+      },
+      {
+        "id": "seven-of-swords",
+        "copy": "The Page looks for information. The departing figure considers what information to keep private."
+      }
+    ]
+  },
+  "knight-of-swords": {
+    "intro": "The Knight of Swords brings energy to a clear purpose. What still deserves a moment of attention when speed feels essential?",
+    "upright": "Decisive movement",
+    "reversed": "A rushed response",
+    "scene": "How quickly should I correct an error?",
+    "up": "A wrong address has gone out to the group. A short correction with the exact location can prevent further confusion.",
+    "down": "You rush to explain who made the mistake before checking which address is right. What information do people need first?",
+    "points": [
+      [
+        32,
+        44
+      ],
+      [
+        79,
+        18
+      ],
+      [
+        22,
+        70
+      ]
+    ],
+    "detail": "A charging horse",
+    "second": {
+      "title": "Streaming fabric",
+      "copy": "The cloak trails behind the rider. Once an argument gathers speed, details can fall behind the point someone wants to make."
+    },
+    "third": {
+      "title": "Windblown trees",
+      "copy": "The landscape registers the force of the wind. What is pushing this decision along besides your own sense of urgency?"
+    },
+    "question": "Is directness the same as aggression?",
+    "answer": "A direct message can leave room for a reply. Notice whether the pace lets the other person finish a thought.",
+    "compare": [
+      {
+        "id": "knight-of-wands",
+        "copy": "One Knight pursues a specific point. The other follows the excitement of an adventure."
+      },
+      {
+        "id": "the-chariot",
+        "copy": "The charging rider gathers speed. The charioteer coordinates several impulses that could pull apart."
+      }
+    ]
+  },
+  "queen-of-swords": {
+    "intro": "The Queen of Swords explores how to give an honest answer while leaving room to hear something new. What would a precise and kind reply sound like?",
+    "upright": "Clear words",
+    "reversed": "A sharp edge",
+    "scene": "How can I give honest feedback kindly?",
+    "up": "You point to the sentence where you lost the thread and ask what the writer intended the reader to understand.",
+    "down": "Your first comment is so final that the writer stops explaining. What did you assume about the purpose of the draft?",
+    "points": [
+      [
+        74,
+        38
+      ],
+      [
+        50,
+        28
+      ],
+      [
+        31,
+        59
+      ]
+    ],
+    "detail": "An outstretched hand",
+    "second": {
+      "title": "A vertical sword",
+      "copy": "The blade keeps a clear line beside the open hand. You can remain willing to listen while holding a definite standard for an answer."
+    },
+    "third": {
+      "title": "Carved details",
+      "copy": "Look closely at the work on the side of the seat. Experience can sharpen judgment through small distinctions that others easily miss."
+    },
+    "question": "Does this Queen suggest emotional coldness?",
+    "answer": "A clear boundary can be an expression of care. Consider the words used and whether the conversation allows a fair response.",
+    "compare": [
+      {
+        "id": "justice",
+        "copy": "The Queen combines candor with a willingness to listen. Justice weighs the evidence behind a conclusion."
+      },
+      {
+        "id": "queen-of-cups",
+        "copy": "The open hand invites an honest reply. The covered cup makes room for feelings that still need privacy."
+      }
+    ]
+  },
+  "king-of-swords": {
+    "intro": "The King of Swords asks how a conclusion was reached. A reliable standard should be clear enough for another person to question it.",
+    "upright": "Consistent reasoning",
+    "reversed": "A rigid verdict",
+    "scene": "How should we choose between competing proposals?",
+    "up": "You agree on criteria before reading the names. The group can explain how each proposal met the same requirements.",
+    "down": "The scoring system looks precise but leaves out the people who will use the result. Which question does the form never ask?",
+    "points": [
+      [
+        42,
+        30
+      ],
+      [
+        27,
+        50
+      ],
+      [
+        80,
+        20
+      ]
+    ],
+    "detail": "A frontal gaze",
+    "second": {
+      "title": "The angled blade",
+      "copy": "The sword tilts slightly beside the upright figure. Even a confident conclusion can leave space for a change in evidence."
+    },
+    "third": {
+      "title": "Open sky",
+      "copy": "The air above the seat gives the eye room to travel. A broader view may reveal who is missing from a carefully reasoned account."
+    },
+    "question": "Does authority guarantee a sound decision?",
+    "answer": "Expertise is most useful when the reasoning is open to inspection. Ask what evidence matters and what would change the conclusion.",
+    "compare": [
+      {
+        "id": "the-emperor",
+        "copy": "The King examines the reasoning behind a decision. The Emperor sets up a structure for carrying it out."
+      },
+      {
+        "id": "justice",
+        "copy": "The King asks whether a standard is coherent. The scales ask whether its consequences are fair."
+      }
+    ]
+  },
+  "ace-of-pentacles": {
+    "intro": "The Ace of Pentacles is a practical opportunity in its earliest form. What could you touch, measure or try before deciding how far to take it?",
+    "upright": "Something to build on",
+    "reversed": "A missing condition",
+    "scene": "Could I turn a spare room into a workshop?",
+    "up": "Someone offers a sturdy secondhand bench. For the first time you can picture where the tools would go.",
+    "down": "The bench is perfect except for the narrow staircase. One missing measurement changes the plan.",
+    "points": [
+      [
+        65,
+        78
+      ],
+      [
+        45,
+        30
+      ],
+      [
+        30,
+        39
+      ]
+    ],
+    "detail": "The garden gate",
+    "second": {
+      "title": "A single coin",
+      "copy": "The coin is large enough to see in detail. An opportunity becomes easier to evaluate when you can describe exactly what you have been offered."
+    },
+    "third": {
+      "title": "An open palm",
+      "copy": "The fingers support the coin loosely. There is time to look at a possibility before deciding what to do with it."
+    },
+    "question": "Does the Ace promise money?",
+    "answer": "A resource can be time, access to a room or a useful introduction. The image cannot guarantee income.",
+    "compare": [
+      {
+        "id": "page-of-pentacles",
+        "copy": "The coin appears as an opportunity. The Page shows the attention it takes to learn how to use it."
+      },
+      {
+        "id": "the-magician",
+        "copy": "The offered coin is one tangible resource. The Magician explores what several resources can do together."
+      }
+    ]
+  },
+  "three-of-pentacles": {
+    "intro": "The Three of Pentacles looks at how different kinds of skill meet in one piece of work. Whose view of the task are you missing?",
+    "upright": "A useful collaboration",
+    "reversed": "Conflicting instructions",
+    "scene": "Who should review our exhibition?",
+    "up": "An installer notices that the labels look fine on paper but sit too high for seated visitors.",
+    "down": "Three reviewers send contradictory notes. Nobody knows who has the final say about a change.",
+    "points": [
+      [
+        58,
+        48
+      ],
+      [
+        49,
+        27
+      ],
+      [
+        27,
+        68
+      ]
+    ],
+    "detail": "Three perspectives",
+    "second": {
+      "title": "Coins in the arch",
+      "copy": "Three designs fit one structure. Different kinds of expertise can become visible in a single piece of finished work."
+    },
+    "third": {
+      "title": "A raised platform",
+      "copy": "The craftsperson sees the work from another height. A person doing the job may spot a constraint that never appeared on a plan."
+    },
+    "question": "Does criticism mean the work is poor?",
+    "answer": "Specific feedback can show that someone has taken the work seriously. Which comment helps you make a concrete improvement?",
+    "compare": [
+      {
+        "id": "eight-of-pentacles",
+        "copy": "The builders coordinate different skills. The seated worker concentrates on improving one technique."
+      },
+      {
+        "id": "the-hierophant",
+        "copy": "The arch brings several perspectives together. The seated teacher passes a tradition to learners."
+      }
+    ]
+  },
+  "four-of-pentacles": {
+    "intro": "The Four of Pentacles asks what you gain by holding something close and what you might find harder to do with both hands full.",
+    "upright": "Protecting what matters",
+    "reversed": "Loosening the grip",
+    "scene": "Could I lend a treasured book?",
+    "up": "Explaining why this copy matters makes it easier to agree when it will come home.",
+    "down": "You realize a photograph of the inscription holds the memory. Sharing the book starts to feel easier.",
+    "points": [
+      [
+        38,
+        81
+      ],
+      [
+        59,
+        28
+      ],
+      [
+        21,
+        66
+      ]
+    ],
+    "detail": "Coins underfoot",
+    "second": {
+      "title": "A coin above the head",
+      "copy": "The upper coin sits where a crown might go. Something you own can quietly become part of how you define yourself."
+    },
+    "third": {
+      "title": "The distant town",
+      "copy": "A busy town lies behind a solitary figure. Consider what guarding a possession makes possible and what contact it may cost."
+    },
+    "question": "Is keeping something for myself selfish?",
+    "answer": "A boundary can protect something hard to replace. Ask whether the boundary still serves the reason you put it there.",
+    "compare": [
+      {
+        "id": "the-devil",
+        "copy": "The seated figure guards a possession. The chained figures invite a closer look at how attachment can limit freedom."
+      },
+      {
+        "id": "six-of-pentacles",
+        "copy": "Coins held close protect a reserve. Coins changing hands ask when and how to share it."
+      }
+    ]
+  },
+  "five-of-pentacles": {
+    "intro": "The Five of Pentacles explores the experience of being left outside. What might make help easier to recognize and reach?",
+    "upright": "A difficult distance",
+    "reversed": "Support within reach",
+    "scene": "Why did I stop going to the group?",
+    "up": "The meeting moved across town. Missing the last bus twice made an invitation feel less and less usable.",
+    "down": "A member offers to walk with you to an earlier bus. A small change makes returning feel possible.",
+    "points": [
+      [
+        50,
+        60
+      ],
+      [
+        49,
+        36
+      ],
+      [
+        23,
+        78
+      ]
+    ],
+    "detail": "Two walkers",
+    "second": {
+      "title": "A bright window",
+      "copy": "Color stands out against the cold scene. Help can be close by and still feel difficult to approach or recognize."
+    },
+    "third": {
+      "title": "Tracks through snow",
+      "copy": "The two people move through the same weather at different speeds. What would make it easier for someone to keep you company?"
+    },
+    "question": "Does this mean I will face poverty?",
+    "answer": "The scene can reflect feeling shut out or short of support. A draw cannot predict your finances or your access to shelter.",
+    "compare": [
+      {
+        "id": "six-of-cups",
+        "copy": "Two travelers move through cold surroundings. A flower offered in a courtyard illustrates how a small welcome can feel."
+      },
+      {
+        "id": "six-of-pentacles",
+        "copy": "The walkers show the difficulty of reaching support. The scales ask how help is offered and on what terms."
+      }
+    ]
+  },
+  "six-of-pentacles": {
+    "intro": "The Six of Pentacles asks what makes an exchange feel fair. A gift can feel very different when the expectations around it are clear.",
+    "upright": "A freely given hand",
+    "reversed": "An unspoken obligation",
+    "scene": "What makes a favor feel fair?",
+    "up": "A neighbor offers a lift and checks which time would help. You both understand that a single trip is enough.",
+    "down": "The favor becomes a standing expectation. Neither of you remembers agreeing to every Friday.",
+    "points": [
+      [
+        81,
+        38
+      ],
+      [
+        31,
+        51
+      ],
+      [
+        47,
+        70
+      ]
+    ],
+    "detail": "A set of scales",
+    "second": {
+      "title": "Coins changing hands",
+      "copy": "The exchange takes place in full view. Giving something useful can feel very different depending on how much privacy the recipient wants."
+    },
+    "third": {
+      "title": "Two open hands",
+      "copy": "The kneeling figures approach from different sides. They may need different things even if the same offer is available to both."
+    },
+    "question": "Must a gift be returned in kind?",
+    "answer": "The card leaves room for generosity without repayment. If either person expects an exchange, putting that expectation into words matters.",
+    "compare": [
+      {
+        "id": "four-of-pentacles",
+        "copy": "The scales help a giver decide how to share. The seated figure asks what feels necessary to keep."
+      },
+      {
+        "id": "two-of-cups",
+        "copy": "The coins highlight a difference in resources. The cups show what it feels like for both people to have a voice."
+      }
+    ]
+  },
+  "seven-of-pentacles": {
+    "intro": "The Seven of Pentacles pauses halfway through a long effort. Which signs of growth would help you decide whether to keep tending it the same way?",
+    "upright": "Taking stock",
+    "reversed": "A method under review",
+    "scene": "Is my language practice helping?",
+    "up": "An old recording reveals how much more of a story you can tell without pausing for words.",
+    "down": "You keep finishing exercises yet freeze in conversation. Which part of speaking gets the least practice?",
+    "points": [
+      [
+        58,
+        52
+      ],
+      [
+        30,
+        47
+      ],
+      [
+        73,
+        81
+      ]
+    ],
+    "detail": "A gardener at rest",
+    "second": {
+      "title": "Fruit on the vine",
+      "copy": "Coins appear at several heights among the leaves. Progress may be easier to see when you look across the whole season."
+    },
+    "third": {
+      "title": "A low coin",
+      "copy": "One result sits apart from the cluster. A modest change close to your feet can be easy to overlook while you watch the larger crop."
+    },
+    "question": "How long must I wait for results?",
+    "answer": "There is no countdown in the picture. Choose an observable sign of progress and a moment to look again.",
+    "compare": [
+      {
+        "id": "the-hanged-man",
+        "copy": "The gardener pauses to inspect a result. The hanging figure pauses to discover another perspective."
+      },
+      {
+        "id": "eight-of-pentacles",
+        "copy": "The gardener evaluates a season of effort. The worker looks closely at the next repetition."
+      }
+    ]
+  },
+  "eight-of-pentacles": {
+    "intro": "The Eight of Pentacles follows a skill from one attempt to the next. What can you see in the latest version that you missed in the first?",
+    "upright": "Practice with attention",
+    "reversed": "Polishing past the point",
+    "scene": "How can I improve my lettering?",
+    "up": "Practicing the same curve across one line of paper makes a difference in pressure easy to see.",
+    "down": "After the tenth rewrite you can barely see the words. Someone reading the sign from across the room might spot the real issue.",
+    "points": [
+      [
+        74,
+        28
+      ],
+      [
+        61,
+        48
+      ],
+      [
+        25,
+        75
+      ]
+    ],
+    "detail": "A row of coins",
+    "second": {
+      "title": "The lifted tool",
+      "copy": "The tool is poised before another mark. Care sometimes consists of a brief pause to see exactly where the next stroke belongs."
+    },
+    "third": {
+      "title": "The distant town",
+      "copy": "Buildings stand well away from the bench. Focused time on a single technique can prepare work that others will eventually use."
+    },
+    "question": "Is more practice always the answer?",
+    "answer": "Repetition is useful when it teaches you something. A clear example or a different kind of feedback may help more than another identical attempt.",
+    "compare": [
+      {
+        "id": "three-of-pentacles",
+        "copy": "One person concentrates on a technique. Three people show how that technique fits into a shared project."
+      },
+      {
+        "id": "knight-of-pentacles",
+        "copy": "The worker refines a skill. The Knight turns reliable action into a promise others can count on."
+      }
+    ]
+  },
+  "nine-of-pentacles": {
+    "intro": "The Nine of Pentacles invites you to enjoy a measure of independence. What pleasure has your earlier effort made possible today?",
+    "upright": "Time of your own",
+    "reversed": "Keeping up appearances",
+    "scene": "What does a day off mean to me?",
+    "up": "You take a book into the garden and stay until you finish a chapter. Nobody needs an account of the afternoon.",
+    "down": "You spend the day arranging a perfect photograph of the garden and never sit down in it.",
+    "points": [
+      [
+        71,
+        22
+      ],
+      [
+        27,
+        54
+      ],
+      [
+        20,
+        88
+      ]
+    ],
+    "detail": "A gloved hand",
+    "second": {
+      "title": "Ripe grapes",
+      "copy": "The garden has reached a stage where the fruit is ready to enjoy. What do you allow yourself to enjoy after careful preparation?"
+    },
+    "third": {
+      "title": "A very small snail",
+      "copy": "Near the hem, a tiny creature travels at its own pace. Independence can include deciding how slowly to spend a morning."
+    },
+    "question": "Does independence mean staying single?",
+    "answer": "Independence can also describe the space to pursue an interest within a close relationship. Notice what time feels genuinely yours.",
+    "compare": [
+      {
+        "id": "nine-of-cups",
+        "copy": "The garden shows independence built over time. The seated figure asks what satisfaction feels like right now."
+      },
+      {
+        "id": "the-empress",
+        "copy": "The gardener enjoys the results of cultivation. The Empress protects the conditions that let the next crop grow."
+      }
+    ]
+  },
+  "ten-of-pentacles": {
+    "intro": "The Ten of Pentacles looks at what people pass on to one another. Which parts of an inheritance of habits and traditions still serve the people receiving it?",
+    "upright": "Something that lasts",
+    "reversed": "An uneasy legacy",
+    "scene": "Which family traditions should we keep?",
+    "up": "Three generations cook from a stained notebook. The youngest person adds a page for the dish everyone requests now.",
+    "down": "An old seating rule leaves a new partner outside the circle. What did the custom originally protect?",
+    "points": [
+      [
+        52,
+        55
+      ],
+      [
+        34,
+        27
+      ],
+      [
+        68,
+        69
+      ]
+    ],
+    "detail": "Different generations",
+    "second": {
+      "title": "A stone arch",
+      "copy": "The arch frames people at different stages of life. Some arrangements outlast the people who originally agreed to them."
+    },
+    "third": {
+      "title": "Dogs near the elder",
+      "copy": "The animals bring the eye back to familiar company. A shared life often continues through small routines repeated for years."
+    },
+    "question": "Does this guarantee an inheritance?",
+    "answer": "No. A legacy might consist of stories, skills or responsibilities. The picture cannot establish ownership or an entitlement.",
+    "compare": [
+      {
+        "id": "the-hierophant",
+        "copy": "The family passes on resources and habits. The teacher makes a tradition explicit for the next generation."
+      },
+      {
+        "id": "ten-of-cups",
+        "copy": "The archway suggests continuity across generations. The rainbow asks how it feels to belong to one another."
+      }
+    ]
+  },
+  "page-of-pentacles": {
+    "intro": "The Page of Pentacles brings a beginner’s attention to a practical subject. What small skill could you learn well enough to demonstrate?",
+    "upright": "A first lesson",
+    "reversed": "Study without practice",
+    "scene": "Where do I start with pottery?",
+    "up": "You spend a lesson learning how wet clay feels when it is centered. That one sensation gives the next lesson a purpose.",
+    "down": "You collect lists of glazes for weeks while the clay stays wrapped on a shelf.",
+    "points": [
+      [
+        71,
+        23
+      ],
+      [
+        37,
+        75
+      ],
+      [
+        81,
+        79
+      ]
+    ],
+    "detail": "A coin at eye level",
+    "second": {
+      "title": "A steady stance",
+      "copy": "Both feet rest on open ground. Even a beginner can build a stable place to work before taking on a difficult technique."
+    },
+    "third": {
+      "title": "Fields beyond",
+      "copy": "Rows in the landscape suggest work spread over time. Which small patch of a large subject could you tend regularly?"
+    },
+    "question": "Does a Page always mean a younger person?",
+    "answer": "A Page can describe the attention of a learner at any age. Look for the part of the situation that still feels new.",
+    "compare": [
+      {
+        "id": "ace-of-pentacles",
+        "copy": "The coin in a cloud represents an opening. The Page holds it close enough to study."
+      },
+      {
+        "id": "eight-of-pentacles",
+        "copy": "The Page chooses a subject. The worker develops skill through a series of careful attempts."
+      }
+    ]
+  },
+  "knight-of-pentacles": {
+    "intro": "The Knight of Pentacles explores the quiet work of keeping a promise. Which routine still serves its purpose and which simply repeats the past?",
+    "upright": "A dependable rhythm",
+    "reversed": "Stuck in routine",
+    "scene": "How can I keep a community newsletter going?",
+    "up": "Every Wednesday you check dates and collect corrections. Readers learn when they can count on an accurate edition.",
+    "down": "You spend hours formatting a column nobody reads because the old schedule still gives it pride of place.",
+    "points": [
+      [
+        63,
+        51
+      ],
+      [
+        62,
+        22
+      ],
+      [
+        27,
+        79
+      ]
+    ],
+    "detail": "A stationary horse",
+    "second": {
+      "title": "A level coin",
+      "copy": "The knight holds the coin steadily out in front. Reliability often comes from remembering exactly what you agreed to deliver."
+    },
+    "third": {
+      "title": "Furrows in a field",
+      "copy": "Rows run across the earth behind the horse. Each pass covers a small area, yet together they change the landscape."
+    },
+    "question": "Does a slow pace mean nothing is happening?",
+    "answer": "A routine can be supporting steady progress. Check what it produces over several cycles and whether that result still matters.",
+    "compare": [
+      {
+        "id": "eight-of-pentacles",
+        "copy": "The Knight keeps a commitment over time. The worker focuses on improving the quality of each attempt."
+      },
+      {
+        "id": "the-emperor",
+        "copy": "A steady rider follows a reliable routine. The Emperor decides which rules give that routine a purpose."
+      }
+    ]
+  },
+  "queen-of-pentacles": {
+    "intro": "The Queen of Pentacles makes care visible through ordinary comforts. Who gets to enjoy the welcoming space you have worked to create?",
+    "upright": "Practical kindness",
+    "reversed": "The overlooked host",
+    "scene": "How can I make a visitor comfortable?",
+    "up": "A reading light and a quiet chair give a guest somewhere to settle without asking for anything.",
+    "down": "You overhaul the whole room until you have no energy left for the visit. Which comforts did your guest actually request?",
+    "points": [
+      [
+        73,
+        81
+      ],
+      [
+        25,
+        52
+      ],
+      [
+        70,
+        24
+      ]
+    ],
+    "detail": "A rabbit nearby",
+    "second": {
+      "title": "The cradled coin",
+      "copy": "The queen bends toward one object held close. Practical care can begin with giving an ordinary object or task your full attention."
+    },
+    "third": {
+      "title": "A leafy canopy",
+      "copy": "Branches form a shelter overhead. A welcoming environment often depends on work that guests have little reason to notice."
+    },
+    "question": "Is this card only about caregiving?",
+    "answer": "Resourcefulness can also mean building a pleasant space for your own interests. Consider whose comfort usually comes last.",
+    "compare": [
+      {
+        "id": "the-empress",
+        "copy": "The Queen attends to a particular practical need. The Empress considers the environment that lets life flourish."
+      },
+      {
+        "id": "nine-of-pentacles",
+        "copy": "The Queen creates comfort for someone. The gardener asks whether you can enjoy some of that comfort yourself."
+      }
+    ]
+  },
+  "king-of-pentacles": {
+    "intro": "The King of Pentacles asks what it takes to care for something over time. How can experience help a resource remain useful to others?",
+    "upright": "Care over time",
+    "reversed": "Control over access",
+    "scene": "What makes a good custodian of shared equipment?",
+    "up": "A maintenance record and a spare set of keys keep the workshop useful even while the owner is away.",
+    "down": "The owner insists on approving every use. The tools stay in perfect order because hardly anyone can reach them.",
+    "points": [
+      [
+        31,
+        69
+      ],
+      [
+        69,
+        52
+      ],
+      [
+        66,
+        81
+      ]
+    ],
+    "detail": "Tangled vines",
+    "second": {
+      "title": "The coin on display",
+      "copy": "One large coin stands out among the leaves. What visible result would tell you that a responsibility has been handled well?"
+    },
+    "third": {
+      "title": "An armored foot",
+      "copy": "Metal shows below the rich fabric. Even an established arrangement may depend on someone being prepared to protect it."
+    },
+    "question": "Does the King mean a wealthy person?",
+    "answer": "The role may belong to whoever looks after resources over time. Trustworthiness is easier to recognize in repeated actions than in outward signs of status.",
+    "compare": [
+      {
+        "id": "the-emperor",
+        "copy": "The King tends resources entrusted to him. The Emperor defines the authority and limits of the role."
+      },
+      {
+        "id": "ten-of-pentacles",
+        "copy": "A single custodian cares for what exists today. The family scene asks who will inherit the responsibility."
+      }
+    ]
+  }
+}

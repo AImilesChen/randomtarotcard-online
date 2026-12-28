@@ -5,7 +5,9 @@ import { areas, validateGuides } from './one-card';
 import type { SingleGuide } from './one-card';
 
 // Reuse the existing topic exercises as optional practice, separate from the single-card interpretation.
-const exercises = areas.map(area => JSON.parse(readFileSync('public/' + area + '-readings.json','utf8')));
+export const exercises: Record<string, [string,string,string]>[] = areas.map(area =>
+  JSON.parse(readFileSync('public/' + area + '-readings.json','utf8'))
+);
 const guides: Record<string, SingleGuide> = {};
 export const pairs = new Map<string, {contrast:string; related: typeof cards[number]}>();
 for (const card of cards) {

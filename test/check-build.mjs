@@ -103,24 +103,80 @@ assert.equal(home.match(/href="\/tarot-card-meanings#/g)?.length,5);
 assert.equal(home.split('class="readingLinks"')[1].split('</section>')[0].match(/<img /g)?.length,9);
 assert.ok(!home.includes(authored['the-fool'].upright.story));
 assert.match(read('dist/_headers'), /\/single-readings\.json\s+Cache-Control: no-cache\s+X-Robots-Tag: noindex/);
+const details = JSON.parse(read('content/card-details.json'));
+const detailsSeen = new Set();
 const topicTexts = new Set();
+const lenses = Object.fromEntries(['love','career','money'].map(area =>
+  [area,JSON.parse(read('public/'+area+'-readings.json'))]));
+const counts = [];
 for(const {id,href} of JSON.parse(read('content/cards.json'))) {
   const article = pages.get(href);
-  assert.ok(article.includes(authored[id].contrast),id);
-  assert.equal(article.match(/<summary[ >]/g)?.length,2);
+  const sample = id === 'two-of-pentacles';
+  const body = article.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1].replace(/<style\b[^>]*>.*?<\/style>/gs,'');
+  assert.match(body,/aria-label="Breadcrumb"/);
+  assert.doesNotMatch(body,/returnToReading/);
+  assert.equal(body.match(/<summary[ >]/g)?.length,5);
+  for (const key of ['upright','reversed','symbols','love','career','money','yes-no']) {
+    assert.equal(body.split('id="'+key+'"').length,2,key);
+    assert.ok(body.includes('href="#'+key+'"'));
+  }
+  const links = [...body.matchAll(/href="\/tarot-card-meanings\/([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(links.length,3,id);
+  assert.equal(new Set(links).size,3,id);
+  assert.ok(!links.includes(id));
+  assert.equal(body.match(/class="guidePractice"/g)?.length,3);
+  assert.equal(body.match(/class="guideZoom"/g)?.length,1);
+  assert.ok(!body.includes('>undefined<') && !body.includes('[object Object]'), id);
+  counts.push(body.replace(/<[^>]*>/g,' ').match(/[A-Za-z]+(?:['’\-][A-Za-z]+)*/g).length);
+  if (sample) {
+    const guide = JSON.parse(read('content/two-of-pentacles.json'));
+    for (const [q,a] of guide.faq) assert.ok(body.includes(q) && body.includes(a), q);
+    for (const {id,copy} of guide.related) {
+      assert.equal(body.split('href="/tarot-card-meanings/'+id+'"').length, 2);
+      assert.ok(body.includes(copy));
+    }
+    for (const block of [...guide.symbols, ...guide.spread]) assert.ok(body.includes(block.copy));
+    for (const face of ['upright','reversed']) {
+      for (const p of guide[face].copy) assert.ok(body.includes(p) && !home.includes(p));
+      for (const topic of guide.topics) assert.ok(body.includes(topic[face]) && body.includes(topic.practice));
+    }
+  } else {
+    assert.ok(article.includes(authored[id].contrast),id);
+    const note = details[id];
+    for (const value of [note.intro, note.scene, note.up, note.down, note.second.copy, note.third.copy, note.answer]) {
+      assert.ok(body.includes(value) && !home.includes(value), id + ' ' + value);
+      assert.ok(!detailsSeen.has(value), id + ' duplicated text');
+      detailsSeen.add(value);
+    }
+    assert.ok(note.compare.every(({id,copy}) => links.includes(id) && body.includes(copy)));
+    assert.equal(note.points.length,3);
+    for(const [i,[x,y]] of note.points.entries()) {
+      assert.ok(x >= 9 && x <= 91 && y >= 5 && y <= 95, id);
+      for(const [ox,oy] of note.points.slice(0,i)) {
+        // Allow room for a 29px marker and a gap on the 202px mobile illustration.
+        assert.ok(Math.hypot((x-ox)*2.02,(y-oy)*3.55) >= 36, id + ' overlapping markers');
+      }
+    }
+  }
   for(const face of ['upright','reversed']) {
     const row = singles[id+':'+face];
     assert.equal(row.story,authored[id][face].story);
-    assert.ok(article.includes(row.story) && article.includes(row.picture),id);
+    if (!sample) assert.ok(body.includes(row.story) && body.includes(row.picture.replace(/^No\. /,'')),id);
     for(const area of ['love','career','money']) {
       const {reading,practice} = row[area];
       assert.ok(reading.includes(authored[id][face][area]), id);
-      assert.ok(article.includes(reading) && article.includes(practice),id);
+      if (!sample) {
+        const lens = lenses[area][id+':'+face];
+        assert.ok(body.includes(lens[0]) && body.includes(lens[1]),id);
+        if(face === 'upright') assert.ok(body.includes(practice),id);
+      }
       topicTexts.add(reading);
     }
   }
 }
 assert.equal(topicTexts.size,468);
+assert.equal(detailsSeen.size,77*7);
+console.log('Detail word counts', Math.min(...counts), Math.round(counts.reduce((a,b)=>a+b)/counts.length), Math.max(...counts));
 const generator = pages.get('/tarot-card-generator');
 assert.equal(home.match(/class="back"/g)?.length, 1);
 assert.match(home, /data-action="start" class="revealCard"/);

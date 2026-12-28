@@ -1,0 +1,108 @@
+{
+  "intro": "The Two of Pentacles is about juggling two priorities. When a shift at work runs late, can you still make time for the plans you had afterward?",
+  "upright": {
+    "summary": "Each priority gets a turn.",
+    "intro": "You have some room to move. Give one commitment your attention now, and decide exactly when you’ll come back to the other.",
+    "title": "A rhythm you can sustain",
+    "copy": [
+      "The juggler has one coin up and one down. Both are still in play. You might recognize that rhythm in a week when one part of your life takes center stage for a day or two.",
+      "Suppose you’re finishing a course while helping a friend move. You spend Saturday carrying boxes and set aside Sunday morning to study. The arrangement works because you know when the books will open again. That small, specific promise makes it easier to be present with your friend."
+    ],
+    "prompt": "What can wait, and when will you pick it up again?"
+  },
+  "reversed": {
+    "summary": "One keeps getting pushed aside.",
+    "intro": "One commitment may be crowding out the other. If every change of plan costs you a break or a promise, what could come off your calendar?",
+    "title": "When the margin disappears",
+    "copy": [
+      "Turn the card around and notice how much effort it takes to follow the two coins. The reversal can point to the hidden work of rearranging plans, especially when one person quietly takes it all on.",
+      "You’ve promised a friend you’ll help them move on Saturday. A late van pushes the last trip into Sunday, the only morning you have to study. You already postponed last week’s study session. The useful question now is how much help you can offer without giving away another morning."
+    ],
+    "prompt": "Which commitment keeps paying for every delay?"
+  },
+  "symbols": [
+    {
+      "title": "Two coins, one loop",
+      "copy": "The green ribbon crosses itself between the coins. Follow it with your eyes and you’ll return to the point where you started. A change on one side of an arrangement often finds its way back to the other."
+    },
+    {
+      "title": "One foot in the air",
+      "copy": "Look at the difference between the planted foot and the lifted one. The dancer has somewhere to put their weight while the next step is still open. In an unpredictable week, a single dependable routine can play that part."
+    },
+    {
+      "title": "Ships on different waves",
+      "copy": "One ship rides high while the other sits low in the water. The juggler can move the coins, but the sea has a rhythm of its own. Which part of your situation is more like the tide?"
+    }
+  ],
+  "topics": [
+    {
+      "title": "Love and relationships",
+      "upright": "Two busy people can make time for each other when both have a say in how plans change. If a late shift cancels dinner, the person who cancels might suggest breakfast and make the reservation.",
+      "reversed": "Flexibility can become a one-sided job. One person keeps an evening free, waits for a message and finds another date. If you’re getting to know someone, look at who follows through after a change.",
+      "practice": "Think of the last plan you changed together. Who did the work of making the next one happen?"
+    },
+    {
+      "title": "Work and career",
+      "upright": "A job can call for both close concentration and quick responses. A designer might sketch in the morning, then leave an hour for client questions. Each kind of work gets a turn.",
+      "reversed": "The gaps between tasks are doing more work than the calendar shows. Two projects may each fit comfortably into a week until both need the same person’s approval on Friday afternoon.",
+      "practice": "Sketch two deadlines side by side. Mark the first point where both tasks need the same person or resource."
+    },
+    {
+      "title": "Money and everyday spending",
+      "upright": "The Pentacles suit brings the question of timing down to earth. Two ordinary expenses can feel quite different when they fall on the same day. The card invites you to notice the rhythm of those moments.",
+      "reversed": "As routines change, small commitments can become hard to track. Perhaps two subscriptions that once served different purposes now overlap. The image gives you a way to reflect on that change without predicting a gain or loss.",
+      "practice": "Recall an expense that caught you by surprise. Was it the amount, the timing or simply how busy the day was?"
+    }
+  ],
+  "yesNo": "Imagine being asked to take on another weekend shift. The same offer can feel quite different depending on what’s already promised.",
+  "spread": [
+    {
+      "label": "Past",
+      "copy": "An earlier stretch of juggling two roles taught you to adapt quickly. Which habit from that time are you still carrying, even though the situation has changed?"
+    },
+    {
+      "label": "Present",
+      "copy": "Notice where you switch attention today. A request that sounds small on its own may interrupt the one stretch of time you have for something important."
+    },
+    {
+      "label": "Possible future",
+      "copy": "If the same demands continue, a regular handover might help. Imagine how next week would look if you could count on someone taking over at a particular time."
+    }
+  ],
+  "related": [
+    {
+      "id": "two-of-wands",
+      "copy": "Which direction will you choose? The figure at the wall considers a larger plan. The juggler is already working out how to live with it."
+    },
+    {
+      "id": "two-of-swords",
+      "copy": "A pause before choosing. The crossed swords hold two options still, while the moving coins suggest both commitments are already active."
+    },
+    {
+      "id": "temperance",
+      "copy": "How can two elements blend? The angel pours between cups. The juggler keeps two separate things moving, giving each its turn."
+    }
+  ],
+  "faq": [
+    [
+      "Does the Two of Pentacles mean someone is seeing two people?",
+      "The two coins can stand for competing demands on time or attention. They can’t establish whether someone has another partner. If plans keep changing, you can ask about the pattern you’ve actually noticed."
+    ],
+    [
+      "What does this card suggest about feelings?",
+      "You might feel torn between wanting more time with someone and wanting space for yourself. Both feelings can be genuine. The card leaves the other person’s feelings for them to describe."
+    ],
+    [
+      "Is the Two of Pentacles reversed a sign of failure?",
+      "An arrangement can stop working simply because circumstances have changed. A routine that suited one season of your life may need a different pace now. Think about what has changed since you last felt comfortable with it."
+    ],
+    [
+      "Why do I keep drawing the Two of Pentacles?",
+      "A fresh shuffle can bring the same card back by chance. If the image stays with you, compare the two situations you had in mind. What needed your attention each time?"
+    ],
+    [
+      "What does the Two of Pentacles mean as a daily card?",
+      "Notice one transition today, perhaps the moment you finish work and arrive home. Tonight, look back on what helped you put the first part of the day down and give the next part your attention."
+    ]
+  ]
+}

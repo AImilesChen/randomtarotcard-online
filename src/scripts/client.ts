@@ -18,7 +18,7 @@ import type { Picked, Reading, Spread, ThemeReadings } from '../lib/model';
 import type { Deck } from '../lib/content';
 import { validateGuides, type SingleGuide } from '../lib/one-card';
 import { pageOffset, browseDeck, selectedCard } from '../lib/generator';
-import { enableMeaningReturn } from './meaning';
+import { enableMeaningReturn, setupMeaningGuide } from './meaning';
 import { endReplay, setupAnalytics, metric } from './analytics';
 
 if (location.search === '?view=saved' && location.hash.startsWith('#saved=')) {
@@ -34,6 +34,8 @@ const stage = el('#stage'),
   fan = el('#fan'),
   picker = el('#picker');
 const tool = el('#workspace')?.dataset.tool;
+const meaningGuide = el('article.meaningGuide');
+if (meaningGuide) setupMeaningGuide(meaningGuide);
 const directory = el('#spread-guide');
 const birth = el('#birth');
 if (birth) {
@@ -110,7 +112,7 @@ const side = (c: Picked) => data.sides[c.id + ':' + direction(c)];
 const display = (c: Picked) => (c.reversed ? 'Reversed' : 'Upright');
 const face = (c: Picked) =>
   `<img class="face ${direction(c)}" src="/cards/${c.id}.webp" width="300" height="527" alt="${side(c).name}, ${direction(c)}">`;
-const detail = (c: Picked) => `<a class="moreLink" href="/tarot-card-meanings/${c.id}">View Full Meaning</a>`;
+const detail = (c: Picked) => `<a class="moreLink" data-orientation="${direction(c)}" href="/tarot-card-meanings/${c.id}">View Full Meaning</a>`;
 const u = (key: string) => data.language[key];
 
 function toggleMenu(open: boolean) {
@@ -484,7 +486,7 @@ function extended(c: Picked, guide: SingleGuide, actions: string) {
         <h3>${data.daily[c.id + ':' + direction(c)]}</h3>
         <p>Try it in a situation that feels comfortable, or picture it in your mind. Finish the sentence “The part that surprised me was…”</p></section>
     </div>
-    <a class="moreLink" href="/tarot-card-meanings/${c.id}">Explore the full meaning of ${a.name}</a>
+    <a class="moreLink" data-orientation="${direction(c)}" href="/tarot-card-meanings/${c.id}">Explore the full meaning of ${a.name}</a>
   </section>`;
 }
 

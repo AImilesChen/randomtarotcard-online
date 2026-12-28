@@ -1,0 +1,211 @@
+.meaningGuide {
+  --rule: 1px solid var(--line);
+  font-size: 17px;
+  line-height: 1.65;
+  color: #d2cfe2;
+}
+.meaningGuide :where(h2,h3) { font-weight: 580 }
+.meaningGuide h2 { font-size: clamp(30px, 3.3vw, 38px); text-align: center; margin: 6px auto 32px }
+.meaningGuide svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round }
+.meaningGuide [id] { scroll-margin-top: 22px }
+.guideWrap { width: min(1056px, 100% - 80px); margin-inline: auto }
+.guideSky {
+  overflow: clip;
+  background: linear-gradient(180deg,#0c0d2180, #0c0d21b8 66%, #0c0d218c 83%,var(--night)), url(/night-lake.webp) center / 100% 100% no-repeat;
+}
+.guideTrail nav, .guideTrail a { display: flex; align-items: center; min-height: 44px }
+.guideTrail nav { gap: 12px; font-size: 14px; color: var(--mist) }
+.guideTrail [aria-hidden] { color: #9183a6 }
+.guideTrail .returnToReading { margin: 0 }
+.guideTrail a, .guideShortcuts a { text-decoration: none }
+.guideTrail a:hover, .guideShortcuts a:hover, .guideTrail button:hover { text-decoration: underline; text-underline-offset: 5px }
+.guideHero {
+  display: grid;
+  grid-template-columns: 34% minmax(0,1fr);
+  column-gap: 8%;
+  grid-template-areas: "art intro" "art keys" "art links";
+  align-content: center;
+  padding: clamp(30px,3.8vw,56px) 0 clamp(58px,6vw,88px);
+}
+.guideIntro { grid-area: intro; align-self: end }
+.guideKicker, .guideLabel {
+  color: var(--gold);
+  font: 680 13px/1.5 DM,sans-serif;
+  letter-spacing: .135em;
+  text-transform: uppercase;
+}
+.guideKicker span { margin: 0 5px; font-size: 11px }
+.meaningGuide .guideIntro h1 { margin: 12px 0 16px; font-size: clamp(42px,4.3vw,52px); line-height: 1.04 }
+.meaningGuide .guideIntro h1 span { display: block; margin-top: 5px; font-size: .66em; font-style: italic; color: var(--gold) }
+.guideDrawn { color: var(--lav); font-size: 16px; font-weight: 660; margin: 0 0 6px }
+.guideIntro p { margin: 0; color: var(--ivory); font-size: clamp(18px,1.48vw,20px); line-height: 1.54; text-wrap: pretty }
+.guidePortrait { grid-area: art; position: relative; display: grid; place-items: center; isolation: isolate }
+.guideHalo {
+  position: absolute; width: 114%; aspect-ratio: 1;
+  border-radius: 50%; border: 1px solid #e9bdde59;
+  background: radial-gradient(#b691d454,transparent 69%); z-index: -1;
+}
+.guideHalo:before { content: ''; inset: 12px; position: absolute; border: inherit; border-radius: inherit }
+.guideHalo i { position: absolute; font: 22px/1 Georgia,serif; color: var(--gold); top: 50%; transform: translate(-50%,-50%) }
+.guideHalo i:last-child { left: 100% }
+.guideZoom {
+  position: relative; width: min(78%,clamp(224px,18vw,248px)); padding: 5px;
+  border: 1px solid #deb675; border-radius: 16px;
+  background: #0a0815; box-shadow: 0 14px 40px #06071699;
+}
+.guideZoom img, .guideSymbols img { border-radius: 11px; width: 100% }
+.guideZoom span, .guideLightbox button {
+  position: absolute; right: 12px; bottom: 12px; width: 38px; height: 38px;
+  display: grid; place-items: center; border-radius: 50%; color: var(--gold);
+  background:#100e24f5; border: 1px solid #dcb675;
+}
+.guideZoom:hover span, .guideLightbox button:hover { color: var(--night); background: var(--gold) }
+.guideFlipped { transform: rotate(180deg) }
+.guideLightbox { padding: 6px; border-radius: 15px; width: min(380px, 92vw, 48dvh) }
+.guideLightbox img { width: 100%; border-radius: 10px }
+.guideLightbox button { top: 14px; right: 14px; width: 44px; height: 44px; z-index: 1 }
+.meaningGuide [data-side] { --tone: var(--gold) }
+.meaningGuide [data-side="reversed"] { --tone: var(--lav) }
+.guideKeys {
+  grid-area: keys; align-self: center; display: grid; gap: 16px; grid-template-columns: 1fr 1fr;
+  border-block: 1px solid #ffffff30; padding-block: 18px; margin: 22px 0 8px;
+}
+.guideKeys a { display:flex; align-items: flex-start; gap:10px; color: var(--ivory); font-size: 16px; line-height: 1.5; text-decoration: none }
+.guideKeys small { display: block; color: #cac5de; font-size: 14px; margin-top: 3px; text-wrap: pretty }
+.guideKeys b { display: block; color: var(--tone); font-size: 17px; margin-bottom: 2px }
+.guideArrow { color: var(--tone); font-size: 19px; flex: 0 0 28px; line-height: 26px; text-align: center; border-radius: 50%; border: 1px solid #ffffff40 }
+.guideSelected .guideArrow, .guideKeys a:hover .guideArrow { background:var(--tone); color: var(--night) }
+.guideKeys a:hover b { text-decoration: underline }
+.guideShortcuts { grid-area: links; display: flex; flex-wrap: wrap; align-self: start; column-gap: clamp(14px,2vw,28px); font-size: 16px; font-weight: 580 }
+.guideShortcuts a { display: inline-flex; align-items: center; min-height: 44px }
+.guideBody { padding-bottom: 58px }
+.guideBody > section { padding-block: clamp(40px,5vw,68px); border-bottom: var(--rule) }
+.guideBody > .guideMeanings { padding-top: 26px }
+.guideBody .guideKicker, .guideBody > section > p, .guideSpread, .guideEnd, .guideVerdict { text-align: center }
+.guideBody > section > p { max-width: 64ch; margin-inline: auto; text-wrap: pretty }
+.guideDuo { display: grid; grid-template-columns: 1fr 1fr; gap: 4% }
+.guideDuo p:last-child, .guideBody li p, .guidePractice p, .guideRelated p { margin-bottom: 0 }
+.guideLabel { color: var(--tone); display: block; margin-bottom: 9px }
+.guideLabel:before { content: '↑ '; font-size: 16px }
+[data-side="reversed"] > .guideLabel:before { content: '↓ ' }
+.guideMeanings .guideDuo { gap: 24px }
+.guideMeanings section {
+  border: var(--rule); border-top: 2px solid var(--tone); border-radius: 14px;
+  background: linear-gradient(145deg, color-mix(in srgb,var(--tone) 7%,var(--night)),#13132a);
+  padding: clamp(22px,2.6vw,36px);
+}
+.guideMeanings h3, .guideVerdict h3 { margin-bottom: 16px; font-size: 30px }
+.guidePrompt { padding-top: 17px; border-top: var(--rule); color: var(--ivory); font: italic 580 24px/1.3 var(--serif) }
+.meaningGuide ol { list-style: none; padding: 0; margin: 0 }
+.guideSymbols { display: grid; grid-template-columns: 34% 1fr; column-gap: 6%; align-items: center }
+.guideSymbols > div { grid-column: 1 / -1 }
+.guideSymbols figure { margin: 0 auto; width: min(100%,240px); position: relative }
+.guideSymbols li { position: relative; padding-left: 52px; max-width: 66ch }
+.guideSymbols li + li { margin-top: 26px }
+.guideSymbols h3 { margin-bottom: 8px }
+.guideSymbols span {
+  position: absolute; display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 50%; border: 1px solid var(--gold); background: var(--night);
+  color: var(--gold); font-size: 16px; font-weight: 650; left: 0;
+}
+.guideSymbols figure span { transform: translate(-50%,-50%); box-shadow: 0 2px 8px #0c0d2177 }
+.guideSymbols figure span { left: var(--x); top: var(--y) }
+.guideLife section + section { margin-top: 40px; padding-top: 36px; border-top: var(--rule) }
+.guideLife h3 { display: flex; align-items: center; gap: 13px; margin-bottom: 20px; font-size: 30px }
+.guideLife svg { color: var(--gold); width: 26px; height: 26px; flex-shrink: 0 }
+.guidePractice {
+  display: flex; align-items: center; gap: 24px; justify-content: space-between; margin-top: 22px;
+  padding: 14px 20px; background: #19182f; border-radius: 10px; font-size: 16px;
+}
+.guidePractice strong { margin-right: 6px; color: var(--ivory) }
+.guidePractice a { margin: 0; flex-shrink: 0; font-size: 16px; line-height: 44px }
+.guideVerdict .guideDuo { margin: 28px auto 22px; max-width: 850px; gap: 16px }
+.guideVerdict [data-side] { padding: 24px; border-radius: 12px; background: var(--panel) }
+.guideVerdict h3 { color: var(--tone); font-size: 34px; margin-bottom: 8px }
+.guideSpread ol, .guideRelated > div { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px }
+.guideSpread ol { margin: 34px 0 28px }
+.guideSpread li div { display: flex; gap: 8px; justify-content: center; margin-bottom: 20px }
+.guideSpread img { border-radius: 4px; aspect-ratio: 54/95; object-fit: cover }
+.guideSpread img[src*="iris-back"] { opacity: .55 }
+.guideSpread li p + p { margin-top: 12px }
+.guideSpread li b, .guideFaq b { color: var(--gold); margin-right: 4px }
+.guideSpread li p + p b, .guideFaq p + p b { color: var(--lav) }
+.guideMeanings .guideScene { font: italic 560 25px/1.3 var(--serif); color:var(--ivory); margin: -10px auto 28px }
+.guideSpread h3 { margin-bottom: 10px }
+.guideSpread li p { text-wrap: pretty }
+.guideRelated a { padding: 22px; border: var(--rule); border-radius: 12px; text-decoration: none; background: #14142a }
+.guideRelated a:hover { border-color: var(--gold) }
+.guideRelated img { width: 75px; border-radius: 6px; margin: 0 auto 14px }
+.guideRelated h3 { font-size: 26px; margin-bottom: 10px; text-align: center }
+.guideRelated span { color: var(--gold); font: 17px DM,sans-serif }
+.guideRelated p { color: #d2cfe2; font-size: 16px }
+.meaningGuide .guideFaq { max-width: 800px; margin: auto; border-bottom: 0 }
+.guideFaq p { max-width: 70ch }
+.guideEnd { display: grid; justify-items: center; gap: 22px }
+.guideEnd p { font-size: 15px; margin-bottom: 0 }
+@media (max-width: 1000px) {
+  .guideWrap { width: min(100% - 48px,900px) }
+  .guideHero { column-gap: 5% }
+  .guideKeys { grid-template-columns: 1fr; gap: 10px; padding-block: 12px; margin-top: 14px }
+  .guideKeys b { display: inline; margin-right: 10px }
+  .guideKeys a { align-items: center }
+  .guideRelated > div { grid-template-columns: 1fr; gap: 14px }
+  .guideRelated a { display: flex; align-items: center; gap: 20px }
+  .guideRelated h3 { text-align: left }
+  .guideRelated img { margin: 0; flex-shrink: 0 }
+}
+@media (max-width: 740px) {
+  .guideWrap { width: min(100% - 40px,540px) }
+  .meaningGuide { font-size: 16px }
+  .guideSky { background-size: cover, auto 100% }
+  .guideTrail nav { gap: 8px; font-size: 13px }
+  .guideHero {
+    padding: 14px 0 28px; grid-template-columns: 34% 1fr; gap: 18px 6%;
+    grid-template-areas: "intro intro" "art keys" "links links";
+  }
+  .guideKicker { font-size: 11.5px }
+  .guideIntro { text-align: center }
+  .meaningGuide .guideIntro h1 { font-size: clamp(36px,10.6vw,46px); margin: 8px 0 12px }
+  .guideDrawn { font-size: 15px }
+  .guideIntro p { font-size: 17px; line-height: 1.48; text-align: left }
+  .guideHalo { width: 120% }
+  .guideHalo i { font-size: 14px }
+  .guideHalo:before { inset: 5px }
+  .guideZoom { padding: 3px; width: min(100%,124px); border-radius: 10px }
+  .guideZoom span { bottom: 6px; right: 6px; width: 29px; height: 29px }
+  .guideZoom svg { width: 17px; height: 17px }
+  .guideZoom img { border-radius: 6px }
+  .guideKeys { border: 0; margin: 0; padding: 0; gap: 14px }
+  .guideKeys a { font-size: 15px; gap: 0; line-height: 1.4 }
+  .guideKeys small { font-size: 13px }
+  .guideKeys b { display: block; margin-bottom: 3px; font-size: 16px }
+  .guideKeys b:before { content: '↑ '; color: var(--tone) }
+  .guideKeys [data-side="reversed"] b:before { content: '↓ ' }
+  .guideArrow { display: none }
+  .guideShortcuts { font-size: 14px; column-gap: 10px; justify-content: space-between; border-block: var(--rule) }
+  .meaningGuide h2 { margin-bottom: 24px }
+  .meaningGuide h3 { font-size: 26px }
+  .guideDuo, .guideSymbols, .guideSpread ol { grid-template-columns: 1fr; gap: 22px }
+  .guideMeanings section { padding: 20px }
+  .guidePrompt { font-size: 22px }
+  .guideSymbols h2 { margin-bottom: 0 }
+  .guideSymbols figure { width: 202px }
+  .guideSymbols li { padding-left: 41px }
+  .guideSymbols span { width: 29px; height: 29px; font-size: 14px }
+  .guidePractice { display: block; padding: 14px 16px 5px }
+  .guidePractice a { text-align: left; margin-top: 6px }
+  .guideSpread ol { gap: 34px }
+  .guideRelated a { padding: 16px; gap: 14px; align-items: flex-start }
+  .guideRelated img { width: 62px }
+  .guideRelated h3 { font-size: 23px }
+}
+@media (max-width: 365px) {
+  .guideIntro .guideKicker { font-size: 11px; letter-spacing: .045em }
+  .guideIntro .guideKicker span { margin: 0 2px }
+  .guideTrail nav span:last-child, .guideTrail nav span:nth-last-child(2) { display: none }
+  .guideWrap { width: calc(100% - 36px) }
+  .guideIntro p { font-size: 16px }
+  .guideShortcuts { font-size: 13px; column-gap: 6px }
+  .guideRelated a { display: block }
+  .guideRelated img { float: left; margin: 0 14px 6px 0 }
+}
