@@ -2,6 +2,8 @@
 import Site from '../layouts/Site.astro';
 import Spreads from '../components/Spreads.astro';
 import { pages, source, html, blocks, policy, cards, suits } from '../lib/content';
+import { singleGuides, pairs } from '../lib/guides';
+import { deck } from '../lib/content';
 import Tool from '../components/Tool.astro';
 import Article from '../components/Article.astro';
 export function getStaticPaths() {
@@ -19,6 +21,8 @@ const library = name === 'library';
 const about = name === 'about';
 const info = pages.filter((p) => p.file.includes('compliance/') || p.route === '/about');
 const data = detail ? cards.find((c) => c.id === name) : null;
+const pair = pairs.get(name);
+const directions = ['upright','reversed'] as const;
 const rest = library
   ? '## How to learn a card' + copy.split('## How to learn a card')[1]
   : name === 'free-reading'
@@ -52,7 +56,7 @@ const rest = library
       </div>
       <div id="groups">
         {suits.map((s, i) => (
-          <section data-group={s}>
+          <section data-group={s} id={s.toLowerCase().replace(' ', '-')}>
             {i === 1 && (
               <div class="minor">
                 <h2>Minor Arcana</h2>
@@ -84,7 +88,7 @@ const rest = library
     </section>
   )}
   {(tool || library || directory) && <Article name={name} copy={rest} />}
-  {data && (
+  {data && pair && (
     <article class="detail">
       <div class="scene">
         <nav class="crumbs" aria-label="Breadcrumb">
@@ -108,6 +112,7 @@ const rest = library
                 <h2>{text[i].slice(3)}</h2>
                 <b>{text[i + 1]}</b>
                 <p>{text[i + 2]}</p>
+                <p>{singleGuides[name + (i === 2 ? ':upright' : ':reversed')].story}</p>
                 <em>{text[i + 3].replaceAll('*', '')}</em>
               </section>
             ))}
@@ -118,20 +123,47 @@ const rest = library
         <section class="symbol">
           <h2>{text[10].slice(3)}</h2>
           <em>{text[11].slice(4)}</em>
-          <p>{text[12]}</p>
+          <p>{singleGuides[name + ':upright'].picture}</p>
         </section>
-        {[13, 16, 19].map((i) => (
+        {(['love','career','money'] as const).map((area, index) => (
           <section>
-            <h2>{text[i].slice(3)}</h2>
+            <h2>{text[13 + index * 3].slice(3)}</h2>
             <div class="compare">
-              <div set:html={html(text[i + 1])} />
-              <div set:html={html(text[i + 2])} />
+              {directions.map(face => {
+                const topic = singleGuides[name + ':' + face][area];
+                return <div>
+                  <strong>{face === 'upright' ? 'Upright' : 'Reversed'}</strong>
+                  <p>{topic.reading}</p><p class="practiceLine"><span>Try this</span>{topic.practice}</p>
+                </div>;
+              })}
             </div>
-            {i === 13 && <a class="startLove" href="/love-tarot">Start a new love reading →</a>}
-            {i === 16 && <a class="startCareer" href="/career-tarot">Start a new career reading →</a>}
-            {i === 19 && <a class="startMoney" href="/money-tarot">Start a new money reading →</a>}
+            {area === 'love' && <a class="startLove" href="/love-tarot">Start a new love reading →</a>}
+            {area === 'career' && <a class="startCareer" href="/career-tarot">Start a new career reading →</a>}
+            {area === 'money' && <a class="startMoney" href="/money-tarot">Start a new money reading →</a>}
           </section>
         ))}
+        <section class="guidePractice">
+          <h2>Questions about {data.name}</h2>
+          <details open>
+            <summary>How does {data.name} compare with {pair.related.name}?</summary>
+            <div class="paired">
+              <a href={pair.related.href}><img class="face" width="86" height="151" loading="lazy" src={'/cards/' + pair.related.id + '.webp'} alt={pair.related.name} /></a>
+              <p>{pair.contrast} <a href={pair.related.href}>Read about {pair.related.name} →</a></p>
+            </div>
+          </details>
+          <details>
+            <summary>How can I practice reading {data.name} in both directions?</summary>
+            <p>Think of an ordinary moment from this week. Read the two prompts separately. Which one helps you see a detail you missed?</p>
+            <div class="compare">
+              {directions.map(face => (
+                <div><strong>{face === 'upright' ? 'Upright' : 'Reversed'}</strong>
+                  <p>{deck.daily[name + ':' + face]}</p>
+                  <p>{deck.sides[name + ':' + face].question}</p>
+                </div>
+              ))}
+            </div>
+          </details>
+        </section>
         <section class="explore" set:html={html(text.slice(22).join('\n\n'))} />
       </div>
     </article>

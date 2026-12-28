@@ -16,6 +16,7 @@ import {
 } from '../lib/model';
 import type { Picked, Reading, Spread, ThemeReadings } from '../lib/model';
 import type { Deck } from '../lib/content';
+import { validateGuides, type SingleGuide } from '../lib/one-card';
 import { enableMeaningReturn } from './meaning';
 import { endReplay, setupAnalytics, metric } from './analytics';
 
@@ -175,7 +176,21 @@ function focusStage() {
   }
   scrollTo({ top: 0, behavior: 'instant' });
 }
+let depth: IntersectionObserver | undefined;
+function observeReading() {
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !target.isConnected || source !== 'own' || !stage.contains(target)) continue;
+      observer.unobserve(target);
+      metric(target.classList.contains('topicStart') ? 'single_topics_viewed' : 'single_practice_viewed', tool, 'one', mode);
+    }
+  }, { rootMargin: '0px 0px -15% 0px' });
+  depth = observer;
+  stage.querySelectorAll('.topicStart,.practiceStart').forEach(el => observer.observe(el));
+}
 function show(markup: string, focus = true) {
+  depth?.disconnect();
   endReplay();
   setup.hidden = true;
   stage.hidden = false;
@@ -186,6 +201,7 @@ function clearHash() {
   if (location.hash) history.replaceState(null, '', location.pathname);
 }
 function reset() {
+  depth?.disconnect();
   measuring = meaningCounted = shared = false;
   clearNotice();
   dialog.close();
@@ -367,6 +383,54 @@ async function load() {
     });
   data = await request;
 }
+let singleRequest: Promise<Record<string, SingleGuide>> | undefined;
+function loadSingles() {
+  singleRequest ??= fetch('/single-readings.json')
+    .then(response => {
+      if (!response.ok) throw Error('Single readings unavailable');
+      return response.json();
+    })
+    .then(content => validateGuides(content, ids))
+    .catch(error => { singleRequest = undefined; throw error; });
+  return singleRequest;
+}
+
+function extended(c: Picked, guide: SingleGuide, actions: string) {
+  const a = side(c);
+  const topics = [
+    ['Love & relationships', guide.love],
+    ['Work & career', guide.career],
+    ['Money & spending', guide.money],
+  ] as const;
+  const keywords = a.keywords.split(', ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' · ');
+  return `<div class="single extended">
+    <div class="orbit"><span></span>${face(c)}</div>
+    <div class="explanation">
+      <div class="eyebrow">Your card</div>
+      <h1>${a.name}</h1><span class="badge">${display(c)}</span>
+      <b class="keywords">${keywords}</b>
+      <p class="takeaway">${a.meaning}</p><p>${guide.story}</p>
+      <div class="prompt"><b>A question to consider</b><em>${a.question}</em></div>
+      <a class="jumpTopics" href="#reading-topics">Love, work &amp; money ↓</a>
+    </div>
+  </div>
+  <div class="quickActions">${actions}</div>
+  <section class="readingMore">
+    <h2 class="topicStart" id="reading-topics">What this card means for you</h2>
+    <div class="aspects">${topics.map(([label, topic]) => `<article>
+      <h3>${label}</h3><p>${topic.reading}</p><p class="practiceLine"><span>Try this</span>${topic.practice}</p>
+    </article>`).join('')}</div>
+    <div class="reflection">
+      <section><div class="eyebrow">Card symbolism</div>
+        <h3>${guide.pictureQuestion}</h3><p>${guide.picture}</p></section>
+      <section><div class="eyebrow practiceStart">Try this today</div>
+        <h3>${data.daily[c.id + ':' + direction(c)]}</h3>
+        <p>Try it in a situation that feels comfortable, or picture it in your mind. Finish the sentence “The part that surprised me was…”</p></section>
+    </div>
+    <a class="moreLink" href="/tarot-card-meanings/${c.id}">Explore the full meaning of ${a.name}</a>
+  </section>`;
+}
+
 function single(c: Picked, yes: boolean, isDaily: boolean) {
   const a = side(c);
   const intro = yes
@@ -416,8 +480,14 @@ async function reveal(r: Reading, from: typeof source = 'own') {
   if (question) question.value = '';
   show('<div class="scene" role="status">Revealing your cards…</div>');
   let theme: ThemeReadings | undefined;
+  let guide: SingleGuide | undefined;
   try {
-    [, theme] = await Promise.all([load(), loadTheme(r.spread)]);
+    const card = r.cards[0];
+    const [, themed, singles] = await Promise.all([
+      load(), loadTheme(r.spread), r.spread === 'one' ? loadSingles() : undefined,
+    ]);
+    theme = themed;
+    if (singles) guide = singles[card.id + ':' + direction(card)];
   } catch {
     if (reading === r)
       show(
@@ -458,9 +528,15 @@ async function reveal(r: Reading, from: typeof source = 'own') {
   const limit = money
     ? 'This reading is for reflection and entertainment. It can’t predict gains or losses or tell you how to manage your money.'
     : u('result.limit');
-  show(`<section class="scene result">${lead}${r.cards.length === 1 ? single(r.cards[0], r.spread === 'yes', daily || r.spread === 'daily') : multi(r, theme)}
- <div class="actions">${money ? controls + next : next + controls}
- <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div></section>`);
+  const body = guide
+    ? extended(r.cards[0], guide, controls + next)
+    : r.cards.length === 1
+      ? single(r.cards[0], r.spread === 'yes', daily || r.spread === 'daily')
+      : multi(r, theme);
+  show(`<section class="scene result">${lead}${body}
+    <div class="actions">${guide ? '' : money ? controls + next : next + controls}
+    <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div></section>`);
+  if (guide && from === 'own' && measuring) observeReading();
   if (from === 'own' && measuring) {
     measuring = false;
     metric('draw_completed', tool, r.spread, mode);
@@ -598,7 +674,7 @@ function syncHash() {
   void reveal(r, nextSource);
 }
 document.addEventListener('click', (event) => {
-  const anchor = (event.target as Element).closest<HTMLAnchorElement>('.summary a');
+  const anchor = (event.target as Element).closest<HTMLAnchorElement>('.summary a, .jumpTopics');
   if (anchor) {
     event.preventDefault();
     const row = document.getElementById(anchor.hash.slice(1));

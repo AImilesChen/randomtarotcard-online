@@ -1,0 +1,1250 @@
+{
+  "the-fool": {
+    "upright": {
+      "story": "Look at the tiny bundle on the traveler’s shoulder. How much would you really need to carry into a first encounter? Imagine showing up for one afternoon at a class you’re curious about. By the time you go home, you’ll have a better question to ask about coming back.",
+      "love": "Give each other a chance to be beginners at the same thing.",
+      "career": "Which part of the instructions would puzzle someone on their first day?",
+      "money": "Imagine the difference between a single Saturday and a whole season of the hobby."
+    },
+    "reversed": {
+      "story": "The traveler looks up just where the ground falls away. Perhaps you know that feeling of agreeing to an adventure before asking how you’ll get home. A glance at your footing can make the next part more enjoyable, especially when everyone else seems ready to go.",
+      "love": "One person’s casual invitation can sound like a promise to the other.",
+      "career": "What would you actually be doing on an ordinary Monday morning?",
+      "money": "A beginner’s enthusiasm can make every piece of optional equipment look indispensable."
+    },
+    "contrast": "The Fool travels with a tiny bundle. The Magician has unpacked a whole table of tools. Where could curiosity give way to a deliberate first attempt?",
+    "observation": "Follow the dog’s gaze up toward the traveler, then follow the traveler’s gaze into open sky. Two companions walking the very same path appear to be paying attention to quite different things."
+  },
+  "the-magician": {
+    "upright": {
+      "story": "One hand reaches skyward while the other points down. There’s a useful distance between those gestures, about the distance between imagining a song and playing its first few notes. Think of a skill you usually overlook because it comes so easily. Where could it give an idea a physical shape?",
+      "love": "A small favor remembered on a difficult day can mean more than an elaborate plan.",
+      "career": "Let someone try one working part and watch where their attention goes.",
+      "money": "Recall a time you found a second use for an ordinary tool."
+    },
+    "reversed": {
+      "story": "The tools still lie on the table, however impressive the gesture above them. You may have a beautiful way of describing a project and very little time left to do it. Picture the smallest thing another person could try for themselves. Which piece of the promise would that demonstrate?",
+      "love": "Look back at one specific arrangement and how each of you followed through.",
+      "career": "Where would your particular expertise make a visible difference this week?",
+      "money": "How much preparation happened off camera before the demonstration began?"
+    },
+    "contrast": "The Magician makes a large gesture above a crowded table. The High Priestess holds a partly hidden scroll. Would you learn more by demonstrating something or by observing quietly?",
+    "observation": "Trace a line from the raised wand down through the pointing finger to the flowers below. The table sits halfway along that route, where an intention can become something you can handle."
+  },
+  "the-high-priestess": {
+    "upright": {
+      "story": "Between the pillars, the seated reader holds a scroll partly hidden by her robe. Think of the instant you heard a suggestion and felt yourself hesitate, before you found a reason. That pause gives you something to investigate. Which words in the suggestion would you like to hear again?",
+      "love": "Give a hesitant answer enough time to become a complete thought.",
+      "career": "Notice what everyone agreed to without hearing from the person closest to the task.",
+      "money": "Consider how a quiet look at the terms might differ from hearing a pitch."
+    },
+    "reversed": {
+      "story": "A glimpse behind the veil can make a half-seen shape feel strangely certain. Suppose a friend takes longer than usual to reply and three people offer explanations. Which part of the story came from the friend? Keeping that distinction clear leaves room for a surprise.",
+      "love": "A simple invitation to talk can leave space for several possible answers.",
+      "career": "Separate what you heard firsthand from what colleagues have pieced together.",
+      "money": "Which impression of value came from a review you read several times?"
+    },
+    "contrast": "The High Priestess sits before a patterned veil. The Empress sits among growing things. Consider the difference between keeping an idea private and giving it daily care.",
+    "observation": "Look for the edge of the scroll disappearing into the folds of the robe. A little of the text is visible. The image lets you know there is something to learn without revealing it all."
+  },
+  "the-empress": {
+    "upright": {
+      "story": "Look at the grain growing around a richly cushioned seat. Plenty begins with conditions that allow growth. A paragraph you return to each morning might develop more character than one you try to perfect in a single sitting. What makes it pleasant enough to come back?",
+      "love": "Remember a small detail about how someone likes to be welcomed.",
+      "career": "Notice which surroundings make starting the work feel almost effortless.",
+      "money": "A carefully chosen texture can change how often you reach for something."
+    },
+    "reversed": {
+      "story": "Picture someone preparing a beautiful meal and sitting down just as everyone else finishes. The empty place at the table matters as much as the food. If you recognize the scene, consider which part of looking after everyone you would genuinely miss and which part has become expected.",
+      "love": "What would you ask for if you knew a small request was welcome?",
+      "career": "Count the planning, tidying and follow-up that keep a creative project going.",
+      "money": "Imagine the same occasion with enough energy left to enjoy it yourself."
+    },
+    "contrast": "Soft cushions and grain give way to stone and mountains. The Empress asks what would help something grow. The Emperor asks what structure could protect that growth.",
+    "observation": "The grain stands close enough to brush the hem of the dress. Imagine the person who planted it returning to see this scene. What signs of their work can you still find?"
+  },
+  "the-emperor": {
+    "upright": {
+      "story": "The stone throne has a definite shape, right down to its carved rams. A clear arrangement can give you something equally solid to lean on. Think of a day when knowing exactly when you could leave made it easier to be fully present while you were there.",
+      "love": "What would make an agreement about time easy for both people to remember?",
+      "career": "One named decision maker can spare a group several rounds of guessing.",
+      "money": "Consider the difference between a routine you chose and one that grew by default."
+    },
+    "reversed": {
+      "story": "Imagine sitting in armor all through a friendly dinner. The very thing that helped you feel secure can make an ordinary exchange uncomfortable. Take a rule you find yourself defending and remember the problem it originally solved. Is that still the problem people are bringing you?",
+      "love": "Ask what each person would change if they could draft the agreement together.",
+      "career": "Which small decisions are waiting for permission from the same busy person?",
+      "money": "Who has room to suggest an exception to the usual arrangement?"
+    },
+    "contrast": "The Emperor sits alone on a solid throne. The Hierophant faces two learners. Which part of a rule depends on authority and which part can you explain to somebody else?",
+    "observation": "The red clothing stands out against the bare hills. There’s warmth and energy inside the rigid outlines, a useful detail if the first thing you noticed was the severity of the seat."
+  },
+  "the-hierophant": {
+    "upright": {
+      "story": "Two learners share a view of the same teacher. Imagine sitting next to someone as they demonstrate a craft you’ve only read about. A small movement of the wrist might explain a whole page of instructions. Whose everyday example could help you understand the reason behind a familiar custom?",
+      "love": "Which ritual would you enjoy making your own together?",
+      "career": "The most interesting part of a routine may be the one everybody performs without thinking.",
+      "money": "Notice a household saying you still hear in your head at checkout."
+    },
+    "reversed": {
+      "story": "The crossed keys suggest an interesting question about access. Who gets to decide when you’re ready to enter? You might be waiting for a blessing from someone whose path looked quite different from yours. Try putting the lesson you value into language that fits your own experience.",
+      "love": "A milestone can mean more when it grows out of an experience you both remember.",
+      "career": "Could a newcomer explain why this step still belongs in the process?",
+      "money": "Think about a status symbol that carries a particular meaning in your family."
+    },
+    "contrast": "Two figures kneel before a teacher on The Hierophant. On The Lovers, two people stand beneath an angel. Where does a lesson you inherited meet a choice you make for yourself?",
+    "observation": "Look for the crossed keys near the learners’ feet. A key can give someone access to a place they couldn’t enter alone. Consider who showed you how to get started in something important."
+  },
+  "the-lovers": {
+    "upright": {
+      "story": "The figures stand in an open landscape with little to hide behind. Think about a choice you could explain honestly to someone who knows you well. Which reason would feel easiest to say aloud? That reason may tell you more about your values than a long list of advantages.",
+      "love": "What does being dependable look like on an ordinary day together?",
+      "career": "Discuss a time when doing careful work meant changing a plan.",
+      "money": "Name what each person hopes to enjoy about the same experience."
+    },
+    "reversed": {
+      "story": "It’s possible to want the closeness of a shared plan and the freedom of an empty weekend. The space between the figures leaves room for both desires to be heard. Imagine giving each one a full sentence before you try to make them fit together.",
+      "love": "Where does a difference in timing feel like a difference in affection?",
+      "career": "Two promises made separately can compete for the same afternoon.",
+      "money": "Whose idea of a good time is easiest to spot in the current plan?"
+    },
+    "contrast": "The Lovers makes room for two voices. The Chariot gives two contrasting forces a common direction. Which value would you want settled before the journey begins?",
+    "observation": "Follow the direction of each person’s gaze. The two figures share a landscape while looking in different directions. That detail can help you explore how separate perspectives meet in a shared choice."
+  },
+  "the-chariot": {
+    "upright": {
+      "story": "The driver stands above two sphinxes with no obvious reins in hand. Think of coordinating people with different talents for a trip. One enjoys mapping the route, another likes improvising. A meeting place and a time can give both travelers the freedom to move in their own way.",
+      "love": "Agree on a place to meet before filling in the rest of the day.",
+      "career": "How would two different teams describe the same finish line?",
+      "money": "What purpose do the optional extras serve on the journey you actually have in mind?"
+    },
+    "reversed": {
+      "story": "The chariot looks imposing, yet its two guardians are lying down. A full diary can feel much the same when every task points somewhere different. Trace the last hour you spent rushing. Which activity moved something forward, and which one brought you right back to the start?",
+      "love": "Where might a slower pace help both people feel involved?",
+      "career": "See whether everyone is working toward the same version of finished.",
+      "money": "Imagine taking the countdown off an offer and reading it at your own pace."
+    },
+    "contrast": "The charioteer stands in armor above two sphinxes. The woman on Strength touches a lion with bare hands. What difference would a gentler form of courage make?",
+    "observation": "Notice the city behind the driver. A journey involves moving away from a familiar point as well as moving toward a destination. Which end of the journey caught your attention first?"
+  },
+  "strength": {
+    "upright": {
+      "story": "The woman’s hands rest close to the lion’s teeth. Imagine receiving a sharp remark and feeling your own quick reply arrive. The few seconds before you speak are a place to exercise real strength. What response would let you keep your dignity and still hear what matters?",
+      "love": "Try naming the part of the conversation you’re willing to continue.",
+      "career": "Describe the effect of one specific action in words someone can use.",
+      "money": "Recall a time an appealing display felt different after a short walk."
+    },
+    "reversed": {
+      "story": "Think about the lion for a moment. Even a creature that strong needs somewhere to rest. If people have grown used to seeing you handle everything, they may have very little information about the effort involved. What would feel safe to admit to a trusted friend?",
+      "love": "What would it sound like to acknowledge hurt in your own words?",
+      "career": "Which task takes considerably more concentration than its place on the schedule suggests?",
+      "money": "Notice when generosity starts to feel like a test of your character."
+    },
+    "contrast": "Strength shows courage in close contact with a powerful animal. The Hermit takes a light up a mountain alone. Would company or solitude help you feel steady today?",
+    "observation": "A chain of flowers links the woman and the lion. Compare its delicate shape with the animal’s powerful jaw. It’s an unusual image of the trust that can grow through repeated gentle contact."
+  },
+  "the-hermit": {
+    "upright": {
+      "story": "A small star shines inside the lantern. Imagine turning down the volume on a busy group discussion until you can hear the question you came in with. You might discover that the part everyone is debating has very little to do with the part you need to understand.",
+      "love": "A little predictability can make time apart easier to enjoy.",
+      "career": "What would you investigate first if nobody needed an immediate update?",
+      "money": "Remember something you were glad to have chosen entirely for yourself."
+    },
+    "reversed": {
+      "story": "From the top of the mountain even friendly voices can sound far away. You might have found a useful answer in private and forgotten that someone below is still waiting to hear from you. Consider what you feel ready to share, even if the whole story is unfinished.",
+      "love": "One sentence about your absence can leave the door open to reconnect.",
+      "career": "Which small piece of the puzzle would benefit from another pair of eyes?",
+      "money": "What question could you discuss without giving up the privacy you value?"
+    },
+    "contrast": "The Hermit carries a small light over still ground. The Wheel turns through a much larger scene. What have you learned in private that could travel with you through a change?",
+    "observation": "Look at the staff as well as the light. One helps the traveler see where to go, the other helps him keep his footing. They offer two quite different kinds of support."
+  },
+  "wheel-of-fortune": {
+    "upright": {
+      "story": "The rim turns while the creatures in the corners stay in place. A cancellation might leave you with a free afternoon just when a different opportunity appears. Notice which part of the change you can respond to and which part happened independently of anything you did.",
+      "love": "What do you learn about each other when the usual plan changes?",
+      "career": "A spare hour in a schedule can have an unexpected use.",
+      "money": "Think of the little rituals that accompany a change in weather."
+    },
+    "reversed": {
+      "story": "Imagine arriving at a familiar point on the wheel and recognizing the view. Perhaps a project always starts well and stalls just before somebody has to show a draft. Recognizing the turn gives you a chance to try a different response at one very specific moment.",
+      "love": "What phrase tends to bring you both back to the same disagreement?",
+      "career": "Trace two delayed projects back to the last step they shared.",
+      "money": "What else usually happens around the time that reminder arrives?"
+    },
+    "contrast": "The Wheel turns through circumstances nobody fully directs. Justice holds a balance still long enough to weigh a response. Which part of a change is yours to answer for?",
+    "observation": "Try tracing a point on the outside of the wheel through half a turn. What was high becomes low. Now look at the center and consider what changes much less dramatically."
+  },
+  "justice": {
+    "upright": {
+      "story": "The figure holds a scale in one hand and a sword in the other. Think of two people describing the same missed appointment. Both can be sincere and still leave out something important. Before you settle on an explanation, consider what each person had actually agreed to do.",
+      "love": "What did the other person experience that you hadn’t anticipated?",
+      "career": "Could someone outside the room tell how the choice was made?",
+      "money": "Where do preparation time and travel fit into everyone’s idea of fairness?"
+    },
+    "reversed": {
+      "story": "Picture putting a friend’s mistake on one scale and your own on the other. Do you allow both people the same degree of context? You might be surprisingly generous with one explanation and very strict with the other. Try exchanging the names and reading the accounts again.",
+      "love": "Who usually takes the first step toward setting things right?",
+      "career": "Look for the person who spotted a problem before it became visible.",
+      "money": "Would the same arrangement feel reasonable if your roles were exchanged?"
+    },
+    "contrast": "Justice holds a blade upright. The Hanged Man hangs head downward. Is it time to reach a conclusion, or would the same evidence look different from another position?",
+    "observation": "Compare the two suspended pans with the single vertical blade. Your eye can move back and forth between two accounts for a long time before it follows one line toward a conclusion."
+  },
+  "the-hanged-man": {
+    "upright": {
+      "story": "The world looks different when your head is where your feet usually are. Imagine being the person receiving instructions you wrote yourself. At which sentence would you need an example? Changing your position for a moment can reveal a gap that another hour of editing might miss.",
+      "love": "Retell a recent exchange starting with what the other person actually heard.",
+      "career": "Where does their approach give them a clearer view of the task?",
+      "money": "Imagine the item arriving on an ordinary day after the excitement has faded."
+    },
+    "reversed": {
+      "story": "The figure hangs from one foot while the other leg bends freely. It’s worth asking what is still able to move. You may be waiting for a reply about a big plan while a smaller question could already be explored on its own.",
+      "love": "What would each of you need to know before revisiting the subject?",
+      "career": "Who can explain what information the project is still waiting for?",
+      "money": "Notice how often an open choice returns to occupy your attention."
+    },
+    "contrast": "The Hanged Man remains suspended in a moment of insight. The rider on Death crosses the scene. How does waiting for a new perspective differ from acknowledging an ending?",
+    "observation": "Trace the angle of the bent knee. Even in an unusual position the figure has found a kind of balance. What feels awkward about the picture to you, and what looks surprisingly comfortable?"
+  },
+  "death": {
+    "upright": {
+      "story": "The white rose on the dark banner gives the eye a resting place in a scene of change. Think of the final meeting of a group you’ve loved. Its end can be real, and so can the friendships you carry into a different part of your life.",
+      "love": "Which part of your connection could take a new form?",
+      "career": "How would you describe what you learned to someone starting out?",
+      "money": "Picture the week that once made that service feel essential."
+    },
+    "reversed": {
+      "story": "You might still reach for a second cup every morning after a housemate moves away. Small gestures sometimes take longer to change than the arrangements behind them. Notice which gesture brings comfort and which keeps asking you to live in a chapter that has already closed.",
+      "love": "Name the part of the old ritual you’d like to remember together.",
+      "career": "What knowledge still needs a home before you can leave the task behind?",
+      "money": "Does a familiar membership represent an activity, a community or a memory?"
+    },
+    "contrast": "Death carries a banner past a changing landscape. Temperance keeps water moving between two cups. After an ending, which ordinary adjustments help a new routine take shape?",
+    "observation": "The dark armor and the white flower are visible at the same time. Cover one with a finger and then the other. Notice how much the mood of the scene changes with each detail."
+  },
+  "temperance": {
+    "upright": {
+      "story": "Water travels between two cups while one foot touches land and the other rests in water. Imagine protecting a quiet morning and still being available to a friend. A short conversation at a predictable time might give each need a place in the day. How would you know the mix feels right?",
+      "love": "Try repeating one thing you heard before adding your point of view.",
+      "career": "Which detail from each approach would you most regret losing?",
+      "money": "Imagine how the balance might shift between a busy week and a quiet one."
+    },
+    "reversed": {
+      "story": "Watch where the stream would land if the two cups moved farther apart. Even a careful hand has to adjust when conditions change. A schedule designed for a quiet month might explain why you keep alternating between intense effort and a day when you can barely start.",
+      "love": "Notice whose plans are usually the first to move when something changes.",
+      "career": "Which part of your week gives you time to absorb what you’ve learned?",
+      "money": "What changes in your routine when convenience becomes especially appealing?"
+    },
+    "contrast": "Water flows freely between the cups of Temperance. The Devil places a chain between two figures. Notice when a satisfying ritual begins to feel hard to interrupt.",
+    "observation": "Look closely at the different levels of the cups. Balance in this scene depends on one vessel being higher than the other. Equal attention can look quite uneven from moment to moment."
+  },
+  "the-devil": {
+    "upright": {
+      "story": "Look at the chain between the two figures. Think of checking a notification for a moment of company and losing an hour to the screen. The wish for company makes sense. Understanding what you get from the ritual can help you see why simply telling yourself to stop feels so difficult.",
+      "love": "Where do you feel free to disagree or make plans of your own?",
+      "career": "What does being the person who always stays late give you?",
+      "money": "Notice the feeling that sends you back to a familiar shopping app."
+    },
+    "reversed": {
+      "story": "Start with the space inside the loops of the chain. Even in a difficult routine there may be a brief moment when you see what usually happens next. Picture the instant before you agree to another favor. What words might buy you a little time to think?",
+      "love": "Practice a reply that lets you check your own plans first.",
+      "career": "Which unwritten rule would be easier to discuss if someone named it?",
+      "money": "Recall what was happening just before an offer caught your eye."
+    },
+    "contrast": "The Devil draws attention to a recurring attachment. The Tower catches the instant an assumption breaks. Which part of this story built up slowly and which surprised you?",
+    "observation": "Look at the two figures separately. They share a chain but their tails have different shapes. A habit can meet different needs for different people, even when the behavior looks much the same."
+  },
+  "the-tower": {
+    "upright": {
+      "story": "Lightning lights up the whole structure for an instant. Imagine a shared calendar going offline and discovering that only one person knew where to meet. The interruption might be small. What it reveals about the arrangement can change how you look at the entire plan.",
+      "love": "Which understanding did you think you shared until the conversation took a turn?",
+      "career": "Trace where a small delay would interrupt someone else’s work.",
+      "money": "How different would your priorities look if a familiar service were unavailable?"
+    },
+    "reversed": {
+      "story": "Imagine noticing a hairline crack each time you pass the same wall. You might already know which part of a plan needs attention and feel wary of disturbing everything around it. Naming the exact uncertainty can bring a large, vague worry down to a question you can discuss.",
+      "love": "What would help you approach the subject at a comfortable pace?",
+      "career": "Identify the workaround that everyone now treats as a normal step.",
+      "money": "Which part of the concern comes from uncertainty about what the work involves?"
+    },
+    "contrast": "Lightning fills the sky on The Tower. On The Star, a figure quietly pours water beneath a steady light. What simple act of care feels possible after an interruption?",
+    "observation": "Trace the zigzag of light from the top of the picture to the crown. For an instant the highest point becomes the most vulnerable one. A trusted idea can sometimes surprise us that way."
+  },
+  "the-star": {
+    "upright": {
+      "story": "One pitcher pours into a pool and the other waters the ground. Imagine opening the curtains in a room you’ve neglected and noticing a new leaf on a plant. A small sign of life can make it easier to picture a future worth taking care of, one ordinary morning at a time.",
+      "love": "What modest promise could you comfortably keep more than once?",
+      "career": "Remember the person you hoped the finished work would help.",
+      "money": "Describe a simple pleasure you hope to have time for in the future."
+    },
+    "reversed": {
+      "story": "The smaller stars are easy to miss beside the bright central one. Perhaps you’ve been measuring a recovery by the one thing you still find hard. Remember how you handled an ordinary inconvenience recently. Would the same thing have taken more out of you a few months ago?",
+      "love": "Would a listening ear feel better than a list of encouraging suggestions?",
+      "career": "A skill can become so familiar that you forget how much effort it once required.",
+      "money": "Whose starting point is invisible when you compare your routines?"
+    },
+    "contrast": "On The Star you can follow the water from each pitcher. On The Moon a path disappears into the distance. What remains encouraging even while the outcome is unclear?",
+    "observation": "Follow the little channels of water branching across the ground. A single pour travels in several directions, much as an hour of rest can affect several quite different parts of a day."
+  },
+  "the-moon": {
+    "upright": {
+      "story": "A dog and a wolf face the same moon from opposite sides of the path. Imagine receiving a message that says only “Can we talk?” Curiosity and worry can each supply a complete story in seconds. The message itself still contains just three words.",
+      "love": "Which part of the exchange could have more than one explanation?",
+      "career": "What example would turn an ambiguous request into something you can picture?",
+      "money": "Which part of a beautiful product photo are you filling in yourself?"
+    },
+    "reversed": {
+      "story": "The path between the towers is easier to follow when you look at it a section at a time. A single piece of context, like learning someone was traveling, can change how you read a long silence. See which parts of your earlier explanation still stand up.",
+      "love": "Notice what changed in your interpretation after you heard their own words.",
+      "career": "Which assumption about the sender made the first reading feel so convincing?",
+      "money": "Try describing the unfamiliar term in the language of an ordinary errand."
+    },
+    "contrast": "The Moon lights a winding path between towers. The Sun lights a child in plain view. How might an ordinary daylight explanation change the story you imagined in the dark?",
+    "observation": "Start with the small creature coming out of the water and move up toward the distant hills. Each stretch of the route has different landmarks. Which part would you feel comfortable describing from memory?"
+  },
+  "the-sun": {
+    "upright": {
+      "story": "The child rides with arms open while sunflowers rise above the wall. Think of an afternoon when you forgot to check the time because you were enjoying yourself. There’s useful information in that memory. What was easy about being there, and who helped make it that way?",
+      "love": "Return to a small joke that still makes an ordinary moment warmer.",
+      "career": "Name the specific contribution that helped the group see a way through.",
+      "money": "Which part of a favorite outing would be just as enjoyable close to home?"
+    },
+    "reversed": {
+      "story": "Even in full sunlight there’s a wall behind the child. Think about a celebration where you needed a few quiet minutes outside. The pleasure of the occasion can be genuine even if you also feel tired, shy or uncertain about what comes after it.",
+      "love": "Make room for the part of the occasion each person experienced differently.",
+      "career": "What routine step gets skipped when a demonstration goes particularly well?",
+      "money": "Would a quieter version of the occasion feel more like you?"
+    },
+    "contrast": "The child on The Sun opens both arms. The people on Judgement raise theirs toward a trumpet. Notice the difference between enjoying a moment and answering a call to change.",
+    "observation": "The flowers grow in a line behind the wall while the child rides in front of it. The picture holds both the pleasure of a free moment and evidence of a place cared for over time."
+  },
+  "judgement": {
+    "upright": {
+      "story": "A single trumpet note reaches people in several different places. You might hear the same piece of feedback from a friend, a colleague and a family member. What connects those moments? Hearing them together can make a change you’ve considered for some time feel worth exploring.",
+      "love": "What would taking responsibility look like from the other person’s side?",
+      "career": "Which repeated observation points toward a skill you’d like to use more often?",
+      "money": "What do you now know about the circumstances behind that decision?"
+    },
+    "reversed": {
+      "story": "Imagine hearing the echo of a trumpet long after the player has stopped. A comment from years ago can still shape how you introduce yourself today. Think of something you’ve learned since then that the original speaker couldn’t possibly have known about you.",
+      "love": "What has each person done differently since the original disagreement?",
+      "career": "Bring to mind one example of how your approach has changed.",
+      "money": "How does the present situation differ from the one you remember?"
+    },
+    "contrast": "A trumpet summons several people on Judgement. One dancer moves freely inside the wreath on The World. How could a lesson from the past become part of everyday life?",
+    "observation": "Look beyond the closest group toward the figures in the distance. The sound seems to carry across the whole landscape. A personal realization can sometimes put you in touch with a much wider experience."
+  },
+  "the-world": {
+    "upright": {
+      "story": "The dancer moves inside a wreath, surrounded by four figures. Imagine looking at the first sketch of something you’ve just finished. Details that once seemed unrelated now belong to the same story. Which skill did you acquire along the way that you can take beyond this particular project?",
+      "love": "Recall a moment when an unfamiliar routine became something you both relied on.",
+      "career": "What would a new teammate understand from seeing the earliest and latest versions together?",
+      "money": "Which part of the experience still matters now that the occasion has passed?"
+    },
+    "reversed": {
+      "story": "A wreath can look complete from a distance even when one end still needs tying. You might be calling something an ongoing project because the last small task feels awkward, like thanking someone after a long silence. What would count as a satisfying ending for you personally?",
+      "love": "Try naming what you still hope the other person understands.",
+      "career": "Where does useful finishing end and another round of polishing begin?",
+      "money": "Think of the moment when a collection would feel complete enough to enjoy."
+    },
+    "contrast": "The World frames a dancer inside a complete circle. The Fool stands beside an open horizon. Which part of a finished experience gives you the confidence to begin again?",
+    "observation": "Notice the two short wands in the dancer’s hands. Both arms are occupied, yet the body looks free to move. What skill now feels easy enough that you can enjoy using it?"
+  },
+  "ace-of-wands": {
+    "upright": {
+      "story": "A hand reaches out of a cloud with a branch already sprouting leaves. Think of a sentence you scribbled in a hurry because you didn’t want to forget it. What was alive in that first version? A quick sketch or a few spoken words could bring that feeling back.",
+      "love": "What sounds fun enough that you could laugh together if it went badly?",
+      "career": "An early sketch can capture the part that makes you want to keep working.",
+      "money": "Picture the first hour of the activity before you picture the equipment."
+    },
+    "reversed": {
+      "story": "A little green shoot still needs somewhere to put down roots. You may keep returning to a creative idea late at night when there’s barely enough attention left to enjoy it. Imagine trying the opening five minutes at a different time or in a different room.",
+      "love": "Notice what kind of invitation would let curiosity develop without pressure.",
+      "career": "What would you try first if one small stretch of time were free?",
+      "money": "Which part of the activity have you actually enjoyed doing so far?"
+    },
+    "contrast": "One hand offers a sprouting branch and another an overflowing cup. Wands highlights the urge to make something. Cups highlights the feeling you want to share through it.",
+    "observation": "The hand holds the branch above a landscape of hills and water. Imagine carrying it down into that landscape. Where might a promising idea find the conditions it needs to take root?"
+  },
+  "two-of-wands": {
+    "upright": {
+      "story": "From the wall, the traveler can hold a whole world in one hand. You might be at the happy but awkward point where you can imagine two very different futures. Picture an ordinary morning in each place. Which small difference would you notice before breakfast?",
+      "love": "Where do your pictures of a good ordinary week overlap?",
+      "career": "What could you learn by watching someone already doing that job?",
+      "money": "Compare the upkeep of each choice on a quiet month and a busy one."
+    },
+    "reversed": {
+      "story": "One wand is fixed to the wall. Think of a decision where you keep polishing the details of the option you already know. The alternative may seem vague simply because it has received much less imagination. What practical detail would help you picture it as clearly?",
+      "love": "Which part of the plan has yet to receive a second opinion?",
+      "career": "How would someone in a different field describe the skill you want to use?",
+      "money": "What still appeals about a regular service after you take familiarity away?"
+    },
+    "contrast": "A traveler considers a globe on the Two of Wands. Two people exchange cups on the Two of Cups. Which part of your private plan needs a conversation?",
+    "observation": "Look from the tiny globe to the coastline beyond the wall. The first fits neatly in a hand. The second has all the irregular edges you encounter when you put a plan into practice."
+  },
+  "three-of-wands": {
+    "upright": {
+      "story": "Three staffs stand firmly on land while the ships are out on the water. You may know the feeling of sending a proposal and suddenly having very little to do with it. Consider what you can prepare on your side of the shore while others make up their minds.",
+      "love": "What kind of contact feels natural when you’re following different schedules?",
+      "career": "A useful follow-up makes it easy for the recipient to name the next step.",
+      "money": "Picture the work of looking after a larger version of something you already use."
+    },
+    "reversed": {
+      "story": "Imagine watching the horizon so intently that you miss a change in the tide at your feet. A late reply may have left your plans in limbo, but some circumstances have moved on. Which part of your original request would you word differently if you sent it today?",
+      "love": "What ordinary pleasure can you still share while the bigger question stays open?",
+      "career": "Find the last point when both people knew who was responsible.",
+      "money": "Which pieces of the plan depend on everything arriving in a particular order?"
+    },
+    "contrast": "One person watches distant ships on the Three of Wands. Three people dance together on the Three of Cups. Who could share the moment while you wait for news?",
+    "observation": "Notice the broad stretch of water between the figure and the ships. Distance leaves room for imagination. Try describing the view once as a departure and once as a homecoming."
+  },
+  "four-of-wands": {
+    "upright": {
+      "story": "The garland hangs across an open space. Imagine stepping through it after a long stretch of working alone and seeing someone wave because they know what it took to get there. Who would understand the significance of a small achievement that might look ordinary from the outside?",
+      "love": "Even a familiar greeting can mark the point when you feel at home.",
+      "career": "Name the piece of quiet preparation that made the final day possible.",
+      "money": "Recall a gathering where the welcome stayed with you longer than the decorations."
+    },
+    "reversed": {
+      "story": "Picture arriving at a party where everyone seems to know the customs except you. A polished celebration can leave little room for people to say what would help them feel at home. Where might a simpler plan or a clearer invitation make a difference to the welcome?",
+      "love": "Whose favorite tradition has quietly become the plan for every occasion?",
+      "career": "Consider how someone who joined halfway through would experience the event.",
+      "money": "Which details feel essential to the occasion and which feel expected by others?"
+    },
+    "contrast": "The Four of Wands opens a garlanded entrance. The Four of Cups shows someone sitting apart. How might a warm invitation feel to somebody who needs quiet?",
+    "observation": "Look past the two welcoming figures toward the buildings in the distance. The celebration occupies a space between the road and home. What tells you when you’ve crossed that threshold yourself?"
+  },
+  "five-of-wands": {
+    "upright": {
+      "story": "Follow a single wand through the tangle. From one angle the scene looks like a fight, from another a rehearsal. Think of a conversation where several people keep interrupting with ideas. What challenge would they all enjoy trying if they could agree on the rules first?",
+      "love": "What is each person hoping to protect in a debate about plans?",
+      "career": "Which difference matters to the person who will actually use the result?",
+      "money": "Name the two everyday pleasures that most often compete for your attention."
+    },
+    "reversed": {
+      "story": "Imagine the sticks lowered for a moment. The sudden quiet might be a welcome rest, or it might mean somebody stopped trying to be heard. Recall the last point everyone could agree on. What question could you ask from there that would invite a genuinely different answer?",
+      "love": "Which issue feels easier to approach when neither person is trying to win?",
+      "career": "Think of a way a hesitant colleague could contribute after the meeting.",
+      "money": "What makes that subject easier to discuss in a calm moment?"
+    },
+    "contrast": "The Five of Wands captures the heat of competing for a place. The Five of Cups gives disappointment space afterward. Which feeling needs your attention first?",
+    "observation": "Choose one raised branch and follow it down to a pair of hands. Once you see an individual gesture, the tangle becomes a gathering of people with their own intentions."
+  },
+  "six-of-wands": {
+    "upright": {
+      "story": "The rider carries a wreath high enough for the crowd to see. Remember a moment when somebody noticed exactly what you had worked on improving. That kind of praise can tell you which effort was visible and which skill you might enjoy practicing again. What would you like to acknowledge in someone else?",
+      "love": "Mention the ordinary thing they do that makes a difficult day easier.",
+      "career": "A before-and-after example can tell the story better than a list of tasks.",
+      "money": "What would make this moment feel properly witnessed by someone you respect?"
+    },
+    "reversed": {
+      "story": "Look beyond the rider to the people walking alongside. You might recognize the feeling of doing a substantial part of the work and hearing somebody else thanked. Think about what recognition would actually satisfy you. A quiet acknowledgment and a public correction serve different purposes.",
+      "love": "Would a private word of appreciation carry more weight than a public gesture?",
+      "career": "Which contribution would disappear if the only record were the final presentation?",
+      "money": "What does the visible sign of achievement mean to you personally?"
+    },
+    "contrast": "A rider receives public recognition on the Six of Wands. A flower-filled cup passes between two people on the Six of Cups. Which form of appreciation would reach you?",
+    "observation": "There are two wreaths, one worn by the rider and one raised on a staff. One sits close to the person and the other can be seen from far away. Which kind of recognition appeals to you?"
+  },
+  "seven-of-wands": {
+    "upright": {
+      "story": "The figure on the hill can see several challenges coming from below. Perhaps you’ve worked hard to make one evening a week your own, and a series of reasonable invitations keeps filling it up. Remember what that evening gives you before you answer each request in isolation.",
+      "love": "What part of the request can you welcome while keeping the original boundary?",
+      "career": "A concrete example can show why a limit matters to the work.",
+      "money": "Think of a time a clear preference made an extra offer easier to assess."
+    },
+    "reversed": {
+      "story": "Count the ends of the wands. They’re arriving from several directions at once. If you’ve been answering objections all day, a friendly question might start sounding like another challenge. Which conversation really needs your attention, and which could begin with a request for clarification?",
+      "love": "When was the last time a question turned out to be simple curiosity?",
+      "career": "Who could help distinguish an important concern from a matter of taste?",
+      "money": "How does the setting affect your comfort with asking for time?"
+    },
+    "contrast": "The Seven of Wands concentrates energy on defending a position. The Seven of Cups spreads attention across possibilities. How sure are you about the choice you’re protecting?",
+    "observation": "The people below the raised wands are outside the frame. Try imagining different voices behind them. A question from someone curious can feel very different from a challenge to your position."
+  },
+  "eight-of-wands": {
+    "upright": {
+      "story": "Eight branches fly together across an open sky. Think of the moment when several friends finally reply to a long-running invitation and a date becomes possible. The smallest piece of information can suddenly be the most useful. What could you clarify while everyone is paying attention?",
+      "love": "A definite time can turn an excited exchange into something you both look forward to.",
+      "career": "Who needs to know when one moving piece changes direction?",
+      "money": "Consider how a change of date would affect the rest of the arrangements."
+    },
+    "reversed": {
+      "story": "Imagine two messages crossing in flight. By the time you answer the first, the plan in the second has already changed. You might recognize that odd feeling of getting further apart with every reply. Where could a single clear summary bring everyone back to the same point?",
+      "love": "How might those words sound without the smile you pictured while typing?",
+      "career": "Look for the detail that changed between the first draft and the last.",
+      "money": "Try putting a limited offer into your own words without the time pressure."
+    },
+    "contrast": "The Eight of Wands sends several branches flying at once. The Eight of Cups shows a solitary traveler walking away. Where would a deliberate departure take more courage than speed?",
+    "observation": "Look at the river below the branches. It bends through the landscape while the wands take a much straighter route. Both show movement, each at a pace of its own."
+  },
+  "nine-of-wands": {
+    "upright": {
+      "story": "A bandage and a row of upright staffs tell two parts of the same story. You’ve learned something from the effort it took to get here. Think of the last time a familiar problem appeared. Which early sign would you recognize now, and what support would make the remaining stretch easier?",
+      "love": "Let the other person know what would help you feel comfortable this time.",
+      "career": "Which final check has caught a real problem for you in the past?",
+      "money": "Recall a convenience that made a disrupted day easier to handle."
+    },
+    "reversed": {
+      "story": "Imagine taking a turn on watch that never quite ends. Even quiet moments start to feel like the time before something goes wrong. Consider who else could share responsibility for noticing a problem. How would you know when you were genuinely free to turn your attention elsewhere?",
+      "love": "Which details belong to this relationship and which belong to an earlier experience?",
+      "career": "Notice what the last three urgent requests had in common.",
+      "money": "Which concern has a clear date attached and which feels urgent for another reason?"
+    },
+    "contrast": "The Nine of Wands keeps watch over what has been built. The Nine of Cups sits down to enjoy it. What would let you take a break from guarding your progress?",
+    "observation": "Most of the staffs stand in a row behind the figure. One is close enough to lean on. Which part of an old defense could become a source of support today?"
+  },
+  "ten-of-wands": {
+    "upright": {
+      "story": "The figure can barely see the houses ahead through the branches. Perhaps you offered to host a meal and somehow became responsible for everyone’s travel, entertainment and comfort. Try remembering your original invitation word for word. Which parts of what you’re carrying arrived later without much discussion?",
+      "love": "Include remembering and arranging the chore when you describe the work involved.",
+      "career": "How much of the week goes to tasks absent from the original brief?",
+      "money": "Think of the time and upkeep that came along with an everyday convenience."
+    },
+    "reversed": {
+      "story": "Imagine putting the bundle on the ground for a moment and seeing ten separate sticks. Something that felt impossible to explain as a whole might be quite easy to describe in pieces. Which piece has a clear beginning and end that another person could recognize without constant guidance?",
+      "love": "What would allow the new arrangement to run without reminders from one person?",
+      "career": "Describe the result you need and the information a colleague would need to begin.",
+      "money": "Where do people have different understandings of what a shared arrangement includes?"
+    },
+    "contrast": "One person carries a bundle on the Ten of Wands. A family shares a view on the Ten of Cups. Who helps make the shared pleasure possible?",
+    "observation": "Look beyond the top of the bundle and find the little buildings ahead. You can see the destination more easily than the carrier can. What might a companion notice from alongside?"
+  },
+  "page-of-wands": {
+    "upright": {
+      "story": "The page looks up the length of a sprouting staff as though seeing it for the first time. Imagine taking a different route through a familiar neighborhood just to see what catches your eye. Which ordinary subject would you like to approach with that same freedom to wander?",
+      "love": "An enthusiastic story can be an invitation to know you a little better.",
+      "career": "Which tiny task would be enjoyable even if the first attempt looked rough?",
+      "money": "What use could you imagine for something already lying on your desk?"
+    },
+    "reversed": {
+      "story": "The page’s attention rests on one small shoot. Compare that with the feeling of opening six beginner guides and forgetting which project you wanted to try. Think back to the first thing that made you curious. Which part would still interest you after the introductions were over?",
+      "love": "What do you enjoy about spending an uneventful hour together?",
+      "career": "Try describing what you’d like to be able to do when the lesson ends.",
+      "money": "What interested you about the activity before you saw the equipment?"
+    },
+    "contrast": "A new leaf catches one page’s eye and a fish surprises the other. Wands follows the urge to try something. Cups follows the unexpected feeling it stirs.",
+    "observation": "Compare the small leaves with the dry landscape behind the page. The green tips stand out because there’s so little growing around them. An unexpected interest can be worth a closer look."
+  },
+  "knight-of-wands": {
+    "upright": {
+      "story": "The horse has lifted its front feet while the rider looks ahead. You may be the person willing to go first when everyone else is waiting for a sign. Think of an idea that needs a little movement to become real. Where could your energy give other people a way in?",
+      "love": "Leave the other person space to suggest an equally exciting alternative.",
+      "career": "A short demonstration could give the group something concrete to respond to.",
+      "money": "Imagine the preparation, journey and return as vividly as the destination."
+    },
+    "reversed": {
+      "story": "The horse’s energy looks hard to steer. Perhaps you’ve had a wonderful hour making plans and then noticed that several of them belong to the same weekend. Before the next bright idea takes over, picture the person who is already counting on you to arrive.",
+      "love": "What happened the last time one of you suggested a spontaneous trip?",
+      "career": "Where would a clear ending give your next project a better start?",
+      "money": "Picture using the item for the tenth time on an unremarkable afternoon."
+    },
+    "contrast": "The Knight of Wands rides a rearing horse. The Knight of Cups carries a cup level. Would an invitation benefit more from a burst of enthusiasm or careful timing?",
+    "observation": "The red plume streams out behind the helmet. It gives you a sense of speed even though the horse is still lifting its feet. Excitement can arrive well before departure."
+  },
+  "queen-of-wands": {
+    "upright": {
+      "story": "A sunflower faces outward while a black cat sits quietly at the queen’s feet. Picture a host who enjoys the music enough to be the first person dancing. Sometimes making your own pleasure visible is the easiest way to make somebody else feel welcome. What would you enjoy sharing that freely?",
+      "love": "Tell a story about the detail that makes your favorite activity so absorbing.",
+      "career": "Offer a specific opening for someone with a different area of experience.",
+      "money": "Which color or texture keeps drawing your eye across changing fashions?"
+    },
+    "reversed": {
+      "story": "Look at the cat, apparently quite content to sit outside the spotlight. Imagine doing something you love without ever having to photograph it or explain it to anyone. Which details would you still choose with care? Those details might help you recognize your own taste again.",
+      "love": "What do you like about the connection that would be hard to show in a photo?",
+      "career": "Which experiment would you attempt if you could keep the first draft private?",
+      "money": "Think about the things you enjoy using long after their packaging is gone."
+    },
+    "contrast": "The Queen of Wands displays a sunflower. The Queen of Cups studies a covered vessel. Which part of your personality enjoys an audience, and which needs privacy?",
+    "observation": "Look from the bright sunflower down to the dark cat. The eye has to adjust to see each clearly. Someone can be easy to approach and still have a deeply private side."
+  },
+  "king-of-wands": {
+    "upright": {
+      "story": "The king leans forward, staff in hand, as though ready to stand and begin. Think of the difference between describing your dream and helping another person picture a part they could play in it. Which decision would you be genuinely excited to leave in somebody else’s hands?",
+      "love": "How much of the excitement comes from imagining the adventure together?",
+      "career": "What would help someone act independently while keeping the larger purpose in sight?",
+      "money": "Consider what the idea would require on a slow week after the launch."
+    },
+    "reversed": {
+      "story": "Imagine being the last person at the table to speak after a persuasive leader has announced a plan. Would you still offer your reservations? If people agree with you quickly, try recalling the last time a suggestion changed the actual shape of your proposal.",
+      "love": "What would you hear if the other person described their ideal day first?",
+      "career": "Identify the task whose duration you know least about and who understands it best.",
+      "money": "Picture the maintenance once the exciting first stage is over."
+    },
+    "contrast": "The King of Wands leans toward action. The King of Cups stays steady amid waves. What would you like a group to feel before you invite them to move?",
+    "observation": "Find the small creature near the foot of the throne, then look for its relatives in the decoration. A lively impulse can become part of a lasting style of leadership."
+  },
+  "ace-of-cups": {
+    "upright": {
+      "story": "Water spills over the rim of a cup held out in an open hand. Think of an unexpected kindness that stayed with you all afternoon. You may still be finding words for why it mattered. Which small part of that experience would you like somebody else to have as well?",
+      "love": "Mention the moment that made you feel particularly welcome in their company.",
+      "career": "What part of the work connects you to someone who benefits from it?",
+      "money": "Picture the moment you realized what would make the recipient smile."
+    },
+    "reversed": {
+      "story": "Imagine holding the cup upside down and waiting for it to fill. A busy day of responding to other people can leave little opportunity to receive anything yourself. Consider a moment when someone offered kindness and you moved quickly past it. What would have helped you take it in?",
+      "love": "A quiet walk together can leave room for a feeling to take shape.",
+      "career": "Which conversations need a little breathing space afterward before you can concentrate again?",
+      "money": "What kind of care were you hoping the treat would provide?"
+    },
+    "contrast": "The Ace of Cups lets water spill over its rim. A single blade rises through a crown on the Ace of Swords. Which feeling are you ready to put into precise words?",
+    "observation": "Look at the ripples spreading beneath the streams. A feeling starts in one place and touches a much wider surface. Can you remember a kindness whose effects lasted longer than its delivery?"
+  },
+  "two-of-cups": {
+    "upright": {
+      "story": "The cups are held separately even as the figures draw close. Imagine two friends making a plan that changes a little each time one of them speaks. The special part of the exchange is being able to recognize both voices in the result. Where do you notice that happening already?",
+      "love": "What would each person especially enjoy contributing to a shared evening?",
+      "career": "Check what each collaborator expects to receive as well as provide.",
+      "money": "What would make both people comfortable suggesting a different arrangement?"
+    },
+    "reversed": {
+      "story": "A gesture of offering can look much like a gesture of receiving. Perhaps you both said yes to helping each other while picturing different kinds of help. Think about the last request that felt difficult to answer. Which part would become clearer with a real example?",
+      "love": "What does each of you count as effort that the other might miss?",
+      "career": "Who believes they’re giving advice and who expects a finished piece of work?",
+      "money": "Which details of a shared plan have only been implied so far?"
+    },
+    "contrast": "Two people face each other on the Two of Cups. A blindfolded figure holds crossed blades on the Two of Swords. Which private uncertainty could affect a shared agreement?",
+    "observation": "Follow the line of the outstretched hand between the two cups. The movement toward contact is visible, yet each person still holds a separate vessel. There’s space for a reply."
+  },
+  "three-of-cups": {
+    "upright": {
+      "story": "The dancers lift their cups toward a common point. Imagine the friend you would call with a piece of good news too small for a formal announcement. Their delight might be exactly what makes the news feel real. When did you last get to celebrate something equally small for them?",
+      "love": "Who makes it easy to bring your whole self to the table?",
+      "career": "Remember the person who offered help when the outcome still felt uncertain.",
+      "money": "How could an invitation leave room for different ways of taking part?"
+    },
+    "reversed": {
+      "story": "In a close circle, it can be hard to tell whose voice you’re hearing. Think of a private concern that changed shape as friends added their interpretations. Which words actually came from the conversation that matters to you? A little distance from the group may make those easier to hear.",
+      "love": "What would you like to understand before you invite another opinion?",
+      "career": "Separate the request you received from the explanations circulating around it.",
+      "money": "Notice the difference between wanting company and wanting every activity on the calendar."
+    },
+    "contrast": "Three raised cups show people sharing a feeling. Three swords piercing a heart give private pain a shape. Where could companionship make disappointment easier to carry?",
+    "observation": "Look down at the fruit around the dancers’ feet. Harvest gives them something concrete to celebrate. What ordinary bit of shared effort makes a gathering feel especially happy?"
+  },
+  "four-of-cups": {
+    "upright": {
+      "story": "Three cups sit on the ground while another appears at the edge of the scene. Imagine opening a menu of familiar favorites and feeling drawn to none of them. Perhaps the useful question is how you’re feeling as you sit down. What kind of appetite did you bring today?",
+      "love": "Which part of your time together would benefit from a change of setting?",
+      "career": "When did you last have a chance to do this task a different way?",
+      "money": "Imagine showing a visitor the feature you use so often you barely see it."
+    },
+    "reversed": {
+      "story": "Imagine the seated figure lifting their eyes just far enough to catch sight of the extra cup. A proposal you ignored last month might sound interesting today because you have more space to consider it. Which small sign of interest would be worth following for a few minutes?",
+      "love": "An invitation with an easy way to decline can make a first reply simpler.",
+      "career": "What has changed since the team first set that idea aside?",
+      "money": "What familiar object have you recently seen someone use in a surprising way?"
+    },
+    "contrast": "The Four of Cups sits beside an offer. The Four of Swords lies down away from the action. Would you welcome a fresh possibility or a little more rest?",
+    "observation": "The seated figure’s arms are folded while the hand in the cloud reaches out. Try reading the posture first as boredom and then as a need for space. Which details support each impression?"
+  },
+  "five-of-cups": {
+    "upright": {
+      "story": "The figure faces the spilled cups, with a bridge visible in the distance. Think of an opportunity that mattered partly because of the future you imagined around it. Naming the particular part you miss can help someone else understand why a quick replacement feels beside the point.",
+      "love": "What had you pictured happening that the other person may never have known about?",
+      "career": "Which part of the result felt hardest after so much effort?",
+      "money": "Does a recent disappointment make one possible drawback unusually vivid?"
+    },
+    "reversed": {
+      "story": "The bridge in the background offers a route back when the figure is ready to turn. Perhaps a part of life you had little energy for is beginning to interest you again. Notice a person, place or activity you feel curious about, even if the disappointment is still present.",
+      "love": "What would a small sign of repair look like over time?",
+      "career": "Identify a part of the original work that you would be glad to reuse.",
+      "money": "Which familiar routine still feels supportive after the change?"
+    },
+    "contrast": "The Five of Cups looks toward what spilled. The Five of Swords shows people walking away after conflict. What did the disagreement cost beyond the point under debate?",
+    "observation": "Trace the route across the bridge toward the buildings in the distance. The landscape contains a way forward even though the person in the foreground is looking in another direction."
+  },
+  "six-of-cups": {
+    "upright": {
+      "story": "Flowers fill the cups in a sheltered courtyard. A familiar smell or a tune heard through an open window can bring a whole afternoon back to mind. Look at the memory for a moment. Was it the place, the freedom you had there or the way somebody treated you that mattered most?",
+      "love": "What kindness would suit the person as you know them today?",
+      "career": "Recall a practical tip that made a daunting task feel possible.",
+      "money": "When you picture a generous welcome, whose example comes to mind?"
+    },
+    "reversed": {
+      "story": "The courtyard holds a lovely scene inside a small, protected space. Imagine returning to a street you knew as a child and noticing how short it is. Memories can preserve a feeling beautifully while changing the scale of everything around it. Which part of an old story deserves a fresh look?",
+      "love": "Ask about an interest that has developed since you last spent time together.",
+      "career": "Which part of that ambition still appeals after everything you’ve learned?",
+      "money": "How does the present experience compare with the memory that draws you back?"
+    },
+    "contrast": "The Six of Cups brings a gesture from the past into view. The Six of Swords carries memories toward a new shore. What kindness would you take with you?",
+    "observation": "Look at the difference in height between the two children. Try remembering a gift from the point of view of the giver, then the recipient. Each person may remember a different detail."
+  },
+  "seven-of-cups": {
+    "upright": {
+      "story": "A single figure faces a crowd of images rising from the cups. Imagine browsing courses and picturing yourself as a musician, a potter and a writer in the same minute. Each picture might contain a genuine wish. Which activity would you enjoy practicing on a rainy evening with nobody watching?",
+      "love": "Describe a Tuesday together that would leave you feeling connected.",
+      "career": "Ask what the first two hours of a normal shift would involve.",
+      "money": "A package can seem especially appealing when you imagine several different versions of yourself using it."
+    },
+    "reversed": {
+      "story": "Picture one cup coming into focus while the others fade into the cloud. You might have noticed that the same detail appeals to you across very different possibilities. Naming it can turn a confusing assortment into a useful comparison. What quality keeps surviving each round of edits?",
+      "love": "A concrete example of closeness can be easier to discuss than an ideal.",
+      "career": "What short sample task would reveal a meaningful difference between the roles?",
+      "money": "Try separating a feature you understand from a promise that still feels vague."
+    },
+    "contrast": "The Seven of Cups considers many imagined outcomes. The Seven of Swords picks a particular route. Which possibility changes when you picture the steps it would take?",
+    "observation": "Notice how the bases of the cups disappear into cloud. There’s room for a vivid impression of each possibility, with very little information about what would hold it up in ordinary life."
+  },
+  "eight-of-cups": {
+    "upright": {
+      "story": "The cups are still standing as the traveler walks uphill. Imagine completing a long course and realizing that your favorite part was helping the other students understand the material. The experience gave you something real, even if the direction you’re now curious about is different from the one you pictured at the start.",
+      "love": "What would you like more of during the time you spend together?",
+      "career": "Which activity within your current work has quietly become the most interesting part?",
+      "money": "Consider how your reason for joining a service compares with your most recent use."
+    },
+    "reversed": {
+      "story": "The gap in the arrangement of cups leaves a place for the eye to return to. Perhaps you miss the people from an old activity and feel much less drawn to the activity itself. What would you hope to find if you went back for an afternoon?",
+      "love": "Where do you agree about what made the earlier arrangement difficult?",
+      "career": "Describe what you would miss about the work itself on a typical day.",
+      "money": "What feels valuable today independently of the effort already involved?"
+    },
+    "contrast": "The traveler on the Eight of Cups walks away from intact cups. The Eight of Swords stands among apparent barriers. Where do you have room to move and where is support needed?",
+    "observation": "Look at the uneven outline made by the two rows of cups. Your eye may try to fill the gap. The traveler has turned toward a landscape with a very different shape."
+  },
+  "nine-of-cups": {
+    "upright": {
+      "story": "The seated figure has arranged nine cups in a careful arc. Imagine laying out reminders of the small things you’ve enjoyed this month. Which one would you most like to spend another few minutes with? Satisfaction sometimes becomes easier to recognize when you give it a particular time and place.",
+      "love": "Let someone in on a pleasure that already feels complete in itself.",
+      "career": "Which detail of the finished work would you point out to a curious friend?",
+      "money": "How do you recognize the point when another extra would add very little?"
+    },
+    "reversed": {
+      "story": "The curtain behind the seated figure conceals as much as the cups display. Think about achieving something you wanted and feeling surprisingly quiet afterward. What did you secretly hope the achievement would change about an ordinary day? That hope may still be worth putting into words.",
+      "love": "A compliment about the occasion might pass over the effort you hoped someone would notice.",
+      "career": "Notice the distance between receiving praise and enjoying the task that earned it.",
+      "money": "Which comforts sound better in a description than they feel in your own routine?"
+    },
+    "contrast": "The Nine of Cups displays an achievement by day. The Nine of Swords pictures a sleepless night. Which private concern might be invisible to someone admiring the result?",
+    "observation": "Follow the curve of the blue cloth behind the seated figure. The cups have been arranged like a display. What part of an achievement can you see, and what remains a private pleasure?"
+  },
+  "ten-of-cups": {
+    "upright": {
+      "story": "Two figures look up at a rainbow while children dance close to the ground. Both belong in this picture of contentment. Think about a place where you’re welcome even when you arrive tired and have little to say. Which repeated gesture helped you learn that you belonged there?",
+      "love": "How does each person like to be greeted after a long day?",
+      "career": "Notice what happens when someone asks a basic question in front of the group.",
+      "money": "What do different people picture when they describe the occasion as a success?"
+    },
+    "reversed": {
+      "story": "Imagine asking everyone under the rainbow to describe the day in their own words. Their answers might surprise you. The familiar story of how happy everyone was can make a different experience difficult to mention. What small change in the question would make an honest answer easier?",
+      "love": "Which family custom might look different from another person’s place at the table?",
+      "career": "Who might have experienced the busiest part of the project quite differently?",
+      "money": "Which parts of a celebration would still feel worth doing without an audience?"
+    },
+    "contrast": "The Ten of Cups shows an ideal moment together. The Ten of Swords shows the end of a struggle. What idea of perfection might you be ready to lay down?",
+    "observation": "The adults look up while the children seem absorbed in their own dance. Shared joy can mean looking at the same thing or simply having enough room to enjoy different things together."
+  },
+  "page-of-cups": {
+    "upright": {
+      "story": "A fish pops its head out of a cup and the page gives it a good look. Think of a remark that made you laugh and then stayed on your mind for hours. What did it touch on that you hadn’t expected to care about? Give that surprise a little attention.",
+      "love": "A small surprise in their answer could take the conversation somewhere interesting.",
+      "career": "An odd suggestion might contain one detail worth drawing on a scrap of paper.",
+      "money": "An ordinary thing can have an extraordinary meaning between two people."
+    },
+    "reversed": {
+      "story": "Imagine trying to tell somebody about the fish before you’ve quite believed your own eyes. A feeling can be equally awkward to explain while it’s still new. You might begin with the part you know for certain, such as the exact moment you noticed your mood change.",
+      "love": "What would you say if you knew the first attempt could be clumsy?",
+      "career": "Choose one aspect of a draft you’re ready to hear questions about.",
+      "money": "Recall the moment the object caught your attention and what else was happening then."
+    },
+    "contrast": "A fish catches the attention of the Page of Cups. The Page of Swords turns toward a disturbance in the air. What would curiosity ask before investigation begins?",
+    "observation": "Notice the line between the fish’s face and the page’s eyes. The scene almost looks like a conversation. Which of them do you imagine would have the more surprising question?"
+  },
+  "knight-of-cups": {
+    "upright": {
+      "story": "The horse walks slowly enough for the knight to hold a cup level. Think about the care involved in carrying a feeling all the way into a sentence someone else can understand. What place, time or shared memory would turn “we should get together” into an invitation that sounds like you?",
+      "love": "Give the other person enough detail to imagine what the invitation would feel like.",
+      "career": "Whose experience would be different if the proposal became real?",
+      "money": "A beautiful setting can become a symbol of how close you hope to feel."
+    },
+    "reversed": {
+      "story": "The shining cup is easy to see from a distance. What’s inside takes a closer look. You might love the idea of a long trip with friends and have a much harder time finding a weekend everyone can manage. What detail would give the idea a little more substance?",
+      "love": "Which actions have felt as warm as the words you remember?",
+      "career": "Try tracing the route from the opening pitch to the first working example.",
+      "money": "Picture the practical arrangements on either side of the perfect photograph."
+    },
+    "contrast": "One knight carries a cup carefully while the other charges with a raised blade. How could you keep the Knight of Cups’ tenderness in the Knight of Swords’ direct words?",
+    "observation": "The stream bends at the horse’s feet while the rider holds the vessel steady. Water appears both in a landscape that changes and in a form someone can carry and offer."
+  },
+  "queen-of-cups": {
+    "upright": {
+      "story": "The queen holds a covered cup near the edge of the water. Think of a time someone sat beside you without asking for the whole story. Their presence may have made it easier to work out what you were feeling. Where could you offer yourself that same quality of attention?",
+      "love": "Sometimes the most useful question is whether someone wants company or ideas.",
+      "career": "A private invitation to comment can make room for a more considered response.",
+      "money": "What forms of care have stayed with you even when no object changed hands?"
+    },
+    "reversed": {
+      "story": "The edge of the water comes close to the queen’s feet. Imagine leaving a conversation carrying a worry that belonged to someone else when you arrived. Before you take responsibility for fixing it, remember what the person actually asked of you. What did you feel before the conversation began?",
+      "love": "Name the kind of support you have energy to offer freely.",
+      "career": "Which parts of quietly looking after others have become a regular responsibility?",
+      "money": "How would the offer feel if you were free to suggest another way to help?"
+    },
+    "contrast": "The Queen of Cups protects a private feeling. The Queen of Swords holds out an open hand beside a clear boundary. What can you say honestly while keeping something personal?",
+    "observation": "Compare the ornate cup with the open sea. Both can hold water. Only one has a lid. The contrast gives you a way to think about which feelings are yours to share."
+  },
+  "king-of-cups": {
+    "upright": {
+      "story": "A ship rides the waves behind a steady figure on a stone seat. Imagine hearing criticism of work you care about and feeling the urge to explain every detail. You can give that feeling a moment and still ask which part of the work was difficult to follow. What response would help you learn?",
+      "love": "Describe what you can offer today in terms the other person can rely on.",
+      "career": "Acknowledge the disappointment in the room before asking what people need next.",
+      "money": "Notice which preference becomes easier to express when everyone has time to answer."
+    },
+    "reversed": {
+      "story": "A still face reveals very little about the sea behind it. You may have agreed calmly to a plan and noticed your frustration only when the subject came up again. Try remembering the sentence you almost said. Which part of it still feels important enough to express with care?",
+      "love": "Would a brief clarification make your original answer feel more honest?",
+      "career": "What concern might come out as criticism if it stays unnamed?",
+      "money": "Consider how the same suggestion sounds when you feel included in making the plan."
+    },
+    "contrast": "The King of Cups sits amid moving water. The King of Swords faces forward in the open air. What would a fair explanation sound like if it also acknowledged a strong feeling?",
+    "observation": "A small creature rises from the water on one side and a ship crosses it on the other. See how much is happening beyond the throne while the king remains seated."
+  },
+  "ace-of-swords": {
+    "upright": {
+      "story": "A single sword rises through the crown, its outline clear against the sky. Think of a situation you’ve explained several times without getting closer to an answer. Try beginning with the thing you can observe happening. Which question becomes possible once you leave the guesses about motives to one side?",
+      "love": "One clear request can be easier to respond to than a long account of frustration.",
+      "career": "Can two people recognize the problem from the same concrete example?",
+      "money": "Which detail would let you compare the same feature across two different descriptions?"
+    },
+    "reversed": {
+      "story": "Imagine two people agreeing that something should be ready “soon” and walking away with different dates in mind. The blade in the picture has two edges. The word that made agreement feel easy might also be the source of the confusion. What would each person recognize as ready?",
+      "love": "Ask which part of your message stood out to them most.",
+      "career": "What example would make both sets of instructions possible to compare?",
+      "money": "Try explaining a phrase from an offer to someone who has never seen it."
+    },
+    "contrast": "The Ace of Swords gives a clear idea an edge. The Ace of Pentacles places a tangible resource in your hand. What small example would make the idea visible?",
+    "observation": "Branches hang down from the crown on either side of the blade. The image puts growth next to a cutting edge. What could a particularly clear distinction allow to develop?"
+  },
+  "two-of-swords": {
+    "upright": {
+      "story": "The seated figure balances two blades while a rocky shoreline lies behind her. Imagine choosing between two invitations before you know who else is going. Perhaps the missing piece is information, or perhaps it’s how you feel about the company. Which would make the choice easier to understand?",
+      "love": "Where does each person feel free to say what they prefer?",
+      "career": "Name one outcome that both proposals would have to deliver.",
+      "money": "Check whether the descriptions cover the same length of time or amount of use."
+    },
+    "reversed": {
+      "story": "Think about the effort it takes to hold two heavy blades exactly still. Even a choice you haven’t made can occupy part of every afternoon. What have you already worked out? You might find that only a single unanswered question still needs a share of your attention.",
+      "love": "Which part of the timing belongs to you and which belongs to someone else?",
+      "career": "Identify the two suggestions that genuinely point in different directions.",
+      "money": "What would you want to understand about the timing if there were no countdown?"
+    },
+    "contrast": "Crossed swords hold two possibilities still. The Two of Pentacles keeps two coins moving. Do you need to settle a choice or find a rhythm that accommodates both?",
+    "observation": "A narrow moon appears above the water. The shore has more detail than the figure can see through the blindfold. Which detail in your own situation would you like to bring into view?"
+  },
+  "three-of-swords": {
+    "upright": {
+      "story": "Rain falls behind a heart pierced by three swords. A few words can hurt long after the conversation ends, especially when they touch a hope you hadn’t told anyone about. Give that hope a name if it feels comfortable. What did you wish the other person had understood about that moment?",
+      "love": "What would it mean to feel heard before either of you tries to fix things?",
+      "career": "Which part of the experience deserves kindness before you look for a lesson?",
+      "money": "Consider the difference between remembering a letdown and expecting it to happen again."
+    },
+    "reversed": {
+      "story": "Look at the space around the heart where the rain can fall away. Perhaps you’ve just had an ordinary hour in which a painful memory occupied a little less room. That hour is worth noticing on its own terms. Where did your attention feel free to go instead?",
+      "love": "What subject feels comfortable to begin with if you choose to talk?",
+      "career": "Separate one comment about a specific task from how you feel about your abilities.",
+      "money": "A memory of poor service can influence how you read an otherwise unrelated offer."
+    },
+    "contrast": "The Three of Swords makes a hurt visible. The Three of Pentacles shows people examining a structure together. What could those involved realistically rebuild if everyone were willing?",
+    "observation": "There’s no person shown holding any of the blades. The focus stays on the feeling itself. That makes it possible to talk about hurt without first having to decide who was at fault."
+  },
+  "four-of-swords": {
+    "upright": {
+      "story": "A figure lies still beneath a colored window. The swords remain close enough to return to later. Imagine ending a conversation with a clear agreement about when it will continue. How different would the evening feel if you could trust that the subject had a place to go tomorrow?",
+      "love": "A specific time to reconnect can make silence feel less uncertain.",
+      "career": "What short ritual helps you put one problem down before taking up another?",
+      "money": "Notice which choices get harder to understand when you’re tired."
+    },
+    "reversed": {
+      "story": "Picture standing up after a long rest and reaching straight for all four swords. You may be eager to feel useful again while still finding a full day daunting. What would an easier first hour look like? Notice the difference between feeling interested and feeling ready for everything at once.",
+      "love": "How could you signal that you’re ready for a little contact again?",
+      "career": "Which part of a normal morning would you most like to ease back into?",
+      "money": "Distinguish the timing in the offer from the hurry you feel inside."
+    },
+    "contrast": "A resting figure puts the swords aside. The Four of Pentacles grips a coin even while seated. What feels difficult to set down during a break?",
+    "observation": "Look at the colored window beyond the resting figure. There’s a whole small scene unfolding there. The world outside can continue while somebody takes a break from responding to it."
+  },
+  "five-of-swords": {
+    "upright": {
+      "story": "One person gathers the blades as two others walk toward the water. Imagine winning an argument so convincingly that nobody volunteers an idea at the next meeting. What were you hoping would happen after the disagreement ended? The answer might change the way you measure who came out ahead.",
+      "love": "What would you still want to understand even if they conceded the point?",
+      "career": "Who will need to exchange information after the competition is over?",
+      "money": "Look for the effort someone else contributes to making an arrangement convenient."
+    },
+    "reversed": {
+      "story": "There are still swords on the ground after the argument. Imagine returning to a conversation once the clever replies have lost their appeal. A small acknowledgment of one thing you wish you’d done differently might be easier to receive than a complete account of who was responsible. What feels yours to acknowledge?",
+      "love": "Mention the particular words you regret and leave room for their response.",
+      "career": "What would let someone question an idea without risking public embarrassment?",
+      "money": "How might the people involved describe fairness in their own words?"
+    },
+    "contrast": "The Five of Swords shows people separating after conflict. Two travelers share the cold on the Five of Pentacles. Who still needs a welcome after the disagreement?",
+    "observation": "Look at the space between the nearest person and the two retreating figures. Whatever was settled in the foreground, the wider scene asks what it might take to bring people together again."
+  },
+  "six-of-swords": {
+    "upright": {
+      "story": "A boat crosses from rippled water toward a quieter stretch. The passengers have someone to steer while they sit close together. Think of a transition that felt more manageable because another person knew the route. Which practical part of an unfamiliar journey would you welcome some company for?",
+      "love": "A side-by-side walk can feel different from sitting across a table.",
+      "career": "Which detail would help the next person continue without guessing where you stopped?",
+      "money": "Imagine the first morning in the new place and the small things you would reach for."
+    },
+    "reversed": {
+      "story": "The swords travel in the boat alongside the passengers. A new room, job or routine can bring relief and still leave you carrying an old question. Notice the first point at which the new situation starts to feel strangely familiar. What came along with you that might explain that feeling?",
+      "love": "Which part of the conversation sounds almost identical each time the setting changes?",
+      "career": "Ask which habit belongs to an old process that no longer exists here.",
+      "money": "Consider what you expected to change with the move and what stayed the same."
+    },
+    "contrast": "The boat on the Six of Swords needs a guide. The Six of Pentacles shows help being distributed. What kind of assistance would give the traveler a say in the journey?",
+    "observation": "Compare the texture of the water on either side of the boat. Part of the journey already looks calmer, even while the passengers are still close to the rougher patch."
+  },
+  "seven-of-swords": {
+    "upright": {
+      "story": "The figure carries five swords and looks back toward the two left behind. Imagine giving yourself a quiet evening to explore an idea before announcing it to a group. Privacy can protect early thinking. Who will eventually need to hear about the decision because it also affects their plans?",
+      "love": "Where would advance notice help someone make an arrangement of their own?",
+      "career": "Which colleague has information that could change the route you’re considering?",
+      "money": "What detail would be hard to recall accurately from a spoken description alone?"
+    },
+    "reversed": {
+      "story": "Count the two swords standing apart. A step you skipped because it looked minor may have been the one someone else was relying on. Think of a shortcut that made sense at the time. How would you describe what it changed to the person picking up the work next?",
+      "love": "What information would give each person the same understanding of the plan?",
+      "career": "Who is still working from the version that leaves that detail out?",
+      "money": "Include the preparation and upkeep when you picture the whole experience."
+    },
+    "contrast": "The Seven of Swords moves quickly past a camp. The Seven of Pentacles stops to examine a growing crop. How would you judge a shortcut after seeing its longer effects?",
+    "observation": "The figure’s feet travel one way while the face turns back. Try following each direction with your eyes. What might you keep checking behind you as you pursue a private plan?"
+  },
+  "eight-of-swords": {
+    "upright": {
+      "story": "From outside the ring of swords you can see spaces the blindfolded figure cannot. Imagine a friend describing the obstacles you face. Which ones would you want them to take particularly seriously? Start there. Knowing the real shape of a constraint can make a smaller opening easier to recognize.",
+      "love": "Think about the conditions that help you feel safe enough to be candid.",
+      "career": "Where could you check how the rule applies to your particular task?",
+      "money": "Which options are missing from the comparison you’ve been shown?"
+    },
+    "reversed": {
+      "story": "Look at the strip of ground in front of the figure’s feet. A little more information about the nearest step may be useful even when the larger situation is difficult. Think of a time someone explained an unfamiliar process. Which part became possible once you knew whom to ask?",
+      "love": "What would you like a listener to understand before they offer suggestions?",
+      "career": "Which detail about the requirements has changed since you last checked?",
+      "money": "Consider a feature you once thought was necessary and how you use it today."
+    },
+    "contrast": "The Eight of Swords surrounds a figure with obstacles. The Eight of Pentacles puts a tool in a worker’s hands. Which small skill would make one obstacle easier to understand?",
+    "observation": "Look at the wet ground around the figure’s feet. Even a visible opening may be awkward to reach. What would make it more accessible to someone standing inside the scene?"
+  },
+  "nine-of-swords": {
+    "upright": {
+      "story": "Nine blades hang in the dark above a figure awake in bed. Perhaps a conversation keeps replaying with a harsher ending each time you imagine it. What were the last words actually spoken? A little kindness toward the person lying awake can matter as much as resolving the question.",
+      "love": "Which part of the worry came from something you both heard?",
+      "career": "What is the one question you would like answered during working hours?",
+      "money": "Notice where an uncertain possibility has taken on the weight of a fact."
+    },
+    "reversed": {
+      "story": "Look down from the row of swords to the patterned quilt. There are ordinary, familiar things in the room alongside the worry. Imagine telling someone about the thought that keeps returning. Which part would you most like them simply to hear, even if they have no immediate answer?",
+      "love": "Being heard may be enough for one conversation, especially after a difficult night.",
+      "career": "Who could clarify the one part of the task that keeps occupying your thoughts?",
+      "money": "Which part of the concern involves a missing detail you could name privately?"
+    },
+    "contrast": "The Nine of Swords pictures a worry in the night. The Nine of Pentacles stands in a garden tended over time. Which ordinary comfort helps you feel more grounded?",
+    "observation": "Try counting the swords, then look for the small pictures on the quilt. Notice how changing the scale of your attention affects the feeling of the image, even though the scene stays the same."
+  },
+  "ten-of-swords": {
+    "upright": {
+      "story": "The dark sky meets a narrow line of light on the horizon. Imagine reaching the end of a long effort to make the same awkward arrangement work. There may be relief in acknowledging just how tired of it you are. What have the previous attempts already taught you about its limits?",
+      "love": "Which point have you explained as clearly as you can for now?",
+      "career": "What knowledge would be worth preserving even if this version of the project ended?",
+      "money": "How has the purpose of that familiar service changed since the original plan ended?"
+    },
+    "reversed": {
+      "story": "Look at the quiet water beyond the dramatic foreground. The first welcome change after a difficult ending can be something as ordinary as an hour spent thinking about something else. Recall a moment like that if one comes to mind. What made it possible for your attention to rest there?",
+      "love": "What do you know now about the pace that feels comfortable for you?",
+      "career": "What task has an ending clear enough to recognize in one sitting?",
+      "money": "Picture a simpler routine for a week when you have very little energy."
+    },
+    "contrast": "The Ten of Swords closes a difficult chapter. The Ten of Pentacles places several generations together. Which lesson from an ending might be useful to pass on?",
+    "observation": "The sea looks remarkably still beneath the yellow strip of sky. Let your eye rest on that far edge for a moment. What part of a difficult experience might look different with distance?"
+  },
+  "page-of-swords": {
+    "upright": {
+      "story": "The page’s feet point one way while the head turns toward something else. Picture noticing an inconsistency in a familiar story. Before you build a theory around it, see if you can describe the exact detail that caught your attention. What question could somebody answer from their own experience?",
+      "love": "Try beginning with what you saw and leaving the explanation open.",
+      "career": "Which original example could help everyone see why the accounts differ?",
+      "money": "What would the wording mean in a situation you encounter regularly?"
+    },
+    "reversed": {
+      "story": "Imagine trying to follow every gust of wind in the picture. A busy stream of messages can make a repeated claim sound more certain with each telling. How many of those accounts come from the same starting point? Tracing one detail back might help you decide what remains unknown.",
+      "love": "What would you ask the person directly if you felt comfortable doing so?",
+      "career": "Which updates change the task and which simply describe it again?",
+      "money": "Look for the difference between a feature someone tried and one they heard about."
+    },
+    "contrast": "The Page of Swords watches the changing wind. The Page of Pentacles studies one object closely. Would a wider search or a closer inspection teach you more right now?",
+    "observation": "Watch how the wind seems to catch the trees, the hair and the clouds at once. The page has plenty of signals to follow. Which one would you want to investigate first?"
+  },
+  "knight-of-swords": {
+    "upright": {
+      "story": "The rider leans into the wind, sword raised, with a destination somewhere beyond the edge of the picture. Think of a task you’ve delayed because the opening conversation felt awkward. A clear first sentence might give you the momentum you need. What would you want the other person to understand before you gather speed?",
+      "love": "The courage to raise a subject is especially useful when it comes with a willingness to be surprised.",
+      "career": "A short description of the obstacle gives teammates something specific to help with.",
+      "money": "Separate the time you actually need something from the urgency in the offer."
+    },
+    "reversed": {
+      "story": "The horse looks back toward its rider even as they charge ahead. Imagine composing a firm answer halfway through somebody else’s sentence. What would happen if you gave the last few words as much attention as the first? One unexpected detail could change the whole direction of your reply.",
+      "love": "Which part of their story might surprise you if you asked one more question?",
+      "career": "Who has to finish their part before the new timing could work?",
+      "money": "How would the choice look tomorrow without the language of a countdown?"
+    },
+    "contrast": "The Knight of Swords charges across the landscape. The Knight of Pentacles stays still above a plowed field. What deserves a fast start, and what needs careful preparation?",
+    "observation": "Look from the raised blade to the windswept trees. There’s energy in almost every line of the picture. The horse’s turned head offers a little counterweight to all that forward motion."
+  },
+  "queen-of-swords": {
+    "upright": {
+      "story": "The queen extends one hand while holding the blade upright in the other. Imagine telling a friend you’d love to talk and that you have half an hour before leaving. The limit makes the invitation easier to accept because both people know what there is room for. Where could you offer similar clarity?",
+      "love": "What specific change would help the next conversation feel easier?",
+      "career": "Point to the sentence where you stopped understanding what the reader should do.",
+      "money": "What question would make two similar offers easier to tell apart?"
+    },
+    "reversed": {
+      "story": "Notice the open hand as well as the sharp blade. A perceptive observation can become a verdict when you’ve been disappointed before. Think of a recent judgment and the evidence you used to reach it. Which detail would you want to hear about if your first impression turned out to be incomplete?",
+      "love": "Try rehearsing the request privately without the sentence that assigns a motive.",
+      "career": "Which part of the evaluation comes from seeing the work firsthand?",
+      "money": "Would the same features appeal to you if the brand names were hidden?"
+    },
+    "contrast": "The Queen of Swords names a clear standard. The Queen of Pentacles looks after the conditions that make it possible. What practical support would help somebody meet your request?",
+    "observation": "Look closely at the space in front of the outstretched hand. There’s room for someone outside the picture to approach. What would you want to hear before bringing the sword into the conversation?"
+  },
+  "king-of-swords": {
+    "upright": {
+      "story": "The king faces the viewer directly with a sword held high. Imagine having to explain a decision to someone who preferred another outcome. What could they examine for themselves? A reason that stays understandable even when people disagree can give a difficult conversation a firm place to begin.",
+      "love": "How could either person call for a pause and return to the issue?",
+      "career": "Show how a specific piece of evidence changed the final judgment.",
+      "money": "Which difference would actually matter in your most frequent use of the item?"
+    },
+    "reversed": {
+      "story": "Imagine standing in front of the throne with a useful objection and very little time to present it. A beautifully organized case can still leave a person out. Who would experience the consequences most directly, and how much of their account appears in the explanation you’ve heard?",
+      "love": "Ask which practical part of the decision would feel hardest to live with.",
+      "career": "What would a junior colleague need to feel comfortable challenging the conclusion?",
+      "money": "Which detail have you accepted mostly because the speaker sounded certain?"
+    },
+    "contrast": "The King of Swords holds a decision up to scrutiny. The King of Pentacles looks after what has grown. Can the rule you describe be sustained in everyday practice?",
+    "observation": "The sword tilts ever so slightly while the king looks straight ahead. The difference is easy to miss. Even a steady decision maker has a particular angle on the facts."
+  },
+  "ace-of-pentacles": {
+    "upright": {
+      "story": "A hand holds out a single coin above a garden path. Imagine someone offering you the use of a small workspace for an afternoon. The offer becomes interesting as soon as you picture what you would do with the first hour. Which ordinary resource could make an idea tangible for you?",
+      "love": "What simple invitation would be easy to fit into both your days?",
+      "career": "Define a first result that someone else could see or touch.",
+      "money": "Think through the space, preparation and attention the first attempt would need."
+    },
+    "reversed": {
+      "story": "Look at the path between the hand and the mountains. Receiving something useful and being able to use it can be quite different experiences. Picture a new tool arriving before you’ve cleared a place to work. What ordinary detail would help this possibility fit into the life you have today?",
+      "love": "Which detail would turn a vague intention to meet into a workable plan?",
+      "career": "Who can explain the setup a beginner needs before starting the task?",
+      "money": "Imagine opening the box and discovering what else the demonstration depended on."
+    },
+    "contrast": "A garden path leads away from the Ace of Pentacles. Fresh leaves sprout on the Ace of Wands. How might a resource already available to you give a new interest somewhere to grow?",
+    "observation": "The hand appears above a well-kept garden. Somebody has already done the work of clearing a path. Which part of a new opportunity rests on preparation you or someone else did earlier?"
+  },
+  "two-of-pentacles": {
+    "upright": {
+      "story": "The loop around the coins has no fixed resting point. Imagine a week when two important activities take turns getting your best attention. The day you give more to one might be the day the other can wait. Which signal helps you recognize when it’s time to switch?",
+      "love": "How much notice helps each of you adapt when the day changes?",
+      "career": "Which tasks are easiest to resume when somebody needs a quick answer?",
+      "money": "Which parts of a regular routine tend to arrive together unexpectedly?"
+    },
+    "reversed": {
+      "story": "The ships in the background ride steep waves. Think of keeping two appointments on the same afternoon while every journey takes longer than expected. Sometimes the missing piece in a carefully balanced plan is the transition itself. Where have you counted on being able to change direction instantly?",
+      "love": "Who usually does the extra arranging when a plan shifts?",
+      "career": "Show where each assignment needs the same person at the same time.",
+      "money": "What everyday service becomes difficult to track when your schedule changes?"
+    },
+    "contrast": "The Two of Pentacles adjusts to the rhythm of the waves. The Two of Wands looks beyond the wall. Which larger goal would help you organize a busy week?",
+    "observation": "Compare the loop around the coins with the high curves of the water. The figure can guide the objects in hand, but the larger movements behind them follow their own rhythm."
+  },
+  "three-of-pentacles": {
+    "upright": {
+      "story": "One figure stands on a bench while another holds a plan. From up close you can see the quality of a joint. From the floor you can see whether the shape belongs in the larger design. Whose view would you like to borrow while there’s still time to change a detail?",
+      "love": "Include the person who remembers what has to happen before the task begins.",
+      "career": "A working sketch can reveal a misunderstanding earlier than a finished presentation.",
+      "money": "Ask what the person who maintains an item would notice about it."
+    },
+    "reversed": {
+      "story": "Imagine the person holding the drawing and the person cutting the stone working from different measurements. Both could do careful work and still have trouble fitting the pieces together. What would happen if everyone described the finished result before comparing the steps they planned to take?",
+      "love": "What counts as a finished chore to each person sharing it?",
+      "career": "Ask each contributor to describe who will use the result and how.",
+      "money": "Which part of looking after a shared item has never been discussed?"
+    },
+    "contrast": "A small group checks a design on the Three of Pentacles. One figure looks overseas on the Three of Wands. What needs agreement before the work travels farther?",
+    "observation": "Look at the little platform under the craftsperson’s feet. Even skilled hands need something steady to stand on. What practical conditions help each member of a group contribute their best work?"
+  },
+  "four-of-pentacles": {
+    "upright": {
+      "story": "Two coins sit under the figure’s feet while another rests against the chest. Imagine keeping a treasured notebook so safe that you rarely open it. There’s something valuable about the protection you give it. Is there also a way you’d like to enjoy what you’ve taken such care to preserve?",
+      "love": "What belongs to each person privately even inside a close relationship?",
+      "career": "Which instruction would someone struggle to find on a day you were away?",
+      "money": "Think about what makes a familiar routine reassuring when other things change."
+    },
+    "reversed": {
+      "story": "Imagine how the figure’s hands would feel after setting down the coin for a moment. You might be surprised to discover which part of a familiar responsibility you’d enjoy sharing. Consider a small experiment that leaves you free to change your mind. What would make it comfortable enough to try?",
+      "love": "What would you feel comfortable letting another person arrange their own way?",
+      "career": "Describe the outcome you need while leaving room for a different method.",
+      "money": "Which exception to a familiar rule has helped you understand its purpose?"
+    },
+    "contrast": "The Four of Pentacles protects a private store. The Four of Wands opens a space for guests. Which part of a cherished place would you enjoy sharing?",
+    "observation": "Look at the town beyond the seated figure. It seems close enough to reach on foot. Imagine how the figure would have to rearrange the coins to get up and join the people there."
+  },
+  "five-of-pentacles": {
+    "upright": {
+      "story": "Two people walk through the snow beside a bright window. From the street it’s hard to tell where the entrance is. Think of a time help existed but the path to it was confusing. What information or company would have made that distance a little easier to cross?",
+      "love": "Would quiet company, a practical favor or a chance to talk feel welcome?",
+      "career": "Who could explain how newcomers get the information everyone else seems to have?",
+      "money": "What would make an invitation feel inclusive without having to explain private circumstances?"
+    },
+    "reversed": {
+      "story": "Imagine noticing a familiar face in the light of the window. Sometimes a way back begins with recognizing one person you can ask a simple question. If that possibility feels distant, picture the kind of welcome you would want at the door. What would make the first exchange easier?",
+      "love": "Think of an offer small enough to answer honestly either way.",
+      "career": "Which question about access would you want a new colleague to feel comfortable asking?",
+      "money": "What information would make it easier to understand an unfamiliar offer of help?"
+    },
+    "contrast": "Two people face harsh weather together on the Five of Pentacles. The Five of Wands shows people competing in a crowded space. What would give everyone a fair opportunity to participate?",
+    "observation": "The colored glass is high above the two travelers. Warm light is visible, yet the picture leaves the doorway out of sight. That gap can help explain why an offer of help needs clear directions."
+  },
+  "six-of-pentacles": {
+    "upright": {
+      "story": "One hand holds the scales while the other distributes coins. Imagine a friend offering to help with a move. Being clear about whether you need a lift, an extra pair of hands or company while packing gives them a real choice. What would a welcome exchange look like from both sides?",
+      "love": "A choice between two kinds of support can make the answer easier.",
+      "career": "Who could use an introduction to a process you already know well?",
+      "money": "What does each person understand about whether anything is expected in return?"
+    },
+    "reversed": {
+      "story": "Look at who has a view of the scales and who has to wait below. Think about a favor that seemed simple until somebody referred to it months later. What did each person believe was being offered? Naming the difference can help explain why the memory feels awkward.",
+      "love": "Would the gesture still feel generous if the other person preferred to decline?",
+      "career": "What arrangement would acknowledge the person who keeps making time for others?",
+      "money": "How freely could you ask about the parts that sound uncertain?"
+    },
+    "contrast": "The Six of Pentacles distributes practical help. The Six of Wands distributes public recognition. Whose contribution deserves a more visible thank-you?",
+    "observation": "Trace the distance between the scales and the outstretched hands below. The person measuring what to give sees a different part of the exchange from the people waiting to receive it."
+  },
+  "seven-of-pentacles": {
+    "upright": {
+      "story": "The gardener has stopped working long enough to look closely at the vine. Think of a skill you’ve practiced for several weeks. You might still find the difficult part frustrating while moving easily through something that once took all your concentration. Which change would be easiest to see in an early example?",
+      "love": "What has become easier since you first made time for each other?",
+      "career": "Look for evidence that the work is helping the person it was intended for.",
+      "money": "What feels different after several weeks of living with the choice?"
+    },
+    "reversed": {
+      "story": "Imagine tending the same vine every afternoon without checking what the soil needs. Effort can be easy to count while its effect remains obscure. Choose one repeated action and think back to why you started. What small difference would tell you whether the method still suits the purpose?",
+      "love": "What change would both people recognize if it happened next week?",
+      "career": "Find the step where additional effort stopped improving the final result.",
+      "money": "What would interest you about the choice if you encountered it for the first time?"
+    },
+    "contrast": "The Seven of Pentacles examines the result of past effort. The Seven of Wands protects a hard-won position. Which part of the work still feels worth defending?",
+    "observation": "One coin sits close to the gardener’s feet. The others grow among the leaves. Notice how easy it is to concentrate on the largest cluster and miss a small result nearby."
+  },
+  "eight-of-pentacles": {
+    "upright": {
+      "story": "The craftsperson has lined up several finished pieces within sight of the workbench. Imagine being able to compare your first attempt with the one you made today. What can you now do almost without thinking? That little bit of ease might leave room to experiment with a more challenging detail.",
+      "love": "Notice what the other person has come to count on with pleasure.",
+      "career": "Change a single variable so you can tell what helped the second version.",
+      "money": "Think of a small repair or adjustment you’ve learned to make with practice."
+    },
+    "reversed": {
+      "story": "Imagine the craftsperson working on one edge long after the piece fits perfectly. You might recognize the comfort of improving something familiar when the next step involves showing it to another person. Which adjustment would a person using the finished work actually be able to notice?",
+      "love": "What would you enjoy doing together with no particular improvement in mind?",
+      "career": "Ask a reader which detail changes their understanding of the whole piece.",
+      "money": "Include the time spent comparing tiny differences in your idea of the effort involved."
+    },
+    "contrast": "The Eight of Pentacles repeats a practiced movement. The Eight of Wands shows a flurry of motion. Where has careful practice made a quick response possible?",
+    "observation": "Look for the distance between the workbench and the town. The worker has made room for concentration. Which parts of your surroundings make it easier to repeat a task with care?"
+  },
+  "nine-of-pentacles": {
+    "upright": {
+      "story": "A bird perches on a gloved hand among the vines. Think of a small freedom you have now because of something you learned to do for yourself. It might be the pleasure of a quiet morning in a space you’ve arranged exactly as you like it. Which detail took the longest to get right?",
+      "love": "What do you look forward to telling each other after time apart?",
+      "career": "Remember a decision that once required guidance and now feels familiar.",
+      "money": "Which part of your surroundings lets you enjoy your own company?"
+    },
+    "reversed": {
+      "story": "Picture the work that happens in the garden before anybody comes to admire it. Perhaps something that looks effortless from outside now takes more energy than you’d like to give it. Which part of the routine would you happily keep if nobody else ever saw the result?",
+      "love": "What would feel comfortable accepting from someone who wants to contribute?",
+      "career": "Which part of your preparation is invisible to people who see only the presentation?",
+      "money": "How does a carefully maintained appearance affect the time available to enjoy it?"
+    },
+    "contrast": "The Nine of Pentacles enjoys the shelter of a garden. The Nine of Wands stands guard at a boundary. What part of your independence gives you permission to relax?",
+    "observation": "Look for the tiny snail near the bottom of the garden. Compare its pace with the stillness of the bird. A great deal can happen slowly in a space that looks settled."
+  },
+  "ten-of-pentacles": {
+    "upright": {
+      "story": "An older figure, a child and two dogs share the space beneath an arch. Imagine teaching someone a recipe you learned by watching another pair of hands. The small adjustments you make without thinking may be the most valuable part to pass along. Which piece of everyday knowledge would you like someone to inherit?",
+      "love": "Which family habit would you each enjoy teaching a newcomer?",
+      "career": "Record the exception to the rule that took you the longest to understand.",
+      "money": "How do different generations understand what it means to contribute?"
+    },
+    "reversed": {
+      "story": "Look at how many different lives fit within the same archway. A custom that made perfect sense when everyone lived close together might feel quite different after a move. Imagine explaining the arrangement to somebody joining the family today. Which part would be hardest to justify in present circumstances?",
+      "love": "Where would you like to make room for a tradition of your own?",
+      "career": "Which familiar task would become mysterious if its usual owner took a holiday?",
+      "money": "Who experiences the consequences of a decision without having a chance to ask questions?"
+    },
+    "contrast": "Several generations occupy the Ten of Pentacles. One person carries everything on the Ten of Wands. How could a shared tradition have a more evenly shared workload?",
+    "observation": "The dogs are close to the older figure while the adults turn toward one another. The picture gives you several relationships to follow. Which exchange would a child in the scene notice first?"
+  },
+  "page-of-pentacles": {
+    "upright": {
+      "story": "The page raises a coin to eye level in a wide landscape. Think about the first time somebody showed you exactly how a simple object worked. One close look could turn a mysterious subject into something you wanted to try. What small part of a larger skill would you enjoy understanding that thoroughly?",
+      "love": "A person’s favorite subject can give you a glimpse of how they see the world.",
+      "career": "What could you learn from handling one real example of the work?",
+      "money": "Which detail about the way something works has made you curious lately?"
+    },
+    "reversed": {
+      "story": "Imagine studying the coin for so long that the field beyond it fades from view. You might have gathered excellent notes about an activity and still have little idea how it feels to do. Picture the first slightly awkward minute of practice. Which question would that minute answer for you?",
+      "love": "What ordinary time and place would suit the gesture you have in mind?",
+      "career": "Think of a practice task small enough to complete with your current materials.",
+      "money": "What activity did you originally picture yourself enjoying with that item?"
+    },
+    "contrast": "One page studies a coin while another examines a sprouting staff. Pentacles pays attention to technique. Wands follows the thrill of discovery. Which would keep you practicing tomorrow?",
+    "observation": "Notice the distance between the coin and the open field. The page is studying something small enough to hold before trying to understand how it fits into a much larger landscape."
+  },
+  "knight-of-pentacles": {
+    "upright": {
+      "story": "The horse stands still in front of a field already marked by careful work. Think about a dependable person whose preparation you rarely see. What do they remember to do before a busy day begins? One small habit like that might make a promise feel easier to keep when your attention is elsewhere.",
+      "love": "Which ordinary commitment gives the other person confidence in making their plans?",
+      "career": "Name the starting cue that tells you it’s time for the next step.",
+      "money": "How well does the regular schedule fit a week when your needs change?"
+    },
+    "reversed": {
+      "story": "From the same spot in the field the view changes very slowly. Perhaps you’ve been doing something the same way for so long that you can remember the steps better than the purpose. What would a newcomer ask about the one step that always seems to take the longest?",
+      "love": "What did you enjoy about the ritual when you first started it?",
+      "career": "Which check was added for a problem the team no longer encounters?",
+      "money": "Compare the service you remember signing up for with how you actually use it."
+    },
+    "contrast": "The Knight of Pentacles surveys the field. The Knight of Wands looks ready to cross it in a leap. Where could a little spontaneity bring life back to a familiar routine?",
+    "observation": "The parallel lines in the earth show the result of passing across the same ground many times. Which small, repeated action would be easiest to recognize by the pattern it leaves behind?"
+  },
+  "queen-of-pentacles": {
+    "upright": {
+      "story": "The queen studies the coin in her lap while a rabbit moves through the garden. Think of the relief of finding a meal ready after a long trip. Somebody pictured the moment you would arrive and made it easier. Which small act of preparation would have that effect on your day?",
+      "love": "What would be genuinely helpful at the most tiring point of their routine?",
+      "career": "Which ordinary obstacle could be removed before a new person starts?",
+      "money": "A practical comfort can be especially valuable when several people need your attention."
+    },
+    "reversed": {
+      "story": "Imagine tending the whole garden and never sitting in the chair. You might have become so skilled at anticipating the needs around you that your own arrive as a surprise. Picture including yourself among the people you’re preparing for. What would you want within easy reach at the end of today?",
+      "love": "Who notices when supplies run low or a plan needs updating?",
+      "career": "List the requests that arrive because people know you’ll remember the details.",
+      "money": "Consider which conveniences give you time to enjoy the home you care for."
+    },
+    "contrast": "The Queen of Pentacles tends a welcoming setting. The Queen of Wands radiates a personal welcome. Which one do you notice first when you enter a room?",
+    "observation": "The coin rests in the queen’s lap while the rabbit has space to move at the edge of the scene. What might a comfortable setting allow somebody else to do freely?"
+  },
+  "king-of-pentacles": {
+    "upright": {
+      "story": "The vines winding around the throne suggest many seasons of care. Think of something that works so well now that people have forgotten how it began. Which decisions made it last? Your experience might be particularly useful to someone who is just beginning to take responsibility for the same thing.",
+      "love": "What dependable arrangement would still give each of you a voice in future plans?",
+      "career": "Explain how you recognize good work when conditions change unexpectedly.",
+      "money": "Picture an ordinary month of upkeep once the excitement of starting has settled."
+    },
+    "reversed": {
+      "story": "Imagine trying to move a throne after the vines have grown around it. A system you worked hard to establish can become difficult for anyone else to influence. Which choice do you still make automatically? Someone who uses the result every day might have an idea you’d enjoy hearing.",
+      "love": "How easy would it be for either person to suggest a different arrangement?",
+      "career": "What evidence would persuade you to try someone else’s way of doing it?",
+      "money": "Whose everyday experience is least visible in the current arrangements?"
+    },
+    "contrast": "The King of Pentacles cares for an established garden. The King of Wands imagines a new undertaking. What would help a bold idea thrive through its second year?",
+    "observation": "Look for the outlines of the robe among the leaves. The patterns almost blend together. Someone who has tended a place for years can become difficult to imagine apart from it."
+  }
+}

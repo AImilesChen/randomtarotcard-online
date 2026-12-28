@@ -1,6 +1,7 @@
 ---
 import { origin, language as ui, ids } from '../lib/content';
 import '../styles/site.css';
+import '../styles/reading.css';
 interface Props {
   page: Record<string, string>;
 }
@@ -44,6 +45,7 @@ const structured = {
     {
       '@type': detail ? 'Article' : 'WebPage',
       name: page.h1,
+      ...(detail ? {headline: page.h1, image: origin + '/cards/' + route.split('/').pop() + '.webp'} : {}),
       url: canonical,
       description,
       inLanguage: 'en',

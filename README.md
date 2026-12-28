@@ -6,6 +6,10 @@ A free English-language site for adults to explore 78 tarot cards, draw one card
 
 Use Node.js 24. Run **npm ci** and **npm run dev**. Run **npm test**, **npm run check**, **npm run build** and **npm run preview** to verify the static output.
 
+## Single readings
+
+The one-card result and 78 static guides share editorial copy in content/one-card.json, the card Markdown and the existing practice prompts. The build produces /single-readings.json. Only single draws request it, alongside /deck.json. The daily, yes/no and positional readings keep their own formats. The optional GA4 events single_topics_viewed and single_practice_viewed measure section visibility on opted-in original draws, without a card ID or direction.
+
 ## Hosting
 
 Daily Tarot at /daily-tarot keeps a single card and local calendar date in this browser. An explicit save keeps a separate history entry. The deck includes 156 daily actions and 1,404 position interpretations across three- and six-card spreads. Run **node test/check-build.mjs** after building to verify the 97 public pages.

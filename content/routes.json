@@ -2,8 +2,8 @@
   {
     "route": "/",
     "file": "en/home.md",
-    "title": "Random Tarot Card – Draw One Card for Free",
-    "meta_description": "Tap a single card for a free random tarot draw from all 78 cards. See your card, its upright or reversed meaning and a question to reflect on.",
+    "title": "Random Tarot Card – Free One-Card Draw with Meanings",
+    "meta_description": "Draw a free random tarot card from all 78 cards. Read its upright or reversed meaning for love, work and money, with a short exercise. No sign-up.",
     "h1": "Random Tarot Card",
     "primary_action": "Tap the card to reveal"
   },
@@ -155,7 +155,7 @@
     "route": "/tarot-card-meanings/the-fool",
     "file": "en/cards/the-fool.md",
     "title": "The Fool Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why is there a dog at the cliff edge? Explore The Fool upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why is there a dog at the cliff edge? Explore The Fool upright and reversed, with examples for love, work and money.",
     "h1": "The Fool Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -163,7 +163,7 @@
     "route": "/tarot-card-meanings/the-magician",
     "file": "en/cards/the-magician.md",
     "title": "The Magician Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why are all four suits on the table? Explore The Magician upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why are all four suits on the table? Explore The Magician upright and reversed, with examples for love, work and money.",
     "h1": "The Magician Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -171,7 +171,7 @@
     "route": "/tarot-card-meanings/the-high-priestess",
     "file": "en/cards/the-high-priestess.md",
     "title": "The High Priestess Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "What does the veil suggest? Explore The High Priestess upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "What does the veil suggest? Explore The High Priestess upright and reversed, with examples for love, work and money.",
     "h1": "The High Priestess Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -179,7 +179,7 @@
     "route": "/tarot-card-meanings/the-empress",
     "file": "en/cards/the-empress.md",
     "title": "The Empress Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why does wheat grow around the Empress? Explore The Empress upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why does wheat grow around the Empress? Explore The Empress upright and reversed, with examples for love, work and money.",
     "h1": "The Empress Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -187,7 +187,7 @@
     "route": "/tarot-card-meanings/the-emperor",
     "file": "en/cards/the-emperor.md",
     "title": "The Emperor Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "What do the stone throne and mountains convey? Explore The Emperor upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "What do the stone throne and mountains convey? Explore The Emperor upright and reversed, with examples for love, work and money.",
     "h1": "The Emperor Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -195,7 +195,7 @@
     "route": "/tarot-card-meanings/the-hierophant",
     "file": "en/cards/the-hierophant.md",
     "title": "The Hierophant Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why are there two students? Explore The Hierophant upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why are there two students? Explore The Hierophant upright and reversed, with examples for love, work and money.",
     "h1": "The Hierophant Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -203,7 +203,7 @@
     "route": "/tarot-card-meanings/the-lovers",
     "file": "en/cards/the-lovers.md",
     "title": "The Lovers Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Is this always a romance card? Explore The Lovers upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Is this always a romance card? Explore The Lovers upright and reversed, with examples for love, work and money.",
     "h1": "The Lovers Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -211,7 +211,7 @@
     "route": "/tarot-card-meanings/the-chariot",
     "file": "en/cards/the-chariot.md",
     "title": "The Chariot Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why do the sphinxes look different? Explore The Chariot upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why do the sphinxes look different? Explore The Chariot upright and reversed, with examples for love, work and money.",
     "h1": "The Chariot Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -219,7 +219,7 @@
     "route": "/tarot-card-meanings/strength",
     "file": "en/cards/strength.md",
     "title": "Strength Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why is the lion being handled so gently? Explore Strength upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why is the lion being handled so gently? Explore Strength upright and reversed, with examples for love, work and money.",
     "h1": "Strength Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -227,7 +227,7 @@
     "route": "/tarot-card-meanings/the-hermit",
     "file": "en/cards/the-hermit.md",
     "title": "The Hermit Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why does the lantern light so little? Explore The Hermit upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why does the lantern light so little? Explore The Hermit upright and reversed, with examples for love, work and money.",
     "h1": "The Hermit Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -235,7 +235,7 @@
     "route": "/tarot-card-meanings/wheel-of-fortune",
     "file": "en/cards/wheel-of-fortune.md",
     "title": "Wheel of Fortune Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "What stays steady as the wheel turns? Explore Wheel of Fortune upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "What stays steady as the wheel turns? Explore Wheel of Fortune upright and reversed, with examples for love, work and money.",
     "h1": "Wheel of Fortune Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -243,7 +243,7 @@
     "route": "/tarot-card-meanings/justice",
     "file": "en/cards/justice.md",
     "title": "Justice Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why carry both scales and a sword? Explore Justice upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why carry both scales and a sword? Explore Justice upright and reversed, with examples for love, work and money.",
     "h1": "Justice Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -251,7 +251,7 @@
     "route": "/tarot-card-meanings/the-hanged-man",
     "file": "en/cards/the-hanged-man.md",
     "title": "The Hanged Man Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why does the hanging figure look calm? Explore The Hanged Man upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why does the hanging figure look calm? Explore The Hanged Man upright and reversed, with examples for love, work and money.",
     "h1": "The Hanged Man Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -259,7 +259,7 @@
     "route": "/tarot-card-meanings/death",
     "file": "en/cards/death.md",
     "title": "Death Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Does Death predict a death? Explore Death upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Does Death predict a death? Explore Death upright and reversed, with examples for love, work and money.",
     "h1": "Death Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -267,7 +267,7 @@
     "route": "/tarot-card-meanings/temperance",
     "file": "en/cards/temperance.md",
     "title": "Temperance Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "What does the water between the cups mean? Explore Temperance upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "What does the water between the cups mean? Explore Temperance upright and reversed, with examples for love, work and money.",
     "h1": "Temperance Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -275,7 +275,7 @@
     "route": "/tarot-card-meanings/the-devil",
     "file": "en/cards/the-devil.md",
     "title": "The Devil Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Do the chains mean I’m trapped? Explore The Devil upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Do the chains mean I’m trapped? Explore The Devil upright and reversed, with examples for love, work and money.",
     "h1": "The Devil Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -283,7 +283,7 @@
     "route": "/tarot-card-meanings/the-tower",
     "file": "en/cards/the-tower.md",
     "title": "The Tower Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Does lightning mean disaster is coming? Explore The Tower upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Does lightning mean disaster is coming? Explore The Tower upright and reversed, with examples for love, work and money.",
     "h1": "The Tower Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -291,7 +291,7 @@
     "route": "/tarot-card-meanings/the-star",
     "file": "en/cards/the-star.md",
     "title": "The Star Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why pour water onto both land and water? Explore The Star upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why pour water onto both land and water? Explore The Star upright and reversed, with examples for love, work and money.",
     "h1": "The Star Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -299,7 +299,7 @@
     "route": "/tarot-card-meanings/the-moon",
     "file": "en/cards/the-moon.md",
     "title": "The Moon Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why does the path disappear into the distance? Explore The Moon upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why does the path disappear into the distance? Explore The Moon upright and reversed, with examples for love, work and money.",
     "h1": "The Moon Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -307,7 +307,7 @@
     "route": "/tarot-card-meanings/the-sun",
     "file": "en/cards/the-sun.md",
     "title": "The Sun Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why is a child riding in the sunlight? Explore The Sun upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why is a child riding in the sunlight? Explore The Sun upright and reversed, with examples for love, work and money.",
     "h1": "The Sun Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -315,7 +315,7 @@
     "route": "/tarot-card-meanings/judgement",
     "file": "en/cards/judgement.md",
     "title": "Judgement Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Is Judgement about being condemned? Explore Judgement upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Is Judgement about being condemned? Explore Judgement upright and reversed, with examples for love, work and money.",
     "h1": "Judgement Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -323,7 +323,7 @@
     "route": "/tarot-card-meanings/the-world",
     "file": "en/cards/the-world.md",
     "title": "The World Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why is the dancer inside a wreath? Explore The World upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why is the dancer inside a wreath? Explore The World upright and reversed, with examples for love, work and money.",
     "h1": "The World Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -331,7 +331,7 @@
     "route": "/tarot-card-meanings/ace-of-wands",
     "file": "en/cards/ace-of-wands.md",
     "title": "Ace of Wands Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why is the wand sprouting leaves? Explore Ace of Wands upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why is the wand sprouting leaves? Explore Ace of Wands upright and reversed, with examples for love, work and money.",
     "h1": "Ace of Wands Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -339,7 +339,7 @@
     "route": "/tarot-card-meanings/two-of-wands",
     "file": "en/cards/two-of-wands.md",
     "title": "Two of Wands Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why hold a globe on a balcony? Explore Two of Wands upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why hold a globe on a balcony? Explore Two of Wands upright and reversed, with examples for love, work and money.",
     "h1": "Two of Wands Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -347,7 +347,7 @@
     "route": "/tarot-card-meanings/three-of-wands",
     "file": "en/cards/three-of-wands.md",
     "title": "Three of Wands Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Are the ships leaving or returning? Explore Three of Wands upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Are the ships leaving or returning? Explore Three of Wands upright and reversed, with examples for love, work and money.",
     "h1": "Three of Wands Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -355,7 +355,7 @@
     "route": "/tarot-card-meanings/four-of-wands",
     "file": "en/cards/four-of-wands.md",
     "title": "Four of Wands Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "What does the garland frame? Explore Four of Wands upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "What does the garland frame? Explore Four of Wands upright and reversed, with examples for love, work and money.",
     "h1": "Four of Wands Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -363,7 +363,7 @@
     "route": "/tarot-card-meanings/five-of-wands",
     "file": "en/cards/five-of-wands.md",
     "title": "Five of Wands Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Is this a fight or a game? Explore Five of Wands upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Is this a fight or a game? Explore Five of Wands upright and reversed, with examples for love, work and money.",
     "h1": "Five of Wands Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -371,7 +371,7 @@
     "route": "/tarot-card-meanings/six-of-wands",
     "file": "en/cards/six-of-wands.md",
     "title": "Six of Wands Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why is the rider wearing a wreath? Explore Six of Wands upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why is the rider wearing a wreath? Explore Six of Wands upright and reversed, with examples for love, work and money.",
     "h1": "Six of Wands Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -379,7 +379,7 @@
     "route": "/tarot-card-meanings/seven-of-wands",
     "file": "en/cards/seven-of-wands.md",
     "title": "Seven of Wands Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why does the figure stand on higher ground? Explore Seven of Wands upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why does the figure stand on higher ground? Explore Seven of Wands upright and reversed, with examples for love, work and money.",
     "h1": "Seven of Wands Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -387,7 +387,7 @@
     "route": "/tarot-card-meanings/eight-of-wands",
     "file": "en/cards/eight-of-wands.md",
     "title": "Eight of Wands Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why are there no people on the ground? Explore Eight of Wands upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why are there no people on the ground? Explore Eight of Wands upright and reversed, with examples for love, work and money.",
     "h1": "Eight of Wands Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -395,7 +395,7 @@
     "route": "/tarot-card-meanings/nine-of-wands",
     "file": "en/cards/nine-of-wands.md",
     "title": "Nine of Wands Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "What does the bandage add to the scene? Explore Nine of Wands upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "What does the bandage add to the scene? Explore Nine of Wands upright and reversed, with examples for love, work and money.",
     "h1": "Nine of Wands Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -403,7 +403,7 @@
     "route": "/tarot-card-meanings/ten-of-wands",
     "file": "en/cards/ten-of-wands.md",
     "title": "Ten of Wands Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why can’t the carrier see the road clearly? Explore Ten of Wands upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why can’t the carrier see the road clearly? Explore Ten of Wands upright and reversed, with examples for love, work and money.",
     "h1": "Ten of Wands Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -411,7 +411,7 @@
     "route": "/tarot-card-meanings/page-of-wands",
     "file": "en/cards/page-of-wands.md",
     "title": "Page of Wands Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why is the page studying the wand? Explore Page of Wands upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why is the page studying the wand? Explore Page of Wands upright and reversed, with examples for love, work and money.",
     "h1": "Page of Wands Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -419,7 +419,7 @@
     "route": "/tarot-card-meanings/knight-of-wands",
     "file": "en/cards/knight-of-wands.md",
     "title": "Knight of Wands Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why is the horse rearing? Explore Knight of Wands upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why is the horse rearing? Explore Knight of Wands upright and reversed, with examples for love, work and money.",
     "h1": "Knight of Wands Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -427,7 +427,7 @@
     "route": "/tarot-card-meanings/queen-of-wands",
     "file": "en/cards/queen-of-wands.md",
     "title": "Queen of Wands Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "What can the black cat represent? Explore Queen of Wands upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "What can the black cat represent? Explore Queen of Wands upright and reversed, with examples for love, work and money.",
     "h1": "Queen of Wands Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -435,7 +435,7 @@
     "route": "/tarot-card-meanings/king-of-wands",
     "file": "en/cards/king-of-wands.md",
     "title": "King of Wands Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "What do the salamanders suggest? Explore King of Wands upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "What do the salamanders suggest? Explore King of Wands upright and reversed, with examples for love, work and money.",
     "h1": "King of Wands Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -443,7 +443,7 @@
     "route": "/tarot-card-meanings/ace-of-cups",
     "file": "en/cards/ace-of-cups.md",
     "title": "Ace of Cups Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why does water overflow the cup? Explore Ace of Cups upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why does water overflow the cup? Explore Ace of Cups upright and reversed, with examples for love, work and money.",
     "h1": "Ace of Cups Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -451,7 +451,7 @@
     "route": "/tarot-card-meanings/two-of-cups",
     "file": "en/cards/two-of-cups.md",
     "title": "Two of Cups Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why are both cups raised? Explore Two of Cups upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why are both cups raised? Explore Two of Cups upright and reversed, with examples for love, work and money.",
     "h1": "Two of Cups Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -459,7 +459,7 @@
     "route": "/tarot-card-meanings/three-of-cups",
     "file": "en/cards/three-of-cups.md",
     "title": "Three of Cups Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Does a third cup imply a third person in a romance? Explore Three of Cups upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Does a third cup imply a third person in a romance? Explore Three of Cups upright and reversed, with examples for love, work and money.",
     "h1": "Three of Cups Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -467,7 +467,7 @@
     "route": "/tarot-card-meanings/four-of-cups",
     "file": "en/cards/four-of-cups.md",
     "title": "Four of Cups Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "What is the cup in the cloud? Explore Four of Cups upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "What is the cup in the cloud? Explore Four of Cups upright and reversed, with examples for love, work and money.",
     "h1": "Four of Cups Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -475,7 +475,7 @@
     "route": "/tarot-card-meanings/five-of-cups",
     "file": "en/cards/five-of-cups.md",
     "title": "Five of Cups Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why are two cups still standing? Explore Five of Cups upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why are two cups still standing? Explore Five of Cups upright and reversed, with examples for love, work and money.",
     "h1": "Five of Cups Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -483,7 +483,7 @@
     "route": "/tarot-card-meanings/six-of-cups",
     "file": "en/cards/six-of-cups.md",
     "title": "Six of Cups Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why are the cups filled with flowers? Explore Six of Cups upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why are the cups filled with flowers? Explore Six of Cups upright and reversed, with examples for love, work and money.",
     "h1": "Six of Cups Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -491,7 +491,7 @@
     "route": "/tarot-card-meanings/seven-of-cups",
     "file": "en/cards/seven-of-cups.md",
     "title": "Seven of Cups Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why do such different things appear in the cups? Explore Seven of Cups upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why do such different things appear in the cups? Explore Seven of Cups upright and reversed, with examples for love, work and money.",
     "h1": "Seven of Cups Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -499,7 +499,7 @@
     "route": "/tarot-card-meanings/eight-of-cups",
     "file": "en/cards/eight-of-cups.md",
     "title": "Eight of Cups Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why leave the cups standing? Explore Eight of Cups upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why leave the cups standing? Explore Eight of Cups upright and reversed, with examples for love, work and money.",
     "h1": "Eight of Cups Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -507,7 +507,7 @@
     "route": "/tarot-card-meanings/nine-of-cups",
     "file": "en/cards/nine-of-cups.md",
     "title": "Nine of Cups Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Is this the wish card? Explore Nine of Cups upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Is this the wish card? Explore Nine of Cups upright and reversed, with examples for love, work and money.",
     "h1": "Nine of Cups Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -515,7 +515,7 @@
     "route": "/tarot-card-meanings/ten-of-cups",
     "file": "en/cards/ten-of-cups.md",
     "title": "Ten of Cups Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "What does the rainbow of cups suggest? Explore Ten of Cups upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "What does the rainbow of cups suggest? Explore Ten of Cups upright and reversed, with examples for love, work and money.",
     "h1": "Ten of Cups Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -523,7 +523,7 @@
     "route": "/tarot-card-meanings/page-of-cups",
     "file": "en/cards/page-of-cups.md",
     "title": "Page of Cups Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why is there a fish in the cup? Explore Page of Cups upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why is there a fish in the cup? Explore Page of Cups upright and reversed, with examples for love, work and money.",
     "h1": "Page of Cups Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -531,7 +531,7 @@
     "route": "/tarot-card-meanings/knight-of-cups",
     "file": "en/cards/knight-of-cups.md",
     "title": "Knight of Cups Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why does the knight carry a cup so carefully? Explore Knight of Cups upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why does the knight carry a cup so carefully? Explore Knight of Cups upright and reversed, with examples for love, work and money.",
     "h1": "Knight of Cups Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -539,7 +539,7 @@
     "route": "/tarot-card-meanings/queen-of-cups",
     "file": "en/cards/queen-of-cups.md",
     "title": "Queen of Cups Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why is the queen’s cup closed? Explore Queen of Cups upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why is the queen’s cup closed? Explore Queen of Cups upright and reversed, with examples for love, work and money.",
     "h1": "Queen of Cups Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -547,7 +547,7 @@
     "route": "/tarot-card-meanings/king-of-cups",
     "file": "en/cards/king-of-cups.md",
     "title": "King of Cups Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why is the throne surrounded by water? Explore King of Cups upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why is the throne surrounded by water? Explore King of Cups upright and reversed, with examples for love, work and money.",
     "h1": "King of Cups Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -555,7 +555,7 @@
     "route": "/tarot-card-meanings/ace-of-swords",
     "file": "en/cards/ace-of-swords.md",
     "title": "Ace of Swords Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why is there a crown on the blade? Explore Ace of Swords upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why is there a crown on the blade? Explore Ace of Swords upright and reversed, with examples for love, work and money.",
     "h1": "Ace of Swords Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -563,7 +563,7 @@
     "route": "/tarot-card-meanings/two-of-swords",
     "file": "en/cards/two-of-swords.md",
     "title": "Two of Swords Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why is the figure blindfolded? Explore Two of Swords upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why is the figure blindfolded? Explore Two of Swords upright and reversed, with examples for love, work and money.",
     "h1": "Two of Swords Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -571,7 +571,7 @@
     "route": "/tarot-card-meanings/three-of-swords",
     "file": "en/cards/three-of-swords.md",
     "title": "Three of Swords Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Does the pierced heart mean a breakup? Explore Three of Swords upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Does the pierced heart mean a breakup? Explore Three of Swords upright and reversed, with examples for love, work and money.",
     "h1": "Three of Swords Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -579,7 +579,7 @@
     "route": "/tarot-card-meanings/four-of-swords",
     "file": "en/cards/four-of-swords.md",
     "title": "Four of Swords Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why is one sword set apart? Explore Four of Swords upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why is one sword set apart? Explore Four of Swords upright and reversed, with examples for love, work and money.",
     "h1": "Four of Swords Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -587,7 +587,7 @@
     "route": "/tarot-card-meanings/five-of-swords",
     "file": "en/cards/five-of-swords.md",
     "title": "Five of Swords Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Who actually wins this scene? Explore Five of Swords upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Who actually wins this scene? Explore Five of Swords upright and reversed, with examples for love, work and money.",
     "h1": "Five of Swords Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -595,7 +595,7 @@
     "route": "/tarot-card-meanings/six-of-swords",
     "file": "en/cards/six-of-swords.md",
     "title": "Six of Swords Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why are the swords in the boat? Explore Six of Swords upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why are the swords in the boat? Explore Six of Swords upright and reversed, with examples for love, work and money.",
     "h1": "Six of Swords Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -603,7 +603,7 @@
     "route": "/tarot-card-meanings/seven-of-swords",
     "file": "en/cards/seven-of-swords.md",
     "title": "Seven of Swords Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Does this card prove someone is lying? Explore Seven of Swords upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Does this card prove someone is lying? Explore Seven of Swords upright and reversed, with examples for love, work and money.",
     "h1": "Seven of Swords Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -611,7 +611,7 @@
     "route": "/tarot-card-meanings/eight-of-swords",
     "file": "en/cards/eight-of-swords.md",
     "title": "Eight of Swords Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Is there a way through the swords? Explore Eight of Swords upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Is there a way through the swords? Explore Eight of Swords upright and reversed, with examples for love, work and money.",
     "h1": "Eight of Swords Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -619,7 +619,7 @@
     "route": "/tarot-card-meanings/nine-of-swords",
     "file": "en/cards/nine-of-swords.md",
     "title": "Nine of Swords Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Do the nine swords predict bad news? Explore Nine of Swords upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Do the nine swords predict bad news? Explore Nine of Swords upright and reversed, with examples for love, work and money.",
     "h1": "Nine of Swords Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -627,7 +627,7 @@
     "route": "/tarot-card-meanings/ten-of-swords",
     "file": "en/cards/ten-of-swords.md",
     "title": "Ten of Swords Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "What does the light on the horizon mean? Explore Ten of Swords upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "What does the light on the horizon mean? Explore Ten of Swords upright and reversed, with examples for love, work and money.",
     "h1": "Ten of Swords Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -635,7 +635,7 @@
     "route": "/tarot-card-meanings/page-of-swords",
     "file": "en/cards/page-of-swords.md",
     "title": "Page of Swords Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why does the page look over one shoulder? Explore Page of Swords upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why does the page look over one shoulder? Explore Page of Swords upright and reversed, with examples for love, work and money.",
     "h1": "Page of Swords Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -643,7 +643,7 @@
     "route": "/tarot-card-meanings/knight-of-swords",
     "file": "en/cards/knight-of-swords.md",
     "title": "Knight of Swords Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "What does the charging horse add? Explore Knight of Swords upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "What does the charging horse add? Explore Knight of Swords upright and reversed, with examples for love, work and money.",
     "h1": "Knight of Swords Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -651,7 +651,7 @@
     "route": "/tarot-card-meanings/queen-of-swords",
     "file": "en/cards/queen-of-swords.md",
     "title": "Queen of Swords Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why is one hand open? Explore Queen of Swords upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why is one hand open? Explore Queen of Swords upright and reversed, with examples for love, work and money.",
     "h1": "Queen of Swords Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -659,7 +659,7 @@
     "route": "/tarot-card-meanings/king-of-swords",
     "file": "en/cards/king-of-swords.md",
     "title": "King of Swords Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why does the king face forward? Explore King of Swords upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why does the king face forward? Explore King of Swords upright and reversed, with examples for love, work and money.",
     "h1": "King of Swords Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -667,7 +667,7 @@
     "route": "/tarot-card-meanings/ace-of-pentacles",
     "file": "en/cards/ace-of-pentacles.md",
     "title": "Ace of Pentacles Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Where does the garden path lead? Explore Ace of Pentacles upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Where does the garden path lead? Explore Ace of Pentacles upright and reversed, with examples for love, work and money.",
     "h1": "Ace of Pentacles Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -675,7 +675,7 @@
     "route": "/tarot-card-meanings/two-of-pentacles",
     "file": "en/cards/two-of-pentacles.md",
     "title": "Two of Pentacles Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why do ships appear behind the juggler? Explore Two of Pentacles upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why do ships appear behind the juggler? Explore Two of Pentacles upright and reversed, with examples for love, work and money.",
     "h1": "Two of Pentacles Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -683,7 +683,7 @@
     "route": "/tarot-card-meanings/three-of-pentacles",
     "file": "en/cards/three-of-pentacles.md",
     "title": "Three of Pentacles Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why are three people looking at the same building? Explore Three of Pentacles upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why are three people looking at the same building? Explore Three of Pentacles upright and reversed, with examples for love, work and money.",
     "h1": "Three of Pentacles Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -691,7 +691,7 @@
     "route": "/tarot-card-meanings/four-of-pentacles",
     "file": "en/cards/four-of-pentacles.md",
     "title": "Four of Pentacles Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why does the figure have coins under both feet? Explore Four of Pentacles upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why does the figure have coins under both feet? Explore Four of Pentacles upright and reversed, with examples for love, work and money.",
     "h1": "Four of Pentacles Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -699,7 +699,7 @@
     "route": "/tarot-card-meanings/five-of-pentacles",
     "file": "en/cards/five-of-pentacles.md",
     "title": "Five of Pentacles Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Does the snowy scene predict poverty? Explore Five of Pentacles upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Does the snowy scene predict poverty? Explore Five of Pentacles upright and reversed, with examples for love, work and money.",
     "h1": "Five of Pentacles Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -707,7 +707,7 @@
     "route": "/tarot-card-meanings/six-of-pentacles",
     "file": "en/cards/six-of-pentacles.md",
     "title": "Six of Pentacles Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why are there scales beside the coins? Explore Six of Pentacles upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why are there scales beside the coins? Explore Six of Pentacles upright and reversed, with examples for love, work and money.",
     "h1": "Six of Pentacles Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -715,7 +715,7 @@
     "route": "/tarot-card-meanings/seven-of-pentacles",
     "file": "en/cards/seven-of-pentacles.md",
     "title": "Seven of Pentacles Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why has the gardener stopped working? Explore Seven of Pentacles upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why has the gardener stopped working? Explore Seven of Pentacles upright and reversed, with examples for love, work and money.",
     "h1": "Seven of Pentacles Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -723,7 +723,7 @@
     "route": "/tarot-card-meanings/eight-of-pentacles",
     "file": "en/cards/eight-of-pentacles.md",
     "title": "Eight of Pentacles Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why are the coins so similar? Explore Eight of Pentacles upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why are the coins so similar? Explore Eight of Pentacles upright and reversed, with examples for love, work and money.",
     "h1": "Eight of Pentacles Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -731,7 +731,7 @@
     "route": "/tarot-card-meanings/nine-of-pentacles",
     "file": "en/cards/nine-of-pentacles.md",
     "title": "Nine of Pentacles Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why does the figure wear a glove for the bird? Explore Nine of Pentacles upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why does the figure wear a glove for the bird? Explore Nine of Pentacles upright and reversed, with examples for love, work and money.",
     "h1": "Nine of Pentacles Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -739,7 +739,7 @@
     "route": "/tarot-card-meanings/ten-of-pentacles",
     "file": "en/cards/ten-of-pentacles.md",
     "title": "Ten of Pentacles Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why show several generations together? Explore Ten of Pentacles upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why show several generations together? Explore Ten of Pentacles upright and reversed, with examples for love, work and money.",
     "h1": "Ten of Pentacles Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -747,7 +747,7 @@
     "route": "/tarot-card-meanings/page-of-pentacles",
     "file": "en/cards/page-of-pentacles.md",
     "title": "Page of Pentacles Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why does the page hold the coin so high? Explore Page of Pentacles upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why does the page hold the coin so high? Explore Page of Pentacles upright and reversed, with examples for love, work and money.",
     "h1": "Page of Pentacles Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -755,7 +755,7 @@
     "route": "/tarot-card-meanings/knight-of-pentacles",
     "file": "en/cards/knight-of-pentacles.md",
     "title": "Knight of Pentacles Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why is the knight’s horse standing still? Explore Knight of Pentacles upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why is the knight’s horse standing still? Explore Knight of Pentacles upright and reversed, with examples for love, work and money.",
     "h1": "Knight of Pentacles Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -763,7 +763,7 @@
     "route": "/tarot-card-meanings/queen-of-pentacles",
     "file": "en/cards/queen-of-pentacles.md",
     "title": "Queen of Pentacles Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "What does the rabbit add to the garden? Explore Queen of Pentacles upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "What does the rabbit add to the garden? Explore Queen of Pentacles upright and reversed, with examples for love, work and money.",
     "h1": "Queen of Pentacles Tarot Card Meaning",
     "primary_action": "Draw a Card"
   },
@@ -771,7 +771,7 @@
     "route": "/tarot-card-meanings/king-of-pentacles",
     "file": "en/cards/king-of-pentacles.md",
     "title": "King of Pentacles Tarot Card Meaning – Upright and Reversed",
-    "meta_description": "Why is the king surrounded by vines? Explore King of Pentacles upright and reversed, with examples for love and work and a question about money.",
+    "meta_description": "Why is the king surrounded by vines? Explore King of Pentacles upright and reversed, with examples for love, work and money.",
     "h1": "King of Pentacles Tarot Card Meaning",
     "primary_action": "Draw a Card"
   }

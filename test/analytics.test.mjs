@@ -24,6 +24,20 @@ test('Spread choices use categories only and respect consent and private links',
   assert.equal(visit({ preference: saved, url: site + '#reading=x' }).metric('tool_view', 'love'), false);
 });
 
+test('Single reading depth is opt-in and carries no reading content', () => {
+  for (const event of ['single_topics_viewed','single_practice_viewed']) {
+    for (const options of [{}, {privatePage:true,preference:saved}, {preference:saved,url:site+'#reading=v1.one.the-fool~u'},
+      {preference:saved,url:site+'#saved=xyz'}]) assert.equal(visit(options).metric(event,'home','one','random'),false);
+    const {window,nodes,metric} = visit({preference:saved});
+    assert.ok(metric(event,'home','one','random'));
+    const payload = window.dataLayer.at(-1)[2];
+    assert.deepEqual(Object.keys(payload).sort(),['draw_mode','entry_type','send_to','spread','tool']);
+    assert.equal(payload.spread,'one');
+    nodes['#decline'].onclick();
+    assert.equal(metric(event,'home','one','random'),false);
+  }
+});
+
 function visit({ url = site, privatePage = false, privateTool = false, preference = null, blocked = false } = {}) {
   const scripts = [],
     listeners = {},

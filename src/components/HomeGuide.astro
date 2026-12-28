@@ -1,0 +1,97 @@
+---
+import { blocks, html, cards, suits } from '../lib/content';
+interface Props { sections: string[] }
+const { sections } = Astro.props;
+const [intro, how, example] = sections.slice(0,3).map(blocks);
+const [sides, groups, layouts, tools] = sections.slice(3).map(section => {
+  const [heading, ...items] = section.split(/^### /m);
+  const [title, lead] = blocks(heading);
+  return { title, lead, items: items.map(blocks) };
+});
+const featured = ['the-star','ace-of-wands','two-of-cups','queen-of-swords','eight-of-pentacles'];
+const paths = [
+  ['daily-tarot','the-sun','Draw your daily card'],
+  ['love-tarot','the-lovers','Try a love reading'],
+  ['career-tarot','three-of-pentacles','Try a career reading'],
+  ['money-tarot','four-of-pentacles','Try a money reading'],
+  ['birth-tarot-card','wheel-of-fortune','Find your birth card'],
+  ['yes-or-no-tarot','justice','Explore a question'],
+  ['three-card-tarot','three-of-cups','Read a timeline'],
+  ['six-card-tarot','six-of-wands','Explore a decision'],
+  ['tarot-card-generator','the-magician','Pick your own card'],
+];
+---
+<div class="shell homeGuide">
+  <nav aria-label="More ways to draw">
+    <a href="/tarot-card-generator">Pick your own card</a>
+    <a href="/daily-tarot">Draw today’s card</a>
+    <a href="/tarot-card-meanings">Browse card meanings</a>
+  </nav>
+  <section class="plainGuide">
+    <h2>{intro[0]}</h2>
+    <div set:html={html(intro.slice(1).join('\n\n'))} />
+  </section>
+  <section>
+    <h2>{how[0]}</h2>
+    <ol class="triplet">
+      {how[1].split('\n').map(line => <li set:html={html(line.replace(/^\d+\. /,''))} />)}
+    </ol>
+  </section>
+  <section class="sampleReading">
+    <a href="/tarot-card-meanings/page-of-cups"><img class="face" src="/cards/page-of-cups.webp" width="205" height="360" alt="Page of Cups" loading="lazy" /></a>
+    <div>
+      <div class="eyebrow">An example reading</div>
+      <h2>{example[0]}</h2>
+      <div set:html={html(example.slice(1).join('\n\n'))} />
+    </div>
+  </section>
+  <section>
+    <h2>{sides.title}</h2>
+    <div class="plainGuide" set:html={html(sides.lead)} />
+    <div class="orientationPair">
+      {sides.items.map(([name, body],i) => <article>
+        <img class:list={['face', i === 1 && 'reversed']} src="/cards/knight-of-swords.webp" width="112" height="197" alt={'Knight of Swords, ' + (i ? 'reversed' : 'upright')} loading="lazy" />
+        <div><h3>{name}</h3><p>{body}</p></div>
+      </article>)}
+    </div>
+  </section>
+  <section>
+    <h2>{groups.title}</h2>
+    <p class="plainGuide">{groups.lead}</p>
+    <div class="deckGroups">
+      {groups.items.map(([name,body],i) => {
+        const example = cards.find(c=>c.id === featured[i])!;
+        return <article>
+          <a href={example.href}><img loading="lazy" class="face" width="100" height="176" src={'/cards/' + example.id + '.webp'} alt={example.name} /></a>
+          <div>
+            <h3>{name}</h3><p>{body}</p>
+            <a href={'/tarot-card-meanings#' + suits[i].toLowerCase().replace(' ','-')}>{i ? 'All 14 ' + name : 'All 22 Major Arcana'} →</a>
+          </div>
+        </article>;
+      })}
+    </div>
+    <a class="guideJump" href="/tarot-card-meanings">Browse all 78 card meanings →</a>
+  </section>
+  <section>
+    <h2>{layouts.title}</h2>
+    <p class="plainGuide">{layouts.lead}</p>
+    <div class="layoutOptions">
+      {layouts.items.map(([name,body],i) => <article>
+        <div aria-hidden="true" class="littleSpread">{Array.from({length:[1,3,6][i]},()=> <span />)}</div>
+        <h3>{name}</h3><p>{body}</p>
+      </article>)}
+    </div>
+    <a class="guideJump" href="/tarot-spreads">Compare tarot spreads →</a>
+  </section>
+  <section>
+    <h2>{tools.title}</h2>
+    <p class="plainGuide">{tools.lead}</p>
+    <div class="readingLinks">
+      {tools.items.map(([name,body],i) => <a href={'/' + paths[i][0]}>
+        <img loading="lazy" class="face" width="62" height="109" src={'/cards/' + paths[i][1] + '.webp'} alt="" />
+        <div><h3>{name}</h3><p>{body}</p><span>{paths[i][2]} →</span></div>
+      </a>)}
+    </div>
+    <a class="guideJump" href="/free-tarot-reading">Start a free reading with your own question →</a>
+  </section>
+</div>

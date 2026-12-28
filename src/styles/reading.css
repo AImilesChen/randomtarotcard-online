@@ -1,0 +1,201 @@
+/* One-card results. Shared, static guides follow the same reading width. */
+.scene.result:has(.extended) { padding-top: clamp(24px,5vh,60px); }
+.single.extended {
+  grid-template-columns: 42% minmax(0,1fr);
+  gap: 7%;
+  margin-top: 8px;
+}
+.extended h1 { font-size: clamp(40px,4.1vw,57px); }
+.extended .explanation p { font-size: 18px; line-height: 1.6; margin-bottom: 14px; }
+.extended .explanation .takeaway { font-size: 21px; line-height: 1.42; margin-bottom: 10px; }
+.extended .keywords { color: var(--gold); }
+.extended .badge { margin-block: 14px; }
+.extended .prompt { border-top: 1px solid var(--line); padding-top: 6px; }
+.extended .prompt em { font-size: clamp(24px,2.15vw,30px); margin-bottom: 0; }
+.quickActions, .quickActions > div, .homeGuide nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.jumpTopics {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 5px;
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.topicStart { scroll-margin-top: 14px; }
+.quickActions { margin: clamp(20px,3vw,42px) auto 0; }
+.quickActions .btn { min-width: 0; }
+.quickActions > .primary { min-width: 185px; }
+.readingMore { max-width: 1080px; margin: 60px auto 0; }
+.readingMore > h2:before, .homeGuide > section:first-of-type h2:before {
+  content: '✦'; display: block; color: var(--gold); font: 20px/1 DM,sans-serif;
+  margin: 0 auto 16px;
+}
+.aspects, .layoutOptions, .readingLinks {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.58;
+  margin-top: 30px;
+}
+.aspects article, .readingLinks > a, .orientationPair article {
+  border: 1px solid #504361;
+  border-radius: 18px;
+  background: linear-gradient(145deg,#272039,#15152c 82%);
+  padding: clamp(20px,2vw,30px);
+}
+.aspects article { display: flex; flex-direction: column; }
+.aspects h3, .homeGuide h3, .reflection h3 { margin-bottom: 14px; }
+.aspects h3 { color: var(--gold); }
+.aspects p:first-of-type { color: var(--ivory); }
+.practiceLine span { display: block; margin-bottom: 6px; color: var(--gold); font-weight: 600; font-size: 14px; }
+.practiceLine { border-top: 1px solid var(--line); padding-top: 16px; margin: auto 0 0; color: var(--lav); }
+.reflection {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 7%;
+  padding-block: 40px;
+  margin: 34px 0 14px;
+  border-block: 1px solid var(--line);
+  text-align: left;
+}
+.reflection p:last-child, .sampleReading p:last-child, .orientationPair p, .layoutOptions p { margin-bottom: 0; }
+.reflection .eyebrow, .homeGuide .eyebrow { color: var(--gold); }
+.readingMore .moreLink, .guideJump, .homeGuide nav a, .deckGroups div a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 0;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.readingMore .moreLink { display: inline-block; font-size: 18px; }
+.readingMore + .actions { margin-top: 10px; }
+.homeGuide { text-align: left; }
+.homeGuide nav { gap: 0 38px; padding: 18px 0; border-block: 1px solid var(--line); }
+.homeGuide > section { margin: clamp(45px,6vw,84px) auto; }
+.homeGuide > section h2 { margin: 0 auto 24px; }
+.homeGuide .triplet { margin-top: 32px; }
+.homeGuide .triplet strong { display: block; color: var(--ivory); margin-bottom: 6px; }
+.plainGuide { max-width: 790px; margin-inline: auto; }
+.homeGuide .sampleReading {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  align-items: center;
+  max-width: 1000px;
+  gap: 7%;
+  padding-block: 46px;
+  border-block: 1px solid var(--line);
+}
+.sampleReading h2 { text-align: left; }
+.sampleReading strong { color: var(--ivory); }
+.sampleReading img { margin: auto; rotate: -5deg; }
+.orientationPair, .deckGroups { display: grid; gap: 20px; margin-top: 32px; }
+.orientationPair { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.orientationPair article, .readingLinks > a, .paired {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: center;
+  gap: 21px;
+  font-size: 16px;
+}
+.orientationPair h3 { font-size: 26px; }
+.deckGroups { grid-template-columns: repeat(5,minmax(0,1fr)); text-align: center; }
+.deckGroups article, .deckGroups article > div { display: flex; align-items: center; flex-direction: column; }
+.deckGroups article > div { flex: 1; }
+.deckGroups h3 { margin: 20px 0 8px; }
+.deckGroups p, .deckGroups div a { font-size: 15px; }
+.deckGroups p { margin-bottom: 6px; }
+.deckGroups div a { margin-top: auto; }
+.deckGroups div a { text-wrap: balance; }
+.guideJump { display: flex; margin: 22px auto 0; width: fit-content; text-align: center; }
+.littleSpread { display: flex; height: 54px; gap: 6px; margin-bottom: 16px; }
+.littleSpread span {
+  width: 30px;
+  background: var(--plum) url('/iris-back.webp') center/cover;
+  border-radius: 3px;
+  border: 1px solid #ba9363;
+}
+.layoutOptions article { border-top: 1px solid var(--line); padding: 22px 12px 0; }
+.readingLinks > a { color: var(--mist); text-decoration: none; gap: 16px; padding: 21px; align-items: start; }
+.readingLinks > a:hover, .readingLinks > a:focus-visible { border-color: var(--gold); background: var(--plum); }
+.readingLinks h3 { font-size: 26px; margin-bottom: 8px; }
+.readingLinks p { font-size: 15px; margin-bottom: 12px; }
+.readingLinks span { font-weight: 600; font-size: 15px; color: var(--gold); }
+#groups section[id] { scroll-margin-top: 24px; }
+.detail .overview { align-items: start; }
+.detail .overview img { margin: 0 auto; }
+.detail .overview section { padding-bottom: 20px; }
+.detail .overview p { line-height: 1.6; }
+.detail .compare > div { display: flex; flex-direction: column; }
+.detail .compare .practiceLine { font-size: 16px; }
+.guidePractice .paired { padding-bottom: 20px; }
+.guidePractice .paired p { margin-bottom: 0; }
+@media (max-width: 1110px) {
+  .readingLinks { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .orientationPair article { display: flex; flex-direction: column; }
+  .deckGroups { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .aspects { gap: 12px; }
+  .aspects article { padding: 18px; }
+}
+@media (max-width: 900px) {
+  .aspects { grid-template-columns: 1fr; }
+  .single.extended { grid-template-columns: 34% minmax(0,1fr); }
+  .extended .orbit img { width: 74%; }
+  .quickActions, .quickActions > div { gap: 10px; }
+  .quickActions .btn { padding-inline: 16px; }
+}
+@media (max-width: 760px) {
+  .single.extended { display: flex; margin: 0 auto; gap: 0; }
+  .extended .orbit { margin: 26px auto 38px; width: min(38vw,165px); }
+  .extended .orbit img { width: 100%; }
+  .extended .explanation { text-align: left; }
+  .extended h1 { font-size: clamp(33px,8.6vw,43px); }
+  .extended .eyebrow { margin-bottom: 6px; }
+  .extended .badge { margin-block: 10px; }
+  .extended .explanation p { font-size: 16px; }
+  .extended .explanation .takeaway { font-size: 18px; }
+  .quickActions, .quickActions > div { width: min(100%,390px); }
+  .quickActions > .btn { width: 100%; }
+  .quickActions > div { display: grid; grid-template-columns: 1.2fr 1fr; }
+  .quickActions > div .btn { font-size: 14px; padding: 8px; height: 100%; }
+  .readingMore { margin-top: 42px; }
+  .reflection, .layoutOptions, .readingLinks, .homeGuide .sampleReading { grid-template-columns: 1fr; gap: 24px; }
+  .reflection { padding-block: 28px; }
+  .homeGuide nav { gap: 0 18px; }
+  .homeGuide .sampleReading { padding-block: 28px; }
+  .sampleReading img { width: 125px; }
+  .sampleReading h2 { text-align: left; }
+  .deckGroups { grid-template-columns: 1fr; }
+  .deckGroups article { display: grid; grid-template-columns: 78px 1fr; gap: 20px; text-align: left; }
+  .deckGroups article > div { align-items: start; }
+  .deckGroups h3 { margin-top: 0; }
+  .deckGroups div a { padding: 0; }
+  .orientationPair { gap: 12px; }
+  .orientationPair article { padding: 16px; }
+  .orientationPair h3 { font-size: 22px; }
+  .orientationPair p { font-size: 15px; }
+  .detail .overview img { margin: 26px auto; }
+  .detail .compare { gap: 25px; }
+}
+@media (max-width: 490px) {
+  .orientationPair { grid-template-columns: 1fr; }
+  .orientationPair article { display: grid; grid-template-columns: 27% 1fr; align-items: center; gap: 15px; }
+  .readingLinks > a { padding: 18px 15px; grid-template-columns: 50px minmax(0,1fr); }
+  .guidePractice .paired { grid-template-columns: 58px 1fr; gap: 16px; }
+}
+@media (max-width: 365px) {
+  .quickActions > div .icon { display: none; }
+  .extended .orbit { width: 34vw; }
+}

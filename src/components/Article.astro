@@ -1,4 +1,5 @@
 ---
+import HomeGuide from './HomeGuide.astro';
 import { html, blocks } from '../lib/content';
 interface Props {
   name: string;
@@ -8,50 +9,12 @@ const { name, copy } = Astro.props;
 const sections = copy.split(/^## /m).slice(1);
 const faq = blocks(sections.pop()!);
 const home = name === 'home';
-const paths = home ? sections[2].split('### ').slice(1).map(blocks) : [];
-const steps = home ? blocks(sections[0])[1].split('\n') : [];
-const example = home ? blocks(sections[1]) : [];
 const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 1]?.startsWith('### '));
 ---
 
 <div class="more">
   {home ? (
-    <div class="shell">
-      <p class="drawOptions">Prefer to pick your own card? <a href="/tarot-card-generator">Open the Tarot Card Generator</a></p>
-      <p class="drawOptions">Want a card to revisit today? <a href="/daily-tarot">Draw your daily card</a></p>
-      <h2>What would you like to explore?</h2>
-      <p class="compareSpreads exploreLinks">
-        <a href="/tarot-spreads">Compare tarot spreads</a>
-        <a href="/love-tarot">Try a love reading</a>
-        <a href="/career-tarot">Try a career reading</a>
-        <a href="/money-tarot">Try a money reading</a>
-        <a href="/birth-tarot-card">Find your birth card</a>
-      </p>
-      <div class="triplet">
-        {paths.map(([s, desc, link]) => (
-          <article>
-            <h3>{s}</h3>
-            <p>{desc}</p>
-            <div set:html={html(link)} />
-          </article>
-        ))}
-      </div>
-      <h2>How to draw a tarot card</h2>
-      <ol class="triplet">
-        {steps.map((s) => (
-          <li set:html={html(s.replace(/^\d+\. /, ''))} />
-        ))}
-      </ol>
-      <section class="example">
-        <a href="/tarot-card-meanings/page-of-cups">
-          <img src="/cards/page-of-cups.webp" loading="lazy" alt="Page of Cups" width="187" height="329" />
-        </a>
-        <div>
-          <h2>{example[0]}</h2>
-          <Fragment set:html={html(example.slice(1).join('\n\n'))} />
-        </div>
-      </section>
-    </div>
+    <HomeGuide sections={sections} />
   ) : (
     <div class="prose" set:html={html(sections.map((s) => '## ' + s).join('\n\n'))} />
   )}

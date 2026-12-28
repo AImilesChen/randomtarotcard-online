@@ -36,6 +36,8 @@ type Metric =
   | 'draw_completed'
   | 'spread_selected'
   | 'reading_completed'
+  | 'single_topics_viewed'
+  | 'single_practice_viewed'
   | 'card_meaning_viewed'
   | 'reading_saved'
   | 'reading_shared'

@@ -92,6 +92,35 @@ assert.equal(Object.values(JSON.parse(read('dist/love-readings.json'))).flat().l
 assert.ok(!read('dist/deck.json').includes('love3'));
 assert.match(home.split('</head>')[0], /name="msvalidate.01" content="5B3F27784F92AB167C79A47A4BC185D0"/);
 assert.match(home.split('</head>')[0], /name="ahrefs-site-verification" content="e7139a8ee40fb2aae9fe4b3d6fe2fe9de14b2bc4cf9ad5a7844f2f3036c63205"/);
+const singles = JSON.parse(read('dist/single-readings.json'));
+const authored = JSON.parse(read('content/one-card.json'));
+assert.equal(Object.keys(singles).length,156);
+assert.equal((home.match(/<summary[ >]/g) || []).length,10);
+assert.match(home,/How to interpret one tarot card/);
+assert.match(home,/Explore all 78 tarot cards/);
+assert.match(home,/Upright and reversed tarot cards/);
+assert.equal(home.match(/href="\/tarot-card-meanings#/g)?.length,5);
+assert.equal(home.split('class="readingLinks"')[1].split('</section>')[0].match(/<img /g)?.length,9);
+assert.ok(!home.includes(authored['the-fool'].upright.story));
+assert.match(read('dist/_headers'), /\/single-readings\.json\s+Cache-Control: no-cache\s+X-Robots-Tag: noindex/);
+const topicTexts = new Set();
+for(const {id,href} of JSON.parse(read('content/cards.json'))) {
+  const article = pages.get(href);
+  assert.ok(article.includes(authored[id].contrast),id);
+  assert.equal(article.match(/<summary[ >]/g)?.length,2);
+  for(const face of ['upright','reversed']) {
+    const row = singles[id+':'+face];
+    assert.equal(row.story,authored[id][face].story);
+    assert.ok(article.includes(row.story) && article.includes(row.picture),id);
+    for(const area of ['love','career','money']) {
+      const {reading,practice} = row[area];
+      assert.ok(reading.includes(authored[id][face][area]), id);
+      assert.ok(article.includes(reading) && article.includes(practice),id);
+      topicTexts.add(reading);
+    }
+  }
+}
+assert.equal(topicTexts.size,468);
 const generator = pages.get('/tarot-card-generator');
 assert.equal(home.match(/class="back"/g)?.length, 1);
 assert.match(home, /data-action="start" class="revealCard"/);

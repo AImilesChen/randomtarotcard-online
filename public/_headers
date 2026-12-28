@@ -8,6 +8,10 @@
 /deck.json
   Cache-Control: no-cache
 
+/single-readings.json
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+
 /money-readings.json
   Cache-Control: no-cache
   X-Robots-Tag: noindex
