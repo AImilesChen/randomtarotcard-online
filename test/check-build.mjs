@@ -26,6 +26,17 @@ for (const [route, html] of pages) {
     assert.match(html, /enable JavaScript/);
     assert.doesNotMatch(html, /<(?:input|select|form)\b[^>]*(?:name|action)=/);
     assert.match(html, /Two more cards to explore/);
+  } else if (route === '/free-tarot-reading') {
+    assert.match(html, /data-private-tool="free-reading"/);
+    assert.doesNotMatch(html, /ahrefs-tag|id="analytics"|id="privacy-settings"|analytics\.ahrefs|clarity\.ms|googletagmanager/);
+    assert.match(html, /<details id="readingQuestion">\s*<summary>Add a question/);
+    assert.match(html, /id="question"/);
+    assert.equal(html.match(/name="spread"/g)?.length, 3);
+    assert.equal(html.match(/data-action="example-question"/g)?.length, 3);
+    assert.equal(html.match(/class="freeIllustration"/g)?.length, 3);
+    assert.equal(html.split('class="faq"')[1].match(/<summary[ >]/g)?.length, 8);
+    assert.match(html, /id="compare-spreads"/);
+    assert.match(html, /data-action="reading-top"/);
   } else {
     assert.ok(html.includes('id="privacy-settings"') && html.includes('id="analytics"'), route);
     assert.match(html, /<template id="ahrefs-tag">\s*<script src="https:\/\/analytics\.ahrefs\.com\/analytics\.js" data-key="83v\/GrqPc2zPzXZkAZPA\+Q" async/);

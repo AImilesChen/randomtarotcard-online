@@ -13,7 +13,7 @@ const browser = window as Window & {
 
 // Decide once, before routing can remove a private fragment or replace the page.
 const landing = new URL(location.href);
-const privateTool = location.pathname.replace(/\/$/, '') === '/birth-tarot-card' ||
+const privateTool = ['/birth-tarot-card','/free-tarot-reading'].includes(location.pathname.replace(/\/$/, '')) ||
   Boolean(document.querySelector('[data-private-tool]'));
 const campaign =
   Boolean(landing.search) &&

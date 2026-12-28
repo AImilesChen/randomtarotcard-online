@@ -161,11 +161,15 @@ test('Money has consent-gated category events without session replay, and privat
   }
 });
 
-test('Birth page never initializes analytics, even with stored consent, campaign tags or a restored page', () => {
+test('Private tools never initializes analytics, even with stored consent, campaign tags or a restored page', () => {
   for (const options of [
     { url: site + 'birth-tarot-card' },
     { url: site + 'birth-tarot-card?utm_source=campaign' },
     { url: site + 'birth-tarot-card/' },
+    { url: site + 'free-tarot-reading' },
+    { url: site + 'free-tarot-reading/' },
+    { url: site + 'free-tarot-reading?utm_source=campaign' },
+    { url: site + 'free-tarot-reading', preference: null },
     { privateTool: true },
     { privateTool: true, preference: null },
     { privateTool: true, blocked: true },

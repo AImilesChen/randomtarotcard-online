@@ -22,9 +22,7 @@ const info = pages.filter((p) => p.file.includes('compliance/') || p.route === '
 const data = detail ? cards.find((c) => c.id === name) : null;
 const rest = library
   ? '## How to learn a card' + copy.split('## How to learn a card')[1]
-  : name === 'free-reading'
-    ? '## How your reading works' + copy.split('## How your reading works')[1]
-    : copy;
+  : copy;
 ---
 
 <Site page={page}>

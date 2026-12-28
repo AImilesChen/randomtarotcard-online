@@ -17,6 +17,7 @@ import {
 import type { Picked, Reading, Spread, ThemeReadings } from '../lib/model';
 import type { Deck } from '../lib/content';
 import { validateGuides, type SingleGuide } from '../lib/one-card';
+import { undoLastPick, readTogether } from '../lib/free-reading';
 import { pageOffset, browseDeck, selectedCard } from '../lib/generator';
 import { enableMeaningReturn, setupMeaningGuide } from './meaning';
 import { endReplay, setupAnalytics, metric } from './analytics';
@@ -53,6 +54,9 @@ setupAnalytics(() => {
   else if (tool || el('#library')) metric('tool_view', tool || 'library');
 });
 const question = el<HTMLInputElement>('#question');
+const pickPositions: number[] = [];
+const freeReading = tool === 'free-reading';
+const readingTop = el('[data-action="reading-top"]');
 const home = tool === 'home',
   generator = tool === 'generator',
   singleDraw = home || generator,
@@ -198,6 +202,7 @@ function show(markup: string, focus = true) {
   setup.hidden = true;
   stage.hidden = false;
   stage.innerHTML = markup;
+  if (readingTop) readingTop.textContent = selecting ? 'Back to My Selection ↑' : 'Back to My Reading ↑';
   if (focus) focusStage();
 }
 function clearHash() {
@@ -211,6 +216,7 @@ function reset() {
   clearHash();
   if (question) question.value = '';
   chosen = [];
+  pickPositions.length = 0;
   pile = [];
   selecting = false;
   reading = undefined;
@@ -218,7 +224,11 @@ function reset() {
   stage.hidden = true;
   stage.replaceChildren();
   setup.hidden = false;
-  if (generator) {
+  if (freeReading) {
+    el<HTMLDetailsElement>('#readingQuestion').open = false;
+    readingTop.textContent = 'Back to Spreads ↑';
+    el('[name="spread"]:checked').focus({ preventScroll: true });
+  } else if (generator) {
     const resumePick = pickMode;
     pickMode = false;
     setMode(false);
@@ -232,6 +242,7 @@ function fresh(retry = 'retry-shuffle') {
   try {
     pile = shuffle([...ids], generator || reversed);
     chosen = [];
+    pickPositions.length = 0;
     offset = 0;
     return true;
   } catch {
@@ -322,13 +333,15 @@ function renderPicker() {
     })
     .join('');
   const remaining = sizes[spread] - chosen.length;
-  const prompt = generator
+  const prompt = generator || spread === 'one'
     ? 'Pick one card'
-    : remaining === 1
-      ? 'Choose one more card.'
-      : `Choose ${remaining} more cards.`;
+    : freeReading
+      ? `Pick card ${chosen.length + 1} of ${sizes[spread]} · ${spreads[spread].slots[chosen.length]}`
+      : remaining === 1
+        ? 'Choose one more card.'
+        : `Choose ${remaining} more cards.`;
   const end = Math.min(offset + n, pile.length);
-  const range = generator && offset + 1 === end
+  const range = (generator || freeReading) && offset + 1 === end
     ? `Card ${end} of ${pile.length}`
     : `${generator ? 'Cards ' : ''}${offset + 1}–${end}${generator ? ' of ' : ' / '}${pile.length}`;
   const nav = `<div class="pager">
@@ -358,27 +371,34 @@ window.addEventListener('resize', () => {
 el('#reverse')?.addEventListener('change', () => {
   if (generator) metric('reversal_toggled', tool, 'one', pickMode ? 'pick' : 'random');
 });
-function selectScreen() {
+function selectScreen(restoredIndex?: number) {
   const total = sizes[spread],
     ready = chosen.length === total;
   const slots = spreads[spread].slots
     .map(
-      (s, i) => `<div>
+      (s, i) => `<div${freeReading && i === chosen.length ? ' aria-current="step"' : ''}>
  ${i < chosen.length ? '<span class="back filled">' + icon('check') + '</span>' : '<span class="slot">' + (i + 1) + '</span>'}<em>${s}</em></div>`,
     )
     .join('');
   const title = spreads[spread].title;
+  const progress = `${chosen.length} of ${total} cards selected.`;
+  const undo = freeReading ? `<button class="undoPick" data-action="undo-pick" ${chosen.length ? '' : 'disabled'}>Undo Last Pick</button>` : '';
   show(
     `<section class="scene selecting"><h1>${title} Tarot Reading</h1>
- <p class="progress" role="status">${chosen.length} of ${total} cards selected.</p>
+ ${total === 1 ? '' : '<p class="progress" role="status">' + progress + '</p>'}
  <div class="slots ${spread}${'readings' in spreads[spread] ? ' themed' : ''}">${slots}</div>
- ${ready ? '<p class="ready">All your cards are in place.</p>' : '<div id="choice"></div>'}
+ ${ready ? '<p class="ready" role="status">' + (total === 1 ? 'Your card is in place.' : 'All your cards are in place.') + '</p>' : '<div id="choice"></div>'}
+ ${undo}
  <button class="btn primary" data-action="reveal" ${ready ? '' : 'disabled'}>${icon('sparkles')}Reveal My ${total === 1 ? 'Card' : 'Reading'}</button>
  <button class="text" data-action="restart">Choose a Different Spread</button></section>`,
-    !chosen.length,
+    !chosen.length && restoredIndex === undefined,
   );
   if (!ready) renderPicker();
-  if (chosen.length) el(ready ? '[data-action="reveal"]' : '[data-index]').focus({ preventScroll: true });
+  if (restoredIndex !== undefined || chosen.length) {
+    const next = el(ready ? '[data-action="reveal"]' : restoredIndex !== undefined ? `[data-index="${restoredIndex}"]` : '[data-index]');
+    next.focus({ preventScroll: true });
+    if (freeReading) next.scrollIntoView({ block: 'nearest' });
+  }
 }
 let measuring = false,
   meaningCounted = false,
@@ -421,6 +441,7 @@ function pick(index: number) {
   if (reading || !pile[index]) return;
   if (generator) return generatorDraw(index);
   if (!selecting || chosen.length >= sizes[spread]) return;
+  if (freeReading) pickPositions.push(index);
   chosen.push(pile.splice(index, 1)[0]);
   if (offset >= pile.length) offset = 0;
   selectScreen();
@@ -529,8 +550,11 @@ function multi(r: Reading, theme?: ThemeReadings) {
   ${specific ? '' : '<b>' + u('result.positionprompt') + '</b>'}<em>${specific ? a.question : p.general_prompt}</em>${detail(c)}</div></article>`;
     })
     .join('');
-  const heading = theme ? 'Your ' + layout.title.toLowerCase() + ' reading' : 'Your ' + r.cards.length + '-card reading';
-  return `<h1>${heading}</h1><div class="summary ${r.spread}">${slots}</div><div class="rows">${rows}</div>`;
+  const heading = theme ? 'Your ' + layout.title.toLowerCase() + ' reading' : `Your <span class="cardCount">${r.cards.length}-card</span> reading`;
+  const pairs = (freeReading || home) && !theme ? readTogether(r.cards.map(c => side(c))) : [];
+  const connection = pairs.length ? `<section class="freeConnections"><h2>Reading your cards together</h2>
+    ${pairs.map(([label, prompt]) => `<p><strong>${label}</strong> ${prompt}</p>`).join('')}</section>` : '';
+  return `<h1>${heading}</h1><div class="summary ${r.spread}">${slots}</div>${connection}<div class="rows">${rows}</div>`;
 }
 async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLElement | null) {
   reading = r;
@@ -760,6 +784,26 @@ document.addEventListener('click', (event) => {
     return;
   }
   switch (target.dataset.action) {
+    case 'example-question':
+      question.value = target.textContent.trim();
+      question.focus();
+      break;
+    case 'reading-top':
+      if (setup.hidden) focusStage();
+      else {
+        el('[name="spread"]:checked').focus({ preventScroll: true });
+        scrollTo(0, 0);
+      }
+      break;
+    case 'undo-pick': {
+      if (!freeReading || !selecting || reading) break;
+      const restored = undoLastPick(pile, chosen, pickPositions, batchSize());
+      if (restored) {
+        offset = restored.offset;
+        selectScreen(restored.index);
+      }
+      break;
+    }
     case 'start':
       draw();
       break;
@@ -799,7 +843,7 @@ document.addEventListener('click', (event) => {
       reset();
       if (generator && (pickMode || dialog.open)) break;
       if (singleDraw) draw();
-      else question?.focus();
+      else if (!freeReading) question?.focus();
       break;
     }
     case 'restart':

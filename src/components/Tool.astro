@@ -7,6 +7,11 @@ interface Props {
   page: Record<string, string>;
 }
 const { name, copy, page } = Astro.props;
+const choices = [
+  ['one', 'One Card', 'A quick focus'],
+  ['three', 'Three Cards', 'Past, present, future'],
+  ['six', 'Six Cards', 'Explore a decision']
+] as const;
 const generator = name === 'generator',
   free = name === 'free-reading',
   yn = name === 'yes-no',
@@ -15,7 +20,7 @@ const text = blocks(copy);
 const theme = themeFor(name);
 const layout = theme ?? (name === 'six-card' ? 'six' : 'three');
 const positions = spreads[layout].slots;
-const hint = free ? text[19] : yn ? text[6] : daily || theme ? text[3] : text[name === 'six-card' ? 3 : 4];
+const hint = yn ? text[6] : daily || theme ? text[3] : text[name === 'six-card' ? 3 : 4];
 ---
 
 <section id="workspace" data-tool={name}>
@@ -76,7 +81,7 @@ const hint = free ? text[19] : yn ? text[6] : daily || theme ? text[3] : text[na
         ))}
       </div>
     )}
-    {(free || yn) && (
+    {yn && (
       <div class="question">
         <label for="question">{ui['question.label']}</label>
         <input
@@ -89,38 +94,46 @@ const hint = free ? text[19] : yn ? text[6] : daily || theme ? text[3] : text[na
         />
         <div id="hint">
           <span class="long">{text[4]}</span>
-          {free && <span class="short">{ui['question.note']}</span>}{' '}
+          {' '}
           <a href="/privacy-policy">Privacy Policy</a>
         </div>
       </div>
     )}
     {free && (
-      <fieldset class="shell">
-        <legend>Choose a spread</legend>
-        <div class="options">
-          {[1, 3, 6].map((count, i) => (
-            <label>
-              <input
-                type="radio"
-                name="spread"
-                value={['one', 'three', 'six'][i]}
-                checked={i === 1}
-                aria-label={text[9 + i * 4].replaceAll('*', '')}
-              />
-              <span class="tinyFan" aria-hidden="true">
-                {Array.from({ length: count }, (_, j) => (
-                  <span class="back" style={`--n:${j - (count - 1) / 2}`}></span>
-                ))}
-              </span>
-              <span class="optionTitle">
-                {text[6 + i * 4].slice(4).split(' · ')[0]}
-                <span class="subtitle">{text[6 + i * 4].split(' · ')[1]}</span>
-              </span>
-              <span class="long">{text[7 + i * 4]}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <>
+        <fieldset class="shell" id="spreadChoices">
+          <legend>Choose a spread</legend>
+          <div class="options">
+            {choices.map(([kind, title, description]) => (
+              <label>
+                <input type="radio" name="spread" value={kind} checked={kind === 'three'}
+                  aria-label={'Choose ' + title} aria-describedby={'option-' + kind} />
+                <span class="tinyFan" aria-hidden="true">
+                  {spreads[kind].slots.map((_, j, slots) => {
+                    const n = j - (slots.length - 1) / 2;
+                    return <span class="back" style={{'--n':n, '--sq':n*n}}></span>;
+                  })}
+                </span>
+                <span class="optionTitle">{title}<span class="subtitle" id={'option-' + kind}>{description}</span></span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <details id="readingQuestion">
+          <summary>Add a question <span>(optional)</span></summary>
+          <div class="question" data-clarity-mask="true">
+            <input type="text" id="question" aria-label={ui['question.label']} aria-describedby="hint"
+              autocomplete="off" spellcheck="false" placeholder="What would help me see this more clearly?" />
+            <div id="hint">Your question helps you focus. It won’t change the cards or their meanings.
+              Leave out names and sensitive details. <a href="/privacy-policy">Privacy Policy</a></div>
+            <div class="freePrompts" aria-label="Example questions" role="group">
+              {['What deserves my attention today?', 'What am I overlooking?', 'How can I approach this decision?'].map(s =>
+                <button type="button" data-action="example-question">{s}</button>
+              )}
+            </div>
+          </div>
+        </details>
+      </>
     )}
     {!generator && !free && !yn && !daily && (
       <div class:list={['slots', layout, theme && 'themed']}>
@@ -143,8 +156,8 @@ const hint = free ? text[19] : yn ? text[6] : daily || theme ? text[3] : text[na
       <i class:list={['icon', generator || yn || daily ? 'sparkles' : 'shuffle']}></i>
       {page.primary_action}
     </button>
-    <p class="trust">{generator ? text[5] : hint}</p>
-    {free && <p class="compareSpreads">Not sure which spread to use? <a href="/tarot-spreads">Compare spreads</a></p>}
+    {!free && <p class="trust">{generator ? text[5] : hint}</p>}
+    {free && <p class="compareSpreads"><a href="#compare-spreads" class="jumpTopics">Compare spreads ↓</a></p>}
   </div>
   )}
   <div id="stage" data-clarity-mask="true" hidden tabindex="-1"></div>

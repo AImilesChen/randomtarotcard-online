@@ -1,81 +1,119 @@
 # Free Tarot Reading
 
-What would you like to think through? Pick a spread, shuffle the deck and turn over the cards you choose.
+Pick your cards. Every meaning is free. No sign-up needed.
 
-**Your question (optional)**
+## How a Free Tarot Reading Works
 
-What would help me see this more clearly?
+**Choose your spread.** Think of one situation you’d like to understand better. Choose one, three or six cards. Leave reversals on to include upside-down cards, or switch them off for upright meanings only.
 
-You can keep your question in mind. If you type it here, leave out names and sensitive details. The words help you focus. They don’t change the draw.
+**Shuffle and pick.** Choose face-down cards in the order you want them to appear. The highlighted position shows where your next card goes. Use Undo Last Pick to put a card back before you reveal it.
 
-## Choose a spread
+**Reveal your reading.** Read each card beside its position. Tap a card in the overview to jump to its explanation.
 
-### One card · A single thought
+## Which Spread Fits Your Question?
 
-When you have a few minutes, use one picture to find a starting point.
+A friend wants help launching a neighborhood newsletter. You’d love to work together, but your week is already full. The same invitation can lead to three different readings.
 
-*What deserves my attention today?*
+### One Card
 
-**Choose One Card**
+*What deserves my attention first?*
 
-### Three cards · A change over time
+Pick one card for a single point of focus. The Ten of Wands might draw your eye to a commitment you’ve already made. For an instant draw, try [one random card](/).
 
-Trace an earlier influence, the situation now and a possible next chapter.
+### Three Cards
 
-*How has my idea of a good job changed?*
+*What happens when I say yes?*
 
-**Choose Three Cards**
+Use [three cards](/three-card-tarot) to trace an earlier experience, what’s going on now and where things could lead. This is a good fit when you keep noticing a pattern.
 
-### Six cards · A closer look at a choice
+### Six Cards
 
-Separate a hope from a fear. Look for support you could use and a difficulty worth planning for.
+*What makes this decision difficult?*
 
-*What am I overlooking about this move?*
+Choose [six cards](/six-card-tarot) to separate hopes from fears. You might want time with a friend and worry about letting them down. Look for support, an obstacle and a possible direction.
 
-**Choose Six Cards**
+## What Can I Ask the Cards?
 
-**Shuffle the Deck**
+Try a question that leaves you something to explore. You can keep it in mind or type it in the optional box. A small change in wording can bring a situation closer to your own experience.
 
-Free to read from start to finish. No sign-up required.
+[Love](/love-tarot) | Will they text me? | What would I like to say if we talk again?
 
-## How your reading works
+[Career](/career-tarot) | Will I get the job? | Which part of the role do I want to understand better?
 
-1. **Settle on one question.** Choose a spread that gives you room to explore it.
-2. **Pick your cards.** Select face-down cards in the order you want them to fill the positions.
-3. **Reveal the spread.** Read each meaning beside its position, then look for a connection between two cards.
+[Money](/money-tarot) | Will I have more money soon? | When do I feel most tempted to spend for comfort?
 
-## One question, three ways to read it
+You can also draw without a question. Start with the detail you notice first and ask what it reminds you of today.
 
-Imagine a friend has asked you to join a project. You want to say yes, but your week is already full.
+## A Three-Card Reading, From Start to Finish
 
-With **one card**, you might notice what matters most. The [Ten of Wands](/tarot-card-meanings/ten-of-wands) brings your existing commitments into view.
+How could I help with the newsletter without taking on too much?
 
-With **three cards**, you could ask how your last project ended, what you can take on now and where the current pace might lead.
+Here’s an example with three upright cards. Imagine laying them out from left to right. Each position changes what you look for in the picture.
 
-With **six cards**, the useful surprise might be a difference between what you want and what you fear. You might want time with your friend and worry that saying no will disappoint them. That gives you something concrete to talk about.
+### Past
 
-*This is an illustration of how the spreads differ.*
+Last time you volunteered, one small favor grew into a weekly job. The figure carrying ten branches can barely see the road ahead. Think back to the moment your friend started sending every draft to you. Did either of you notice that the arrangement had changed?
 
-## Before you begin
+### Present
 
-### Which spread should I use for my first reading?
+The juggler keeps both coins moving. Look at your calendar this week. You might have an hour free on Friday, but a weekly editing deadline would compete with an evening class. The difference between those two offers matters.
 
-Start with one card if you want to get to know the deck. Choose [three cards](/three-card-tarot) if you already have a situation in mind. [Six cards](/six-card-tarot) give hopes, fears and practical considerations their own places.
+### Possible future
 
-### How much of the reading is free?
+Three people bring different skills to the same building. If one neighbor handles the layout and another collects stories, your part could stay small. What would everyone need to agree on before the first issue goes out?
 
-The entire reading is free. You can reveal every card, read its explanation and open the full meaning without creating an account or paying to unlock the last card.
+### Read the three together
 
-### Will the site answer what I type?
+The first card recalls how the work grew. The second helps you name the time you actually have. The third suggests a conversation about sharing responsibility. You might leave the reading with one question for your friend.
 
-The reading uses written meanings tied to the cards, their directions and the spread. It doesn’t analyze your words. You can leave the question blank and get the same kind of reading.
+“Could I review the first draft on Friday while someone else takes care of publishing it?”
 
-### Why can the same card have different meanings?
+## How to Read the Cards Together
 
-The direction and the position both matter. The Chariot in the past can point to a goal you pursued despite resistance. As an obstacle, it can ask whether you’re moving faster than the people around you.
+Look for a connection between two positions before trying to explain the whole spread. With three cards, compare past and present. What has changed in the way you respond? Read the last card as one possible direction if the current pattern continues.
 
-### Can I keep my reading?
+With six cards, look at what you want alongside what you fear. Then compare support with the obstacle. Does a resource in one picture help with the difficulty in the other?
 
-Yes. Choose **Save in This Browser** after you reveal your cards. Anyone using the same browser profile may be able to see saved readings. Your question stays out of the saved copy and any link you share.
+Direction matters too. The Two of Pentacles upright can suggest room to adjust. Reversed, it can highlight what keeps slipping. [Compare both meanings](/tarot-card-meanings/two-of-pentacles) and notice which detail changes your reading.
 
-[Draw a Single Card](/) · [Explore Card Meanings](/tarot-card-meanings) · [Privacy Policy](/privacy-policy)
+## Your Question, Saved Readings and Shared Links
+
+Your optional question stays on this page and clears when you reveal the cards, reset the selection or leave. It doesn’t affect the draw or the written meanings. Please leave out names and sensitive details.
+
+**Save in This Browser** keeps the cards on this browser profile. **Share Reading** creates a link anyone with it can open or forward. Both leave out your question. Read the [Privacy Policy](/privacy-policy) for details.
+
+## Free Tarot Reading FAQ
+
+### Is the entire reading free?
+
+Yes. You can reveal every card, read all six positions and open the full card meanings without paying to unlock a result.
+
+### Do I need to sign up?
+
+No account or email address is required. You can start a reading as soon as you choose a spread.
+
+### Can I leave the question blank?
+
+Yes. The cards and their positions determine which written interpretations appear. The tool doesn’t analyze anything you type.
+
+### How are the cards selected?
+
+Your browser shuffles a full deck of 78 cards. You pick from that deck without drawing the same card twice in one spread.
+
+### What does a reversed card mean?
+
+A reversed card appears upside down. Its meaning can highlight a delay, an excess or a different way to approach the same theme.
+
+### Why does the same card read differently in another position?
+
+The Chariot in the past can recall a goal you pursued. As an obstacle, it might ask whether you’re moving faster than the people around you.
+
+### Can I open a saved reading on another device?
+
+Saved readings stay in one browser profile. To open the same cards elsewhere, copy the reading link and keep it somewhere private.
+
+### Can I do another reading?
+
+Yes. Save any reading you want to keep, then choose **Start a New Reading**. You can change the spread or explore a new question.
+
+[Tarot Card Generator](/tarot-card-generator) · [All Card Meanings](/tarot-card-meanings) · [Tarot Spreads](/tarot-spreads)

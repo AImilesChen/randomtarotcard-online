@@ -1,0 +1,77 @@
+---
+import { blocks, html, cards } from '../lib/content';
+interface Props { sections: string[] }
+const { sections } = Astro.props;
+const [steps, layouts, questions, example, together, privacy] = sections.map(section => blocks(section.trim()));
+const [compare, ...options] = layouts.join('\n\n').split(/^### /m).map(part => blocks(part.trim()));
+const [intro, ...positions] = example.join('\n\n').split(/^### /m).map(part => blocks(part.trim()));
+const illustration = ['ten-of-wands','two-of-pentacles','three-of-pentacles']
+  .map(id => cards.find(c => c.id === id)!);
+const questionPairs = questions.slice(2,-1).map(line => line.split(' | '));
+if (sections.length !== 6 || options.length !== 3 || positions.length !== 4 ||
+    questionPairs.length !== 3 || questionPairs.some(items => items.length !== 3))
+  throw Error('Check the sections in free-reading.md');
+---
+<div class="freeChapters">
+  <section class="freeSteps">
+    <h2>{steps[0]}</h2>
+    <ol>{steps.slice(1).map(step => <li set:html={html(step)} />)}</ol>
+  </section>
+  <section id="compare-spreads" tabindex="-1">
+    <h2>{compare[0]}</h2>
+    <p class="freeLead">{compare[1]}</p>
+    <div class="freeCompare">
+      {options.map(([label, prompt, copy], i) => (
+        <div>
+          <div aria-hidden="true" class={'freeMap shape' + i}>
+            {Array.from({length: [1,3,6][i]}, () => <span></span>)}
+          </div>
+          <h3>{label}</h3>
+          <p class="freePrompt">{prompt.replaceAll('*','')}</p>
+          <div set:html={html(copy)} />
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="freeQuestions">
+    <h2>{questions[0]}</h2>
+    <p class="freeLead">{questions[1]}</p>
+    <dl>{questionPairs.map(([area,before,after]) => (
+      <div>
+        <dt set:html={html(area)} />
+        <dd>{before}</dd>
+        <dd><span aria-hidden="true">→</span>{after}</dd>
+      </div>
+    ))}</dl>
+    <p class="freeLead">{questions.at(-1)}</p>
+  </section>
+  <section class="freeExample">
+    <div class="freeKicker">Example reading</div>
+    <h2>{intro[0]}</h2>
+    <blockquote>“{intro[1]}”</blockquote>
+    <p class="freeLead">{intro[2]}</p>
+    <ol>{illustration.map((card,i) => (
+      <li>
+        <a href={card.href} class="freeIllustration" aria-label={'Read the meaning of ' + card.name}>
+          <img loading="lazy" src={'/cards/' + card.id + '.webp'} width="152" height="267" alt={card.name + ', upright'} />
+        </a>
+        <div>
+          <div class="freeKicker">{positions[i][0]} · Upright</div>
+          <h3><a href={card.href}>{card.name}</a></h3>
+          <p>{positions[i][1]}</p>
+        </div>
+      </li>
+    ))}</ol>
+    <div class="freeTogether">
+      <h3>{positions[3][0]}</h3>
+      <p>{positions[3][1]}</p>
+      <blockquote>{positions[3][2]}</blockquote>
+    </div>
+  </section>
+  {[together,privacy].map(([title,...copy]) => (
+    <section class="freeArticle">
+      <h2>{title}</h2>
+      <div set:html={html(copy.join('\n\n'))} />
+    </section>
+  ))}
+</div>
