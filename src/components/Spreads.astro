@@ -1,85 +1,31 @@
 ---
-import { spreads } from '../lib/model';
+import { layouts } from '../lib/spread-guide';
+import SpreadDiagram from './SpreadDiagram.astro';
 interface Props { title: string; lead: string }
 const { title, lead } = Astro.props;
-const layouts = [
-  { key: 'one', name: 'One Card', question: 'What deserves my attention right now?',
-    reason: 'Start here for a quick pause. One image gives you a single idea to sit with.', action: 'Draw One Card' },
-  { key: 'three', name: 'Three-Card Timeline', question: 'What brought me here, and what might change next?',
-    reason: 'Trace a change from its roots to a possible future. The last card suggests a direction you can influence.', action: 'Try the Timeline' },
-  { key: 'six', name: 'Six-Card Decision', question: 'What do I want, and what could get in the way?',
-    reason: 'Separate a fear from a practical obstacle and see what support you could draw on.', action: 'Explore a Decision' },
-  { key: 'love3', name: 'Love Tarot', question: 'What could I communicate more clearly?',
-    reason: 'Look at what you need in a connection and find one small step that’s in your hands.', action: 'Start a Love Reading' },
-  { key: 'career3', name: 'Career Tarot', question: 'How could I try a new responsibility at work?',
-    reason: 'Choose a strength to draw on, spot an obstacle and try one small change in a task or conversation.', action: 'Start a Career Reading' },
-  { key: 'money3', name: 'Money Tarot', question: 'Why do the extras in a bundle catch my eye?',
-    reason: 'Notice a spending habit, weigh two priorities and try a brief exercise without sharing financial details.', action: 'Start a Money Reading' },
-] as const;
+const symbols = {
+  love3: 'M12 21 3.5 12.4C-1 7.8 5.8 0 12 6.3 18.2 0 25 7.8 20.5 12.4Z',
+  career3: 'M3 7h18v13H3z M8 7V4h8v3 M3 11q9 5 18 0 M12 12v3',
+  money3: 'M3 6a7 3 0 1 0 14 0 7 3 0 1 0 -14 0 M3 6v9q0 3 7 3 M3 11q0 3 7 3 M17 6v4 M21 16a5 5 0 1 1 -10 0 5 5 0 1 1 10 0',
+};
 ---
-<section id="spread-guide" class="scene">
-  <h1>{title}</h1>
+<section id="spread-guide" class="scene" aria-labelledby="spread-title">
+  <h1 id="spread-title">{title}</h1>
   <p class="lead">{lead}</p>
-  <div class="layouts">
-    {layouts.map(({ key, name, question, reason, action }) => (
-      <article>
-        <h2>{name}</h2>
-        <p class="exampleQuestion">“{question}”</p>
-        <div class:list={['diagram', key]} aria-hidden="true">
-          {spreads[key].slots.map((_, index) => <span class="back"><b>{index + 1}</b></span>)}
-        </div>
-        <p class="layoutKey">
-          <strong>{spreads[key].slots.length} {key === 'one' ? 'card' : 'cards'}</strong>
-          {key === 'one' ? ' · A single focus' : ' · ' + spreads[key].slots.join(' → ')}
-        </p>
-        <p class="why">{reason}</p>
-        <a class="btn primary" data-spread={key} href={spreads[key].url}>{action}</a>
-      </article>
+  <div class="spreadGrid">
+    {layouts.map(({ key, name, purpose, action, url, topic, positions }) => (
+      <a class:list={['spreadChoice', {topic}]} data-spread={key} href={url}>
+        <SpreadDiagram layout={key} />
+        <span class="spreadCaption">
+          <strong>
+            {key in symbols && <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d={symbols[key as keyof typeof symbols]} /></svg>}
+            {name}{topic && <small>· {positions.length} cards</small>}
+          </strong>
+          <span>{purpose}</span>
+        </span>
+        <span class="spreadAction"><span>{action}</span> <span aria-hidden="true">→</span></span>
+      </a>
     ))}
   </div>
+  <a class="spreadLearn" href="#lay-out">How to lay out the cards ↓</a>
 </section>
-<style>
-  #spread-guide { padding-top: clamp(32px, 5vh, 60px); }
-  .lead { max-width: 610px; }
-  .layouts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 1020px;
-    gap: 24px;
-    margin: auto;
-  }
-  article {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 30px clamp(20px, 3vw, 40px);
-    border: 1px solid #655071;
-    border-radius: 20px;
-    background: linear-gradient(145deg, #342948e8, #19182ff7 75%);
-  }
-  h2 { font-size: clamp(31px, 3vw, 38px); }
-  .exampleQuestion { margin: 12px 0 8px; font: italic 550 23px/1.15 var(--serif); color: var(--lav); text-wrap: balance; }
-  .diagram { display: grid; grid-auto-flow: column; gap: 12px; min-height: 134px; align-content: center; }
-  .diagram .back { display: grid; place-items: center; width: 58px; }
-  .diagram.six { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 6px 12px; }
-  .diagram.six .back { width: 34px; }
-  .diagram.money3 .back:nth-child(2) { transform: translateY(12px); }
-  .diagram.love3 .back:nth-child(2) { transform: translateY(-12px); }
-  .diagram.career3 .back:first-child { transform: translateY(12px); }
-  .diagram.career3 .back:last-child { transform: translateY(-12px); }
-  @media (min-width: 761px) {
-    .layouts article:last-child:nth-child(odd) { grid-column: 1/-1; }
-    .why { max-width: 520px; }
-  }
-  .diagram.love3 .back:not(:nth-child(2)) { transform: translateY(8px); }
-  .diagram b { font: 600 18px/26px var(--serif); width: 28px; border-radius: 50%; background: var(--night); color: var(--gold); border: 1px solid; }
-  .layoutKey { margin: 8px 0 0; color: var(--gold); font-size: 15px; text-wrap: balance; }
-  .why { margin: 12px auto 22px; font-size: 16px; text-wrap: pretty; }
-  .layouts a { margin: auto 0 0; max-width: 100%; }
-  @media (max-width: 760px) {
-    .layouts { grid-template-columns: 1fr; max-width: 480px; }
-    article { padding: 22px 16px; }
-    .layouts a { padding-inline: 12px; }
-    .exampleQuestion { font-size: 21px; }
-  }
-</style>

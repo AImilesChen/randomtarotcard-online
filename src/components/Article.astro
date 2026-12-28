@@ -3,6 +3,7 @@ import GeneratorGuide from './GeneratorGuide.astro';
 import HomeGuide from './HomeGuide.astro';
 import DailyGuide from './DailyGuide.astro';
 import LibraryGuide from './LibraryGuide.astro';
+import SpreadGuide from './SpreadGuide.astro';
 import YesGuide from './YesGuide.astro';
 import FreeGuide from './FreeGuide.astro';
 import { html, blocks } from '../lib/content';
@@ -22,6 +23,8 @@ const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 
     <HomeGuide sections={sections} />
   ) : name === 'generator' ? (
     <GeneratorGuide sections={sections} />
+  ) : name === 'spreads' ? (
+    <SpreadGuide sections={sections} />
   ) : name === 'library' ? (
     <LibraryGuide sections={sections} />
   ) : name === 'daily' ? (

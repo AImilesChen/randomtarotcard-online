@@ -955,18 +955,22 @@ document.addEventListener('click', (event) => {
     }
     case 'restart':
       modal(
-        'Start Over',
-        (question ? '<p>Start over? You’ll lose your current selection and any question you typed.</p>'
-          : '<p>Start over? You’ll lose your current selection.</p>') +
-          button('reset', 'Start Over') +
-          button('close', 'Keep My Cards', 'primary'),
+        'Change Spread?',
+        (question?.value.trim() ? '<p>Changing spreads clears your selection and your typed question.</p>'
+          : '<p>Changing spreads clears your current selection.</p>') +
+          button('close', 'Keep My Cards', 'primary') +
+          button('free-spreads', 'Free Reading · 1, 3 or 6 Cards') +
+          button('all-spreads', 'Browse All Six Spreads'),
         'shuffle',
       );
       break;
-    case 'reset':
+    case 'free-spreads':
       reset();
-      if (tool === 'three-card' || tool === 'six-card') location.assign('/free-tarot-reading');
-      if (themeFor(tool)) location.assign('/tarot-spreads');
+      if (!freeReading) location.assign('/free-tarot-reading');
+      break;
+    case 'all-spreads':
+      reset();
+      location.assign('/tarot-spreads');
       break;
     case 'history':
       void historyList();

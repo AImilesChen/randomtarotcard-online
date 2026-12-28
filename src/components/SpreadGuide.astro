@@ -1,0 +1,61 @@
+---
+import { blocks, html } from '../lib/content';
+import { layouts } from '../lib/spread-guide';
+import SpreadDiagram from './SpreadDiagram.astro';
+interface Props { sections: string[] }
+const { sections } = Astro.props;
+const [[choose, ...comparisons], [positions, intro], [instructions, ...steps], [example, context, ...cases]] = sections.map(blocks);
+---
+<div class="spreadLesson shell">
+  <section class="spreadCompare">
+    <h2>{choose}</h2>
+    <div>
+      {comparisons.map((part, i) => part.startsWith('### ') && (
+        <div><h3>{part.slice(4)}</h3><div set:html={html(comparisons[i+1])} /></div>
+      ))}
+    </div>
+  </section>
+  <section id="lay-out">
+    <h2>{positions}</h2>
+    <p>{intro}</p>
+    <nav aria-label="Jump to a layout">
+      {layouts.map(({key, name}) => (
+        <a href={'#layout-' + key}>{key === 'three' ? 'Timeline' : key === 'six' ? 'Decision' : name}</a>
+      ))}
+    </nav>
+    {layouts.map(({key, name, question, tip, positions, topic}) => (
+      <article id={'layout-' + key}>
+        <div>
+          <h3>{name}{topic && ' · Three Cards'}</h3>
+          <SpreadDiagram layout={key} />
+          <p>“{question}”</p>
+        </div>
+        <div>
+          <ol role="list">
+            {positions.map(({label, prompt, slot}) => (
+              <li data-slot={slot}><strong>{label}</strong> {prompt}</li>
+            ))}
+          </ol>
+          <p>{tip}</p>
+        </div>
+      </article>
+    ))}
+    <a class="spreadLearn" href="#spread-guide">Choose a spread ↑</a>
+  </section>
+  <section class="spreadSteps">
+    <h2>{instructions}</h2>
+    <div set:html={html(steps.join('\n\n'))} />
+  </section>
+  <section class="spreadExample">
+    <h2>{example}</h2>
+    <div>
+      <img src="/cards/two-of-pentacles.webp" alt="A figure juggling two coins inside a looping ribbon" loading="lazy" width="180" height="320"/>
+      <div>
+        <div set:html={html(context)} />
+        {cases.map((part, i) => part.startsWith('### ') && (
+          <div><h3>{part.slice(4)}</h3><div set:html={html(cases[i+1])} /></div>
+        ))}
+      </div>
+    </div>
+  </section>
+</div>

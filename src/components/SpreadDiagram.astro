@@ -1,0 +1,8 @@
+---
+import { spreads, type Spread } from '../lib/model';
+interface Props { layout: Spread }
+const { layout } = Astro.props;
+---
+<span class="spreadDiagram" data-layout={layout} aria-hidden="true">
+  {spreads[layout].slots.map((_, index) => <span class="back"><b>{index + 1}</b></span>)}
+</span>

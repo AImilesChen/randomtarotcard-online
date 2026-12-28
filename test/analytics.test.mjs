@@ -13,8 +13,10 @@ const saved = JSON.stringify({ allow: true, until: Date.now() + 60000 });
 
 test('Spread choices use categories only and respect consent and private links', () => {
   const { metric } = visit({ preference: saved });
-  assert.ok(metric('spread_opened', 'spreads', 'love3'));
-  assert.ok(metric('spread_opened', 'spreads', 'career3'));
+  for (const key of ['one','three','six','love3','career3','money3']) {
+    assert.ok(metric('spread_opened', 'spreads', key));
+    assert.equal(visit().metric('spread_opened', 'spreads', key), false);
+  }
   assert.ok(metric('reading_completed', 'career', 'career3', 'pick'));
   assert.equal(visit().metric('draw_started', 'career', 'career3', 'pick'), false);
   assert.equal(visit({ preference: saved, url: site + '#reading=v1.career3.x' }).metric('tool_view', 'career'), false);

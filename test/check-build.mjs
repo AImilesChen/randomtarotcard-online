@@ -1,6 +1,7 @@
 // Run after npm run build. Verify the generated HTML before any client scripts load.
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import { spreads } from '../src/lib/model.ts';
 
 const read = (file) => readFileSync(file, 'utf8');
 const origin = 'https://randomtarotcard.online';
@@ -115,7 +116,29 @@ assert.ok(pages.get('/terms').includes('fixed calculation'));
 assert.ok(pages.get('/cookie-policy').includes('Birth card calculator, page memory only'));
 assert.ok(!home.includes('birth-card-0'));
 const guide = pages.get('/tarot-spreads');
-for (const key of ['one','three','six','love3','career3','money3']) assert.ok(guide.includes('data-spread="' + key + '"'));
+const directory = guide.match(/<main\b.*?<\/main>/s)[0];
+const guideKeys = ['one','three','six','love3','career3','money3'];
+const allPrompts = new Set();
+const examples = new Set();
+for (const key of guideKeys) {
+  const {url, slots} = spreads[key];
+  const choice = directory.match(new RegExp('<a [^>]*data-spread="' + key + '" href="([^"]+)">(.*?)</a>', 's'));
+  assert.equal(choice?.[1], url, key);
+  const layout = directory.match(new RegExp('<article id="layout-' + key + '">(.*?)</article>', 's'))[1];
+  for (const block of [choice[2], layout]) {
+    assert.deepEqual([...block.matchAll(/<b>(\d+)<\/b>/g)].map(m => Number(m[1])), slots.map((_,i) => i+1));
+  }
+  examples.add(layout.match(/<p>“([^”]+\?)”<\/p>/)[1]);
+  const prompts = [...layout.matchAll(/<li data-slot="([^"]+)"><strong>[^<]+<\/strong> ([^<]+\?)<\/li>/g)];
+  assert.deepEqual(prompts.map(m => m[1]), slots);
+  for (const prompt of prompts) allPrompts.add(prompt[2]);
+}
+assert.equal(examples.size, 6);
+assert.equal(allPrompts.size, 19);
+assert.equal(directory.match(/<summary>/g)?.length, 7);
+for (const [,id] of directory.matchAll(/href="#([^"]+)"/g)) assert.ok(directory.includes('id="' + id + '"'), id);
+assert.match(directory, /href="\/tarot-card-meanings\/two-of-pentacles"/);
+assert.equal([...pages.values()].filter(html => html.includes('/spreads.')).length, 1);
 const money = pages.get('/money-tarot');
 assert.match(money, /data-tool="money"/);
 assert.equal(money.match(/class="back"/g)?.length, 3);
