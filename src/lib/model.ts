@@ -31,7 +31,14 @@ export function validateTheme(input: unknown, ids: Set<string>): ThemeReadings {
 }
 export type Picked = { id: string; reversed: boolean };
 export type Reading = { spread: Spread; cards: Picked[] };
-export type Entry = { key: string; time: number; ref: string };
+export type Entry = { key: string; time: number; ref: string; drawDate?: string };
+// Draw days are local calendar labels. Never put them into share codes or parse as UTC.
+export function parseDrawDate(value: unknown) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{1,2}-\d{1,2}$/.test(value)) return;
+  const [year, month, day] = value.split('-').map(Number);
+  const date = new Date(year, month - 1, day, 12);
+  return localDate(date) === value ? date : undefined;
+}
 export const historyKey = 'random-tarot:history:v1';
 export const dailyKey = 'random-tarot:daily:v1';
 
@@ -89,26 +96,32 @@ export function entries(storage: Storage, ids: Set<string>): Entry[] {
       )
       // Pre-release records did not have a reference. Keep them readable without
       // copying a card list into the browser's address bar or writing on page load.
-      .map(({ key, time, ref }) => ({
+      .map(({ key, time, ref, drawDate }) => ({
         key,
         time,
+        ...(key.startsWith('v1.daily.') && parseDrawDate(drawDate) ? { drawDate } : {}),
         ref: typeof ref === 'string' && /^[0-9a-f]{32}$/.test(ref) ? ref : 'old-' + time,
       }))
   );
 }
-export function save(storage: Storage, ids: Set<string>, reading: Reading) {
+export function save(storage: Storage, ids: Set<string>, reading: Reading, localDay?: string) {
   const key = encode(reading);
   if (!decode(key, ids)) throw Error('Invalid reading');
+  const drawDate = reading.spread === 'daily' && parseDrawDate(localDay) ? localDay : undefined;
   const list = entries(storage, ids);
-  if (list.some((x) => x.key === key)) return false;
+  if (list.some((x) => x.key === key && x.drawDate === drawDate)) return false;
   const ref = Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) =>
     n.toString(16).padStart(2, '0'),
   ).join('');
-  storage.setItem(historyKey, JSON.stringify([{ key, time: Date.now(), ref }, ...list]));
+  storage.setItem(historyKey, JSON.stringify([{ key, time: Date.now(), ref, drawDate }, ...list]));
   return true;
 }
-export function forget(storage: Storage, ids: Set<string>, key: string) {
-  const list = entries(storage, ids).filter((v) => v.key !== key);
+export function forget(storage: Storage, ids: Set<string>, ref: string) {
+  const list = entries(storage, ids);
+  // Older callers may still supply a unique share key. Never remove a group.
+  const target = list.find(x => x.ref === ref) ?? list.find(x => x.key === ref);
+  if (!target) return;
+  list.splice(list.indexOf(target), 1);
   if (list.length) storage.setItem(historyKey, JSON.stringify(list));
   else storage.removeItem(historyKey);
 }
@@ -118,7 +131,7 @@ export function localDate(now = new Date()) {
 export function todaysCard(storage: Storage, ids: Set<string>, date = localDate()) {
   const value = JSON.parse(storage.getItem(dailyKey) ?? 'null');
   const reading = value?.date === date ? decode(value.key, ids) : null;
-  return reading?.spread === 'one' || reading?.spread === 'daily' ? reading : null;
+  return reading?.spread === 'one' ? { ...reading, spread: 'daily' as const } : reading?.spread === 'daily' ? reading : null;
 }
 
 // Store the first successful draw for the device's current calendar date.
@@ -131,7 +144,7 @@ export function dailyDraw(storage: Storage, ids: Set<string>, card: Picked, date
   }
   const old = decode(previous?.key, ids);
   const valid = old?.spread === 'daily' || old?.spread === 'one';
-  if (valid && previous.date === date) return { reading: old, kind: 'restore' } as const;
+  if (valid && previous.date === date) return { reading: { ...old, spread: 'daily' as const }, kind: 'restore' } as const;
   const reading: Reading = { spread: 'daily', cards: [card] };
   const key = encode(reading);
   if (!decode(key, ids)) throw Error('Invalid daily card');

@@ -18,8 +18,8 @@
   {
     "route": "/daily-tarot",
     "file": "en/daily.md",
-    "title": "Daily Tarot Card – A Free Card for Today",
-    "meta_description": "Draw your daily tarot card and get a simple action for today. Revisit the same card in this browser for an evening reflection. No sign-up needed.",
+    "title": "Daily Tarot Card – Free Tarot Card of the Day",
+    "meta_description": "Draw a free daily tarot card, try one small action, and return tonight for a reflection on the same card. No account needed.",
     "h1": "Your Daily Tarot Card",
     "primary_action": "Draw Today’s Card"
   },

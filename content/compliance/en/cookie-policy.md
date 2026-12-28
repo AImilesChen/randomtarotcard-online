@@ -16,7 +16,7 @@ You can draw a card without saving a history. A question you type stays in the o
 |---|---|---|---|
 | Birth card calculator, page memory only | Uses the date to calculate a card in your browser | Until you reset the tool or leave the page | Choose Calculate Another Date or leave the page |
 | Current page memory, randomtarotcard.online | Keeps the current selection and optional question while you use the reading tool | Until the reading is reset or you leave the page, subject to browser tab restoration | Clear the text, reset the reading or close the page |
-| Local storage, randomtarotcard.online | Saves ordered cards, directions, spread, time, version and a local reference when you confirm a save. Positions follow the card order. | Until you delete the reading, clear site data or your browser removes it | Delete a saved reading or clear site data |
+| Local storage, randomtarotcard.online | Saves ordered cards, directions, spread, time, version and a local reference when you confirm a save. For your own Daily Tarot draw, the saved copy also keeps the local draw date. Positions follow the card order. | Until you delete the reading, clear site data or your browser removes it | Delete a saved reading or clear site data |
 | Local storage, randomtarotcard.online | Remembers your analytics choice and its expiry under rtc:analytics:v1 | The site honors the choice for 180 days | Change it in Analytics settings or clear site data |
 | Daily Tarot, local storage | Keeps one daily card, its direction and your device’s local date so you can revisit the draw | Replaced on your next local day’s draw or removed when you clear site data | Use the regular single draw to skip daily storage. Saved Readings are separate. |
 

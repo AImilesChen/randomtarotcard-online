@@ -20,7 +20,7 @@ When the page requests a card image or you follow a link to a card meaning, the 
 
 When you draw a [daily card](/daily-tarot), this browser keeps its identity, direction and your local date. The next daily draw on a different date replaces it. Clearing site data removes it. This is separate from choosing to save a reading.
 
-If you confirm a save, your browser stores the ordered cards, directions, spread, time, version and a local reference. The order determines the positions. Anyone using that browser profile may be able to see them. The tool sets no automatic expiry. You can delete individual readings or clear site data. Your browser may also remove records. Saved readings stay with the website address and browser profile that saved them.
+If you confirm a save, your browser stores the ordered cards, directions, spread, time, version and a local reference. When you save your own daily card, the copy also includes the local draw date. This date stays out of shared links. The order determines the positions. Anyone using that browser profile may be able to see them. The tool sets no automatic expiry. You can delete individual readings or clear site data. Your browser may also remove records. Saved readings stay with the website address and browser profile that saved them.
 
 Opening a saved reading adds a reference after #saved= to find that record locally. A link made with Share Reading is different. The part after #reading= includes the version, spread, cards and directions. Anyone who receives it can view and forward the cards. Your question is left out. Browser history, clipboard tools or messaging services may retain copies. Deleting a saved reading does not revoke shared links.
 

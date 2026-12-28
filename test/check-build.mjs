@@ -84,7 +84,11 @@ for (const [route, html] of pages) {
 const home = pages.get('/');
 const daily = pages.get('/daily-tarot');
 assert.ok(daily && daily.includes('data-tool="daily"') && daily.includes('Draw Today’s Card'));
-assert.ok(home.includes('href="/daily-tarot"') && daily.includes('Daily card questions'));
+assert.ok(home.includes('href="/daily-tarot"') && daily.includes('Daily Tarot FAQ'));
+assert.equal(daily.match(/<summary[ >]/g)?.length, 7);
+assert.equal(daily.match(/src="\/cards\/temperance.webp"/g)?.length, 3);
+assert.ok(daily.includes('src="/cards/ten-of-swords.webp"') && daily.includes('data-action="reading-top"'));
+assert.ok(daily.includes('href="/three-card-tarot"') && daily.includes('href="/tarot-card-generator"'));
 assert.ok(!daily.includes('id="reverse"'));
 assert.equal(pages.size, 97);
 for (const [path, page] of pages) assert.ok(page.includes('href="/birth-tarot-card"'), path);

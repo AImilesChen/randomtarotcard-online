@@ -1,0 +1,56 @@
+---
+import { blocks, html } from '../lib/content';
+interface Props { sections: string[] }
+const { sections } = Astro.props;
+const [rhythm, day, direction, tools, difficult] = sections.map(s => s.trim().split(/^### /m).map(p => blocks(p.trim())));
+const [sample, ...timeline] = day;
+const comparisons = [direction, tools];
+if (rhythm.length !== 4 || timeline.length !== 3 || comparisons.some(group=>group.length !== 3) || difficult.length !== 1)
+  throw Error('Check Daily Tarot guide headings');
+---
+<section class="dayRhythm">
+  <h2>{rhythm[0][0]}</h2>
+  <div class="daySteps">
+    {rhythm.slice(1).map(([title, copy], i) => <div>
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        {i === 0 ? <path d="M4 26h32M10 26a10 10 0 0 1 20 0M20 6v5M7 12l4 4M33 12l-4 4M10 31h20M16 35h8"/> :
+          i === 1 ? <><circle cx="20" cy="20" r="9"/><path d="M20 3v4M20 33v4M3 20h4M33 20h4M8 8l3 3M29 29l3 3M8 32l3-3M29 11l3-3"/></> :
+          <path d="M32 26A14 14 0 0 1 15 6a15 15 0 1 0 17 20ZM28 5l1.6 5.4L35 12l-5.4 1.6L28 19l-1.6-5.4L21 12l5.4-1.6Z"/>}
+      </svg>
+      <h3>{title}</h3><p>{copy}</p>
+    </div>)}
+  </div>
+</section>
+<section class="dayCase">
+  <a href="/tarot-card-meanings/temperance">
+    <img src="/cards/temperance.webp" loading="lazy" width="220" height="387" alt="Temperance, upright" />
+    Read about Temperance →
+  </a>
+  <div>
+    <div class="eyebrow">Example reading</div>
+    <h2>{sample[0]}</h2><p>{sample[1]}</p>
+    <ol>{timeline.map(([title, copy]) => <li><h3>{title}</h3><p>{copy}</p></li>)}</ol>
+  </div>
+</section>
+{comparisons.map(([intro,...columns], i) =>
+  <section class="dayCompare">
+    <h2>{intro[0]}</h2><p>{intro[1]}</p>
+    <div class="daySteps">
+      {columns.map(([title, copy], n) => <div>
+        {i === 0 && <img class:list={{reversed:n===1}} loading="lazy" src="/cards/temperance.webp" width="100" height="176" alt={title}/>}
+        <h3>{title}</h3><div set:html={html(copy)}/>
+      </div>)}
+    </div>
+  </section>
+)}
+<section class="dayCase dayLimit">
+  <a href="/tarot-card-meanings/ten-of-swords">
+    <img src="/cards/ten-of-swords.webp" loading="lazy" width="154" height="271" alt="Ten of Swords, upright" />
+    Ten of Swords →
+  </a>
+  <div>
+    <div class="eyebrow">Example reading</div>
+    <h2>{difficult[0][0]}</h2>
+    {difficult[0].slice(1).map(p=><p>{p}</p>)}
+  </div>
+</section>

@@ -12,9 +12,10 @@ import {
   todaysCard,
   dailyDraw,
   localDate,
+  parseDrawDate,
   dailyKey,
 } from '../lib/model';
-import type { Picked, Reading, Spread, ThemeReadings } from '../lib/model';
+import type { Entry, Picked, Reading, Spread, ThemeReadings } from '../lib/model';
 import type { Deck } from '../lib/content';
 import { validateGuides, type SingleGuide } from '../lib/one-card';
 import { undoLastPick, readTogether } from '../lib/free-reading';
@@ -90,6 +91,7 @@ let spread: Spread = 'one',
   pickMode = false,
   selecting = false;
 let data: Deck, request: Promise<Deck> | undefined;
+let savedEntry: Entry | undefined;
 let pendingDelete = '',
   messageTimer = 0;
 const themeRequests = new Map<string, Promise<ThemeReadings>>();
@@ -203,7 +205,7 @@ function show(markup: string, focus = true) {
   setup.hidden = true;
   stage.hidden = false;
   stage.innerHTML = markup;
-  if (readingTop) readingTop.textContent = selecting ? 'Back to My Selection ↑' : 'Back to My Reading ↑';
+  if (readingTop) readingTop.textContent = daily ? 'Back to Today’s Reading ↑' : selecting ? 'Back to My Selection ↑' : 'Back to My Reading ↑';
   if (focus) focusStage();
 }
 function clearHash() {
@@ -221,7 +223,9 @@ function reset() {
   pile = [];
   selecting = false;
   reading = undefined;
+  savedEntry = undefined;
   source = 'own';
+  if (daily) readingTop.textContent = 'Back to the Card ↑';
   stage.hidden = true;
   stage.replaceChildren();
   setup.hidden = false;
@@ -438,7 +442,7 @@ if (yesTool && question instanceof HTMLTextAreaElement) {
   });
 }
 function draw() {
-  if (yesTool && (reading || setup.hidden || !setup.isConnected)) return;
+  if ((yesTool || daily) && (reading || setup.hidden || !setup.isConnected)) return;
   if (generator) return generatorDraw(0);
   if (!fresh()) return;
   if (daily) {
@@ -558,7 +562,35 @@ function answerResult(c: Picked, note: AnswerNote) {
     </div>
   </div>`;
 }
-function single(c: Picked, isDaily: boolean) {
+type DailyGuide = { context: string; evening: string };
+function historyDate(entry: Entry) {
+  const drawn = parseDrawDate(entry.drawDate);
+  const date = (drawn ?? new Date(entry.time)).toLocaleDateString('en', { dateStyle: 'medium' });
+  return entry.key.startsWith('v1.daily.') ? (drawn ? 'Drawn ' : 'Saved ') + date : date;
+}
+function dailyResult(c: Picked, note: DailyGuide) {
+  const a = side(c);
+  const heading = source === 'shared' ? 'Shared daily card' :
+    source === 'saved' && savedEntry ? 'Daily Tarot · ' + historyDate(savedEntry) :
+    (pendingReturn === 'daily_restored' ? 'Today’s card' : 'Your daily card') + ' · ' + dayLabel();
+  return `<div class="dailyStamp">
+    <span>${heading}</span>
+    ${source === 'shared' ? '<p>This is someone else’s draw. Your daily card stays the same.</p>' : ''}
+    ${pendingReturn === 'daily_restored' ? '<a class="jumpTopics" href="#tonight">Jump to tonight’s reflection ↓</a>' : ''}
+  </div>
+  <div class="dayReading">
+    <button class="dayZoom" type="button" data-action="answer-zoom" aria-label="Enlarge ${a.name}, ${direction(c)}">${face(c)}<span>Enlarge card</span></button>
+    <div class="dayName"><h1>${a.name}</h1><span class="badge">${display(c)}</span>
+      <p>${a.keywords.split(', ').map((s:string)=>s[0].toUpperCase()+s.slice(1)).join(' · ')}</p></div>
+    <div class="dayText">
+      <section class="dayAction"><h2>Try this today</h2><p>${data.daily[c.id + ':' + direction(c)]}</p></section>
+      <section><h2>What it means today</h2><p>${a.meaning} ${note.context}</p></section>
+      <section id="tonight"><h2>Tonight’s reflection</h2><p>${note.evening}</p></section>
+      ${detail(c)}
+    </div>
+  </div>`;
+}
+function single(c: Picked) {
   const a = side(c);
   const intro = `<b class="keywords">${a.keywords
         .split(', ')
@@ -568,8 +600,7 @@ function single(c: Picked, isDaily: boolean) {
  <div class="orbit"><span></span>${face(c)}</div>
  <div class="explanation"><div class="eyebrow">Your card</div>
  <h1>${a.name}</h1><span class="badge">${display(c)}</span>
- ${intro}<hr>${isDaily ? '<b>Try this today</b><p>' + data.daily[c.id + ':' + direction(c)] + '</p>' : ''}
- <b>${isDaily ? 'This evening' : 'A question to consider'}</b><em>${a.question}</em>${detail(c)}</div></div>`;
+ ${intro}<hr><b>A question to consider</b><em>${a.question}</em>${detail(c)}</div></div>`;
 }
 function multi(r: Reading, theme?: ThemeReadings) {
   const layout = spreads[r.spread];
@@ -618,12 +649,19 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   let theme: ThemeReadings | undefined;
   let guide: SingleGuide | undefined;
   let answer: AnswerNote | undefined;
+  let dayNote: DailyGuide | undefined;
   try {
     const card = r.cards[0];
-    const [, themed, singles, answers] = await Promise.all([
+    const [, themed, singles, answers, dailyNotes] = await Promise.all([
       load(), loadTheme(r.spread), r.spread === 'one' ? loadSingles() : undefined,
       r.spread === 'yes' ? import('../../content/yes-next.json') : undefined,
+      r.spread === 'daily' ? import('../../content/daily-guide.json') : undefined,
     ]);
+    if (dailyNotes) {
+      const notes: Record<string, DailyGuide> = dailyNotes.default;
+      dayNote = notes[card.id + ':' + direction(card)];
+      if (!dayNote?.context || !dayNote.evening) throw Error('Missing daily guide');
+    }
     if (answers) {
       const notes: Record<string, AnswerNote> = answers.default;
       answer = notes[card.id + ':' + direction(card)];
@@ -641,20 +679,16 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
     return;
   }
   if (reading !== r) return;
-  const lead =
-    from === 'shared'
+  const lead = dayNote ? '' : from === 'shared'
       ? `<h2>${u('shared.title')}</h2><p>${u('shared.note')}</p>`
-      : from === 'saved'
-        ? '<h2>Saved Readings</h2>'
-        : daily
-          ? '<p class="dailyDate">Your daily card · ' + dayLabel() + '</p>'
-          : '';
-  const next =
-    from !== 'own'
+      : from === 'saved' ? '<h2>Saved Readings</h2>' : '';
+  const next = dayNote
+    ? from === 'own'
+      ? '<p>' + (temporaryDaily ? 'This card couldn’t be kept in this browser. Reloading may change it.' : 'Your next card is available after local midnight.') + '</p><a class="separateDraw" href="/">Draw a separate random card →</a>'
+      : '<a class="btn primary" href="/daily-tarot">Go to My Daily Card</a>'
+    : from !== 'own'
       ? `<a class="btn primary" href="${theme || r.spread === 'yes' ? spreads[r.spread].url : '/free-tarot-reading'}">Start My Own Reading</a>`
-      : daily
-        ? '<p>' + u('daily.later') + '</p><a class="btn primary" href="/">Draw a Separate Card</a>'
-        : button(
+      : button(
             'again',
             pickMode
               ? 'Pick Another Card'
@@ -667,20 +701,22 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
             'shuffle',
           );
   const money = r.spread === 'money3';
-  const controls = `<div>${button('save', u('history.save'), '', 'bookmark')}${button('share', u('share.open'), '', 'share')}</div>`;
+  const keep = dayNote && from === 'saved' ? '' :
+    button('save', dayNote ? 'Save to Readings' : u('history.save'), dayNote && from === 'own' ? 'primary' : '', 'bookmark');
+  const controls = `<div>${keep}${button('share', u('share.open'), '', 'share')}</div>`;
   const limit = money
     ? 'This reading is for reflection and entertainment. It can’t predict gains or losses or tell you how to manage your money.'
     : u('result.limit');
-  const body = guide
+  const body = dayNote ? dailyResult(r.cards[0], dayNote) : guide
     ? extended(r.cards[0], guide, controls + next + (generator && from === 'own'
         ? '<button class="changeSettings" data-action="settings">Change Draw Settings</button>' : ''))
     : answer
       ? answerResult(r.cards[0], answer)
       : r.cards.length === 1
-        ? single(r.cards[0], daily || r.spread === 'daily')
+        ? single(r.cards[0])
         : multi(r, theme);
   show(`<section class="scene result">${lead}${body}
-    <div class="actions">${guide ? '' : money ? controls + next : next + controls}
+    <div class="actions">${guide ? '' : money || (dayNote && from === 'own') ? controls + next : next + controls}
     <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div></section>`);
   if (guide && from === 'own' && measuring) observeReading();
   if (from === 'own' && measuring) {
@@ -706,16 +742,16 @@ async function historyList() {
   try {
     const records = entries(localStorage, ids);
     const list = records
-      .map(({ key, time }, index) => {
-        const r = decode(key, ids)!;
+      .map((entry, index) => {
+        const r = decode(entry.key, ids)!;
         return `<article class="record"><div class="thumbnails">${r.cards.slice(0, 3).map(face).join('')}</div>
-   <h3>${spreads[r.spread].label}</h3><p>${new Date(time).toLocaleDateString('en', { dateStyle: 'medium' })}</p>
+   <h3>${spreads[r.spread].label}</h3><p>${historyDate(entry)}</p>
    <div><button data-action="open" data-row="${index}">Open Reading</button><button data-action="delete" data-row="${index}">Delete Reading</button></div></article>`;
       })
       .join('');
     modal(
       u('history.heading'),
-      `<p>${u('history.note')}</p>${list || '<p>' + u('history.empty') + '</p><a class="btn primary" href="/">Draw a Card</a>'}
+      `<p>${u('history.note')}</p>${list || '<p>' + (daily ? 'No saved readings here yet. Draw a card, then choose Save to Readings.' : u('history.empty')) + '</p><a class="btn primary" href="/">Draw a Card</a>'}
   <details><summary>Can I see my saved cards on another device?</summary>${u('share.notice')}</details>
   <details><summary>Will deleting a reading remove a link I sent?</summary>${u('share.extra')}</details>`,
       'bookmark',
@@ -726,7 +762,7 @@ async function historyList() {
       const record = records[Number(button.dataset.row)];
       button.onclick = () => {
         if (button.dataset.action === 'open') location.assign('/?view=saved#saved=' + record.ref);
-        else pendingDelete = record.key;
+        else pendingDelete = record.ref;
       };
     });
   } catch {
@@ -735,7 +771,7 @@ async function historyList() {
 }
 function confirmSave() {
   try {
-    const added = save(localStorage, ids, reading!);
+    const added = save(localStorage, ids, reading!, daily && source === 'own' ? day : undefined);
     if (added && source === 'own') metric('reading_saved', tool, reading?.spread);
     dialog.close();
     notice(u(added ? 'history.done' : 'history.exists'));
@@ -779,11 +815,11 @@ async function copyLink() {
     field.select();
   }
 }
-function savedKey(ref: string) {
+function savedRecord(ref: string) {
   try {
     const item = entries(localStorage, ids).find((entry) => entry.ref === ref || entry.key === ref);
     if (item && item.ref !== ref) history.replaceState(null, '', '/#saved=' + item.ref);
-    return item?.key;
+    return item;
   } catch {
     return undefined;
   }
@@ -800,7 +836,8 @@ function syncHash() {
   dialog.close();
   clearNotice();
   const isSaved = match[1] === 'saved';
-  const key = isSaved ? savedKey(match[2]) : match[2];
+  const record = isSaved ? savedRecord(match[2]) : undefined;
+  const key = isSaved ? record?.key : match[2];
   const r = key && decode(key, ids);
   if (!r) {
     source = 'shared';
@@ -816,7 +853,8 @@ function syncHash() {
     return;
   }
   const nextSource = isSaved ? 'saved' : 'shared';
-  if (reading && source === nextSource && encode(reading) === key) return;
+  if (reading && source === nextSource && encode(reading) === key && savedEntry?.ref === record?.ref) return;
+  savedEntry = record;
   void reveal(r, nextSource);
 }
 document.addEventListener('click', (event) => {
@@ -839,9 +877,10 @@ document.addEventListener('click', (event) => {
   }
   switch (target.dataset.action) {
     case 'answer-zoom':
-      if (reading?.spread === 'yes') {
+      if (reading?.spread === 'yes' || reading?.spread === 'daily') {
         const card = reading.cards[0];
-        modal(side(card).name + ' · ' + display(card), '<div class="answerLarge">' + face(card) + '</div>');
+        const size = reading.spread === 'daily' ? 'dailyLarge' : 'answerLarge';
+        modal(side(card).name + ' · ' + display(card), '<div class="' + size + '">' + face(card) + '</div>');
       }
       break;
     case 'yes-example':
@@ -861,7 +900,7 @@ document.addEventListener('click', (event) => {
     case 'reading-top':
       if (setup.hidden) focusStage();
       else {
-        el(yesTool ? '.answerCard' : '[name="spread"]:checked').focus({ preventScroll: true });
+        el(daily ? '.dailyBack' : yesTool ? '.answerCard' : '[name="spread"]:checked').focus({ preventScroll: true });
         scrollTo(0, 0);
       }
       break;
@@ -940,7 +979,7 @@ document.addEventListener('click', (event) => {
     case 'save':
       modal(
         u('history.save'),
-        `<p>${u('history.notice')}</p><p>${u('history.excludes')} <a href="/cookie-policy">How browser storage works</a></p>` +
+        `<p>${u('history.notice')}</p><p>${daily ? 'This copy includes your local draw date.' : u('history.excludes')} <a href="/cookie-policy">How browser storage works</a></p>` +
           button('confirm-save', 'Save Reading', 'primary') +
           button('close', 'Cancel'),
         'bookmark',
@@ -961,7 +1000,7 @@ document.addEventListener('click', (event) => {
     case 'confirm-delete':
       try {
         forget(localStorage, ids, pendingDelete);
-        if (source === 'saved' && setup.isConnected && reading && encode(reading) === pendingDelete) reset();
+        if (source === 'saved' && setup.isConnected && savedEntry?.ref === pendingDelete) reset();
         notice(u('history.deleted'));
         void historyList();
       } catch {
@@ -1030,6 +1069,7 @@ if (el('#library')) {
     field.focus();
   };
 }
+let temporaryDaily = false;
 let day = localDate(),
   drawing = false;
 let pendingReturn: 'daily_tarot_return' | 'daily_restored' | undefined;
@@ -1048,12 +1088,17 @@ function refreshDay() {
   try {
     const card = todaysCard(localStorage, ids);
     if (card && (!reading || encode(card) !== encode(reading))) {
+      temporaryDaily = false;
       pendingReturn = 'daily_restored';
       void reveal(card);
     }
   } catch {
-    notice('Storage is unavailable. Your card may change if you reload.');
+    dailyStorageWarning();
   }
+}
+function dailyStorageWarning() {
+  el('#setup .trust').textContent = 'Storage is unavailable. Reloading may change your card.';
+  setup.classList.add('storageWarning');
 }
 async function drawToday(card: Picked) {
   if (drawing || reading) return;
@@ -1067,10 +1112,12 @@ async function drawToday(card: Picked) {
     result = navigator.locks ? await navigator.locks.request(dailyKey, commit) : commit();
   } catch {
     result = { kind: 'temporary', reading: { spread: 'daily' as const, cards: [card] } };
+    dailyStorageWarning();
     notice('This browser couldn’t save today’s card. Reloading may give you a different one.');
   } finally {
     drawing = false;
   }
+  temporaryDaily = result.kind === 'temporary';
   if (result.kind !== 'restore') begin('daily', 'random');
   pendingReturn =
     result.kind === 'return'

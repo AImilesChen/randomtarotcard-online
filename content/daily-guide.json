@@ -1,0 +1,626 @@
+{
+  "the-fool:upright": {
+    "context": "The traveler carries a tiny bundle into a country we can’t see. Try the first five minutes of a beginner lesson. By the time you stop, you may have a better question for the teacher.",
+    "evening": "Which moment made you curious enough to try again?"
+  },
+  "the-fool:reversed": {
+    "context": "The traveler carries a tiny bundle into a country we can’t see. The dog at the traveler’s feet draws your eye back to the ground. On an invitation, that might be the journey home after the last bus.",
+    "evening": "What did you notice when you looked beyond the invitation itself?"
+  },
+  "the-magician:upright": {
+    "context": "Four different tools lie within reach of the Magician’s hands. A few scraps of paper can stand in for the rooms in a new layout. Move them around until you spot a doorway you forgot to leave clear.",
+    "evening": "What did your hands discover that you missed on paper?"
+  },
+  "the-magician:reversed": {
+    "context": "Four different tools lie within reach of the Magician’s hands. Look underneath the confident gesture. If you’ve spent an hour collecting references, write one actual sentence of the page you meant to show someone.",
+    "evening": "What could you show another person by closing time?"
+  },
+  "the-high-priestess:upright": {
+    "context": "A patterned veil hangs behind the seated figure, keeping part of the scene hidden. Before you open the group chat after a meeting, take a minute to remember which suggestion caught your attention and why.",
+    "evening": "Which part of your first impression survived the conversation?"
+  },
+  "the-high-priestess:reversed": {
+    "context": "A patterned veil hangs behind the seated figure, keeping part of the scene hidden. Imagine covering up the captions on a photograph. Take a second look at a place or an idea everyone has been describing in the same words.",
+    "evening": "Which words would you choose for it now?"
+  },
+  "the-empress:upright": {
+    "context": "Wheat grows at the Empress’s feet, a visible record of many ordinary days of tending. Give a neglected draft the quiet stretch between breakfast and your first message. A single paragraph is enough to work on.",
+    "evening": "Where did the project show a little new growth?"
+  },
+  "the-empress:reversed": {
+    "context": "Wheat grows at the Empress’s feet, a visible record of many ordinary days of tending. Notice the cushions beneath her as well as the harvest around her. When you make tea for the room, sit down while your own cup is still warm.",
+    "evening": "Which comfort did you actually get to enjoy?"
+  },
+  "the-emperor:upright": {
+    "context": "The Emperor’s stone seat gives the figure a firm place to sit. A clear end time can do the same for a conversation. Tell a caller how long you have before you get into the details.",
+    "evening": "How did knowing the end time affect your attention?"
+  },
+  "the-emperor:reversed": {
+    "context": "The Emperor’s stone seat gives the figure a firm place to sit. A stone chair also makes it difficult to move. When someone helps set up a room, agree on how many people need seats and leave the arrangement open.",
+    "evening": "Which part worked differently from the way you would have done it?"
+  },
+  "the-hierophant:upright": {
+    "context": "Two learners face a teacher with a pair of keys at his feet. Ask a good cook to show you the point where they stop stirring. A gesture like that can fill a gap in a written recipe.",
+    "evening": "Which part of the demonstration would you pass along?"
+  },
+  "the-hierophant:reversed": {
+    "context": "Two learners face a teacher with a pair of keys at his feet. Consider what a key like that was meant to open. If you grew up hearing that guests must always get a full meal, try writing down what hospitality means to you.",
+    "evening": "What did you want to preserve from the old rule?"
+  },
+  "the-lovers:upright": {
+    "context": "The two figures stand in the open beneath a single angel. Think of a choice between two invitations. If what you want is an unhurried conversation, picture how much time each gathering would leave for it.",
+    "evening": "Where did your choice make room for that value?"
+  },
+  "the-lovers:reversed": {
+    "context": "The two figures stand in the open beneath a single angel. Each figure looks in a different direction. If you want a quiet evening and a friend wants company, try describing the evening you pictured before negotiating a plan.",
+    "evening": "What became easier to discuss once both preferences were out in the open?"
+  },
+  "the-chariot:upright": {
+    "context": "Two sphinxes face slightly different directions in front of the chariot. Before you start answering messages, decide what would count as getting somewhere. You might need a confirmed meeting time more than an empty inbox.",
+    "evening": "Which action moved you closest to the destination you chose?"
+  },
+  "the-chariot:reversed": {
+    "context": "Two sphinxes face slightly different directions in front of the chariot. Look at the space between the two animals. Put two commitments side by side on a calendar and include the time it takes to travel between them.",
+    "evening": "Where did you find the real source of the clash?"
+  },
+  "strength:upright": {
+    "context": "A woman bends close to a lion with her hands resting near its jaws. Try leaving a little silence after your first sentence in a tense but safe conversation. Give the other person time to finish their thought.",
+    "evening": "What did you hear once the pace slowed down?"
+  },
+  "strength:reversed": {
+    "context": "A woman bends close to a lion with her hands resting near its jaws. Look at how little distance separates her hands from the task. Choose one short stretch of a demanding job, such as sorting just the top drawer.",
+    "evening": "How did it feel to stop at the limit you chose?"
+  },
+  "the-hermit:upright": {
+    "context": "The Hermit’s lantern lights only a small patch of the path. For one block, leave your headphones in your pocket. Listen for the thought that keeps returning when nobody else is supplying the next sentence.",
+    "evening": "Which question came along for the walk?"
+  },
+  "the-hermit:reversed": {
+    "context": "The Hermit’s lantern lights only a small patch of the path. Imagine seeing that lantern from the next hill. A photograph of a familiar street with a few words about why you thought of someone can be a welcome signal.",
+    "evening": "What did you enjoy remembering as you wrote?"
+  },
+  "wheel-of-fortune:upright": {
+    "context": "Figures rise and fall around the rim of a turning wheel. Sketch the last few afternoons of a recurring project. The lull after a busy delivery might be the natural place to gather ideas for the next round.",
+    "evening": "What helped you recognize this part of the cycle?"
+  },
+  "wheel-of-fortune:reversed": {
+    "context": "Figures rise and fall around the rim of a turning wheel. Pick one point on the rim where you could interrupt the usual sequence. When a notification arrives during a conversation, finish listening before reaching for the screen.",
+    "evening": "What happened in the space before your usual response?"
+  },
+  "justice:upright": {
+    "context": "Justice holds a set of scales in one hand and a sword in the other. When two people remember a deadline differently, look together at the original message. Pay attention to what you actually promised to send and when.",
+    "evening": "Which detail changed how you understood your own part?"
+  },
+  "justice:reversed": {
+    "context": "Justice holds a set of scales in one hand and a sword in the other. Imagine placing your own explanation on the opposite pan. If you called someone careless for being late, look for the kind of delay you would mention in your own defense.",
+    "evening": "Where did you apply a different standard?"
+  },
+  "the-hanged-man:upright": {
+    "context": "The hanging figure sees the landscape from an unfamiliar angle. Read a request you drafted as though it just arrived in your inbox on a busy afternoon. Look for the first place you would need clarification.",
+    "evening": "Which part did you rewrite after changing seats?"
+  },
+  "the-hanged-man:reversed": {
+    "context": "The hanging figure sees the landscape from an unfamiliar angle. Notice the foot that remains tied to the branch. For a decision waiting on a reply, choose when to check back and what information would make the wait worthwhile.",
+    "evening": "What are you still waiting to learn?"
+  },
+  "death:upright": {
+    "context": "A rising sun appears between two towers beyond the moving rider. A finished project can still occupy the best spot on your desk. Move its folder to an archive and notice what you reach for in the newly open space.",
+    "evening": "What felt finished once the reminder was out of sight?"
+  },
+  "death:reversed": {
+    "context": "A rising sun appears between two towers beyond the moving rider. Consider what you would carry through that opening. A former group may have stopped meeting, yet the practice of exchanging a good book each month could still suit you.",
+    "evening": "Which part of the old arrangement still feels alive?"
+  },
+  "temperance:upright": {
+    "context": "The angel pours water between two cups with one foot on land and one in the pool. At your next meeting, let someone finish and ask one follow-up question before adding your own example. Notice how the conversation shifts.",
+    "evening": "What did you learn by listening a little longer?"
+  },
+  "temperance:reversed": {
+    "context": "The angel pours water between two cups with one foot on land and one in the pool. Imagine one cup filling faster than the other can empty. If the meeting has already run long, move one remaining topic to a short follow-up note.",
+    "evening": "What got a little more room when you shortened the discussion?"
+  },
+  "the-devil:upright": {
+    "context": "Two figures wear chains that hang loosely around their necks. When a request comes with a compliment about how reliable you are, pause long enough to check your calendar. Notice which part of the message makes it hard to hesitate.",
+    "evening": "What were you hoping to get from saying yes?"
+  },
+  "the-devil:reversed": {
+    "context": "Two figures wear chains that hang loosely around their necks. A little slack in the chain suggests a point of movement. Try moving your most distracting app off the first screen for the afternoon and see when you look for it.",
+    "evening": "What did you reach for in that extra second?"
+  },
+  "the-tower:upright": {
+    "context": "A flash of lightning knocks the crown from the top of a tower. A small plan can rest on one very specific detail. Check the opening hours of the place where you agreed to meet before everyone sets out.",
+    "evening": "Which assumption was worth checking in advance?"
+  },
+  "the-tower:reversed": {
+    "context": "A flash of lightning knocks the crown from the top of a tower. Look down from the crown to the windows below. A missing address in an invitation is small enough to fix now and awkward to discover on the journey.",
+    "evening": "What could you stop worrying about once you made the correction?"
+  },
+  "the-star:upright": {
+    "context": "The kneeling figure pours water onto the earth and into a pool. Take a few minutes to tend something whose progress is slow enough to miss, perhaps a windowsill plant or a sketch you started last weekend.",
+    "evening": "What would you like to come back and tend tomorrow?"
+  },
+  "the-star:reversed": {
+    "context": "The kneeling figure pours water onto the earth and into a pool. Look for the little streams spreading across the ground. A message that got a warmer reply than you expected can be easy to forget by the end of a busy day.",
+    "evening": "Which small improvement was easiest to overlook?"
+  },
+  "the-moon:upright": {
+    "context": "A winding path disappears into the distance between two towers. A brief message can leave just as much out of view. Copy the words you actually received onto one line and put your guesses about the tone underneath.",
+    "evening": "Which guess looked less certain once you saw it written down?"
+  },
+  "the-moon:reversed": {
+    "context": "A winding path disappears into the distance between two towers. Follow the path as far as the picture allows. If a plan seems to have changed, compare the latest invitation with the entry you made in your calendar.",
+    "evening": "Which detail cleared up part of the picture?"
+  },
+  "the-sun:upright": {
+    "context": "A child rides in full sunlight with a bright banner held high. Think of someone who made a complicated moment easy. Tell them exactly how their quick sketch or clear explanation helped you find your way through it.",
+    "evening": "Which part of the experience did you enjoy describing?"
+  },
+  "the-sun:reversed": {
+    "context": "A child rides in full sunlight with a bright banner held high. The sunflowers behind the child turn toward the light together. Let a small accomplishment stand on its own for a moment before you look at anyone else’s results.",
+    "evening": "What part of your day felt good without a score?"
+  },
+  "judgement:upright": {
+    "context": "The figures on this card turn toward a trumpet call. Think of a decision you made last week. Name one thing you know now that you didn’t know then, even if the original choice still makes sense.",
+    "evening": "What did you see differently when you looked back at that decision?"
+  },
+  "judgement:reversed": {
+    "context": "The figures on this card turn toward a trumpet call. Try listening to the call as an invitation to answer. Replace a sweeping judgment about yourself with a plain account of what you missed and what you could repair.",
+    "evening": "Which part of the story changed when you dropped the label?"
+  },
+  "the-world:upright": {
+    "context": "A wreath forms a complete circle around the dancing figure. Lay your earliest attempt beside the finished piece. Before you file them away, point out one change you could only have made after seeing the whole project.",
+    "evening": "What are you glad you stayed to finish?"
+  },
+  "the-world:reversed": {
+    "context": "A wreath forms a complete circle around the dancing figure. Notice where the ribbons join the ends of the wreath. A project may be complete for you while someone else is still waiting for a final copy.",
+    "evening": "Whose day became simpler when you tied off that last detail?"
+  },
+  "ace-of-wands:upright": {
+    "context": "New leaves are already growing from the wand in the cloud. Give an idea a shape you can see. A crooked outline on the back of an envelope can show you where the interesting part begins.",
+    "evening": "Which line on the sketch gave you a second idea?"
+  },
+  "ace-of-wands:reversed": {
+    "context": "New leaves are already growing from the wand in the cloud. Look at the smallest shoot. Find an unfinished note on your phone and add one detail that would make it fun to pick up again.",
+    "evening": "What made you want another five minutes with the idea?"
+  },
+  "two-of-wands:upright": {
+    "context": "A traveler holds a small globe while standing behind a stone wall. Imagine spending the first hour of tomorrow on each of two plans. List the tools you would reach for and the person you would need to contact.",
+    "evening": "Which first hour could you picture most clearly?"
+  },
+  "two-of-wands:reversed": {
+    "context": "A traveler holds a small globe while standing behind a stone wall. From the wall, even a nearby hill looks distant. Check how long the unfamiliar trip actually takes before falling back on your usual route.",
+    "evening": "What did the map change about your preference?"
+  },
+  "three-of-wands:upright": {
+    "context": "A figure watches ships from a high stretch of shore. If you sent someone a draft, choose one question they can answer on a quick read. Give them a clue about where your own uncertainty lies.",
+    "evening": "How did a specific question change the feedback you wanted?"
+  },
+  "three-of-wands:reversed": {
+    "context": "A figure watches ships from a high stretch of shore. Distance makes it hard to tell how quickly the ships are moving. Check the date someone actually agreed to deliver before you rearrange the rest of your week.",
+    "evening": "Where did your expected arrival date come from?"
+  },
+  "four-of-wands:upright": {
+    "context": "A garland hangs between four poles while two people lift bouquets. Think of a moment the group finally got something working. Send the others a picture of the result while the memory of solving it together is fresh.",
+    "evening": "Which part of the milestone did someone else remember?"
+  },
+  "four-of-wands:reversed": {
+    "context": "A garland hangs between four poles while two people lift bouquets. Think of the people standing farther back from the festivities. A short walk with one guest might give you both space to say more than a crowded table allows.",
+    "evening": "What felt easier to say away from the crowd?"
+  },
+  "five-of-wands:upright": {
+    "context": "Five people lift their staffs at different angles across the same patch of ground. Try two competing arrangements for a shared space. Walk the same path through each so everyone can see where they might bump into things.",
+    "evening": "Which difference became clear only during the trial?"
+  },
+  "five-of-wands:reversed": {
+    "context": "Five people lift their staffs at different angles across the same patch of ground. Imagine lowering just two of the staffs. If a group is stuck on where to meet, start by agreeing how far everyone can travel.",
+    "evening": "What did that first agreement leave you free to discuss?"
+  },
+  "six-of-wands:upright": {
+    "context": "The rider wears a wreath while other people walk alongside the horse. Look for a contribution that never made it into the final picture. Tell the person who caught an early error what their careful reading spared you.",
+    "evening": "Whose contribution did you notice when you looked behind the finished work?"
+  },
+  "six-of-wands:reversed": {
+    "context": "The rider wears a wreath while other people walk alongside the horse. Imagine taking the crowd out of the scene. Compare a page you wrote today with one from a month ago and find a sentence you can now handle with ease.",
+    "evening": "What improvement would you have missed if you only counted reactions?"
+  },
+  "seven-of-wands:upright": {
+    "context": "One figure stands on a hill above six approaching staffs. Choose a single stretch of time you want to keep free. Prepare a short response for the next invitation that overlaps it, including when you would be available.",
+    "evening": "What did keeping that time free allow you to do?"
+  },
+  "seven-of-wands:reversed": {
+    "context": "One figure stands on a hill above six approaching staffs. Imagine having to answer each staff in turn. If a discussion keeps circling around wording everyone understands, consider letting someone else choose the phrase.",
+    "evening": "Which point still mattered after you stopped defending the rest?"
+  },
+  "eight-of-wands:upright": {
+    "context": "Eight staffs cross the sky on nearly parallel paths. A group getting ready to leave may only need the new time, the meeting point and a name to look for. Put those details in one place.",
+    "evening": "What became easier to coordinate after the update?"
+  },
+  "eight-of-wands:reversed": {
+    "context": "Eight staffs cross the sky on nearly parallel paths. Imagine one staff arriving ahead of the others. In a busy thread, read the latest reply and check which version of the plan people are referring to.",
+    "evening": "Which message would you have missed in a hurry?"
+  },
+  "nine-of-wands:upright": {
+    "context": "A bandaged figure leans on a staff beside a row of eight more. Before the last rehearsal or edit, recall the point where your concentration slipped last time. Plan a short pause just before you reach it.",
+    "evening": "How much attention did you have left for the last part?"
+  },
+  "nine-of-wands:reversed": {
+    "context": "A bandaged figure leans on a staff beside a row of eight more. Consider how long the figure has been standing guard. Leave a gap between finishing a demanding call and answering a new request for help.",
+    "evening": "What did you notice about your capacity during that gap?"
+  },
+  "ten-of-wands:upright": {
+    "context": "The bundle of staffs blocks the carrier’s view of the road ahead. Look at the reminders in your calendar. Mark the ones that began as a quick favor and have quietly become jobs you do every week.",
+    "evening": "Which favor has taken up more room than you realized?"
+  },
+  "ten-of-wands:reversed": {
+    "context": "The bundle of staffs blocks the carrier’s view of the road ahead. Imagine passing a whole staff to someone else. For a shared meal, ask one person to plan, bring and serve a dish of their choosing.",
+    "evening": "What could you stop keeping track of once someone else took charge?"
+  },
+  "page-of-wands:upright": {
+    "context": "The Page studies a sprouting staff against a stretch of open desert. Pick a single move from a skill you admire. Try folding one paper shape or playing one rhythm slowly enough to notice how it works.",
+    "evening": "Which little discovery would you show another beginner?"
+  },
+  "page-of-wands:reversed": {
+    "context": "The Page studies a sprouting staff against a stretch of open desert. Give one of those small shoots a page of its own. Keep a rough first version in a private folder so you can follow it without explaining all your other ideas.",
+    "evening": "Which part held your attention once you had no audience?"
+  },
+  "knight-of-wands:upright": {
+    "context": "A restless horse lifts its front legs as the rider looks ahead. Look for a nearby version of something you have wanted to try. Visit the studio during open hours or ask when newcomers can watch a session.",
+    "evening": "Which part of the experience felt different up close?"
+  },
+  "knight-of-wands:reversed": {
+    "context": "A restless horse lifts its front legs as the rider looks ahead. Picture the effort of turning that horse around. Before volunteering for a whole weekend, check what you already promised to do on Saturday morning.",
+    "evening": "Which existing promise came back into view during the pause?"
+  },
+  "queen-of-wands:upright": {
+    "context": "The Queen holds a sunflower while a small black cat sits at her feet. Notice who has been listening at the edge of a lively conversation. Offer them an opening to share an idea, with room to pass if they prefer.",
+    "evening": "What did you notice when you left space for another voice?"
+  },
+  "queen-of-wands:reversed": {
+    "context": "The Queen holds a sunflower while a small black cat sits at her feet. Choose the detail in the picture you like best. Borrow its color or shape for a small drawing and leave the finished piece somewhere only you will see it.",
+    "evening": "Which decision came easily when you were making something just for yourself?"
+  },
+  "king-of-wands:upright": {
+    "context": "The King sits facing sideways with a living branch in his hand. For a change in a shared routine, tell people what you hope will become easier. A clear reason gives others a chance to suggest a better way to get there.",
+    "evening": "Which suggestion became possible once you explained the purpose?"
+  },
+  "king-of-wands:reversed": {
+    "context": "The King sits facing sideways with a living branch in his hand. Imagine seeing the plan from the far side of the throne. Ask the person doing the weekly preparation how long each round really takes before adding another deadline.",
+    "evening": "What pace would leave room for the work nobody sees?"
+  },
+  "ace-of-cups:upright": {
+    "context": "Streams of water spill from a single cup into the pool below. Think back to a kindness that took only a moment. Tell the person who saved you a seat what it meant to find a familiar face in the room.",
+    "evening": "Which small kindness stayed with you long enough to mention?"
+  },
+  "ace-of-cups:reversed": {
+    "context": "Streams of water spill from a single cup into the pool below. Imagine holding that cup steady for a minute. Give the feeling beneath a rushed reply a name in a private note, then decide how much you want to say aloud.",
+    "evening": "Which word fit better after a second look?"
+  },
+  "two-of-cups:upright": {
+    "context": "Two figures stand facing each other with a cup apiece. Before trading feedback on a new idea, ask if each of you wants suggestions, encouragement or simply a few minutes to be heard without interruption.",
+    "evening": "How closely did the help you offered match what was wanted?"
+  },
+  "two-of-cups:reversed": {
+    "context": "Two figures stand facing each other with a cup apiece. Notice the space between the cups. If you always arrange the meeting and a friend always travels farther, put both kinds of effort into the conversation.",
+    "evening": "What contribution had gone uncounted until you compared notes?"
+  },
+  "three-of-cups:upright": {
+    "context": "Three figures lift their cups above a scattering of fruit. Share a detail from a day you all remember, perhaps a song from a trip together. Let each person add the part of the story they know best.",
+    "evening": "What did the others bring back to the memory?"
+  },
+  "three-of-cups:reversed": {
+    "context": "Three figures lift their cups above a scattering of fruit. Three raised cups make a cheerful picture, but a busy group chat can hide a quieter conversation. Invite one friend to catch up at a time that suits you both.",
+    "evening": "What did you want to ask when you had time for just one voice?"
+  },
+  "four-of-cups:upright": {
+    "context": "A hand offers another cup to someone sitting beneath a tree. Look back at an invitation you passed over on a tiring day. Read the description again when you have enough attention to imagine being there.",
+    "evening": "Which detail held your interest on the second reading?"
+  },
+  "four-of-cups:reversed": {
+    "context": "A hand offers another cup to someone sitting beneath a tree. Imagine the seated figure looking up for a moment. If a short walk or a quick visit sounds appealing, try the part you can comfortably fit into your day.",
+    "evening": "When did you first notice yourself becoming interested?"
+  },
+  "five-of-cups:upright": {
+    "context": "Three cups have fallen near the cloaked figure while two still stand behind. If a gathering was canceled, put words to the part you had pictured most clearly. Perhaps it was the walk home with one particular friend.",
+    "evening": "What did that disappointment tell you about what you value?"
+  },
+  "five-of-cups:reversed": {
+    "context": "Three cups have fallen near the cloaked figure while two still stand behind. Look beyond the spilled cups to the bridge. Even if the gathering fell through, you might still be able to take that walk with the friend you hoped to see.",
+    "evening": "Which part of the original plan was still possible?"
+  },
+  "six-of-cups:upright": {
+    "context": "A larger child offers a smaller one a cup filled with flowers. Remember an activity you used to lose track of time doing. Set out some pencils or take a detour past a familiar place and try it again briefly.",
+    "evening": "What did you still enjoy about it all these years later?"
+  },
+  "six-of-cups:reversed": {
+    "context": "A larger child offers a smaller one a cup filled with flowers. Look past the flowers at the buildings and people in the background. In a favorite family story, consider who spent the afternoon preparing the room or cleaning up afterward.",
+    "evening": "Whose part in the memory came into focus?"
+  },
+  "seven-of-cups:upright": {
+    "context": "Several tempting objects float above the figure in a bank of clouds. Pick one possibility and bring it down to a particular Tuesday. For a class you like, check the journey, the starting time and the practice expected between sessions.",
+    "evening": "Which practical detail changed the appeal of that possibility?"
+  },
+  "seven-of-cups:reversed": {
+    "context": "Several tempting objects float above the figure in a bank of clouds. Look at the different contents of the cups. Decide what matters most for one choice, such as being able to get home before dark, and cross out an option that misses it.",
+    "evening": "How did the remaining possibilities look with one less distraction?"
+  },
+  "eight-of-cups:upright": {
+    "context": "A traveler walks away from a carefully arranged group of cups. Consider a regular gathering you once looked forward to. Finish the sentence “I used to come here for…” and check whether that experience still happens.",
+    "evening": "What did you miss most about how it used to be?"
+  },
+  "eight-of-cups:reversed": {
+    "context": "A traveler walks away from a carefully arranged group of cups. Trace the distance between the cups and the first hill. Give the comforts of a familiar routine and the attraction of a change one honest sentence each.",
+    "evening": "Which reason surprised you when you read both sentences together?"
+  },
+  "nine-of-cups:upright": {
+    "context": "Nine cups stand in a row behind a seated figure. Choose a simple pleasure you used to look forward to having, like a sunny corner to read in. Sit there long enough to notice what makes it yours.",
+    "evening": "Which ordinary detail felt like a wish that had already come true?"
+  },
+  "nine-of-cups:reversed": {
+    "context": "Nine cups stand in a row behind a seated figure. Think about what sits outside this carefully arranged display. After finishing something worth celebrating, check whether you would rather have another challenge or a little company.",
+    "evening": "What did you find yourself wanting once the excitement settled?"
+  },
+  "ten-of-cups:upright": {
+    "context": "A rainbow of cups stretches over a household with arms raised. Compare your idea of a good evening with someone else’s. A meal together and an hour of quiet might both fit once you know what matters to each person.",
+    "evening": "Which detail made the evening feel shared?"
+  },
+  "ten-of-cups:reversed": {
+    "context": "A rainbow of cups stretches over a household with arms raised. Look at the individual figures under the rainbow. When making weekend plans, ask which part someone would happily skip and give their answer a little room.",
+    "evening": "What did you learn by letting the picture change?"
+  },
+  "page-of-cups:upright": {
+    "context": "A fish looks out of the cup as the Page looks in. Treat an unexpected response to a song or a photograph as a visitor. Stay with it for a moment and recall the first memory that came along with it.",
+    "evening": "What connection did you make when you let the feeling linger?"
+  },
+  "page-of-cups:reversed": {
+    "context": "A fish looks out of the cup as the Page looks in. Imagine trying to describe that improbable fish to a friend. Put the awkward opening line into a draft, then come back to it after doing something ordinary.",
+    "evening": "Which words still sounded like you when you reread them?"
+  },
+  "knight-of-cups:upright": {
+    "context": "A rider carries a cup carefully toward a stream. Turn a warm thought into a small invitation with a real time and place. Offer a walk you already know you have time to take, leaving space for a different answer.",
+    "evening": "What made the gesture easy to follow through on?"
+  },
+  "knight-of-cups:reversed": {
+    "context": "A rider carries a cup carefully toward a stream. Look at the distance the rider still has to cover. Remember an appealing invitation, including one you made, and list the concrete arrangements that came after it.",
+    "evening": "Which part of the promise has taken shape so far?"
+  },
+  "queen-of-cups:upright": {
+    "context": "The Queen studies an ornate covered cup beside the water. When someone asks you to look at a difficult message, ask what sort of help would feel useful. Let them describe what worries them before you suggest an edit.",
+    "evening": "What did the second sentence reveal about the first request?"
+  },
+  "queen-of-cups:reversed": {
+    "context": "The Queen studies an ornate covered cup beside the water. Notice where the water meets the shore. Between two conversations, take a few quiet minutes to notice which concerns belong to the last speaker and which began with you.",
+    "evening": "Which feeling was your own when the room went quiet?"
+  },
+  "king-of-cups:upright": {
+    "context": "The King sits on a solid seat surrounded by waves. Before answering a message that stirs a strong reaction, try distinguishing disappointment from irritation. Each feeling might call for a different opening line to your reply.",
+    "evening": "How did the feeling you named shape your first sentence?"
+  },
+  "king-of-cups:reversed": {
+    "context": "The King sits on a solid seat surrounded by waves. The figure looks still even as the sea moves around him. Choose someone you feel comfortable with and describe one moment that took more effort than it showed.",
+    "evening": "What was it like to let someone see a little of that effort?"
+  },
+  "ace-of-swords:upright": {
+    "context": "A single blade rises through a crown above distant mountains. Read a long email you’re about to send and find the one thing you need the reader to answer. Try putting that question on the first line.",
+    "evening": "Which details became unnecessary once you found the main point?"
+  },
+  "ace-of-swords:reversed": {
+    "context": "A single blade rises through a crown above distant mountains. A sharp edge can separate two things that look alike. Ask what “finished” would look like to each person working on the same draft before you call it complete.",
+    "evening": "Where did the two definitions part ways?"
+  },
+  "two-of-swords:upright": {
+    "context": "A seated figure balances two blades with a blindfold over her eyes. Imagine you have already chosen the first option and are about to explain it to a friend. Repeat with the other option and listen for gaps in either explanation.",
+    "evening": "Which missing detail would help you compare the choices?"
+  },
+  "two-of-swords:reversed": {
+    "context": "A seated figure balances two blades with a blindfold over her eyes. Picture setting down one of those heavy blades. Write out a preference of your own before opening the latest message from the person with the strongest view.",
+    "evening": "What did you prefer when you had a minute to yourself?"
+  },
+  "three-of-swords:upright": {
+    "context": "Rain falls around a heart pierced by three swords. If it feels comfortable, recall the moment a conversation changed tone. It might have been a particular phrase, a long silence or being interrupted at an important point.",
+    "evening": "What would you have liked someone to understand about that moment?"
+  },
+  "three-of-swords:reversed": {
+    "context": "Rain falls around a heart pierced by three swords. Consider the weather behind the heart. If a familiar place or song came up naturally today, take note of how you felt without asking yourself to feel any particular way.",
+    "evening": "Was there a moment when the memory left room for something else?"
+  },
+  "four-of-swords:upright": {
+    "context": "A resting figure lies beneath three swords with another by its side. Make a small stretch of the afternoon unavailable for messages. Even the time it takes to finish a cup of tea can have a clear beginning and end.",
+    "evening": "What did you notice in the first few minutes of quiet?"
+  },
+  "four-of-swords:reversed": {
+    "context": "A resting figure lies beneath three swords with another by its side. Imagine leaving a thought beside you like the single blade. Write the next line of a difficult task on a slip of paper where you can find it in the morning.",
+    "evening": "What was easier to set down once it had a place on the page?"
+  },
+  "five-of-swords:upright": {
+    "context": "One person gathers swords as two others walk toward the water. Before adding one more example to prove your point, picture the next conversation you hope to have with this person. Consider what that extra example would contribute.",
+    "evening": "What did you want to keep intact after the disagreement?"
+  },
+  "five-of-swords:reversed": {
+    "context": "One person gathers swords as two others walk toward the water. Look at the distance opening between the figures. In a conversation you can safely revisit, a brief acknowledgment of an interruption may be enough for one day.",
+    "evening": "What could you take responsibility for without asking for anything in return?"
+  },
+  "six-of-swords:upright": {
+    "context": "Passengers share a narrow boat with six upright swords. If you’re moving into a new routine, recall a habit that helped you settle into the old one. Give it a specific place in tomorrow’s schedule.",
+    "evening": "Which familiar habit made a new situation feel more manageable?"
+  },
+  "six-of-swords:reversed": {
+    "context": "Passengers share a narrow boat with six upright swords. The swords travel with the passengers. Check whether an obligation from an old role is still showing up in your inbox because nobody agreed on a handover.",
+    "evening": "What still needs a clear owner or an ending?"
+  },
+  "seven-of-swords:upright": {
+    "context": "A figure carries five blades away while two remain behind. Consider a plan you are still working out. Mark the parts you can explore quietly and any change of timing another person needs to know about now.",
+    "evening": "Where did you draw the line between thinking privately and keeping someone informed?"
+  },
+  "seven-of-swords:reversed": {
+    "context": "A figure carries five blades away while two remain behind. The backward glance invites a second look at what was left behind. If a quick update made a task sound complete, clarify which part still needs attention.",
+    "evening": "Which missing detail made your account more accurate?"
+  },
+  "eight-of-swords:upright": {
+    "context": "The blindfolded figure stands among blades with gaps between them. If a class seems closed to beginners, read the actual entry requirements. You may find a firm limit, an open place or a question worth asking the organizer.",
+    "evening": "Which limit was written down, and which had you supplied yourself?"
+  },
+  "eight-of-swords:reversed": {
+    "context": "The blindfolded figure stands among blades with gaps between them. Look for the patch of open ground near the figure’s feet. If you recently regained a free afternoon, choose how to use its first half hour before someone fills it.",
+    "evening": "What was it like to exercise that choice again?"
+  },
+  "nine-of-swords:upright": {
+    "context": "Nine blades hang on the wall above a figure sitting up in bed. Take one thought that keeps returning and turn it into a question with a checkable answer. A missing reply, for instance, might start with checking the address you used.",
+    "evening": "What did you learn from the one fact you could check?"
+  },
+  "nine-of-swords:reversed": {
+    "context": "Nine blades hang on the wall above a figure sitting up in bed. Picture a second person sitting nearby. Choose a single piece of a concern you feel comfortable sharing and tell a trusted friend whether you want ideas or a listening ear.",
+    "evening": "Which part sounded different when you spoke it aloud?"
+  },
+  "ten-of-swords:upright": {
+    "context": "A narrow band of light appears along the horizon beyond the swords. Think of a draft you have revised several times without improving it. Save the current version and write down what would justify opening it again. You can read this picture as a limit on effort.",
+    "evening": "What did you have energy for once you stopped revising?"
+  },
+  "ten-of-swords:reversed": {
+    "context": "A narrow band of light appears along the horizon beyond the swords. Look toward the lighter edge of the sky. If a plan fell through, find a skill you used along the way and give it a small, familiar job today.",
+    "evening": "Which part of the work could you still do with confidence?"
+  },
+  "page-of-swords:upright": {
+    "context": "The Page looks to one side while the wind bends the trees. Follow a surprising headline back to the original report. Read the lines around the quotation and notice where the author explains who or what the claim covers.",
+    "evening": "What changed when you read the words around the quotation?"
+  },
+  "page-of-swords:reversed": {
+    "context": "The Page looks to one side while the wind bends the trees. Think of the wind carrying a message from one person to the next. Before passing along a schedule change, see whether the organizer has actually announced it.",
+    "evening": "How far back could you trace the story?"
+  },
+  "knight-of-swords:upright": {
+    "context": "The rider leans forward with the sword pointing into the wind. Pick a delayed task with a single obvious obstacle. If you need an answer from someone, send the precise question that would let you finish the next step.",
+    "evening": "What finally moved when you gave it your full attention?"
+  },
+  "knight-of-swords:reversed": {
+    "context": "The rider leans forward with the sword pointing into the wind. Notice how little room the rider has to turn. Read your reply once for accuracy and once from the viewpoint of someone who has just asked for help.",
+    "evening": "Which sentence did you slow down to reconsider?"
+  },
+  "queen-of-swords:upright": {
+    "context": "The Queen holds a sword upright and extends her free hand. Try a short answer to a request that comes at a crowded time. State when you are available and let the other person decide whether that works.",
+    "evening": "Where did a brief answer leave the conversation open?"
+  },
+  "queen-of-swords:reversed": {
+    "context": "The Queen holds a sword upright and extends her free hand. Look at the open hand as well as the blade. Replace a broad complaint about a messy handover with a request for the one document you need by tomorrow.",
+    "evening": "What became easier to ask for once you named the missing piece?"
+  },
+  "king-of-swords:upright": {
+    "context": "The seated King faces forward with a sword held in clear view. Write down the questions you would ask of an unfamiliar proposal. Now ask the same questions of the idea you already favor, using the same amount of detail.",
+    "evening": "Which option looked different under the same set of questions?"
+  },
+  "king-of-swords:reversed": {
+    "context": "The seated King faces forward with a sword held in clear view. Imagine someone arriving at the throne with new information. Before a discussion begins, name one observation that would make you reconsider the view you plan to defend.",
+    "evening": "Which piece of evidence did you give a fairer hearing?"
+  },
+  "ace-of-pentacles:upright": {
+    "context": "A hand holds a single coin above a garden path. Choose a real half hour for the first attempt at something you keep meaning to try. Write down where you will sit and what you will bring with you.",
+    "evening": "Which detail made the idea feel close enough to begin?"
+  },
+  "ace-of-pentacles:reversed": {
+    "context": "A hand holds a single coin above a garden path. Look beyond the coin to the garden gate. Before taking on a new project, check whether you have a place to leave the materials between sessions.",
+    "evening": "What did you discover about the space the project would need?"
+  },
+  "two-of-pentacles:upright": {
+    "context": "A loop connects the two coins while ships ride the waves behind them. If a conversation runs long, find a quiet task that could move to a different hour. Decide when you will return to it while the details are still fresh.",
+    "evening": "What helped you switch between the two demands?"
+  },
+  "two-of-pentacles:reversed": {
+    "context": "A loop connects the two coins while ships ride the waves behind them. Imagine keeping both coins moving while the ground shifts. Look for one errand you added simply because it was nearby and see what happens if you leave it for another day.",
+    "evening": "Where did the extra breathing room matter most?"
+  },
+  "three-of-pentacles:upright": {
+    "context": "Three figures gather around a piece of work under a stone arch. Show your instructions to someone who would actually use them. Watch where they pause before explaining what you intended the next step to be.",
+    "evening": "What did a different set of skills help you see?"
+  },
+  "three-of-pentacles:reversed": {
+    "context": "Three figures gather around a piece of work under a stone arch. Imagine the three figures leaving with different versions of the plan. End a conversation by agreeing who will send the next draft and who will check it.",
+    "evening": "Which handoff became clearer once you put a name beside it?"
+  },
+  "four-of-pentacles:upright": {
+    "context": "The seated figure holds a coin close with two more beneath the feet. Think about the open time at the end of a busy day. Decide how much you want to protect before you offer to fit in an extra errand.",
+    "evening": "What did the time you kept in reserve make possible?"
+  },
+  "four-of-pentacles:reversed": {
+    "context": "The seated figure holds a coin close with two more beneath the feet. Look at how much attention those coins occupy. An old reference book might be more useful to a beginner now that you rarely open it yourself.",
+    "evening": "How did it feel to let someone else make use of it?"
+  },
+  "five-of-pentacles:upright": {
+    "context": "Two travelers pass beneath a bright window on a snowy street. A useful first step could be finding out when a community space is open or who answers questions from new members. Keep the details somewhere easy to find.",
+    "evening": "Which source of support could you name more clearly tonight?"
+  },
+  "five-of-pentacles:reversed": {
+    "context": "Two travelers pass beneath a bright window on a snowy street. Imagine pausing by that lit window. If someone offered to show you around, name one part of the place you would like to see and suggest a convenient time.",
+    "evening": "What made the offer easier to take up?"
+  },
+  "six-of-pentacles:upright": {
+    "context": "A standing figure holds scales while handing out coins. Before offering to take over part of someone’s day, ask whether a ride, a second pair of hands or a few minutes of company would suit them best.",
+    "evening": "How did their answer compare with the help you had imagined?"
+  },
+  "six-of-pentacles:reversed": {
+    "context": "A standing figure holds scales while handing out coins. Notice who holds the scales in the picture. If someone offers to cover a shift, ask whether they are hoping to swap dates or simply filling the gap.",
+    "evening": "Which expectation was worth putting into words?"
+  },
+  "seven-of-pentacles:upright": {
+    "context": "A gardener leans on a tool and looks over the crop. Find the earliest photograph, draft or practice log from something you have kept up for a while. Look for one change too gradual to notice from day to day.",
+    "evening": "What did the longer view reveal about your effort?"
+  },
+  "seven-of-pentacles:reversed": {
+    "context": "A gardener leans on a tool and looks over the crop. Even a patient gardener needs a way to judge the harvest. Choose when you will look again and what sign would make a different approach worth trying.",
+    "evening": "Which sign will tell you more than counting the hours?"
+  },
+  "eight-of-pentacles:upright": {
+    "context": "A craftsperson works on one coin with a row of finished pieces nearby. Choose one tricky part of a skill, such as the opening line of a presentation. Try it three times, listening for a different detail on each pass.",
+    "evening": "What could you do on the third attempt that felt awkward on the first?"
+  },
+  "eight-of-pentacles:reversed": {
+    "context": "A craftsperson works on one coin with a row of finished pieces nearby. Notice how many finished pieces have already been set aside. For your final review of a page, name the one error you are checking for and stop after that pass.",
+    "evening": "Which detail were you able to leave alone?"
+  },
+  "nine-of-pentacles:upright": {
+    "context": "A figure stands among ripe grapes with a bird perched on one hand. Spend a few minutes using something you took the trouble to arrange. Read in the corner you cleared or cook with an herb you grew on the windowsill.",
+    "evening": "Which part of your earlier effort could you enjoy today?"
+  },
+  "nine-of-pentacles:reversed": {
+    "context": "A figure stands among ripe grapes with a bird perched on one hand. Imagine the work that keeps the garden looking so peaceful. If someone offers to carry a bag or clear the table, try accepting a small part of that offer.",
+    "evening": "What did you notice about letting an ordinary job be shared?"
+  },
+  "ten-of-pentacles:upright": {
+    "context": "Several generations appear together beneath a stone archway. Consider a useful trick somebody showed you years ago. Write down the step you usually do by feel so that someone new could try it without you standing beside them.",
+    "evening": "Which piece of knowledge turned out to be worth recording?"
+  },
+  "ten-of-pentacles:reversed": {
+    "context": "Several generations appear together beneath a stone archway. Look at how differently each generation occupies the scene. For a family gathering, choose one familiar custom you still enjoy and one detail you would adapt for the people coming this time.",
+    "evening": "Which part of the tradition would you gladly choose again?"
+  },
+  "page-of-pentacles:upright": {
+    "context": "The Page lifts a single coin to eye level in an open field. Choose an everyday object and use it to practice a new skill. A kitchen mug can give you a first drawing lesson in shadows, curves and proportion.",
+    "evening": "Which detail did you start to see only after trying the exercise?"
+  },
+  "page-of-pentacles:reversed": {
+    "context": "The Page lifts a single coin to eye level in an open field. The Page has room to begin right where they stand. Open one tutorial you already bookmarked and attempt its first task before looking for a better set of materials.",
+    "evening": "What did ten minutes of practice tell you about what you actually need?"
+  },
+  "knight-of-pentacles:upright": {
+    "context": "A still horse stands beside the straight lines of a plowed field. Choose a routine job someone relies on, such as preparing a shared room. Follow it through to the small final check that makes the space ready for the next person.",
+    "evening": "Which quiet detail helped you keep a promise?"
+  },
+  "knight-of-pentacles:reversed": {
+    "context": "A still horse stands beside the straight lines of a plowed field. Imagine crossing that field along the same track every day. Try putting tomorrow’s materials together before you clear the table and notice whether it saves a second trip.",
+    "evening": "Which part of the routine still earned its place?"
+  },
+  "queen-of-pentacles:upright": {
+    "context": "The Queen cradles a coin in a garden crowded with leaves and flowers. Move the item you use most often within easy reach. A lamp angled toward the page or a cleared patch of table can change how inviting the next task feels.",
+    "evening": "Which adjustment did you appreciate the second time you sat down?"
+  },
+  "queen-of-pentacles:reversed": {
+    "context": "The Queen cradles a coin in a garden crowded with leaves and flowers. Look at the seat supporting the figure in the garden. After setting things out for everyone else, put the things you need for your own break within reach too.",
+    "evening": "What made your own pause easier to take?"
+  },
+  "king-of-pentacles:upright": {
+    "context": "The King sits among vines with a castle visible in the distance. Think of something several people use, such as a tool cupboard. Check how people find and return things, then look for the part of the routine that causes the most confusion.",
+    "evening": "Which small change could make the next person’s turn easier?"
+  },
+  "king-of-pentacles:reversed": {
+    "context": "The King sits among vines with a castle visible in the distance. Look past the throne to the people who might use that castle. Before rearranging a common room, ask someone who uses it at a different time what they need to keep handy.",
+    "evening": "Whose answer changed the way you pictured the room?"
+  }
+}
