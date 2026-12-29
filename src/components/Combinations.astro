@@ -1,0 +1,91 @@
+---
+import { cards, suits, html } from '../lib/content';
+import featured from '../../content/combinations/featured.json';
+interface Props { title: string; copy: string }
+const { title, copy } = Astro.props;
+const [guide,...faq] = copy.split(/^### /m);
+if (faq.length !== 8) throw Error('Check combination questions');
+const examples = ['the-lovers','the-moon','two-of-pentacles'].map((id,i) =>
+  featured.find(row => row.ids[0] === id && row.ids[1] === ['the-devil','the-sun','eight-of-wands'][i])!);
+---
+<section id="pair-tool" class="scene" aria-labelledby="pair-heading" data-clarity-mask="true">
+  <h1 id="pair-heading">{title}</h1>
+  <p class="pairLead">Choose two cards to see what they mean together.</p>
+  <noscript><style is:inline>.pairStage,.pairRandom,.pairHint,.pairExample{display:none!important}</style><p>Enable JavaScript to choose cards. You can still read the examples and guide below.</p></noscript>
+  <p id="pair-unavailable" role="alert" hidden>Couldn’t start the picker. Reload the page or read the examples below.</p>
+  <span id="pair-announcement" role="status"></span>
+  <p id="pair-notice" role="status"></p>
+  <div class="pairStage">
+    <div class="pairSlots">
+      {['first','second'].map((position,i) =>
+        <div class="pairSlot">
+          <button class="pairChoose" aria-haspopup="dialog" aria-controls="pair-picker">
+            <span class="pairArt"><img width="180" height="320" src="/iris-back.webp" alt="" /></span>
+            <span class="pairName">Choose {position} card</span>
+          </button>
+          <button class="pairTurn" hidden><span aria-hidden="true">↻</span> <b>Upright</b></button>
+          <a class="pairFull" hidden>Full meaning →</a>
+          {i===0 && <span aria-hidden="true" class="pairStar">✦</span>}
+        </div>)}
+    </div>
+    <div class="pairText" hidden>
+      <p class="pairLabel"></p>
+      <h2 tabindex="-1"></h2>
+      <p class="pairBody"></p>
+      <div class="pairAsk"><span class="pairLabel">Ask yourself</span><p></p></div>
+      <button id="pair-retry" class="btn" hidden>Try Again</button>
+      <div class="pairActions">
+        <button id="pair-change" class="btn primary" aria-haspopup="dialog">Change a Card</button>
+        <button id="pair-copy" class="btn"><i class="icon share" aria-hidden="true"></i>Copy Pair Link</button>
+      </div>
+      <small>The link includes both cards and their directions.</small>
+      <input id="pair-fallback" aria-label="Pair link to copy" readonly hidden />
+      <span id="pair-copied" role="status"></span>
+    </div>
+  </div>
+  <div class="pairRandom">
+    <button class="btn primary" id="pair-draw"><i class="icon shuffle" aria-hidden="true"></i>Draw Two Random Cards</button>
+    <label class="switch"><input type="checkbox" id="pair-reversals" checked/><span></span>Include reversals</label>
+    <button id="pair-clear" hidden>Start Over</button>
+  </div>
+  <p class="pairHint">Order doesn’t change the reading. Turning a card does.</p>
+  <dialog id="pair-picker" aria-labelledby="pair-prompt">
+    <div class="pairPickHead">
+      <h2 id="pair-prompt" tabindex="-1">Choose first card</h2>
+      <button class="dismiss" aria-label="Close card picker"><i class="icon close" aria-hidden="true"></i></button>
+      <div class="pairSteps">{['First','Second'].map(label => <button><img hidden alt="" width="26" height="46"/><span>{label} card</span></button>)}</div>
+      <input type="search" id="pair-search" aria-label="Search by name, number or suit" placeholder="Search by name, number or suit" autocomplete="off" spellcheck="false" maxlength="80" />
+      <div class="pairFilters" role="group" aria-label="Filter cards">{['All', ...suits].map(suit => <button aria-pressed={suit==='All'}>{suit}</button>)}</div>
+      <div id="pair-count" role="status"></div>
+    </div>
+    <div class="pairGrid">
+      {cards.map(card => <button data-choice={card.id} data-suit={card.suit}>
+        <img src={'/cards/'+card.id+'.webp'} alt="" loading="lazy" width="90" height="160"/>
+        <span>{card.name}</span><small hidden>Already selected</small>
+      </button>)}
+      <button id="pair-reset" hidden>Clear search and show all cards</button>
+    </div>
+  </dialog>
+</section>
+
+<section id="pair-examples" aria-labelledby="pair-ex-heading">
+  <h2 id="pair-ex-heading">Try a tarot card combination</h2>
+  <div class="pairStories">{examples.map(({ids,states}) => {
+    const duo = ids.map(id=>cards.find(c=>c.id===id)!);
+    return <article>
+      <div>{duo.map(c=><img src={'/cards/'+c.id+'.webp'} alt="" width="91" height="162" loading="lazy" />)}</div>
+      <h3><a href={duo[0].href}>{duo[0].name}</a> + <a href={duo[1].href}>{duo[1].name}</a></h3>
+      <p>{states[0][1]}</p>
+      <a class="pairExample" href={'#pair=v1.'+ids.join('~u.')+'~u'}>Try this pair →</a>
+    </article>;
+  })}</div>
+</section>
+<article class="pairGuide">
+  <div set:html={html(guide)} />
+  {faq.map(item => {
+    const [q,...answer] = item.split('\n');
+    return <details><summary>{q}</summary><div set:html={html(answer.join('\n'))} /></details>
+  })}
+  <a href="#pair-tool">Choose two cards ↑</a>
+  <p>For adults, for reflection and entertainment. <a href="/disclaimer">Tarot disclaimer</a></p>
+</article>

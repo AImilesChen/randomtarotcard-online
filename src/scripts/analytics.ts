@@ -26,7 +26,8 @@ const eligible =
   !document.querySelector('#question,meta[name="robots"]') &&
   document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ===
     location.origin + location.pathname;
-let replayAllowed = landing.pathname.replace(/\/$/, '') !== '/money-tarot' && !document.querySelector('#find');
+let replayAllowed = !['/money-tarot', '/tarot-card-combinations'].includes(landing.pathname.replace(/\/$/, '')) &&
+  !document.querySelector('#find');
 let running = false;
 let onStart: (() => void) | undefined;
 type Metric =
@@ -37,6 +38,11 @@ type Metric =
   | 'draw_settings_opened'
   | 'spread_opened'
   | 'tool_view'
+  | 'pair_started'
+  | 'pair_viewed'
+  | 'pair_turned'
+  | 'pair_changed'
+  | 'pair_copied'
   | 'draw_started'
   | 'draw_completed'
   | 'spread_selected'
@@ -69,10 +75,11 @@ export function metric(event: Metric, tool?: string, spread?: string, mode?: str
       'yes-no',
       'daily',
       'library',
+      'combinations',
       'detail',
     ].includes(tool) ||
     (spread && !['one', 'three', 'love3', 'career3', 'money3', 'six', 'daily', 'yes'].includes(spread)) ||
-    (mode && !['random', 'pick', 'direct', 'result', 'library'].includes(mode))
+    (mode && !['manual', 'example', 'random', 'pick', 'direct', 'result', 'library'].includes(mode))
   )
     return false;
   try {
@@ -222,7 +229,7 @@ export function setupAnalytics(whenReady?: () => void) {
       }
     }
     // Reading links are ineligible for analytics. Keep settings accessible without covering the result.
-    render(choice === null && !/^#(saved|reading)=/.test(landing.hash));
+    render(choice === null && !/^#(saved|reading|pair|card)=/.test(landing.hash));
   }
   function choose(value: boolean) {
     choice = value;

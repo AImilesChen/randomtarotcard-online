@@ -24,5 +24,6 @@ if (suitNotes.length !== 4 || lessons.length !== 3) throw Error('Check library g
       })}
     </div>
   </section>
+  <p>Already have two cards? <a href="/tarot-card-combinations">Explore tarot card combinations →</a></p>
   <div class="libLessons" set:html={html(lessons.map(s => '## ' + s).join('\n\n'))} />
 </div>

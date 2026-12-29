@@ -18,7 +18,9 @@ The one-card result and 78 static guides share editorial copy in content/one-car
 
 ## Hosting
 
-Daily Tarot at /daily-tarot keeps a single card and local calendar date in this browser. An explicit save keeps a separate history entry. The deck includes 156 daily actions and 1,404 position interpretations across three- and six-card spreads. Run **node test/check-build.mjs** after building to verify the 97 public pages.
+Daily Tarot at /daily-tarot keeps a single card and local calendar date in this browser. An explicit save keeps a separate history entry. The deck includes 156 daily actions and 1,404 position interpretations across three- and six-card spreads. Run **node test/check-build.mjs** after building to verify the 98 public pages.
+
+Tarot Card Combinations at /tarot-card-combinations uses two different cards and independent orientations. See content/combinations for 156 directional cues, 55 thematic links and 24 pairs with four dedicated texts each. A single static JSON response serves all 12,012 states. The tool keeps its own tab history and never writes to Saved Readings. To exercise the picker, set BASE_URL to your local preview, set CHROME_PATH if needed and run **node test/combinations-browser.mjs**.
 
 The /birth-tarot-card calculator uses a single-card digit sum, stopping at 22 (The Fool). Its 20 possible outcomes and two additional study notes are in content/birth-cards.json. The site never stores or transmits the date. This page excludes optional analytics and replay even after prior consent.
 

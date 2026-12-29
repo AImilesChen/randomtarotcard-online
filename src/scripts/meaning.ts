@@ -25,10 +25,12 @@ export function setupMeaningGuide(article: HTMLElement, from?: HTMLAnchorElement
   });
   const face = from.dataset.orientation;
   if (face !== 'upright' && face !== 'reversed') return;
+  const combine = article.querySelector<HTMLAnchorElement>('.combineLink')!;
+  if (face === 'reversed') combine.hash = combine.hash.replace('~u','~r');
   const position = from.closest('article[id^="pos-"]')?.querySelector('.cardHeading b')?.textContent;
   const drawn = article.querySelector<HTMLElement>('.guideDrawn')!;
   drawn.hidden = false;
-  drawn.textContent = 'You drew this card ' + face + (position ? ' · ' + position : '');
+  drawn.textContent = (from.closest('#pair-tool') ? 'In your pair · ' : 'You drew this card ') + face + (position ? ' · ' + position : '');
   const intro = article.querySelector<HTMLElement>('.guideIntro p')!;
   intro.textContent = intro.dataset[face]!;
   article.querySelectorAll<HTMLImageElement>('.guidePortrait img, .guideLightbox img').forEach(img => {
@@ -72,7 +74,7 @@ export function enableMeaningReturn(onRestore: () => void, onOpen: () => void) {
     if (!current) return;
     const link = document.createElement('button');
     link.className = 'returnToReading';
-    link.textContent = current.from.closest('#library,.libraryGuide') ? '← Back to Card Meanings' : '← Back to My Reading';
+    link.textContent = current.from.closest('#pair-tool') ? '← Back to My Pair' : current.from.closest('#library,.libraryGuide') ? '← Back to Card Meanings' : '← Back to My Reading';
     link.onclick = () => history.back();
     const article = document.importNode(current.page.querySelector<HTMLElement>('article.meaningGuide')!, true);
     setupMeaningGuide(article, current.from, link);
@@ -84,7 +86,7 @@ export function enableMeaningReturn(onRestore: () => void, onOpen: () => void) {
     scrollTo(0, 0);
   }
   document.addEventListener('click', async (e) => {
-    const a = (e.target as Element).closest<HTMLAnchorElement>('.result .moreLink,#library .grid a,#library .libFull,.libraryGuide a[href^="/tarot-card-meanings/"]');
+    const a = (e.target as Element).closest<HTMLAnchorElement>('#pair-tool .pairFull,.result .moreLink,#library .grid a,#library .libFull,.libraryGuide a[href^="/tarot-card-meanings/"]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey)
       return;
     e.preventDefault();
@@ -93,7 +95,7 @@ export function enableMeaningReturn(onRestore: () => void, onOpen: () => void) {
     pending = control;
     const href = a.href;
     const stillCurrent = () => a.isConnected && !control.signal.aborted &&
-      (!a.closest('#library') || (a.getClientRects().length > 0 && href === a.href));
+      (!a.closest('#library, #pair-tool') || (a.getClientRects().length > 0 && href === a.href));
     a.setAttribute('aria-busy', 'true');
     try {
       const res = await fetch(href, { signal: control.signal });

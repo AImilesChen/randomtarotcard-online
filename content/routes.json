@@ -64,6 +64,14 @@
     "primary_action": "Find My Birth Card"
   },
   {
+    "route": "/tarot-card-combinations",
+    "file": "en/combinations.md",
+    "title": "Tarot Card Combinations Calculator – Read Two Cards Together",
+    "meta_description": "Choose any two tarot cards, set each upright or reversed, and explore how their meanings connect. Try a sample pair or draw two cards for free.",
+    "h1": "Tarot Card Combinations",
+    "primary_action": "Draw Two Random Cards"
+  },
+  {
     "route": "/tarot-spreads",
     "file": "en/spreads.md",
     "title": "Tarot Spreads – 6 Layouts and Card Positions",

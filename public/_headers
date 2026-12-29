@@ -12,6 +12,10 @@
 /deck.json
   Cache-Control: no-cache
 
+/combinations.json
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+
 /three-context.json
   Cache-Control: no-cache
   X-Robots-Tag: noindex
@@ -64,6 +68,9 @@ https://randomtarotcard-online.chenminjian08.workers.dev/*
   Cache-Control: public, no-transform, no-cache
 
 /money-tarot
+  Cache-Control: public, no-transform, no-cache
+
+/tarot-card-combinations
   Cache-Control: public, no-transform, no-cache
 
 /birth-tarot-card

@@ -1,0 +1,218 @@
+[
+  {
+    "ids": ["the-lovers","two-of-cups"],
+    "states": [
+      ["A promise you both choose","The Lovers brings your values to the table. The Two of Cups shows the moment someone meets you there. Offering to cook together every Sunday means more when each of you has a reason to look forward to it.","What would each of you choose to contribute?"],
+      ["A generous yes with a hidden cost","The Lovers may make your commitment feel clear, while the reversed Two of Cups raises a question about the exchange. You might love hosting friends and still notice that the washing up is always yours.","Which part of the arrangement could you share more evenly?"],
+      ["Warmth without a shared plan","Two people can enjoy the easy exchange of the Two of Cups while the reversed Lovers points to different priorities. One might picture a regular collaboration where the other enjoys an occasional afternoon together.","What does each person mean by doing this again?"],
+      ["Untangle two disagreements","The Lovers reversed asks whether you still want the same thing. The Two of Cups reversed asks how much each person is giving. A dispute about who makes the calls may hide a difference about keeping the project alive.","Which question would be easier to answer separately?"]
+    ]
+  },
+  {
+    "ids": ["two-of-cups","three-of-swords"],
+    "states": [
+      ["A hard truth between friends","The cups are still being offered even as the swords show a hurt. A friend might apologize sincerely and you might still feel the sting of being left out. Both parts of that meeting deserve time.","What could you say without rushing to smooth things over?"],
+      ["A small welcome back","The Three of Swords reversed suggests a sore spot may be easing. The Two of Cups gives that change a scale. A short walk together could be enough to notice whether conversation feels easier again.","What kind of contact would feel comfortable today?"],
+      ["When effort goes unanswered","The reversed Two of Cups draws attention to a missed exchange. The Three of Swords names the disappointment it can leave behind. Repeatedly offering plans and getting no reply may hurt even when you have no idea why it happened.","What did you hope to receive in return?"],
+      ["Healing at different speeds","The reversed Three of Swords allows room for recovery. The reversed Two of Cups suggests the old rhythm of giving and receiving may still feel awkward. You might feel better about the argument and still want fewer visits.","What has eased, and what still needs space?"]
+    ]
+  },
+  {
+    "ids": ["the-empress","the-emperor"],
+    "states": [
+      ["A garden with a gate","The Empress gives something tender room to grow. The Emperor marks the edge of that room. Setting aside one evening for a shared meal can make a caring impulse dependable enough for someone to count on.","Which simple routine would help care reach someone regularly?"],
+      ["When a routine outgrows its purpose","The Empress notices a changing need. The Emperor reversed asks whether yesterday’s rule leaves enough room to respond. A carefully scheduled visit may feel like work to someone who would now prefer a brief call.","Which rule could bend while keeping its original purpose?"],
+      ["Make space for the caregiver","The reversed Empress can describe the exhaustion of tending to everyone. The Emperor offers a practical container for relief. A rota for school pickups might protect the one afternoon a tired parent has been giving away.","Where could a clear division of duties restore some energy?"],
+      ["A demanding standard","The Empress reversed suggests there is little left to give. The Emperor reversed points to a rule that may be adding pressure. Hosting every gathering to the same exacting standard can wear out the person who started the tradition.","Which expectation could you retire for the next gathering?"]
+    ]
+  },
+  {
+    "ids": ["death","the-tower"],
+    "states": [
+      ["After the plans change","Death marks a transition that may already be underway. The Tower brings attention to the structure around it. If a familiar rehearsal room closes just as your group is changing direction, the loss of the room and the end of the old routine may feel tangled.","What was already coming to a close?"],
+      ["An ending in slow motion","Death suggests a chapter has run its course. The Tower reversed can show the effort of keeping the scenery standing. Continuing to book an empty meeting room might postpone the conversation about ending a project.","Which small acknowledgment would make the change less abrupt?"],
+      ["Holding on after a disruption","The Tower may describe a sudden change in circumstances. Death reversed catches the impulse to rebuild the previous arrangement exactly. After a venue closes, you might miss the weekly gathering more than the place itself.","Which part of the old arrangement is worth carrying forward?"],
+      ["The cost of a temporary fix","Death reversed can keep a familiar chapter open. The Tower reversed hints at the patchwork needed to do that. A weekly event kept alive through constant last-minute substitutions may be asking for a different format.","What keeps needing another repair?"]
+    ]
+  },
+  {
+    "ids": ["death","the-star"],
+    "states": [
+      ["A little room for hope","Death clears a place in the calendar. The Star suggests a modest way to fill it. When a long project ends, an evening spent sketching for pleasure can be enough to remember what first drew you to the work.","What would you enjoy beginning without a deadline?"],
+      ["The quiet after finishing","Death can mark a real ending even if the optimism of the Star feels distant in reverse. Finishing a course may leave you missing the structure before you can imagine what to study next.","What would help you get through the first empty week?"],
+      ["A glimpse beyond the familiar","The Star offers a picture of what could feel refreshing. Death reversed shows why making room for it might be difficult. A new creative group can sound inviting even while you feel loyal to an old one.","What could you try once before making any lasting change?"],
+      ["An ending without a map","Death reversed suggests reluctance to let go, and the reversed Star makes it hard to picture what might follow. Keeping an unfinished project on your desk can feel easier than facing a blank page.","Which small thing still feels worth exploring?"]
+    ]
+  },
+  {
+    "ids": ["the-fool","the-world"],
+    "states": [
+      ["A beginner again","The World gathers the skills that brought you to a finish. The Fool invites you to use them somewhere unfamiliar. Finishing a language course might give you just enough courage to join a conversation where you know nobody.","What can you take into the next room without preparing further?"],
+      ["The last loose thread","The Fool may already be halfway into a new adventure. The World reversed shows the small unfinished task that keeps drawing your attention back. A final handover note could make the first day of the next project feel lighter.","What would let you leave the old task in good order?"],
+      ["A pause before the next leap","The World gives you a moment to recognize a genuine achievement. The Fool reversed suggests a quick new commitment could crowd it out. Signing up for another challenge immediately might leave no time to enjoy finishing this one.","What deserves a moment of celebration first?"],
+      ["Two open doors","The World reversed suggests something is still waiting for a finish. The Fool reversed highlights the temptation to escape into a fresh start. An exciting new notebook can make it easy to forget the final page of the last one.","Which ending would make a new beginning easier?"]
+    ]
+  },
+  {
+    "ids": ["the-tower","the-star"],
+    "states": [
+      ["The first useful light","The Tower shows what has been interrupted. The Star draws your eye toward a small source of continuity. A cancelled performance might leave the cast disappointed, yet a regular rehearsal can still give everyone a place to gather.","What familiar activity could help you find your footing?"],
+      ["No need for a silver lining","The Tower can describe a change that takes you by surprise. With the Star reversed, hopes may feel out of reach for a while. A cancelled trip can be disappointing even if everyone around you is suggesting alternatives.","What would be helpful before you start making new plans?"],
+      ["A gentler repair","The Tower reversed brings attention to a weak spot you may have avoided. The Star offers a reason to look again. Wanting a calmer shared home might make it easier to revisit a long-running disagreement about noise.","What improvement would make that conversation worthwhile?"],
+      ["A problem left in the dark","The reversed Tower suggests a change keeps getting put off. The reversed Star may explain why trying again feels tiring. If earlier attempts at organizing a shared space fizzled out, even mentioning it can feel like work.","Which part could be made easier in one afternoon?"]
+    ]
+  },
+  {
+    "ids": ["the-high-priestess","the-magician"],
+    "states": [
+      ["Give an instinct a small test","The High Priestess may notice the quiet moment when attention shifts. The Magician has the tools to explore it. If a room goes still during a presentation, try asking one specific question and listen to what comes back.","What could you try that would give your hunch some evidence?"],
+      ["Too many ways to begin","The High Priestess suggests a clear inner thread. The Magician reversed scatters it across too many tools. You may already know what story you want to tell while spending the whole evening trying different writing apps.","Which tool is already good enough for a first draft?"],
+      ["A busy mind needs a demonstration","The High Priestess reversed can bring a chorus of competing impressions. The Magician offers a concrete experiment. When everyone has a different idea about a design, a rough sketch may reveal the one point you agree on.","What would be easier to show than to explain?"],
+      ["Clear the worktable","The High Priestess reversed suggests that other voices are hard to tune out. The Magician reversed adds a clutter of possible techniques. Taking advice from five different teachers can leave a beginner wondering how to make even the first mark.","Which single instruction could you follow for ten minutes?"]
+    ]
+  },
+  {
+    "ids": ["the-moon","seven-of-cups"],
+    "states": [
+      ["Several stories from one clue","The Moon makes an incomplete picture feel vivid. The Seven of Cups supplies several tempting explanations. A delayed reply might prompt you to imagine everything from a surprise invitation to a forgotten promise.","Which explanation has something observable behind it?"],
+      ["Narrowing the possibilities","The Seven of Cups reversed brings a shortlist into focus. The Moon reminds you that the details of each option may still be hazy. Two possible trips can look equally appealing until you check the actual journey times.","What missing detail would help you compare the final two?"],
+      ["More possibilities after a correction","The Moon reversed can clear up one misunderstanding. The Seven of Cups shows how many paths become visible afterward. Learning that an event is open to beginners might suddenly leave you with a whole catalogue of workshops to choose from.","Which option still appeals after you read the small print?"],
+      ["A decision comes into focus","The reversed Moon separates a worry from a fact. The reversed Seven of Cups helps you set aside the options that depended on that worry. Once you know the exact start time, several backup plans may become unnecessary.","Which backup plan can you put away?"]
+    ]
+  },
+  {
+    "ids": ["justice","two-of-swords"],
+    "states": [
+      ["A fair way to break a tie","The Two of Swords holds two choices in balance. Justice asks what standard you would apply to either one. If two invitations clash, the order in which you accepted them could give you a starting point.","What rule would you accept if the invitations were reversed?"],
+      ["One standard at a time","The Two of Swords reversed can feel like too many voices weighing in at once. Justice suggests checking one agreed criterion before adding another. A group booking may be easier to settle once everyone confirms their availability.","Which condition must every option meet?"],
+      ["The hidden weight on the scales","Justice reversed asks whether one side gets an easier test. The Two of Swords suggests this could be why the choice feels stuck. You may forgive a friend’s lateness while expecting perfect timing of yourself.","Would you judge both people by the same standard?"],
+      ["A rushed verdict","The Two of Swords reversed can make any decision feel preferable to more debate. Justice reversed asks whose perspective might disappear in that rush. A group can settle on a date before the quietest member replies.","Whose answer is still missing?"]
+    ]
+  },
+  {
+    "ids": ["ten-of-wands","four-of-swords"],
+    "states": [
+      ["Put the bundle down","The Ten of Wands shows how much has accumulated. The Four of Swords offers a deliberate break in the carrying. A list of errands can look different after you sit down long enough to decide which ones really belong to today.","Which task can safely wait until after a pause?"],
+      ["An unfinished break","The Ten of Wands can follow you into the quiet of the reversed Four of Swords. You might sit down for lunch and spend the whole time planning the next five jobs. The body has stopped while the list keeps moving.","Where could you leave the list for a few minutes?"],
+      ["The first free afternoon","The Ten of Wands reversed suggests some work has been handed over. The Four of Swords gives the newly empty space a purpose. A cancelled duty can become a genuine rest if you leave the time unclaimed.","What would help you keep that opening free?"],
+      ["Learning to leave a gap","The reversed Ten of Wands suggests you have put something down. The reversed Four of Swords catches the urge to fill the gap immediately. After delegating one task, you may already be volunteering for another.","What would happen if you waited until tomorrow to volunteer?"]
+    ]
+  },
+  {
+    "ids": ["the-chariot","temperance"],
+    "states": [
+      ["A pace that lasts","The Chariot gives you a destination. Temperance draws attention to the adjustments that help you reach it. A group walk may go further when the leader checks the pace of the people at the back.","Which small adjustment would help you stay on course?"],
+      ["When effort outruns balance","The Chariot keeps a clear finish line in view. Temperance reversed suggests one part of the journey is taking more than its share. Rehearsing the opening of a talk repeatedly may leave little time to practise the ending.","Where would a little less effort free up something important?"],
+      ["A rhythm before a route","The Chariot reversed can leave several destinations competing for attention. Temperance offers a way to learn through small adjustments. Trying one short session of each activity may tell you which one fits into an ordinary week.","What would a fair trial of both options look like?"],
+      ["Motion without a shared direction","The reversed Chariot describes competing pulls. Temperance reversed suggests the mix itself may be uneven. A team can alternate between long debates and rushed work when nobody has agreed on the next milestone.","Which single destination could everyone name?"]
+    ]
+  },
+  {
+    "ids": ["the-hermit","three-of-cups"],
+    "states": [
+      ["An insight to bring back","The Hermit gives a thought time to develop in private. The Three of Cups offers a friendly place to share it. A quiet week working on a song could lead to playing just the chorus for a few friends.","Who would enjoy hearing an early version?"],
+      ["Chosen solitude or a missed invitation?","The Hermit values time alone. The Three of Cups reversed notices what it feels like to be outside the circle. A free evening can feel different depending on whether you declined an invitation or never received one.","Which kind of evening did you actually want?"],
+      ["An easy way back in","The Hermit reversed can describe a stretch of isolation that has lasted longer than intended. The Three of Cups offers a gentle point of contact. Joining friends for the last half hour may feel more manageable than planning a whole night out.","Which small invitation would be easiest to accept?"],
+      ["Outside the circle","The Hermit reversed may make reaching out feel awkward. The Three of Cups reversed adds uncertainty about where you fit. A quiet group chat can leave plenty of room for guessing what other people think.","Who could you ask directly about the next gathering?"]
+    ]
+  },
+  {
+    "ids": ["three-of-pentacles","eight-of-pentacles"],
+    "states": [
+      ["Practise where others can see","The Three of Pentacles brings different skills together. The Eight of Pentacles shows the value of repeating a small task. A fellow maker might spot the one movement that makes your next ten attempts easier.","Which part of your process would benefit from a second pair of eyes?"],
+      ["A draft worth sharing","The Three of Pentacles invites collaboration. The Eight of Pentacles reversed may keep a draft hidden while you polish one detail. A colleague could answer the question that another hour of editing cannot settle.","What could someone usefully comment on today?"],
+      ["Good work in the wrong direction","The Eight of Pentacles shows steady effort. The Three of Pentacles reversed suggests a gap in the shared plan. Two people can each make an excellent part and discover at assembly that they used different measurements.","Which specification would be worth checking together?"],
+      ["Before another revision","The reversed Three of Pentacles can mean conflicting feedback. The reversed Eight of Pentacles catches the repeated edits that follow. If each reviewer asks for a different tone, a new draft may need a clearer brief first.","Who can clarify which version the group needs?"]
+    ]
+  },
+  {
+    "ids": ["ace-of-pentacles","seven-of-pentacles"],
+    "states": [
+      ["A seed and a review date","The Ace of Pentacles puts a practical opportunity in your hand. The Seven of Pentacles asks when you will know whether it is growing. A trial class might be worth revisiting after three sessions rather than judging by the first ten minutes.","What early sign of progress would you recognize?"],
+      ["Too soon to measure","The Ace of Pentacles offers a modest start. The reversed Seven of Pentacles looks for results almost immediately. Digging up a newly planted seed to check its roots can disturb the very growth you hope to see.","When would it be reasonable to look again?"],
+      ["A slow start has information","The Ace of Pentacles reversed suggests an opening has been delayed. The Seven of Pentacles encourages a look at the conditions. A postponed course might give you time to find out whether the weekly schedule actually suits you.","What could you learn while you wait?"],
+      ["Waiting for something to start","The reversed Ace of Pentacles suggests the first practical step is still missing. The reversed Seven of Pentacles adds frustration about a lack of progress. An unanswered application may still be sitting in your drafts folder.","What would confirm that the process has actually begun?"]
+    ]
+  },
+  {
+    "ids": ["the-magician","two-of-wands"],
+    "states": [
+      ["A plan you can hold","The Two of Wands looks toward a wider possibility. The Magician points to the tools already sitting on your table. Before deciding whether to organize a whole exhibition, you might lay out three prints and see how they work together.","What small model could make the larger idea clearer?"],
+      ["One experiment can settle a doubt","The Two of Wands reversed suggests a choice of direction feels uncertain. The Magician offers a way to learn by doing. Recording a practice episode might tell you more about starting a podcast than another evening comparing formats.","What could you try using only what you have?"],
+      ["A map with too many tools","The Two of Wands gives a distant goal some shape. The Magician reversed can scatter the effort needed to reach it. A table covered with equipment may make the first step of a simple project surprisingly hard to see.","Which tool belongs to the very next step?"],
+      ["Shrink the decision","The reversed Two of Wands suggests the route is unsettled. The reversed Magician adds uncertainty about how to begin. When both the destination and the equipment are in question, a ten-minute practice run can answer one question at a time.","Which uncertainty could you clear up first?"]
+    ]
+  },
+  {
+    "ids": ["six-of-pentacles","ten-of-wands"],
+    "states": [
+      ["Help that changes the load","The Six of Pentacles shows an exchange of resources. The Ten of Wands makes the weight of the work visible. An offer to help with a move becomes much more useful when someone agrees to carry the boxes down the stairs.","What specific task could change hands?"],
+      ["A handover that sticks","The Ten of Wands reversed suggests some pressure is lifting. The Six of Pentacles asks how support is being exchanged. Letting someone take the entire shopping trip may help more than dividing it into dozens of small instructions.","What could you hand over from beginning to end?"],
+      ["The weight of a favor","The Six of Pentacles reversed brings an unspoken obligation into view. The Ten of Wands shows what happens when several favors pile up. You might feel responsible for every request from someone who once helped you.","Which expectations have actually been discussed?"],
+      ["Giving back on different terms","The reversed Ten of Wands suggests you are releasing a duty. The reversed Six of Pentacles asks whether an old sense of debt makes that hard. You can appreciate a past kindness and renegotiate how often you are available.","What would a manageable exchange look like now?"]
+    ]
+  },
+  {
+    "ids": ["ace-of-cups","ace-of-swords"],
+    "states": [
+      ["Give a feeling its first sentence","The Ace of Cups brings a fresh emotional response. The Ace of Swords helps you put a clear edge around it. After a thoughtful gesture, naming the specific thing that moved you can make a thank-you feel personal.","Which detail would you mention in the first sentence?"],
+      ["A feeling ahead of its words","The Ace of Cups may bring a strong response before the reversed Ace of Swords can organize it. You might feel touched by an invitation and still struggle to explain what it means to you.","What could you express simply while the rest becomes clearer?"],
+      ["A clear thought with a private feeling","The Ace of Swords can give you a precise answer. The reversed Ace of Cups may keep the feeling behind it private. You can say that you need a little more time without explaining every emotion behind the request.","How much of the reason do you want to share?"],
+      ["Room for an unfinished thought","The reversed Ace of Cups suggests some feelings are still held back. The reversed Ace of Swords makes the wording uncertain too. A private note can give you space to try out a sentence before deciding whether it belongs in a conversation.","What can you already name with confidence?"]
+    ]
+  },
+  {
+    "ids": ["five-of-cups","six-of-cups"],
+    "states": [
+      ["A memory with two sides","The Five of Cups notices what is missing. The Six of Cups remembers a small kindness that once filled that space. Finding a familiar recipe can bring back both the joy of cooking together and the sadness of an empty kitchen.","Which part of that memory would you like to keep alive?"],
+      ["The past in soft focus","The Five of Cups can make a loss feel especially vivid. The Six of Cups reversed may polish the past until only the good parts remain. Missing a former home might briefly erase the memory of its exhausting commute.","Which ordinary detail would make the picture more complete?"],
+      ["A kindness you can carry forward","The reversed Five of Cups suggests disappointment may be loosening its hold. The Six of Cups offers something familiar to take with you. A tradition from a group that has drifted apart could find a place in a new friendship.","What small gesture would you enjoy passing on?"],
+      ["A more ordinary memory","The reversed Six of Cups lets a polished memory become more complicated. The reversed Five of Cups suggests that complexity may make it easier to move forward. You can miss a shared activity and remember why it stopped working.","What would you keep if you could change the old routine?"]
+    ]
+  },
+  {
+    "ids": ["strength","nine-of-swords"],
+    "states": [
+      ["A gentler voice at night","The Nine of Swords gives a worry a very loud voice in a quiet room. Strength offers the patient tone you might use with a frightened animal. Imagine hearing the same concern from a friend who had a difficult day.","What would you say to them before offering a solution?"],
+      ["The courage to say it aloud","The Nine of Swords reversed suggests a worry may be ready to leave the privacy of your thoughts. Strength gives the conversation a gentle pace. A single honest sentence can be a way to ask someone to listen.","Who could hear that first sentence without rushing you?"],
+      ["When worry becomes a verdict","The Nine of Swords can replay one awkward moment. Strength reversed may turn that memory into a judgment about your ability. Forgetting a line in a presentation can grow into the thought that speaking in public will always be difficult.","Which part describes one event, and which part judges you?"],
+      ["Let someone share the question","Strength reversed may leave your confidence feeling fragile. The reversed Nine of Swords opens a possibility of sharing a worry. Asking a trusted person what they noticed during a difficult moment can add a perspective you missed.","What would you like another person to help you understand?"]
+    ]
+  },
+  {
+    "ids": ["knight-of-swords","page-of-cups"],
+    "states": [
+      ["A direct question with a soft landing","The Knight of Swords wants to get to the point. The Page of Cups keeps a little curiosity in the conversation. You can ask why a plan changed and still leave room for an answer you never expected.","How could you ask plainly and leave the answer open?"],
+      ["Make room for a quiet reply","The Knight of Swords brings a strong sense of purpose. The Page of Cups reversed suggests an idea may still feel too delicate to share. A quick round of questions in a meeting can pass over someone who needs time to find words.","Where could a pause make it easier to answer?"],
+      ["Catch the unexpected detail","The reversed Knight of Swords can rush straight to a conclusion. The Page of Cups notices the surprising detail along the way. A remark that sounds off topic may be the beginning of a useful idea if you give it another minute.","What caught your attention just before you moved on?"],
+      ["A message worth rereading","The reversed Knight of Swords suggests a reply may be moving too quickly. The Page of Cups reversed hints at a feeling still looking for words. A hurried joke could slip into a message where you meant to express appreciation.","What do you hope the other person will hear?"]
+    ]
+  },
+  {
+    "ids": ["the-lovers","the-devil"],
+    "states": [
+      ["A choice or a habit?","The Lovers asks what you would freely choose. The Devil draws attention to the reward that keeps a familiar arrangement going. Imagine saying yes to every Friday dinner because the invitation feels good, even when you wish you had the evening to yourself.","If the invitation were guaranteed next week, would you say yes tonight?"],
+      ["Room to choose again","The Devil reversed suggests you can see the habit now. The Lovers gives you a way to use that space. If saying yes used to be automatic, you could offer a shorter visit that leaves room for something else you value.","What would a wholehearted yes look like this time?"],
+      ["The comfort of postponing a choice","The Lovers reversed brings two competing priorities into view. The Devil points to a familiar reward that can keep the conflict going. Agreeing to another plan may buy a few hours of relief while leaving the original disagreement untouched.","What conversation does the usual answer let you put off?"],
+      ["A new agreement takes time","The Devil reversed suggests an old habit may be loosening. The Lovers reversed leaves a question about what should replace it. Two people might stop making automatic weekend plans and discover that each wants a different kind of time together.","Which part of the old arrangement would you keep by choice?"]
+    ]
+  },
+  {
+    "ids": ["the-moon","the-sun"],
+    "states": [
+      ["One clear fact in a foggy story","The Moon can turn a gap in the story into a vivid guess. The Sun gives you something visible to check it against. A short reply may sound cold, yet the same message includes a specific invitation to meet.","Which words were actually there, and which tone did you supply?"],
+      ["When a smile covers a doubt","The Moon leaves you unsure how to read the situation. The Sun reversed can add pressure to sound pleased before you have the details. You can welcome an invitation and still ask what the host expects of you.","Which detail would make your enthusiasm feel more genuine?"],
+      ["A guess you can finally check","The Moon reversed suggests a mistaken impression is becoming easier to spot. The Sun brings a detail into plain view. You might learn that the meeting you thought you missed was moved to next week.","What can you do now that you have the date in writing?"],
+      ["Clarity without a celebration","The Moon reversed may clear up the facts while the Sun reversed leaves your feelings muted. Discovering why a friend cancelled can settle the confusion without taking away the disappointment.","What is still disappointing even after the explanation makes sense?"]
+    ]
+  },
+  {
+    "ids": ["two-of-pentacles","eight-of-wands"],
+    "states": [
+      ["Two priorities, one short window","The Two of Pentacles shows the rhythm of keeping two commitments alive. The Eight of Wands speeds that rhythm up. When two replies arrive together, a quick acknowledgment can buy you time to decide which task actually needs attention first.","Which reply needs a decision, and which only needs a date?"],
+      ["A flexible plan meets a delay","The Two of Pentacles gives you room to adjust, but the Eight of Wands reversed suggests the messages may be crossing. Two people could be working from different versions of the same schedule.","Which time or date could you confirm before moving anything else?"],
+      ["When the next message tips the balance","The Two of Pentacles reversed suggests there is little space left in the day. The Eight of Wands adds a rush of incoming requests. A quick answer to the newest one could quietly displace an earlier promise.","What would have to move if you accepted one more task?"],
+      ["Find the first crossed wire","The Two of Pentacles reversed points to an overloaded schedule. The Eight of Wands reversed adds the possibility that a rushed exchange created some of the work. Two calendar entries might be different names for the same meeting.","Which two commitments are worth checking for overlap?"]
+    ]
+  }
+]

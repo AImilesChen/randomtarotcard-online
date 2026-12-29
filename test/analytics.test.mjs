@@ -134,6 +134,25 @@ function visit({ url = site, privatePage = false, privateTool = false, preferenc
   return { window, nodes, scripts, cookies, listeners, metric, location, scheduleLibrarySearch, timers };
 }
 
+test('Combination events omit private data and exclude shared visits and replay',()=>{
+  const url=site+'tarot-card-combinations';
+  for(const hash of ['#pair=v1.the-sun~u.the-moon~r','#card=the-sun~u']){
+    const page=visit({url:url+hash,preference:saved});
+    assert.equal(page.scripts.length,0);
+    assert.equal(page.metric('pair_viewed','combinations'),false);
+  }
+  const {window,nodes,scripts,metric}=visit({url});
+  assert.equal(metric('pair_started','combinations'),false);
+  nodes['#allow'].onclick();
+  assert.equal(window.clarity,undefined);
+  assert.equal(scripts.length,2);
+  for(const mode of ['manual','random','example']){
+    assert.ok(metric('pair_viewed','combinations',undefined,mode));
+    assert.deepEqual(Object.keys(window.dataLayer.at(-1)[2]).sort(),['draw_mode','entry_type','send_to','tool']);
+  }
+  assert.equal(metric('pair_viewed','combinations',undefined,'the-moon'),false);
+});
+
 test('Directory searches only send result ranges with consent and never start replay', () => {
   const url = site + 'tarot-card-meanings';
   const {window, nodes, scripts, scheduleLibrarySearch, timers} = visit({url});

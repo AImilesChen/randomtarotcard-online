@@ -1,4 +1,5 @@
 ---
+import Combinations from '../components/Combinations.astro';
 import Site from '../layouts/Site.astro';
 import CardDetail from '../components/CardDetail.astro';
 import Spreads from '../components/Spreads.astro';
@@ -24,12 +25,13 @@ const data = detail ? cards.find((c) => c.id === name) : null;
 ---
 
 <Site page={page}>
+  {name === 'combinations' && <Combinations copy={copy} title={page.h1} />}
   {directory && <Spreads title={page.h1} lead={text[1]} />}
   {tool && <Tool name={name} page={page} copy={copy} />}
   {library && <Library title={page.h1} lead={text[1]} />}
   {(tool || library || directory) && <Article name={name} copy={copy} />}
   {data && <CardDetail card={data} />}
-  {!data && !tool && !library && !directory && (
+  {!data && !tool && !library && !directory && name !== 'combinations' && (
     <div class="scene information">
       <div class="shell">
         <nav aria-label="Information pages">

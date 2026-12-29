@@ -6,6 +6,7 @@ import '../styles/site.css';
 import '../styles/navigation.css';
 import '../styles/reading.css';
 import '../styles/generator.css';
+import pairStyles from '../styles/combinations.css?url';
 import dailyStyles from '../styles/daily.css?url';
 import libraryStyles from '../styles/library.css?url';
 import spreadStyles from '../styles/spreads.css?url';
@@ -63,6 +64,7 @@ const active = detail ? destinations.library[0] : route;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {route === '/tarot-card-meanings' && <link rel="stylesheet" href={libraryStyles} />}
+    {route === '/tarot-card-combinations' && <link rel="stylesheet" href={pairStyles} />}
     {route === '/tarot-spreads' && <link rel="stylesheet" href={spreadStyles} />}
     {(route === '/daily-tarot' || route === '/') && <link rel="stylesheet" href={dailyStyles} />}
     {(yes || route === '/') && <link rel="stylesheet" href={yesStyles} />}
@@ -131,7 +133,7 @@ const active = detail ? destinations.library[0] : route;
       </div>
     </footer>
     {!privatePage && <aside id="analytics" aria-label="Analytics settings" hidden>
-      <p>{route === '/money-tarot'
+      <p>{route === '/money-tarot' || route === '/tarot-card-combinations'
         ? 'Allow analytics here and masked replays on other pages?'
         : 'Allow optional analytics cookies and masked session recordings?'} <a href="/cookie-policy">Details</a></p>
       <small hidden>Turning analytics off reloads this page. Save your reading first.</small>

@@ -6,6 +6,7 @@ export const destinations = {
   spreads: ['/tarot-spreads', 'Tarot Spreads'],
   three: ['/three-card-tarot', 'Three Cards'],
   six: ['/six-card-tarot', 'Six Cards'],
+  combinations: ['/tarot-card-combinations', 'Tarot Card Combinations'],
   library: ['/tarot-card-meanings', 'Card Meanings'],
   yes: ['/yes-or-no-tarot', 'Yes or No'],
   daily: ['/daily-tarot', 'Daily Tarot'],
@@ -32,13 +33,13 @@ export const mobileGroups: Group[] = [
   ['Readings', readings],
   ['Tarot Spreads', spreads],
   ['Explore Tarot', tools],
-  ['Learn', ['library']],
+  ['Learn', ['library', 'combinations']],
 ];
 
 export const footerGroups: Group[] = [
   ['Tarot Readings', readings],
   ['Explore Tarot', [...spreads, ...tools]],
-  ['Learn & About', ['library', 'about', 'sources', 'contact']],
+  ['Learn & About', ['library', 'combinations', 'about', 'sources', 'contact']],
   ['Legal', ['privacy', 'terms', 'disclaimer', 'cookies']],
 ];
 
@@ -49,6 +50,7 @@ export const layoutLinks = [
 ] as const;
 
 export const toolLinks = [
+  ['combinations', 'Read two cards together', 'M2 5h8v14H2z M14 5h8v14h-8z M5 12h2 M17 12h2'],
   ['love', 'Explore a relationship', 'M12 21 3.6 12.6C-1 7.8 5.8 0 12 6.3 18.2 0 25 7.8 20.4 12.6Z'],
   ['career', 'Reflect on your work', 'M3 7h18v13H3z M8 7V4h8v3 M3 11q9 5 18 0 M12 12v3'],
   ['money', 'Explore your spending habits', 'M3 6a7 3 0 1 0 14 0 7 3 0 1 0 -14 0 M3 6v9q0 3 7 3 M3 11q0 3 7 3 M17 6v4 M21 16a5 5 0 1 1 -10 0 5 5 0 1 1 10 0'],

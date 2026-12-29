@@ -22,7 +22,11 @@ You can draw a card without saving a history. A question you type stays in the o
 
 Cloudflare may use cookies for security checks. See [Cloudflare’s cookie information](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/) for the purposes and lifetimes of these cookies.
 
+**Card combinations, tab history.** Your browser can keep the selected cards and their directions in the current history entry. Start Over clears that selection. A link you already copied will still work.
+
 ## Optional analytics
+
+Clarity is off on the combinations page.
 
 Until you choose **Allow analytics**, the site does not load Google Analytics, Microsoft Clarity or Ahrefs Web Analytics. Declining leaves all reading tools available. If you allow analytics, the following services can run on public pages.
 

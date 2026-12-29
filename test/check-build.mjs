@@ -34,7 +34,7 @@ const titles = new Set();
 const tools = [
   '/', '/tarot-card-generator', '/free-tarot-reading', '/tarot-spreads', '/three-card-tarot',
   '/six-card-tarot', '/tarot-card-meanings', '/yes-or-no-tarot', '/daily-tarot',
-  '/love-tarot', '/career-tarot', '/money-tarot', '/birth-tarot-card',
+  '/love-tarot', '/career-tarot', '/money-tarot', '/birth-tarot-card', '/tarot-card-combinations',
 ];
 const mobileTools = [...tools, '/about', '/contact'];
 const footerPages = [...mobileTools, '/about#sources-and-credits', '/privacy-policy', '/terms', '/disclaimer', '/cookie-policy'];
@@ -157,6 +157,12 @@ for (const [route, html] of pages) {
   for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const [path, fragment] = url.split('#');
     assert.ok(pages.has(path) || existsSync('dist' + path), route + ' links to ' + url);
+    if (fragment && path==='/tarot-card-combinations' && fragment.startsWith('card=')) {
+      const id=route.slice('/tarot-card-meanings/'.length);
+      assert.equal(route, '/tarot-card-meanings/'+id);
+      assert.equal(fragment,'card='+id+'~u');
+      continue;
+    }
     if (fragment && pages.has(path)) assert.ok(pages.get(path).includes('id="' + fragment + '"'), url);
   }
 }
@@ -169,7 +175,19 @@ assert.equal(daily.match(/src="\/cards\/temperance.webp"/g)?.length, 3);
 assert.ok(daily.includes('src="/cards/ten-of-swords.webp"') && daily.includes('data-action="reading-top"'));
 assert.ok(daily.includes('href="/three-card-tarot"') && daily.includes('href="/tarot-card-generator"'));
 assert.ok(!daily.includes('id="reverse"'));
-assert.equal(pages.size, 97);
+assert.equal(pages.size, 98);
+const pairMain=pages.get('/tarot-card-combinations').match(/<main\b.*?<\/main>/s)[0];
+assert.equal(pairMain.match(/data-choice=/g).length,78);
+assert.equal(pairMain.match(/class="pairExample"/g).length,3);
+assert.equal(pairMain.match(/<summary[ >]/g).length,8);
+assert.ok(headers.includes('/combinations.json\n  Cache-Control: no-cache\n  X-Robots-Tag: noindex'));
+assert.equal(JSON.parse(read('dist/combinations.json')).featured.length,24);
+for(const {id,href} of JSON.parse(read('content/cards.json'))) {
+  assert.ok(pages.get(href).includes('/tarot-card-combinations#card='+id+'~u'));
+}
+const words=pairMain.split('id="pair-examples"')[1].replace(/<[^>]*>/g,' ').match(/[A-Za-z]+(?:['’–-][A-Za-z]+)*/g).length;
+assert.ok(words>=1200 && words<=1800);
+console.log('Combination examples, FAQ and guide words',words);
 const library = pages.get('/tarot-card-meanings');
 const directoryCards = library.split('id="groups"')[1].split('class="libSingle"')[0];
 const libraryDeck = JSON.parse(read('content/deck.json')).sides;

@@ -1,0 +1,663 @@
+#pair-tool {
+  --art: clamp(155px, 19.7vh, 184px);
+  --distance: clamp(36px, 5vw, 72px);
+  min-height: 0;
+  padding: clamp(28px, 4.6vh, 55px) 24px 40px;
+}
+#pair-tool h1:before {
+  content: '';
+  display: block;
+  width: 188px;
+  height: 23px;
+  margin: 0 auto 15px;
+  background:
+    url(/icon.svg) center / contain no-repeat,
+    linear-gradient(90deg, transparent, #dbb471 34%, transparent 35% 65%, #dbb471 66%, transparent) center /
+      100% 1px no-repeat;
+}
+#pair-tool .pairLead {
+  margin: 12px auto 0;
+  text-wrap: balance;
+}
+.pairStage {
+  margin: 34px auto 28px;
+  max-width: 1110px;
+}
+.pairSlots,
+.pairRandom,
+.pairActions,
+.pairStories article > div,
+.pairFilters,
+.pairSteps,
+.pairSteps button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pairSlots {
+  gap: var(--distance);
+  align-items: stretch;
+}
+.pairSlot {
+  width: var(--art);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.pairChoose {
+  width: 100%;
+  color: var(--ivory);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 17px;
+  border-radius: 10px;
+}
+.pairArt {
+  width: 100%;
+  display: grid;
+  aspect-ratio: 9/16;
+  border: 1px solid #dcbd83;
+  border-radius: 11px;
+  background: #19102c;
+  overflow: hidden;
+  box-shadow:
+    0 8px 24px #040316b0,
+    0 0 50px #9e64cb40;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.pairArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pairInverted {
+  transform: rotate(180deg);
+}
+.pairName {
+  font: 600 24px/1.12 var(--serif);
+  text-wrap: balance;
+}
+#pair-tool:not(.hasSelection) .pairName,
+.pairChoose:has(+ [hidden]) .pairName {
+  font:
+    580 16px/1.4 DM,
+    sans-serif;
+  color: var(--gold);
+}
+.pairChoose:hover .pairArt,
+.pairChoose:focus-visible .pairArt {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 45px #d49fff61;
+}
+.pairChoose:hover .pairName {
+  color: var(--gold);
+}
+.pairStar {
+  position: absolute;
+  left: 100%;
+  width: var(--distance);
+  top: calc(var(--art) * 8 / 9);
+  transform: translateY(-50%);
+  font-size: 24px;
+  color: var(--gold);
+}
+.pairTurn,
+.pairFilters button,
+.pairSteps button {
+  font-size: 14px;
+  color: var(--ivory);
+  min-height: 44px;
+  border: 1px solid #695775;
+  background: #18162c;
+  border-radius: 25px;
+  padding: 5px 15px;
+}
+.pairTurn {
+  margin-top: 14px;
+}
+.pairTurn span {
+  font-size: 18px;
+  color: var(--gold);
+}
+.pairFull,
+.pairExample,
+#pair-clear,
+#pair-reset {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 550;
+}
+.pairFull:hover,
+.pairExample:hover,
+#pair-clear:hover,
+#pair-reset:hover {
+  text-decoration: underline;
+}
+.pairRandom {
+  gap: 7px;
+  flex-direction: column;
+}
+.pairRandom .switch {
+  margin: 0;
+}
+.pairHint,
+#pair-notice {
+  font-size: 15px;
+  margin: 6px auto 0;
+  text-wrap: balance;
+}
+#pair-notice:empty {
+  display: none;
+}
+#pair-tool.hasPair h1 {
+  font-size: clamp(38px, 4vw, 54px);
+}
+#pair-tool.hasPair h1:before,
+#pair-tool.hasPair .pairLead {
+  display: none;
+}
+.hasPair .pairStage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 500px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(45px, 6vw, 102px);
+}
+.pairText {
+  text-align: left;
+  color: var(--ivory);
+}
+.pairLabel {
+  display: block;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.pairText h2 {
+  font-size: clamp(34px, 3.2vw, 46px);
+  outline: none;
+}
+.pairBody {
+  line-height: 1.65;
+  margin: 16px 0 20px;
+}
+.pairAsk {
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+.pairAsk p {
+  font: italic 570 27px/1.16 var(--serif);
+  margin: 0;
+}
+.pairActions {
+  margin: 25px 0 10px;
+  gap: 12px;
+  justify-content: start;
+  flex-wrap: wrap;
+}
+.pairActions .btn {
+  min-height: 50px;
+  padding: 9px 15px;
+  width: auto;
+  flex: 1;
+  white-space: nowrap;
+}
+#pair-announcement {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.pairText small,
+#pair-copied {
+  font-size: 14px;
+  color: var(--mist);
+  display: block;
+}
+#pair-copied {
+  color: var(--gold);
+}
+.hasSelection .pairRandom {
+  flex-flow: row wrap;
+  gap: 10px 28px;
+}
+.hasSelection #pair-draw {
+  background: var(--panel);
+  border: 1px solid #675779;
+  color: var(--ivory);
+  min-height: 46px;
+  width: auto;
+  font-size: 15px;
+}
+.hasSelection #pair-draw:hover,
+.pairTurn:hover,
+.pairFilters button:hover {
+  background: var(--plum);
+}
+#pair-picker {
+  width: min(900px, 96vw);
+  height: min(860px, 90dvh);
+  padding: 0;
+  text-align: left;
+  overflow: hidden;
+}
+#pair-picker[open] {
+  display: flex;
+  flex-direction: column;
+}
+.pairPickHead {
+  padding: 20px 26px 10px;
+  border-bottom: 1px solid var(--line);
+}
+#pair-prompt {
+  margin: 0 36px 12px 0;
+  font-size: 32px;
+}
+#pair-picker .dismiss {
+  top: 12px;
+  right: 12px;
+}
+.pairSteps {
+  gap: 10px;
+}
+.pairSteps button {
+  flex: 1;
+  gap: 8px;
+  height: 58px;
+  border-radius: 9px;
+  line-height: 1.2;
+}
+.pairSteps img {
+  width: 25px;
+  border-radius: 2px;
+}
+.pairSteps [aria-pressed='true'],
+.pairFilters [aria-pressed='true'] {
+  color: var(--gold);
+  background: #392b49;
+  border-color: var(--gold);
+}
+#pair-search,
+#pair-fallback {
+  width: 100%;
+  background: var(--nav);
+  border: 1px solid #766787;
+  border-radius: 9px;
+  font:
+    450 16px DM,
+    sans-serif;
+  color: var(--ivory);
+  padding: 13px 14px;
+  margin: 14px auto 8px;
+}
+#pair-search::placeholder {
+  color: var(--mist);
+}
+.pairFilters {
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: start;
+}
+.pairFilters button {
+  border-color: transparent;
+  background: transparent;
+}
+.pairFilters [aria-pressed='true'] {
+  border-color: var(--gold);
+  background: #392b49;
+}
+#pair-count {
+  font-size: 14px;
+  margin-top: 6px;
+}
+.pairGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(107px, 1fr));
+  align-content: start;
+  gap: 17px 8px;
+  padding: 17px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.pairGrid button {
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--ivory);
+  align-self: start;
+  border-radius: 9px;
+  padding: 7px;
+}
+.pairGrid button:hover:enabled {
+  background: var(--plum);
+}
+.pairGrid img {
+  width: min(90px, 100%);
+  aspect-ratio: 9/16;
+  object-fit: cover;
+  border-radius: 5px;
+  margin: 0 auto 8px;
+}
+.pairGrid button:disabled img {
+  opacity: 0.4;
+}
+.pairGrid small {
+  display: block;
+  color: var(--gold);
+}
+#pair-reset {
+  grid-column: 1/-1;
+  justify-content: center;
+}
+#pair-examples,
+.pairGuide {
+  width: min(1110px, 90%);
+  margin: auto;
+  border-top: 1px solid var(--line);
+  padding: 54px 0;
+  text-align: center;
+}
+.pairStories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+  margin-top: 36px;
+}
+.pairStories article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.pairStories article > div {
+  gap: 8px;
+}
+.pairStories img {
+  width: clamp(68px, 7vw, 94px);
+  border-radius: 6px;
+  border: 1px solid #9a845e;
+}
+.pairStories h3 {
+  font-size: 26px;
+  margin: 20px 0 14px;
+  color: var(--gold);
+}
+.pairStories h3 a {
+  color: var(--ivory);
+  text-decoration: none;
+}
+.pairStories h3 a:hover {
+  color: var(--gold);
+}
+.pairStories p {
+  font-size: 16px;
+  line-height: 1.65;
+  margin-bottom: auto;
+  text-wrap: pretty;
+}
+article.pairGuide {
+  text-align: left;
+  max-width: 760px;
+  line-height: 1.76;
+}
+.pairGuide h2 {
+  margin-bottom: 20px;
+  font-size: 38px;
+}
+.pairGuide p + h2 {
+  margin-top: 48px;
+}
+.pairGuide details {
+  border-top: 1px solid var(--line);
+}
+.pairGuide summary {
+  padding: 18px 0;
+  color: var(--ivory);
+  cursor: pointer;
+  font-weight: 560;
+  line-height: 1.45;
+}
+.pairGuide > a {
+  display: inline-block;
+  margin: 30px 0;
+}
+.pairGuide > p {
+  font-size: 15px;
+}
+@media (max-width: 960px) {
+  #pair-tool.hasPair {
+    --art: 144px;
+  }
+  .hasPair .pairStage {
+    grid-template-columns: minmax(0, 600px);
+    gap: 24px;
+  }
+  .pairText {
+    font-size: 17px;
+  }
+  .pairActions .btn {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 760px) {
+  #pair-tool,
+  #pair-tool.hasPair {
+    --art: clamp(96px, 30vw, 122px);
+    --distance: clamp(42px, 15vw, 65px);
+    padding: 26px 16px;
+  }
+  #pair-tool h1,
+  #pair-tool.hasPair h1 {
+    font-size: clamp(32px, 8.7vw, 42px);
+    line-height: 1.05;
+  }
+  #pair-tool h1:before {
+    margin: 0 auto 11px;
+    height: 19px;
+  }
+  #pair-tool.hasPair h1 {
+    font-size: clamp(24px, 6.9vw, 36px);
+  }
+  .pairLead {
+    font-size: 16px;
+  }
+  .pairStage {
+    margin: 24px auto 18px;
+  }
+  .pairChoose {
+    gap: 13px;
+  }
+  .pairName {
+    width: calc(100% + 28px);
+    font-size: 21px;
+  }
+  #pair-tool:not(.hasSelection) .pairName,
+  .pairChoose:has(+ [hidden]) .pairName {
+    font-size: 14px;
+  }
+  .pairHint {
+    font-size: 14px;
+  }
+  .pairRandom {
+    gap: 2px;
+  }
+  .pairStar {
+    font-size: 20px;
+  }
+  .pairTurn {
+    padding: 4px 9px;
+    margin-top: 9px;
+  }
+  .pairFull {
+    white-space: nowrap;
+    font-size: 14px;
+  }
+  .hasPair .pairStage {
+    gap: 10px;
+  }
+  .pairText h2 {
+    font-size: 32px;
+  }
+  .pairBody {
+    margin: 11px 0 15px;
+  }
+  .pairAsk p {
+    font-size: 24px;
+  }
+  .pairActions {
+    gap: 7px;
+  }
+  .pairActions .btn {
+    font-size: 14px;
+    padding: 7px;
+  }
+  .pairActions .icon {
+    display: none;
+  }
+  .hasSelection .pairRandom {
+    gap: 4px 20px;
+  }
+  #pair-picker {
+    width: 100%;
+    margin: 0;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+  .pairPickHead {
+    padding: 12px 13px 6px;
+  }
+  #pair-prompt {
+    font-size: 27px;
+  }
+  #pair-picker .dismiss {
+    top: 4px;
+    right: 5px;
+  }
+  .pairSteps button {
+    padding: 4px;
+    font-size: 13px;
+    height: 50px;
+  }
+  .pairSteps img {
+    width: 22px;
+  }
+  #pair-search {
+    margin: 9px 0 6px;
+    padding: 11px;
+  }
+  .pairFilters {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr 1fr;
+    gap: 2px;
+  }
+  .pairFilters button {
+    padding: 0 4px;
+    font-size: 14px;
+  }
+  .pairGrid {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 12px 7px;
+    gap: 12px 4px;
+  }
+  .pairGrid button {
+    font-size: 14px;
+    padding: 4px;
+  }
+  #pair-examples,
+  .pairGuide {
+    padding: 34px 0;
+  }
+  #pair-examples h2,
+  .pairGuide h2 {
+    font-size: 31px;
+  }
+  .pairStories {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .pairStories img {
+    width: 81px;
+  }
+  .pairGuide {
+    font-size: 17px;
+  }
+}
+@media (max-width: 360px) {
+  .pairName {
+    width: calc(100% + 40px);
+  }
+  #pair-tool h1 {
+    font-size: 27px;
+  }
+  #pair-tool:not(.hasSelection) .pairName,
+  .pairChoose:has(+ [hidden]) .pairName {
+    font-size: 13px;
+  }
+  #pair-tool {
+    padding-top: 20px;
+  }
+  .pairStage {
+    margin-top: 18px;
+  }
+}
+@media (max-height: 560px) {
+  .pairPickHead {
+    padding-block: 6px;
+  }
+  #pair-prompt {
+    font-size: 22px;
+    margin-bottom: 5px;
+  }
+  .pairSteps,
+  .pairFilters {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: auto;
+    justify-content: start;
+  }
+  .pairSteps button {
+    height: 44px;
+  }
+  .pairFilters button {
+    white-space: nowrap;
+    min-width: max-content;
+    padding: 5px 12px;
+  }
+  #pair-search {
+    margin: 4px 0;
+  }
+  #pair-count {
+    margin-top: 0;
+  }
+  .pairGrid img {
+    width: 52px;
+  }
+  .pairPickHead {
+    max-height: 54dvh;
+    overflow: auto;
+  }
+  .pairGrid {
+    flex: 1;
+  }
+  #pair-picker:focus-within .pairPickHead:has(input:focus) .pairSteps {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pairArt {
+    transition: none;
+  }
+}

@@ -41,6 +41,11 @@ const tool = el('#workspace')?.dataset.tool;
 const meaningGuide = el('article.meaningGuide');
 if (meaningGuide) setupMeaningGuide(meaningGuide);
 const directory = el('#spread-guide');
+const pairTool = el('#pair-tool');
+if (pairTool) {
+  void import('./combinations').then(({setupPairs}) => setupPairs(pairTool))
+    .catch(() => { el('#pair-unavailable').hidden = false; });
+}
 const birth = el('#birth');
 if (birth) {
   void import('./birth')
@@ -58,7 +63,7 @@ const narrow = matchMedia('(max-width: 960px)');
 function placeConsent() {
   if (!consentPanel) return;
   const anchor = narrow.matches
-    ? document.querySelector('#workspace, #spread-guide, .guideSky, #library .libSingle, .information')
+    ? document.querySelector('#workspace, #pair-tool, #spread-guide, .guideSky, #library .libSingle, .information')
     : null;
   (anchor ?? document.querySelector('footer'))?.after(consentPanel);
 }
@@ -66,6 +71,7 @@ placeConsent();
 narrow.addEventListener('change', placeConsent);
 setupAnalytics(() => {
   if (el('article.detail')) metric('card_meaning_viewed', 'detail', undefined, 'direct');
+  else if (pairTool) metric('tool_view', 'combinations');
   else if (directory) metric('tool_view', 'spreads');
   else if (tool || el('#library')) metric('tool_view', tool || 'library');
 });
@@ -92,7 +98,7 @@ const home = tool === 'home',
   daily = tool === 'daily';
 const mobile = matchMedia('(max-width: 760px)');
 setupNavigation();
-if (tool || el('#library'))
+if (tool || pairTool || el('#library'))
   enableMeaningReturn(
     () => {
       placeConsent();
@@ -101,6 +107,7 @@ if (tool || el('#library'))
     },
     () => {
       placeConsent();
+      if (pairTool) return;
       if (!tool || (source === 'own' && !meaningCounted)) {
         meaningCounted = metric(
           'card_meaning_viewed',
