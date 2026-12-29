@@ -705,7 +705,8 @@ function multi(r: Reading, panel: string, theme?: ThemeReadings, combined?: Comb
     : theme ? 'Your ' + layout.title.toLowerCase() + ' reading' : `Your <span class="cardCount">${r.cards.length}-card</span> reading`;
   const sharedNote = r.spread === 'three' && source === 'shared' ? '<p class="timelineShared">Someone shared these cards with you. Their question is private.</p>' : '';
   const pairs = !combined && !theme && (r.spread === 'three' || r.spread === 'six') ? readTogether(r.cards.map(c => side(c))) : [];
-  const jump = '<a class="jumpTopics freeDetailLink" href="#pos-1">Read all ' + r.cards.length + ' card meanings free ↓</a>';
+  const jump = r.spread === 'love3' ? '' :
+    '<a class="jumpTopics freeDetailLink" href="#pos-1">Read all ' + r.cards.length + ' card meanings free ↓</a>';
   const connection = combined ? `<section class="guidedTogether" id="cards-together">
     <h2>Your three cards together</h2><p>${combined.together}</p>
     <h3>${r.spread === 'money3' ? 'Try this without spending' : 'One thing to try'}</h3><p>${combined.action}</p>

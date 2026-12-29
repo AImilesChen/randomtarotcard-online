@@ -148,8 +148,18 @@ try {
         1,
       );
       assert.equal(await page.locator('.rows article').count(), count);
-      await page.locator('.freeDetailLink').click();
-      assert.equal(await page.evaluate(() => document.activeElement.id), 'pos-1');
+      if (spread === 'love3') {
+        assert.equal(await page.locator('.freeDetailLink, #love-faq .endlinks').count(), 0);
+        for (const position of [1, 2, 3]) {
+          await page.locator('.summary a[href="#pos-' + position + '"]').click();
+          assert.equal(await page.evaluate(() => document.activeElement.id), 'pos-' + position);
+        }
+        await page.locator('#love-faq [data-action=reading-top]').click();
+        assert.equal(await page.evaluate(() => document.activeElement.id), 'stage');
+      } else {
+        await page.locator('.freeDetailLink').click();
+        assert.equal(await page.evaluate(() => document.activeElement.id), 'pos-1');
+      }
     }
     if (spread === 'money3') assert.match(await offer.innerText(), /No financial advice/);
     for (const width of [320, 390, 768, 1440]) {

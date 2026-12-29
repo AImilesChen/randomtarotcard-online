@@ -61,7 +61,7 @@ const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 
     {(name === 'yes-no' || name === 'daily') && <button class="btn primary" data-action="reading-top">Back to the Card ↑</button>}
     {(topic || name === 'three-card' || name === 'six-card') && <button class="btn primary" data-action="reading-top">Back to the Cards ↑</button>}
     {name === 'free-reading' && <button class="btn primary" data-action="reading-top">Back to Spreads ↑</button>}
-    <div class="endlinks" set:html={html(footer.join('\n\n'))} />
+    {footer.length > 0 && <div class="endlinks" set:html={html(footer.join('\n\n'))} />}
   </section>
   <slot />
 </div>

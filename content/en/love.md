@@ -211,5 +211,3 @@ Saved Readings uses [storage in this browser](/cookie-policy). Someone using the
 ### What does a shared link include?
 
 The link records the spread, cards, order and directions. It leaves out your example question. Anyone with the link can view the reading and forward it, so share it with care.
-
-[Compare tarot spreads](/tarot-spreads) · [Browse all 78 meanings](/tarot-card-meanings) · [Tarot Disclaimer](/disclaimer)
