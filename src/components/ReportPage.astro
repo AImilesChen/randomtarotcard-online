@@ -1,0 +1,33 @@
+---
+import Site from '../layouts/Site.astro';
+import ReportStore from './ReportStore.astro';
+import DecisionReport from './DecisionReport.astro';
+import samples from '../../content/reports/samples.json';
+import { ids } from '../lib/content';
+import { sampleCards } from '../lib/reports';
+import '../styles/report.css';
+const page = {
+  route: '/six-card-report',
+  title: 'Personalized Tarot Reading Report | 3 Free PDF Samples',
+  h1: 'Personalized Tarot Reading Report',
+  meta_description:
+    'Read three complete six-card tarot report samples for love, career and personal decisions. Compare two paths, explore a seven-day plan and download free PDFs.',
+};
+const known = new Set(ids);
+---
+
+<Site page={page}>
+  <div id="reports" data-clarity-mask="true">
+    <ReportStore />
+    {samples.map((s) => (
+      <DecisionReport sample={s} hand={sampleCards(s, known)} publicSample />
+    ))}
+    <div class="rpFoot">
+      For adults, for reflection and entertainment. <a href="/about#sources-and-credits">Card credits</a>
+    </div>
+    <noscript>Use the PDF links to read all three reports without JavaScript.</noscript>
+  </div>
+  <script>
+    import '../scripts/public-reports';
+  </script>
+</Site>

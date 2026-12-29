@@ -22,7 +22,9 @@ const canonical = origin + route;
 const birth = route === '/birth-tarot-card';
 const free = route === '/free-tarot-reading';
 const yes = route === '/yes-or-no-tarot';
-const privatePage = birth || free || yes;
+const report = route === '/six-card-report' || route === '/my-reports' || route === '/six-card-report/create';
+const pilot = import.meta.env.PUBLIC_REPORT_PILOT === '1';
+const privatePage = import.meta.env.PUBLIC_REPORT_COMMERCE === '1' || birth || free || yes || report || pilot;
 const detail = route.startsWith('/tarot-card-meanings/');
 const crumbs = [['/', 'Home'], ...(detail ? [destinations.library] : []), ...(route === '/' ? [] : [[route, page.h1]])];
 const structured = {
@@ -53,14 +55,14 @@ const structured = {
         ]),
   ],
 };
-const active = detail ? destinations.library[0] : route;
+const active = report ? '/six-card-report' : detail ? destinations.library[0] : route;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    {birth && <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'" />}
+    {(birth || report) && <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {route === '/tarot-card-meanings' && <link rel="stylesheet" href={libraryStyles} />}
@@ -82,6 +84,7 @@ const active = detail ? destinations.library[0] : route;
     {!privatePage && <template id="ahrefs-tag">
       <script is:inline src="https://analytics.ahrefs.com/analytics.js" data-key="83v/GrqPc2zPzXZkAZPA+Q" async></script>
     </template>}
+    {(pilot || (report && (route !== '/six-card-report' || import.meta.env.PUBLIC_REPORT_COMMERCE === '1'))) && <meta name="robots" content="noindex,nofollow" />}
     {route === '/404' && <meta name="robots" content="noindex,follow" />}
     {route === '/' && <link rel="preload" href="/iris-back.webp" as="image" />}
     <link rel="canonical" href={canonical} />
@@ -105,12 +108,18 @@ const active = detail ? destinations.library[0] : route;
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structured)}></script>
   </head>
-  <body data-ids={ids.join(',')} data-private-tool={birth ? 'birth' : free ? 'free-reading' : yes ? 'yes-no' : undefined}>
+  <body data-ids={ids.join(',')} data-private-tool={import.meta.env.PUBLIC_REPORT_COMMERCE === '1' ? 'local' : pilot ? 'pilot' : report ? 'report' : birth ? 'birth' : free ? 'free-reading' : yes ? 'yes-no' : undefined}>
     <a href="#main" class="skip">
       {ui['nav.skip']}
     </a>
     <Navigation active={active} />
     <main id="main" tabindex="-1">
+      {pilot && route === '/privacy-policy' && <section style="max-width:760px;margin:2rem auto;padding:20px">
+        <h2>Private AI preview · Test terms</h2>
+        <p>This optional trial is separate from free draws. It is for adults and fictional, non-sensitive examples only. Choose a sample to read without AI. If you opt in, the report tool sends your six cards, question, context and focus to Cloudflare Workers AI for an English reflection. A second request uses the same details and outline to finish the report. No purchase or subscription is involved.</p>
+        <p>We do not save your text or report on our server. A protected outline in this tab expires after 20 minutes. Clear your notes to remove the draft and report. Quota records use a temporary identifier, usage and status, cleared daily. Downloaded copies remain on your device. Cloudflare processes requests on its network, potentially in other countries. Operational metadata and limited legal exceptions apply. <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/">Cloudflare data use</a>.</p>
+        <p>AI can make mistakes. Treat results as prompts for reflection. For questions, <a href="/contact">contact mileschen</a>.</p>
+      </section>}
       <slot />
     </main>
     <footer>
@@ -127,6 +136,7 @@ const active = detail ? destinations.library[0] : route;
           <nav aria-label={title}>
             <div class="navTitle">{title}</div>
             {items.map(key => <a href={destinations[key][0]}>{destinations[key][1]}</a>)}
+            {title==='Tarot Readings' && <><a href="/six-card-report">Personal Report</a>{import.meta.env.PUBLIC_REPORT_COMMERCE==='1' && <a href="/my-reports">My Reports</a>}</>}
             {title === 'Legal' && !privatePage && <button id="privacy-settings" aria-controls="analytics" hidden>Analytics settings</button>}
           </nav>
         ))}

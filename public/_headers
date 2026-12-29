@@ -70,6 +70,12 @@ https://randomtarotcard-online.chenminjian08.workers.dev/*
 /money-tarot
   Cache-Control: public, no-transform, no-cache
 
+/six-card-report
+  Cache-Control: public, no-transform, no-cache
+
+/report-samples/*
+  X-Robots-Tag: noindex, nofollow
+
 /tarot-card-combinations
   Cache-Control: public, no-transform, no-cache
 

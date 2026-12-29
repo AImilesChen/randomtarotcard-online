@@ -1,0 +1,461 @@
+---
+import samples from '../../content/reports/samples.json';
+import { reportPrice } from '../lib/report-price';
+import {
+  topics,
+  walkthrough,
+  steps as demoSteps,
+  faq as demoFaq,
+  sampleSteps,
+  sampleFaq,
+} from '../lib/report-store';
+import '../styles/storefront.css';
+const demo = import.meta.env.PUBLIC_REPORT_COMMERCE === '1';
+const steps = demo ? demoSteps : sampleSteps;
+const faq = demo ? demoFaq : sampleFaq;
+const [love, career, garden] = samples;
+const excerpts = [
+  love.ask,
+  career.ask,
+  garden.ask,
+  love.pattern[3],
+  career.pattern[3],
+  garden.paths[0][3],
+  career.scripts[0][1],
+  love.week[3],
+];
+const features = [
+  'Full meanings for all six positions',
+  'Upright and reversed interpretations',
+  'Connections between your cards',
+  'Your question, context and constraints',
+  'Two options with benefits and trade-offs',
+  'Two messages or small experiments',
+  'Seven days of reflection and a printable report',
+];
+---
+
+<div id="storeFront">
+  <section class="sfIntro sfWrap">
+    <div class="sfCopy">
+      <span class="sfOver">
+        <span aria-hidden="true">✦</span> Personalized Tarot Report
+      </span>
+      <h1>
+        A Tarot Reading
+        <br />
+        <em>Written for You</em>
+      </h1>
+      <p>
+        Bring one question. Your six cards help you compare two paths, plan a conversation and choose a first
+        step.
+      </p>
+      <div class="sfBenefits">
+        <span>8 chapters</span>
+        <span>Printable PDF</span>
+        <span>No subscription</span>
+      </div>
+      <div class="sfPrice">
+        <b>{reportPrice}</b>
+        <span>USD · {demo ? 'One report' : 'Planned price per report'}</span>
+      </div>
+      <div class="sfActions">
+        {demo ? (
+          <a class="btn primary" href="/six-card-report/create">
+            Create My Report →
+          </a>
+        ) : (
+          <a class="btn primary" href="#samples">
+            Read Free Samples ↓
+          </a>
+        )}
+        <a class="btn" href="#inside">
+          {demo ? 'View Sample ↓' : 'Look Inside ↓'}
+        </a>
+      </div>
+      <small>
+        {demo ? (
+          <>
+            Free preview · Demo only, no charge. <a href="/my-reports">My Reports →</a>
+          </>
+        ) : (
+          <>
+            Personal orders aren’t open yet. <a href="/six-card-tarot">Draw six cards free →</a>
+          </>
+        )}
+      </small>
+    </div>
+    <div class="sfArt">
+      <button type="button" class="sfShow" aria-label="Enlarge sample report" data-zoom>
+        <span class="sfRing" aria-hidden="true">
+          <i>✦</i>
+          <i>✦</i>
+        </span>
+        <img class="sfLeaf" src="/report-samples/pages/love-2-sm.webp" alt="" width="510" height="721" />
+        <img
+          class="sfLeaf sfRight"
+          src="/report-samples/pages/love-5-sm.webp"
+          alt=""
+          width="510"
+          height="721"
+        />
+        {samples.map((s, i) => (
+          <span class="sfBook" data-cover={s.id} hidden={i !== 0}>
+            <span class="sfSeal" aria-hidden="true">
+              ☽
+            </span>
+            <span class="sfKicker">{topics[i][0]}</span>
+            <strong>
+              Personal Tarot
+              <br />
+              Reading
+            </strong>
+            <span class="sfMini">
+              {s.cards.map((c, j) => (
+                <span style={'--j:' + j}>
+                  <img
+                    class:list={{ rpReverse: c.includes('~') }}
+                    src={'/cards/' + c.split('~')[0] + '.webp'}
+                    width="60"
+                    height="106"
+                    alt=""
+                  />
+                </span>
+              ))}
+            </span>
+            <em>{s.title}</em>
+            <span class="sfKicker">✦ &nbsp; Sample report &nbsp; ✦</span>
+          </span>
+        ))}
+      </button>
+      <div class="sfTopics" role="group" aria-label="Choose a cover">
+        {samples.map((s, i) => (
+          <button type="button" data-sf-topic={i} aria-pressed={i === 0}>
+            {s.topic}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+  <div class="sfWrap">
+    <section class="sfSection" id="samples">
+      <div class="sfHeading">
+        <span class="sfOver">✦ &nbsp; Three sample reports</span>
+        <h2>What’s on your mind?</h2>
+        <p>
+          Pick a question close to yours. Each fictional reading is free to explore from the opening insight
+          to the last day of the plan. No email needed.
+        </p>
+      </div>
+      <div class="sfCases">
+        {samples.map((s, i) => (
+          <article id={'sample-' + s.id}>
+            <div class="sfFan">
+              {s.art.map((j) => (
+                <img
+                  alt=""
+                  loading="lazy"
+                  width="76"
+                  height="135"
+                  src={'/cards/' + s.cards[j].split('~')[0] + '.webp'}
+                  class:list={{ rpReverse: s.cards[j].includes('~') }}
+                />
+              ))}
+            </div>
+            <span class="sfOver">{topics[i][0]}</span>
+            <h3>{s.title}</h3>
+            <p>{topics[i][1]}</p>
+            <a class="btn" href={'#' + s.id + '/read'}>
+              Read Full Sample →
+            </a>
+            <div class="sfLinks">
+              <a href={'/report-samples/' + s.id + '-decision-report.pdf'} target="_blank" rel="noopener">
+                View PDF ↗
+              </a>
+              {demo && <a href={'/six-card-report/create#' + s.id + '/edit'}>Try this example →</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="sfSection" id="inside">
+      <div class="sfHeading">
+        <span class="sfOver">✦ &nbsp; Sample pages</span>
+        <h2>Look inside the report</h2>
+        <div class="sfTopics" role="group" aria-label="Choose a sample report">
+          {samples.map((s, i) => (
+            <button type="button" data-sf-topic={i} aria-pressed={i === 0}>
+              {s.topic}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="sfTour">
+        <div class="sfView">
+          <div class="sfPages" data-swipe>
+            {[-1, 0, 1].map((n) => (
+              <button type="button" data-sheet={n} aria-label="Open sample page">
+                <img
+                  loading="lazy"
+                  src={'/report-samples/pages/love-' + (n < 0 ? 7 : n + 1) + '-sm.webp'}
+                  alt=""
+                  width="510"
+                  height="721"
+                />
+              </button>
+            ))}
+          </div>
+          <div class="sfControls">
+            <button type="button" data-turn="-1" aria-label="Previous page">
+              ←
+            </button>
+            <span aria-live="polite" data-count>
+              1 / 7
+            </span>
+            <button type="button" data-turn="1" aria-label="Next page">
+              →
+            </button>
+            <button type="button" data-zoom>
+              Enlarge ↗
+            </button>
+          </div>
+        </div>
+        {samples.map((s, i) => (
+          <div class="sfExcerpt" data-excerpt hidden={i !== 0}>
+            <span class="sfOver">{topics[i][0]}</span>
+            <h3>{topics[i][2]}</h3>
+            <p>{topics[i][3]}</p>
+            <blockquote>“{s.ask}”</blockquote>
+            <a href={'#' + s.id + '/read'}>Read the full sample →</a>{' '}
+            <a href={'/report-samples/' + s.id + '-decision-report.pdf'} download>
+              Download PDF ↓
+            </a>
+          </div>
+        ))}
+      </div>
+    </section>
+    <dialog id="sfZoom" aria-label="Sample report pages">
+      <div class="sfControls">
+        <button type="button" data-turn="-1" aria-label="Previous page">
+          ←
+        </button>
+        <span data-count aria-live="polite"></span>
+        <button type="button" data-turn="1" aria-label="Next page">
+          →
+        </button>
+        <button type="button" id="sfScale">
+          Zoom +
+        </button>
+        <button type="button" id="sfClose" autofocus aria-label="Close preview">
+          ✕
+        </button>
+      </div>
+      <div class="sfZoomBody" data-swipe>
+        <img alt="" width="1273" height="1800" />
+      </div>
+    </dialog>
+    <section class="sfSection sfDifference">
+      <div class="sfHeading">
+        <span class="sfOver">✦ &nbsp; One question, the same six cards</span>
+        <h2>What makes the reading personal?</h2>
+        <p>“{love.question}”</p>
+        <p>{love.context}</p>
+      </div>
+      <div class="sfCompare">
+        <div>
+          <span class="sfOver">Free reading · An illustration</span>
+          <h3>What the cards bring up</h3>
+          <p>
+            In the Want position, The Lovers invites you to think about what it would mean to choose each
+            other again. The Ten of Wands in Obstacle asks how much effort one person is carrying.
+          </p>
+          <p>
+            Read together, these cards raise a question about shared responsibility. Which parts of making
+            this work would you like to share? The free spread gives you space to think through your own
+            answer.
+          </p>
+          <a href="/six-card-tarot">Draw six cards free →</a>
+        </div>
+        <div>
+          <span class="sfOver">Personal report · Love sample</span>
+          <h3>Who makes Sunday happen?</h3>
+          <p>
+            The train search is the first hint that an old division of work could return. A single afternoon
+            offers a chance to try sharing one task before deciding what the relationship should become.
+          </p>
+          <blockquote>“{love.scripts[0][1]}”</blockquote>
+          <a href="#love/read">See the alternative reply →</a>
+        </div>
+      </div>
+      <div class="sfNote">
+        <h3>What if they planned the trip?</h3>
+        <p>
+          Change one detail in that fictional story. Imagine the other person has already booked the journey,
+          picked a café and offered to come to you. The six cards haven’t moved. Asking them to plan the trip
+          would now miss the point.
+        </p>
+        <p>
+          The sample offers another question for exactly that possibility. “{love.pattern[3]}” Your answer
+          could change what you want to discuss before Sunday. That’s why the form invites one specific detail
+          about your situation.
+        </p>
+      </div>
+    </section>
+
+    <section class="sfSection" id="chapters">
+      <div class="sfHeading">
+        <span class="sfOver">✦ &nbsp; A chapter guide</span>
+        <h2>Eight chapters, from question to action</h2>
+        <p>
+          Follow a single decision through the report. Each chapter below includes a line from one of the
+          three samples so you can see how a card becomes a question, a conversation or something to try.
+        </p>
+      </div>
+      <ol class="sfChapters">
+        {walkthrough.map(([title, body], i) => (
+          <li>
+            <span class="sfNum">0{i + 1}</span>
+            <h3>{title}</h3>
+            <p>{body}</p>
+            <blockquote>“{excerpts[i]}”</blockquote>
+            <a href={'#' + samples[i % 3].id + '/read'}>{samples[i % 3].topic} sample →</a>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section class="sfSection">
+      <div class="sfHeading">
+        <h2>Is the free reading enough?</h2>
+        <p>
+          If you’re exploring a card or learning a spread, start with the free reading. You can see every
+          meaning and follow the connections between positions. Consider a report when you have a particular
+          conversation to prepare for or two choices that look equally appealing for different reasons.
+        </p>
+      </div>
+      <table>
+        <caption>What you get with the same six cards</caption>
+        <thead>
+          <tr>
+            <th scope="col">Included</th>
+            <th scope="col">Free</th>
+            <th scope="col">Report</th>
+          </tr>
+        </thead>
+        <tbody>
+          {features.map((row, i) => (
+            <tr>
+              <th scope="row">{row}</th>
+              <td>{i < 3 ? 'Yes' : '—'}</td>
+              <td>Yes</td>
+            </tr>
+          ))}
+          <tr>
+            <th scope="row">{demo ? 'Price in USD' : 'Planned price in USD'}</th>
+            <td>Free</td>
+            <td>{reportPrice}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="sfNote">
+        <p>
+          Still deciding which spread fits? A <a href="/three-card-tarot">three-card reading</a> can help you
+          trace a change over time. Try <a href="/love-tarot">Love Tarot</a> for a relationship question or{' '}
+          <a href="/career-tarot">Career Tarot</a> for a work situation. The{' '}
+          <a href="/six-card-tarot">six-card spread</a> gives hopes, fears, support and obstacles a separate
+          place in the reading.
+        </p>
+      </div>
+    </section>
+    <section class="sfSection">
+      <div class="sfHeading">
+        <span class="sfOver">✦ &nbsp; {demo ? 'How it works' : 'How to use a sample'}</span>
+        <h2>From your spread to a plan</h2>
+      </div>
+      <ol class="sfSteps">
+        {steps.map(([name, description], i) => (
+          <li>
+            <span>0{i + 1}</span>
+            <h3>{name}</h3>
+            <p>{description}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="sfBuy" id="pricing">
+        <div>
+          <span class="sfOver">✦ &nbsp; {demo ? 'One-time purchase' : 'Planned one-time price'}</span>
+          <h2>Personalized Tarot Reading Report</h2>
+          <p>
+            One question, six cards and eight chapters. Compare two paths, keep words you can adapt and follow
+            a seven-day plan.{' '}
+            {demo
+              ? 'Read online for 30 days or save a PDF to keep.'
+              : 'Explore the full format in three free sample PDFs.'}
+          </p>
+        </div>
+        <div>
+          <div class="sfPrice">
+            <b>{reportPrice}</b> USD
+          </div>
+          {demo ? (
+            <a class="btn primary" href="/six-card-report/create">
+              Create My Report →
+            </a>
+          ) : (
+            <a class="btn primary" href="#samples">
+              Read Free Samples ↑
+            </a>
+          )}
+          <small>
+            {demo ? 'No subscription · Demo only, no charge' : 'No subscription · Not yet for sale'}
+          </small>
+        </div>
+      </div>
+      {demo ? (
+        <div class="sfNote">
+          <h3>Keep your question private</h3>
+          <p>
+            The report link under your free reading carries only the six cards, their order and orientation.
+            You choose what to write in the new form. Your earlier questions and saved readings stay separate.
+            Use invented situations in this local demo.
+          </p>
+          <p>
+            Use <a href="/my-reports">My Reports</a> to check delivery, read a finished report or request a
+            fresh access link. If you delete a report, your downloaded copies will stay on your device. Keep
+            your PDF and order number somewhere only you can access. Read our{' '}
+            <a href="/privacy-policy">Privacy Policy</a> for more about information on this site.
+          </p>
+        </div>
+      ) : (
+        <div class="sfNote">
+          <h3>Keep your question private</h3>
+          <p>
+            Read the examples without sharing a question, a name or an email address. All three stories are
+            fictional. The links beneath a free reading bring you to the samples without passing along the
+            cards you drew or the question on your mind.
+          </p>
+          <p>
+            If you want to try the exercise, write your question on paper. Mark the parts of a sample that
+            apply to you, cross out what doesn’t fit and add a detail only you know. If you save a PDF, your
+            notes belong wherever you choose to keep them. See our{' '}
+            <a href="/privacy-policy">Privacy Policy</a> for more about the site.
+          </p>
+        </div>
+      )}
+    </section>
+    <section class="sfSection sfFaq" id="faq">
+      <div class="sfHeading">
+        <h2>Frequently asked questions</h2>
+      </div>
+      {faq.map(([q, a]) => (
+        <details>
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>
+      ))}
+      <p>
+        For adults, reflection and entertainment.{' '}
+        <a href="/six-card-tarot">Start a free six-card reading →</a>
+      </p>
+    </section>
+  </div>
+</div>

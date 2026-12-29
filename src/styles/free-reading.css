@@ -295,3 +295,19 @@
 @media (prefers-reduced-motion: reduce) {
   #setup #spreadChoices label { transition: none; }
 }
+
+/* Appears only after an original six-card reading. */
+#stage .sixOffer {
+  max-width: 760px;
+  margin: 42px auto 0;
+  padding: 40px clamp(18px, 5vw, 60px) 32px;
+  text-align: center;
+  border: 1px solid #63506c;
+  border-radius: 20px;
+  background: linear-gradient(#181334a3,#110f24e6), url(/night-lake.webp) center/cover;
+}
+#stage .sixOffer .eyebrow {font:650 12px DM,sans-serif;letter-spacing:2px;text-transform:uppercase}
+#stage .sixOffer h2 {margin:12px auto;font-size:clamp(32px,4vw,43px)}
+#stage .sixOffer p {margin:0 auto 22px;max-width:490px;text-wrap:balance;line-height:1.6}
+#stage .sixOffer a:not(.btn) {display:flex;align-items:center;justify-content:center;min-height:48px;font-size:16px}
+#stage .sixOffer small {display:block;color:var(--mist);font-size:14px}

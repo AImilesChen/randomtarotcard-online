@@ -221,3 +221,21 @@ footer nav a:hover, footer #privacy-settings:hover { color: var(--gold); text-de
   }
   footer .navTitle { font-size: 11px; letter-spacing: .09em; margin: 0; }
 }
+
+#links .navPremium, #mobile-links .navPremium{color:var(--gold);font-weight:650;gap:7px}
+@media (min-width:1101px) and (max-width:1520px){
+ header:has(.navPremium){font-size:15px;padding-inline:20px;gap:12px}
+ header:has(.navPremium) .brand img{width:210px}
+ #links:has(.navPremium){gap:15px}
+}
+@media (min-width:1101px) and (max-width:1330px){
+ header:has(.navPremium) .savedBtn span{display:none}
+ header:has(.navPremium) .brand img{width:185px}
+ #links:has(.navPremium){gap:11px;font-size:14px}
+}
+#stage .scUpgrade{margin:40px auto 0;max-width:740px;text-align:center;background:linear-gradient(140deg,#302441,#16152e);padding:clamp(22px,4vw,42px);border:1px solid #826b58;border-radius:18px}
+#stage .scUpgrade h2{font-size:clamp(30px,4vw,42px);margin:14px auto}
+#stage .scUpgrade p{max-width:540px;margin:0 auto 20px;line-height:1.6;text-wrap:balance}
+#stage .scUpgrade small{display:block;margin-top:14px;font-size:14px;color:var(--mist)}
+#stage .scUpgrade a:not(.btn),.reportMention a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);text-decoration:none;font:570 16px/1.5 DM,sans-serif}
+#stage .reportMention,#spread-guide .reportMention{text-align:center;margin:22px auto 0}

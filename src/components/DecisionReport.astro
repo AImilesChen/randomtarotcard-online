@@ -1,0 +1,194 @@
+---
+import type { Sample } from '../lib/reports';
+import type { Picked } from '../lib/model';
+import { chapters } from '../lib/reports';
+import { cards } from '../lib/content';
+import ReportSpread from './ReportSpread.astro';
+interface Props {
+  publicSample?: boolean;
+  sample: Sample;
+  hand: Picked[];
+}
+const { sample: s, hand, publicSample = false } = Astro.props;
+const file = '/report-samples/' + s.id + '-decision-report.pdf';
+const demo = import.meta.env.PUBLIC_REPORT_COMMERCE === '1';
+const ref = '#' + s.id;
+const chapter = (i: number) => '0' + i + '   /   ' + chapters[i - 1];
+const positions = [
+  [1, 2],
+  [3, 4],
+];
+---
+
+<div class="rpReader" data-reader={s.id} hidden>
+  <div class="rpBar rpScreen">
+    <a href={ref}>← All samples</a>
+    <a class="rpDownload" download href={file}>
+      Download PDF ↓
+    </a>
+  </div>
+  <div class="rpColumns">
+    <nav class="rpIndex rpScreen" aria-label="Report chapters">
+      <span class="rpLabel">{s.topic} &nbsp; / &nbsp; Sample</span>
+      {chapters.map((name, i) => (
+        <button data-jump={i + 1}>
+          <small>0{i + 1}</small> {name}
+        </button>
+      ))}
+      {publicSample ? (
+        <a href="/six-card-tarot">Draw six cards free →</a>
+      ) : (
+        <a href={demo ? '/six-card-report/create' + ref + '/edit' : ref + '/preview'}>
+          {demo ? 'Try this example →' : 'Free preview →'}
+        </a>
+      )}
+    </nav>
+    <div class="rpMobileIndex rpScreen">
+      <label>
+        Jump to chapter
+        <select aria-label="Jump to chapter">
+          <option value="">Choose a section</option>
+          {chapters.map((name, i) => (
+            <option value={i + 1}>
+              {i + 1}. {name}
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
+    <article class="rpBook">
+      <section class="rpPaper rpCover" data-chapter="1">
+        <div class="rpLabel">Personal Tarot Report &nbsp; / &nbsp; {s.topic} sample</div>
+        {publicSample ? <h2 tabindex="-1">{s.title}</h2> : <h1 tabindex="-1">{s.title}</h1>}
+        <p class="rpSituation">{s.context}</p>
+        <div class="rpCoverArt" aria-hidden="true">
+          {hand.map((c) => (
+            <img
+              class:list={{ rpReverse: c.reversed }}
+              loading="lazy"
+              alt=""
+              width="78"
+              height="137"
+              src={'/cards/' + c.id + '.webp'}
+            />
+          ))}
+        </div>
+        <div class="rpLabel">{chapter(1)}</div>
+        <p>{s.insight}</p>
+        <blockquote>{s.ask}</blockquote>
+        <small>Fictional sample for adults · For reflection and entertainment</small>
+      </section>
+      <section class="rpPaper" data-chapter="2">
+        <span class="rpLabel">{chapter(2)}</span>
+        <h2>The spread at a glance</h2>
+        <ReportSpread hand={hand} notes={s.notes} />
+        <small class="rpCredit">
+          Art by Pamela Colman Smith · Scans credited to Holly Voley via Taro’s Tarot ·
+          randomtarotcard.online/about
+        </small>
+      </section>
+      <section class="rpPaper">
+        {[s.want, s.support].map(([title, first, second], i) => (
+          <div data-chapter={3 + i}>
+            <span class="rpLabel">{chapter(3 + i)}</span>
+            <h2>{title}</h2>
+            <div class="rpPair">
+              {positions[i].map((n) => {
+                const c = hand[n];
+                return (
+                  <span>
+                    <img
+                      loading="lazy"
+                      width="36"
+                      height="64"
+                      src={'/cards/' + c.id + '.webp'}
+                      class:list={{ rpReverse: c.reversed }}
+                      alt=""
+                    />
+                    {cards.find((item) => item.id === c.id)!.name}
+                    {c.reversed ? ' reversed' : ''}
+                  </span>
+                );
+              })}
+            </div>
+            <p>{first}</p>
+            <p>{second}</p>
+          </div>
+        ))}
+      </section>
+      <section class="rpPaper" data-chapter="5">
+        <span class="rpLabel">{chapter(5)}</span>
+        <h2>{s.pattern[0]}</h2>
+        <p>{s.pattern[1]}</p>
+        <p>{s.pattern[2]}</p>
+        <blockquote>{s.pattern[3]}</blockquote>
+        <p>{s.pattern[4]}</p>
+        <div class="rpWrite">What would change my mind?</div>
+      </section>
+      <section class="rpPaper" data-chapter="6">
+        <span class="rpLabel">{chapter(6)}</span>
+        <h2>Two ways forward</h2>
+        {s.paths.map(([title, detail, cost, check], i) => (
+          <div class="rpPath">
+            <h3>
+              <span>{i ? 'B' : 'A'}</span>
+              {title}
+            </h3>
+            <p>{detail}</p>
+            <p>
+              <b>The trade-off</b> {cost}
+            </p>
+            <p class="rpTest">{check}</p>
+          </div>
+        ))}
+        <div class="rpWrite">The option I want to explore first, and why</div>
+      </section>
+      <section class="rpPaper" data-chapter="7">
+        <span class="rpLabel">{chapter(7)}</span>
+        <h2>{s.scriptsTitle}</h2>
+        {s.scripts.map(([label, message]) => (
+          <div class="rpMessage">
+            <h3>{label}</h3>
+            <p>{message}</p>
+            <button class="rpScreen" data-copy aria-live="polite">
+              Copy message
+            </button>
+          </div>
+        ))}
+        <h3>Before you reply</h3>
+        <ul class="rpChecks">
+          {s.check.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <div class="rpWrite">In my own words</div>
+      </section>
+      <section class="rpPaper" data-chapter="8">
+        <span class="rpLabel">{chapter(8)}</span>
+        <h2>A week to look back on</h2>
+        <ol class="rpWeek">
+          {s.week.map((line, i) => (
+            <li>
+              <b>Day {i + 1}</b>
+              <span>{line}</span>
+            </li>
+          ))}
+        </ol>
+        <blockquote>{s.closing}</blockquote>
+        <small>
+          Sample only. These cards cannot predict an outcome or tell you what someone else thinks. You decide
+          what fits.
+        </small>
+        <div class="rpWrite">One thing I learned this week</div>
+      </section>
+      <div class="rpEnd rpScreen">
+        <a class="btn primary" download href={file}>
+          Download sample PDF ↓
+        </a>
+        {(demo || publicSample) && <a href="/six-card-tarot">Draw six cards free →</a>}
+        {demo && <a href={'/six-card-report/create' + ref + '/edit'}>Preview this example →</a>}
+        <a href={ref}>Explore other samples →</a>
+      </div>
+    </article>
+  </div>
+</div>

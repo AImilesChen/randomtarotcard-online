@@ -1,3 +1,4 @@
+import { reportPrice } from '../lib/report-price';
 import {
   sizes,
   pickLabels,
@@ -824,10 +825,40 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
       : r.cards.length === 1
         ? single(r.cards[0])
         : multi(r, theme, combined);
+  const commerce=import.meta.env.PUBLIC_REPORT_COMMERCE==='1';
+  const reportOffer = commerce && from==='own' && r.spread==='six' ? `
+    <aside class="sixOffer scUpgrade" aria-label="Personal Tarot Report">
+      <span class="eyebrow">✦ &nbsp; Personal Report</span>
+      <h2>Still deciding what to do?</h2>
+      <p>Use these six cards to compare two options, find words for a conversation and plan your next seven days.</p>
+      <a class="btn primary" target="_blank" rel="noopener" href="/six-card-report/create#draw=${encode(r)}">Preview My Report →</a>
+      <small>Free preview · ${reportPrice} once · Demo only</small>
+      <a href="/six-card-report#samples" target="_blank" rel="noopener">View complete samples ↗</a>
+    </aside>` : from==='own' && generator && r.spread==='one' ?
+    `<p class="reportMention"><a target="_blank" rel="noopener" href="/six-card-tarot">✦ Explore a free six-card spread ↗</a></p>` :
+    from==='own' && ((home && r.spread==='one')||r.spread==='love3'||r.spread==='career3'||r.spread==='three') ?
+    `<p class="reportMention"><a target="_blank" rel="noopener" href="/six-card-report#${r.spread==='love3'?'love':r.spread==='career3'?'career':'samples'}">✦ ${r.spread==='love3'?'See a six-card love report sample':r.spread==='career3'?'See a six-card career report sample':'Explore a personal six-card report'} ↗</a></p>` :
+    !commerce && import.meta.env.PUBLIC_REPORT_PILOT!=='1' && r.spread==='six' && from==='own' ? `
+    <aside class="sixOffer scUpgrade" aria-label="Sample tarot reports">
+      <span class="eyebrow">✦ Personal Report</span>
+      <h2>How could you use these six positions?</h2>
+      <p>Explore three fictional readings that turn a choice into two possible paths, words to use and a seven-day plan.</p>
+      <a class="btn primary" href="/six-card-report#samples" target="_blank" rel="noopener">Read Free Samples ↗</a>
+      <small>Planned price ${reportPrice} USD per report · Orders aren’t open yet</small>
+    </aside>` :
+    import.meta.env.PUBLIC_REPORT_PILOT === '1' && sixTool && r.spread === 'six' && from === 'own' ? `
+    <aside class="sixOffer" aria-label="Six-card report sample">
+      <span class="eyebrow">Personal Tarot Report</span>
+      <h2>Still deciding what to do?</h2>
+      <p>Try a reflection prompt with your six cards, or see how a sample report compares two choices and maps out a week.</p>
+      <a class="btn primary" target="_blank" rel="noopener" href="/six-card-report#draw=${encode(r)}">${import.meta.env.PUBLIC_REPORT_PILOT === '1' ? 'Try the AI Preview' : 'Try My Six Cards'} ↗</a>
+      <a target="_blank" rel="noopener" href="/six-card-report">Read a full sample ↗</a>
+      <small>${import.meta.env.PUBLIC_REPORT_PILOT === '1' ? 'Private trial · No payment' : 'Sample only · Not for sale yet'}</small>
+    </aside>` : '';
   const isGuided = guidedSpread(r.spread) || r.spread === 'three';
   show(`<section class="scene result${isGuided ? ' guidedResult' : ''}${r.spread === 'three' ? ' timelineResult' : ''}">${lead}${body}
     <div class="actions">${guide ? '' : isGuided ? controls + next + '<a href="/tarot-spreads">Try Another Spread →</a>' : (dayNote && from === 'own') ? controls + next : next + controls}
-    <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div></section>`);
+    <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div>${reportOffer}</section>`);
   if (guide && from === 'own' && measuring) observeReading();
   if (from === 'own' && measuring) {
     measuring = false;
@@ -862,6 +893,7 @@ async function historyList() {
     modal(
       u('history.heading'),
       `<p>${u('history.note')}</p>${list || '<p>' + (daily ? 'No saved readings here yet. Draw a card, then choose Save to Readings.' : u('history.empty')) + '</p><a class="btn primary" href="/">Draw a Card</a>'}
+  ${import.meta.env.PUBLIC_REPORT_COMMERCE==='1'?'<p><a href="/my-reports">Looking for a decision report? Open My Reports →</a></p>':''}
   <details><summary>Can I see my saved cards on another device?</summary>${u('share.notice')}</details>
   <details><summary>Will deleting a reading remove a link I sent?</summary>${u('share.extra')}</details>`,
       'bookmark',

@@ -1,6 +1,7 @@
 ---
 import { destinations, layoutLinks, mobileGroups, toolLinks } from '../lib/navigation';
 interface Props { active: string }
+const shop=import.meta.env.PUBLIC_REPORT_COMMERCE==='1';
 const { active } = Astro.props;
 const link = (key: keyof typeof destinations) => ({
   href: destinations[key][0],
@@ -45,6 +46,7 @@ const link = (key: keyof typeof destinations) => ({
         ))}
       </div>
     </div>
+    <a href="/six-card-report" class="navPremium" aria-current={active==='/six-card-report'?'page':undefined}><span aria-hidden="true">✦</span> Personal Report</a>
   </nav>
   <button class="savedBtn" data-action="history" aria-label="Saved Readings">
     <i class="icon bookmark"></i>
@@ -52,6 +54,7 @@ const link = (key: keyof typeof destinations) => ({
   </button>
   <button id="menu" popovertarget="mobile-links" aria-label="Open menu"><i class="icon menu"></i></button>
   <nav id="mobile-links" aria-label="Main" popover="auto">
+    <div class="navBlock"><a class="navPremium" href="/six-card-report" aria-current={active==='/six-card-report'?'page':undefined}>Personal Report <span aria-hidden="true">✦</span></a>{shop && <a href="/my-reports">My Reports <span aria-hidden="true">→</span></a>}</div>
     {mobileGroups.map(([title, items]) => (
       <div class="navBlock">
         <div class="navTitle">{title}</div>

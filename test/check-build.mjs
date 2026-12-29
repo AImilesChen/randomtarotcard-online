@@ -6,6 +6,7 @@ import { spreads } from '../src/lib/model.ts';
 const read = (file) => readFileSync(file, 'utf8');
 const origin = 'https://randomtarotcard.online';
 const routes = JSON.parse(read('content/routes.json'));
+routes.push({route:'/six-card-report'});
 const pages = new Map(routes.map(({route}) => [route, read('dist' + (route === '/' ? '/index' : route) + '.html')]));
 const sitemap = [...read('dist/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
 assert.deepEqual(sitemap, routes.map(p => origin + p.route));
@@ -34,7 +35,7 @@ const titles = new Set();
 const tools = [
   '/', '/tarot-card-generator', '/free-tarot-reading', '/tarot-spreads', '/three-card-tarot',
   '/six-card-tarot', '/tarot-card-meanings', '/yes-or-no-tarot', '/daily-tarot',
-  '/love-tarot', '/career-tarot', '/money-tarot', '/birth-tarot-card', '/tarot-card-combinations',
+  '/love-tarot', '/career-tarot', '/money-tarot', '/birth-tarot-card', '/tarot-card-combinations','/six-card-report',
 ];
 const mobileTools = [...tools, '/about', '/contact'];
 const footerPages = [...mobileTools, '/about#sources-and-credits', '/privacy-policy', '/terms', '/disclaimer', '/cookie-policy'];
@@ -53,7 +54,7 @@ for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
   assert.equal(hrefs(mobile).length, mobileTools.length);
   assert.deepEqual(new Set(hrefs(footer)), new Set(footerPages), route);
   assert.equal(footer.match(/<nav /g)?.length, 4);
-  assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card'].includes(route), route);
+  assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card','/six-card-report'].includes(route), route);
   assert.equal(header.match(/data-action="history"/g)?.length, 1);
   for (const id of ['nav-spreads','nav-tools','mobile-links']) {
     assert.ok(header.includes('popovertarget="' + id + '"'), route);
@@ -67,7 +68,17 @@ for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
 }
 console.log('Verified both menus, footer, active links and privacy controls across all pages including 404.');
 for (const [route, html] of pages) {
-  if (route === '/birth-tarot-card') {
+  if (route === '/six-card-report') {
+    assert.match(html,/\$6\.99/);
+    assert.match(html,/orders aren’t open yet/i);
+    assert.equal((html.match(/data-reader="/g)||[]).length,3);
+    assert.equal((html.match(/data-chapter="/g)||[]).length,24);
+    assert.doesNotMatch(html,/Simulate payment|\/my-reports|\/six-card-report\/create|<script type="module">|ahrefs-tag|@example\.test|Local demo|\$4\.99|id="shop"/i);
+    for(const id of ['love','career','personal']){
+      for(let n=1;n<=7;n++)for(const size of ['','-sm'])assert.ok(existsSync('dist/report-samples/pages/'+id+'-'+n+size+'.webp'));
+    }
+    assert.ok(!existsSync('dist/my-reports.html')&&!existsSync('dist/six-card-report/create.html'));
+  } else if (route === '/birth-tarot-card') {
     assert.match(html, /data-private-tool="birth"/);
     assert.doesNotMatch(html, /<script type="module">/);
     assert.ok(!html.includes('id="ahrefs-tag"'));
@@ -175,7 +186,7 @@ assert.equal(daily.match(/src="\/cards\/temperance.webp"/g)?.length, 3);
 assert.ok(daily.includes('src="/cards/ten-of-swords.webp"') && daily.includes('data-action="reading-top"'));
 assert.ok(daily.includes('href="/three-card-tarot"') && daily.includes('href="/tarot-card-generator"'));
 assert.ok(!daily.includes('id="reverse"'));
-assert.equal(pages.size, 98);
+assert.equal(pages.size, 99);
 const pairMain=pages.get('/tarot-card-combinations').match(/<main\b.*?<\/main>/s)[0];
 assert.equal(pairMain.match(/data-choice=/g).length,78);
 assert.equal(pairMain.match(/class="pairExample"/g).length,3);
