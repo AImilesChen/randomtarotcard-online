@@ -115,5 +115,3 @@ Saved readings stay in one browser profile. To open the same cards elsewhere, co
 ### Can I do another reading?
 
 Yes. Save any reading you want to keep, then choose **Start a New Reading**. You can change the spread or explore a new question.
-
-[Tarot Card Generator](/tarot-card-generator) · [All Card Meanings](/tarot-card-meanings) · [Tarot Spreads](/tarot-spreads)

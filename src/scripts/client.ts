@@ -705,15 +705,13 @@ function multi(r: Reading, panel: string, theme?: ThemeReadings, combined?: Comb
     : theme ? 'Your ' + layout.title.toLowerCase() + ' reading' : `Your <span class="cardCount">${r.cards.length}-card</span> reading`;
   const sharedNote = r.spread === 'three' && source === 'shared' ? '<p class="timelineShared">Someone shared these cards with you. Their question is private.</p>' : '';
   const pairs = !combined && !theme && (r.spread === 'three' || r.spread === 'six') ? readTogether(r.cards.map(c => side(c))) : [];
-  const jump = r.spread === 'love3' ? '' :
-    '<a class="jumpTopics freeDetailLink" href="#pos-1">Read all ' + r.cards.length + ' card meanings free ↓</a>';
   const connection = combined ? `<section class="guidedTogether" id="cards-together">
     <h2>Your three cards together</h2><p>${combined.together}</p>
     <h3>${r.spread === 'money3' ? 'Try this without spending' : 'One thing to try'}</h3><p>${combined.action}</p>
-    ${combined.check ? '<h3>' + (r.spread === 'money3' ? 'What to notice' : 'What to look for') + '</h3><p>' + combined.check + '</p>' : ''}${jump}</section>`
+    ${combined.check ? '<h3>' + (r.spread === 'money3' ? 'What to notice' : 'What to look for') + '</h3><p>' + combined.check + '</p>' : ''}</section>`
     : guidedSpread(r.spread) ? '<p>Only the individual meanings loaded.</p>' + button('reload', 'Retry Combined Reading')
     : pairs.length ? `<section class="freeConnections"><h2>Reading your cards together</h2>
-    ${pairs.map(([label, prompt]) => `<p><strong>${label}</strong> ${prompt}</p>`).join('')}${r.spread === 'three' ? '<p>The full timeline didn’t load. Your cards are still here.</p>' + button('reload', 'Retry Combined Reading') : ''}${jump}</section>` : '';
+    ${pairs.map(([label, prompt]) => `<p><strong>${label}</strong> ${prompt}</p>`).join('')}${r.spread === 'three' ? '<p>The full timeline didn’t load. Your cards are still here.</p>' + button('reload', 'Retry Combined Reading') : ''}</section>` : '';
   return `<h1>${heading}</h1>${sharedNote}<div class="summary ${r.spread}">${slots}</div>${connection}${panel}<div class="rows">${rows}</div>`;
 }
 async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLElement | null) {

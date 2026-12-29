@@ -151,5 +151,3 @@ A card can’t establish another person’s intentions. Start with something you
 ### Is a longer spread more accurate?
 
 More cards give you more questions to consider. They don’t improve the odds of predicting an event. For a simpler view of change over time, try a [three-card reading](/three-card-tarot).
-
-[Look Up a Card](/tarot-card-meanings) · [Choose Another Spread](/free-tarot-reading) · [Tarot Disclaimer](/disclaimer)

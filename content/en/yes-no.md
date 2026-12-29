@@ -101,5 +101,3 @@ A card offers a symbolic perspective. It can’t confirm facts, reveal another p
 ### What can someone see if I share my reading?
 
 Anyone with the link can open the card, its direction and the reading. Your typed question is left out. Saved readings stay in this browser profile.
-
-[All Card Meanings](/tarot-card-meanings) · [Tarot Card Generator](/tarot-card-generator) · [Tarot Disclaimer](/disclaimer)

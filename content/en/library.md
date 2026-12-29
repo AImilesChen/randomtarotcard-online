@@ -82,4 +82,4 @@ Readers may notice different details. Test an interpretation against your questi
 
 The guide draws on traditional imagery and everyday examples. [Sources and Credits](/about#sources-and-credits) lists the references and artwork used on this site.
 
-[Back to search ↑](#library) · [Draw a Card](/) · [Start a Free Reading](/free-tarot-reading)
+[Back to search ↑](#library)

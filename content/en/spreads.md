@@ -68,4 +68,4 @@ Yes. The positions stay the same. If your deck uses different names or imagery, 
 
 Choose “Save in This Browser” after the reading. Open Saved Readings in the same browser profile to find your cards again. Your typed question stays out of the saved reading.
 
-[Back to all six spreads ↑](#spread-guide) · [Start a free reading](/free-tarot-reading)
+[Back to all six spreads ↑](#spread-guide)

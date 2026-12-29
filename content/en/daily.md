@@ -78,7 +78,7 @@ This page keeps your first draw for the day. For another card, use the [Tarot Ca
 
 ### Why is my card different on another device?
 
-The card stays in the browser profile where you drew it. A different device or browser has its own storage. Clearing site data, blocking storage or closing a private session can reset the card.
+The card stays in the browser profile where you drew it. A different device or browser has its own [local storage](/cookie-policy). Clearing site data, blocking storage or closing a private session can reset the card.
 
 ### Can the same card appear two days in a row?
 
@@ -95,5 +95,3 @@ Choose **Save to Readings** and confirm to keep a copy in **Saved Readings** bey
 ### Can daily tarot predict my future?
 
 A random draw can give you a question to consider. It can’t tell you what will happen. Your own experience is the best way to judge whether the reading fits.
-
-[Explore All 78 Cards](/tarot-card-meanings) · [Browser Storage](/cookie-policy)

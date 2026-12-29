@@ -264,7 +264,7 @@ There’s no fixed time span. A conversation yesterday may explain today’s hes
 
 ### When will the future card happen?
 
-The third card has no scheduled date. It offers a possible direction to explore. You can choose a time to revisit the reading, perhaps after your next practice session or conversation. When you get there, compare your expectations with what actually changed.
+The third card has no scheduled date. It offers a possible direction to explore. Tarot is for [reflection and entertainment](/disclaimer). You can choose a time to revisit the reading, perhaps after your next practice session or conversation. When you get there, compare your expectations with what actually changed.
 
 ### How do I get an upright-only reading?
 
@@ -288,6 +288,4 @@ Choose Save in This Browser after you reveal your reading. You can find it under
 
 ### What can someone see if I share my reading?
 
-The link lets anyone who has it see the three cards in order, including their upright or reversed positions. Your question is left out. The recipient can forward the link, and deleting a reading in your browser won’t disable a copy someone else already has.
-
-For reflection and entertainment. [What a reading can tell you](/disclaimer) · [Privacy Policy](/privacy-policy)
+The link lets anyone who has it see the three cards in order, including their upright or reversed positions. The link leaves out your question. The recipient can forward the link, and deleting a reading in your browser won’t disable a copy someone else already has. See the [Privacy Policy](/privacy-policy) for details.

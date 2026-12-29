@@ -277,5 +277,3 @@ Choose Save in This Browser to keep a reading in [this browser profile](/cookie-
 ### What can someone see if I share a link?
 
 The link contains the spread, the cards, their order and their directions. It leaves out the example question. Anyone with the link can view and forward the reading. Deleting your saved copy won’t disable a link you’ve shared.
-
-[Compare tarot spreads](/tarot-spreads) · [Browse all 78 card meanings](/tarot-card-meanings) · [Tarot Disclaimer](/disclaimer)

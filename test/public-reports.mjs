@@ -148,18 +148,16 @@ try {
         1,
       );
       assert.equal(await page.locator('.rows article').count(), count);
-      if (spread === 'love3') {
-        assert.equal(await page.locator('.freeDetailLink, #love-faq .endlinks').count(), 0);
-        for (const position of [1, 2, 3]) {
-          await page.locator('.summary a[href="#pos-' + position + '"]').click();
-          assert.equal(await page.evaluate(() => document.activeElement.id), 'pos-' + position);
-        }
-        await page.locator('#love-faq [data-action=reading-top]').click();
-        assert.equal(await page.evaluate(() => document.activeElement.id), 'stage');
-      } else {
-        await page.locator('.freeDetailLink').click();
-        assert.equal(await page.evaluate(() => document.activeElement.id), 'pos-1');
+      assert.equal(await page.locator('.freeDetailLink, :is(.guidedTogether,.freeConnections) a[href^="#pos-"]').count(), 0);
+      for (let position = 1; position <= count; position++) {
+        await page.locator('.summary a[href="#pos-' + position + '"]').click();
+        assert.equal(await page.evaluate(() => document.activeElement.id), 'pos-' + position);
       }
+    }
+    if (path !== '/') {
+      assert.equal(await page.locator('.faq .endlinks').count(), 0, path);
+      await page.locator('.faq [data-action=reading-top]').click();
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'stage', path);
     }
     if (spread === 'money3') assert.match(await offer.innerText(), /No financial advice/);
     for (const width of [320, 390, 768, 1440]) {
@@ -266,6 +264,15 @@ try {
   await page.goto(origin + '/#reading=v1.love3.ace-of-wands~r.ten-of-swords~r.eight-of-pentacles~u');
   await visible('.summary.love3');
   assert.equal(await page.locator('.readingOffer,.readingReminder').count(), 0);
+  for (const [path, target] of [['/tarot-card-meanings', '#library'], ['/tarot-spreads', '#spread-guide']]) {
+    await page.goto(origin + path);
+    const back = page.locator('.faq .endlinks a');
+    assert.equal(await back.count(), 1);
+    assert.equal(await back.getAttribute('href'), target);
+    await back.click();
+    await page.locator(target).waitFor({ state: 'visible' });
+    await page.waitForFunction((selector) => document.querySelector(selector).getBoundingClientRect().top < innerHeight, target);
+  }
   assert.deepEqual(errors, []);
   console.log(
     'Public build passed. Sample reader, deep links, 21 pages, mobile, menus, free draw, no private routes or external calls.',

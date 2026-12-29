@@ -279,5 +279,3 @@ An explicit save keeps your reading in [this browser’s storage](/cookie-policy
 ### What can someone see if I share a link?
 
 The link includes the spread type, the three cards, their order and their directions. It leaves out the example question. Anyone with the link can view and forward the reading, even after you delete a saved copy.
-
-[Compare tarot spreads](/tarot-spreads) · [Browse all 78 card meanings](/tarot-card-meanings) · [Tarot Disclaimer](/disclaimer)
