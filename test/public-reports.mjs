@@ -34,6 +34,16 @@ try {
   });
   await page.goto(origin + '/six-card-report');
   await page.evaluate(() => document.fonts.ready);
+  const sources = JSON.parse(readFileSync('content/reports/samples.json', 'utf8'));
+  const chapters = await page.locator('.sfChapters li').evaluateAll((items) =>
+    items.map((li) => [li.querySelector('a').hash, li.querySelector('blockquote').textContent.slice(1, -1)]),
+  );
+  const topics = ['love', 'career', 'love', 'personal', 'career', 'love', 'career', 'personal'];
+  assert.equal(chapters.length, topics.length);
+  for (const [i, [hash, quote]] of chapters.entries()) {
+    assert.equal(hash, '#' + topics[i] + '/read');
+    assert.ok(quote && JSON.stringify(sources.find((s) => s.id === topics[i])).includes(quote));
+  }
   const visible = (q) => page.locator(q).first().waitFor();
   for (const w of [320, 360, 390, 430, 768, 1024, 1101, 1220, 1280, 1331, 1440, 1536, 1920]) {
     await page.setViewportSize({ width: w, height: 860 });

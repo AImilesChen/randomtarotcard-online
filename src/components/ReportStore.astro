@@ -15,14 +15,14 @@ const steps = demo ? demoSteps : sampleSteps;
 const faq = demo ? demoFaq : sampleFaq;
 const [love, career, garden] = samples;
 const excerpts = [
-  love.ask,
-  career.ask,
-  garden.ask,
-  love.pattern[3],
-  career.pattern[3],
-  garden.paths[0][3],
-  career.scripts[0][1],
-  love.week[3],
+  { sample: love, line: love.ask },
+  { sample: career, line: career.notes[0] },
+  { sample: love, line: 'Has this conversation actually taken place since you started talking again?' },
+  { sample: garden, line: 'Try asking who would open the gate if the first volunteer woke up ill.' },
+  { sample: career, line: career.pattern[3] },
+  { sample: love, line: love.paths[0][3] },
+  { sample: career, line: career.scripts[0][1] },
+  { sample: garden, line: garden.week[4] },
 ];
 const features = [
   'Full meanings for all six positions',
@@ -296,8 +296,8 @@ const features = [
         </p>
         <p>
           The sample offers another question for exactly that possibility. “{love.pattern[3]}” Your answer
-          could change what you want to discuss before Sunday. That’s why the form invites one specific detail
-          about your situation.
+          could change what you want to discuss before Sunday. One concrete detail can change which question
+          is worth asking.
         </p>
       </div>
     </section>
@@ -317,8 +317,8 @@ const features = [
             <span class="sfNum">0{i + 1}</span>
             <h3>{title}</h3>
             <p>{body}</p>
-            <blockquote>“{excerpts[i]}”</blockquote>
-            <a href={'#' + samples[i % 3].id + '/read'}>{samples[i % 3].topic} sample →</a>
+            <blockquote>“{excerpts[i].line}”</blockquote>
+            <a href={'#' + excerpts[i].sample.id + '/read'}>{excerpts[i].sample.topic} sample →</a>
           </li>
         ))}
       </ol>
