@@ -43,8 +43,28 @@ if (meaningGuide) setupMeaningGuide(meaningGuide);
 const directory = el('#spread-guide');
 const pairTool = el('#pair-tool');
 if (pairTool) {
-  void import('./combinations').then(({setupPairs}) => setupPairs(pairTool))
-    .catch(() => { el('#pair-unavailable').hidden = false; });
+  // Remember one intent while the route-specific module is in flight.
+  const entry = pairTool.querySelectorAll<HTMLButtonElement>('.pairChoose, #pair-draw');
+  let queued: HTMLButtonElement | undefined;
+  const queue = (event: Event) => {
+    queued = event.currentTarget as HTMLButtonElement;
+    el('#pair-notice').textContent = 'Loading cards…';
+  };
+  entry.forEach(button => {
+    button.addEventListener('click', queue);
+    button.disabled = false;
+  });
+  void import('./combinations')
+    .then(({ setupPairs }) => {
+      entry.forEach(button => button.removeEventListener('click', queue));
+      setupPairs(pairTool);
+      if (queued?.isConnected && !dialog.open) queued.click();
+    })
+    .catch(() => {
+      entry.forEach(button => { button.disabled = true; });
+      el('#pair-notice').textContent = '';
+      el('#pair-unavailable').hidden = false;
+    });
 }
 const birth = el('#birth');
 if (birth) {

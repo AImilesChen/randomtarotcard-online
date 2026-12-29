@@ -19,7 +19,7 @@ const examples = ['the-lovers','the-moon','two-of-pentacles'].map((id,i) =>
     <div class="pairSlots">
       {['first','second'].map((position,i) =>
         <div class="pairSlot">
-          <button class="pairChoose" aria-haspopup="dialog" aria-controls="pair-picker">
+          <button class="pairChoose" aria-haspopup="dialog" aria-controls="pair-picker" disabled>
             <span class="pairArt"><img width="180" height="320" src="/iris-back.webp" alt="" /></span>
             <span class="pairName">Choose {position} card</span>
           </button>
@@ -44,7 +44,7 @@ const examples = ['the-lovers','the-moon','two-of-pentacles'].map((id,i) =>
     </div>
   </div>
   <div class="pairRandom">
-    <button class="btn primary" id="pair-draw"><i class="icon shuffle" aria-hidden="true"></i>Draw Two Random Cards</button>
+    <button class="btn primary" id="pair-draw" disabled><i class="icon shuffle" aria-hidden="true"></i>Draw Two Random Cards</button>
     <label class="switch"><input type="checkbox" id="pair-reversals" checked/><span></span>Include reversals</label>
     <button id="pair-clear" hidden>Start Over</button>
   </div>

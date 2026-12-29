@@ -23,6 +23,24 @@ try {
   };
   const title = el('.pairText h2');
   const search = el('#pair-search');
+  // A first tap just after consent must work even on a slow connection.
+  for (const selector of ['.pairChoose', '#pair-draw']) {
+    const chunk = '**/_astro/combinations.*.js';
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    await p.route(chunk, async route => { await gate; await route.continue(); });
+    await p.goto('about:blank');
+    await p.goto(path, { waitUntil: 'domcontentloaded' });
+    try {
+      await click(selector);
+      assert.equal(await el('#pair-notice').innerText(), 'Loading cards…');
+    } finally {
+      release();
+    }
+    await el(selector === '.pairChoose' ? '#pair-search' : '.pairAsk').waitFor();
+    await p.unroute(chunk);
+  }
+  console.log('PASS first tap with delayed picker script and random draw');
   for (const [width, height] of [
     [320, 568],
     [375, 667],
