@@ -28,7 +28,7 @@ export function setupNavigation() {
   }
   function position(panel: HTMLElement, trigger: HTMLElement) {
     const bounds = header.getBoundingClientRect();
-    const limit = banner && !banner.hidden ? banner.getBoundingClientRect().top - 8 : window.innerHeight;
+    const limit = banner && !banner.hidden && getComputedStyle(banner).position === 'fixed' ? banner.getBoundingClientRect().top - 8 : window.innerHeight;
     panel.style.setProperty('--available', Math.max(100, limit - bounds.bottom - 8) + 'px');
     if (trigger !== menu) {
       const group = trigger.parentElement!.getBoundingClientRect();

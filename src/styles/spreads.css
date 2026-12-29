@@ -45,7 +45,7 @@
 }
 .spreadGrid a:is(:hover, :focus-visible) { border-color: var(--gold); background-color: #372648; }
 .spreadGrid a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-body:has(#analytics:not([hidden])) .spreadGrid a { scroll-margin-bottom: 150px; }
+body:has(#analytics[data-manual="true"]:not([hidden])) .spreadGrid a { scroll-margin-bottom: 150px; }
 .spreadCaption strong {
   display: flex;
   align-items: center;

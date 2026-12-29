@@ -58,20 +58,20 @@
 }
 @font-face {
   font-family: Card;
-  src: url(/fonts/CormorantGaramond-Variable.ttf);
+  src: url(/fonts/CormorantGaramond-Variable.woff2) format("woff2");
   font-weight: 300 700;
   font-display: swap;
 }
 @font-face {
   font-family: Card;
-  src: url(/fonts/CormorantGaramond-Italic-Variable.ttf);
+  src: url(/fonts/CormorantGaramond-Italic-Variable.woff2) format("woff2");
   font-weight: 300 700;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: DM;
-  src: url(/fonts/DMSans-Variable.ttf);
+  src: url(/fonts/DMSans-Variable.woff2) format("woff2");
   font-weight: 100 1000;
   font-display: swap;
 }
@@ -981,8 +981,18 @@ legend {
   font-size: 24px;
 }
 .six div,
+.sixPosition,
 .summary.six a {
   width: 135px;
+}
+.sixDeck { width: 100%; }
+.sixDeck .sixPosition { min-width: 0; }
+.sixDeck:hover .back { border-color: var(--gold); }
+.summary.six .orientation {
+  display: block;
+  margin-top: 4px;
+  color: var(--mist);
+  font: 500 14px/1.4 DM, sans-serif;
 }
 .miniFan {
   --cw: 112px;
@@ -1435,16 +1445,28 @@ dialog details {
 }
 .record {
   display: grid;
-  grid-template-columns: 112px auto;
+  grid-template-columns: 112px minmax(0, 1fr);
+  column-gap: 16px;
   text-align: left;
   align-items: center;
   padding: 16px 0;
   border-top: 1px solid var(--line);
 }
 .record .thumbnails {
+  position: relative;
   grid-row: span 2;
   justify-content: start;
   padding-left: 32px;
+}
+.record .thumbnails small {
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  background: var(--panel);
+  color: var(--gold);
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
 }
 .record img {
   width: 54px;
@@ -1514,13 +1536,18 @@ body:has(#analytics:not([hidden])) {
     bottom: max(8px, env(safe-area-inset-bottom));
     padding: 10px 12px;
   }
-  body:has(#analytics:not([hidden])) #setup.oneDraw {
-    --card-width: min(58vw, max(105px, calc(35svh - 96px)));
-    padding-block: 14px 148px;
-    gap: 16px;
+  #analytics[data-manual="false"] {
+    position: static;
+    transform: none;
+    margin: 12px auto max(24px, env(safe-area-inset-bottom));
+    max-height: none;
   }
-  body:has(#analytics:not([hidden])) .revealCard {
-    gap: 16px;
+  body:has(#analytics[data-manual="false"]:not([hidden])) {
+    padding-bottom: 0;
+  }
+  body:has(#analytics[data-manual="false"]:not([hidden])) #setup.six-card {
+    min-height: 0;
+    padding-bottom: 12px;
   }
 }
 .record p {
@@ -1563,6 +1590,7 @@ body:has(#analytics:not([hidden])) {
     gap: 28px;
   }
   .six > div,
+  .sixPosition,
   .summary.six > a {
     width: min(100%, 122px);
   }
@@ -2114,8 +2142,11 @@ body:has(#analytics:not([hidden])) {
     margin-top: 22px;
   }
   .record {
-    grid-template-columns: 95px minmax(0, 1fr);
+    grid-template-columns: 82px minmax(0, 1fr);
+    column-gap: 12px;
   }
+  .record img { width: 46px; margin-left: -28px; }
+  .record .thumbnails { padding-left: 28px; }
   .record a,
   .record button {
     font-size: 14px;
@@ -2146,8 +2177,9 @@ body:has(#analytics:not([hidden])) {
     margin: 16px auto 6px;
   }
   #setup .slots.six .back {
-    max-width: 62px;
+    max-width: clamp(48px, calc(7svh + 8px), 62px);
   }
+  #setup.six-card .switch { margin-block: 4px; }
   #setup .miniFan {
     height: 123px;
     --cw: 67px;
@@ -2247,7 +2279,7 @@ body:has(#analytics:not([hidden])) {
   #setup .slots {
     margin: 28px auto 10px;
   }
-  #setup .slots.six > div {
+  #setup .slots.six > .sixPosition {
     width: 116px;
   }
   #setup .slots.six em {
@@ -2275,7 +2307,7 @@ body:has(#analytics:not([hidden])) {
   }
 }
 @media (min-width: 761px) and (max-width: 1159px) and (min-height: 841px) {
-  #setup .slots.six > div {
+  #setup .slots.six > .sixPosition {
     max-width: 98px;
   }
 }

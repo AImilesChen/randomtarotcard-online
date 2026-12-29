@@ -67,7 +67,7 @@ const active = detail ? destinations.library[0] : route;
     {(route === '/daily-tarot' || route === '/') && <link rel="stylesheet" href={dailyStyles} />}
     {(yes || route === '/') && <link rel="stylesheet" href={yesStyles} />}
     {(free || route === '/three-card-tarot' || route === '/love-tarot' || route === '/career-tarot' || route === '/money-tarot' || route === '/') && <link rel="stylesheet" href={topicStyles} />}
-    {free && <link rel="stylesheet" href={freeStyles} />}
+    {(free || route === '/six-card-tarot') && <link rel="stylesheet" href={freeStyles} />}
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0C0D21" />
     <meta name="referrer" content="no-referrer" />
@@ -83,8 +83,9 @@ const active = detail ? destinations.library[0] : route;
     {route === '/404' && <meta name="robots" content="noindex,follow" />}
     {route === '/' && <link rel="preload" href="/iris-back.webp" as="image" />}
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:site_name" content="Random Tarot Card" />

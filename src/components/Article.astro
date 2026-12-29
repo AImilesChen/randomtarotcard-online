@@ -6,6 +6,7 @@ import LibraryGuide from './LibraryGuide.astro';
 import SpreadGuide from './SpreadGuide.astro';
 import YesGuide from './YesGuide.astro';
 import TopicGuide from './TopicGuide.astro';
+import SixGuide from './SixGuide.astro';
 import TimelineGuide from './TimelineGuide.astro';
 import FreeGuide from './FreeGuide.astro';
 import { html, blocks } from '../lib/content';
@@ -34,6 +35,8 @@ const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 
     <DailyGuide sections={sections} />
   ) : name === 'yes-no' ? (
     <YesGuide sections={sections} />
+  ) : name === 'six-card' ? (
+    <SixGuide sections={sections} />
   ) : name === 'three-card' ? (
     <TimelineGuide sections={sections} />
   ) : topic ? (
@@ -43,7 +46,7 @@ const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 
   ) : (
     <div class="prose" set:html={html(sections.map((s) => '## ' + s).join('\n\n'))} />
   )}
-  <section class="faq" id={topic ? name + '-faq' : name === 'three-card' ? 'three-faq' : undefined}>
+  <section class="faq" id={topic ? name + '-faq' : name === 'three-card' ? 'three-faq' : name === 'six-card' ? 'six-faq' : undefined}>
     <h2>{faq[0]}</h2>
     {faq.map(
       (s, i) =>
@@ -56,7 +59,7 @@ const footer = faq.slice(1).filter((s, i, a) => !s.startsWith('### ') && !a[i - 
     )}
     {name === 'generator' && <button class="btn deckReturn" data-action="deck-top">Back to the Deck ↑</button>}
     {(name === 'yes-no' || name === 'daily') && <button class="btn primary" data-action="reading-top">Back to the Card ↑</button>}
-    {(topic || name === 'three-card') && <button class="btn primary" data-action="reading-top">Back to the Cards ↑</button>}
+    {(topic || name === 'three-card' || name === 'six-card') && <button class="btn primary" data-action="reading-top">Back to the Cards ↑</button>}
     {name === 'free-reading' && <button class="btn primary" data-action="reading-top">Back to Spreads ↑</button>}
     <div class="endlinks" set:html={html(footer.join('\n\n'))} />
   </section>

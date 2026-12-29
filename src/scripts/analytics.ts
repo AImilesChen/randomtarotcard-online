@@ -198,7 +198,8 @@ export function setupAnalytics(whenReady?: () => void) {
   settings.hidden = false;
   let choice = readChoice();
 
-  function render(open: boolean) {
+  function render(open: boolean, manual = false) {
+    panel.setAttribute('data-manual', String(manual));
     panel.hidden = !open;
     settings.setAttribute('aria-expanded', String(open));
     note.hidden = !running;
@@ -235,7 +236,7 @@ export function setupAnalytics(whenReady?: () => void) {
   deny.onclick = () => choose(false);
   allow.onclick = () => choose(true);
   settings.onclick = () => {
-    render(true);
+    render(true, true);
     deny.focus();
   };
   panel.onkeydown = (e) => {

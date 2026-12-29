@@ -140,15 +140,15 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
           <span><span class="back"></span><b>0{i + 1}</b><em>{s}</em></span>
         ))}
       </button>
-    ) : !generator && !free && !yn && !daily && (
-      <div class:list={['slots', layout, theme && 'themed']}>
+    ) : layout === 'six' && (
+      <button class="slots six sixDeck" type="button" data-action="start" aria-label="Shuffle the deck to pick six cards">
         {positions.map((s) => (
-          <div>
+          <span class="sixPosition">
             <span class="back"></span>
             <em>{s}</em>
-          </div>
+          </span>
         ))}
-      </div>
+      </button>
     )}
     {guided && <div id="guidedFocus" data-clarity-mask="true" role="status" hidden>
       <span></span><button type="button" data-action="clear-prompt" aria-label="Clear example question">×</button>

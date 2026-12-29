@@ -42,3 +42,65 @@
 
 https://randomtarotcard-online.chenminjian08.workers.dev/*
   X-Robots-Tag: noindex, nofollow
+
+# Keep Cloudflare's automatic Web Analytics beacon out of static HTML.
+# Preserve revalidation and leave compression of scripts, data and images alone.
+/
+  Cache-Control: public, no-transform, no-cache
+
+/tarot-card-generator
+  Cache-Control: public, no-transform, no-cache
+
+/daily-tarot
+  Cache-Control: public, no-transform, no-cache
+
+/free-tarot-reading
+  Cache-Control: public, no-transform, no-cache
+
+/love-tarot
+  Cache-Control: public, no-transform, no-cache
+
+/career-tarot
+  Cache-Control: public, no-transform, no-cache
+
+/money-tarot
+  Cache-Control: public, no-transform, no-cache
+
+/birth-tarot-card
+  Cache-Control: public, no-transform, no-cache
+
+/tarot-spreads
+  Cache-Control: public, no-transform, no-cache
+
+/three-card-tarot
+  Cache-Control: public, no-transform, no-cache
+
+/six-card-tarot
+  Cache-Control: public, no-transform, no-cache
+
+/yes-or-no-tarot
+  Cache-Control: public, no-transform, no-cache
+
+/tarot-card-meanings
+  Cache-Control: public, no-transform, no-cache
+
+/about
+  Cache-Control: public, no-transform, no-cache
+
+/contact
+  Cache-Control: public, no-transform, no-cache
+
+/privacy-policy
+  Cache-Control: public, no-transform, no-cache
+
+/terms
+  Cache-Control: public, no-transform, no-cache
+
+/disclaimer
+  Cache-Control: public, no-transform, no-cache
+
+/cookie-policy
+  Cache-Control: public, no-transform, no-cache
+
+/tarot-card-meanings/*
+  Cache-Control: public, no-transform, no-cache

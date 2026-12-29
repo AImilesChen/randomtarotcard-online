@@ -51,6 +51,19 @@ directory?.addEventListener('click', e => {
   const link = (e.target as Element).closest<HTMLAnchorElement>('a[data-spread]');
   if (link) metric('spread_opened', 'spreads', link.dataset.spread);
 });
+// Keep the first-visit choice in the reading flow on smaller screens.
+// The footer can still reopen settings in place after a decision.
+const consentPanel = el('#analytics');
+const narrow = matchMedia('(max-width: 960px)');
+function placeConsent() {
+  if (!consentPanel) return;
+  const anchor = narrow.matches
+    ? document.querySelector('#workspace, #spread-guide, .guideSky, #library .libSingle, .information')
+    : null;
+  (anchor ?? document.querySelector('footer'))?.after(consentPanel);
+}
+placeConsent();
+narrow.addEventListener('change', placeConsent);
 setupAnalytics(() => {
   if (el('article.detail')) metric('card_meaning_viewed', 'detail', undefined, 'direct');
   else if (directory) metric('tool_view', 'spreads');
@@ -62,7 +75,8 @@ const yesTool = tool === 'yes-no';
 const freeReading = tool === 'free-reading';
 const timeline = tool === 'three-card';
 const guidedTool = timeline ? 'three' : themeFor(tool);
-const guidedPicks = freeReading || !!guidedTool;
+const sixTool = tool === 'six-card';
+const guidedPicks = freeReading || sixTool || !!guidedTool;
 const prompts = {
   three: ['What shaped this situation?', 'What can you notice or influence now?', 'Where might this pattern lead?'],
   love3: ['What helps you feel close to someone?', 'What keeps happening between you?', 'What could you say or do next?'],
@@ -81,10 +95,12 @@ setupNavigation();
 if (tool || el('#library'))
   enableMeaningReturn(
     () => {
+      placeConsent();
       syncHash();
       if (daily) refreshDay();
     },
     () => {
+      placeConsent();
       if (!tool || (source === 'own' && !meaningCounted)) {
         meaningCounted = metric(
           'card_meaning_viewed',
@@ -205,7 +221,7 @@ dialog.addEventListener('click', (e) => {
 function focusStage() {
   stage.focus({ preventScroll: true });
   // On short screens reserve room above the fixed consent panel for the reveal button.
-  if (stage.querySelector('.selecting .slots.themed') && innerHeight <= 740 &&
+  if (!narrow.matches && stage.querySelector('.selecting .slots.themed') && innerHeight <= 740 &&
       document.querySelector('#analytics:not([hidden])')) {
     stage.scrollIntoView({ block: 'start', behavior: 'instant' });
     return;
@@ -261,6 +277,7 @@ function reset() {
     labelReadingTop('Back to the Cards ↑');
     document.querySelectorAll<HTMLButtonElement>('.topicGuide [data-action$="-prompt"]').forEach(b => b.disabled = false);
   }
+  if (sixTool) labelReadingTop('Back to the Cards ↑');
   if (daily) labelReadingTop('Back to the Card ↑');
   stage.hidden = true;
   stage.replaceChildren();
@@ -488,7 +505,7 @@ if (yesTool && question instanceof HTMLTextAreaElement) {
   });
 }
 function draw() {
-  if ((yesTool || daily || guidedTool) && (reading || setup.hidden || !setup.isConnected)) return;
+  if ((yesTool || daily || guidedTool || sixTool) && (reading || setup.hidden || !setup.isConnected)) return;
   if (generator) return generatorDraw(0);
   if (!fresh()) return;
   if (daily) {
@@ -652,7 +669,7 @@ function multi(r: Reading, theme?: ThemeReadings, combined?: Combined) {
   const layout = spreads[r.spread];
   const slots = r.cards.map((c, i) => {
     const index = r.spread === 'career3' || r.spread === 'money3' ? '<small>0' + (i + 1) + '</small>' : (i + 1) + ' · ';
-    const orientation = r.spread === 'money3' || r.spread === 'three' ? '<small class="orientation" aria-hidden="true">' + display(c) + '</small>' : '';
+    const orientation = r.spread === 'money3' || r.spread === 'three' || r.spread === 'six' ? '<small class="orientation" aria-hidden="true">' + display(c) + '</small>' : '';
     return `<a href="#pos-${i + 1}">${face(c)}<b>${index}${positionLabel(r.spread, i)}</b><span>${side(c).name}</span>${orientation}</a>`;
   }).join('');
   const rows = r.cards
@@ -679,7 +696,7 @@ function multi(r: Reading, theme?: ThemeReadings, combined?: Combined) {
     ? (source === 'shared' ? 'Shared three-card reading' : 'Saved three-card reading')
     : theme ? 'Your ' + layout.title.toLowerCase() + ' reading' : `Your <span class="cardCount">${r.cards.length}-card</span> reading`;
   const sharedNote = r.spread === 'three' && source === 'shared' ? '<p class="timelineShared">Someone shared these cards with you. Their question is private.</p>' : '';
-  const pairs = !combined && !theme && (r.spread === 'three' || freeReading || home) ? readTogether(r.cards.map(c => side(c))) : [];
+  const pairs = !combined && !theme && (r.spread === 'three' || r.spread === 'six') ? readTogether(r.cards.map(c => side(c))) : [];
   const connection = combined ? `<section class="guidedTogether" id="cards-together">
     <h2>Your three cards together</h2><p>${combined.together}</p>
     <h3>${r.spread === 'money3' ? 'Try this without spending' : 'One thing to try'}</h3><p>${combined.action}</p>
@@ -744,7 +761,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
     return;
   }
   if (reading !== r) return;
-  const lead = dayNote || r.spread === 'three' ? '' : from === 'shared'
+  const lead = dayNote || r.spread === 'three' || (r.spread === 'six' && from === 'saved') ? '' : from === 'shared'
       ? `<h2>${u('shared.title')}</h2><p>${u('shared.note')}</p>`
       : from === 'saved' ? '<h2>Saved Readings</h2>' : '';
   const next = dayNote
@@ -752,7 +769,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
       ? '<p>' + (temporaryDaily ? 'This card couldn’t be kept in this browser. Reloading may change it.' : 'Your next card is available after local midnight.') + '</p><a class="separateDraw" href="/">Draw a separate random card →</a>'
       : '<a class="btn primary" href="/daily-tarot">Go to My Daily Card</a>'
     : from !== 'own'
-      ? `<a class="btn primary" href="${theme || r.spread === 'yes' || r.spread === 'three' ? spreads[r.spread].url : '/free-tarot-reading'}">Start My Own Reading</a>`
+      ? `<a class="btn primary" href="${r.spread !== 'one' ? spreads[r.spread].url : '/free-tarot-reading'}">Start My Own Reading</a>`
       : button(
             'again',
             pickMode
@@ -810,7 +827,7 @@ async function historyList() {
     const list = records
       .map((entry, index) => {
         const r = decode(entry.key, ids)!;
-        return `<article class="record"><div class="thumbnails">${r.cards.slice(0, 3).map(face).join('')}</div>
+        return `<article class="record"><div class="thumbnails">${r.cards.slice(0, 3).map(face).join('')}${r.cards.length > 3 ? '<small>+' + (r.cards.length - 3) + '</small>' : ''}</div>
    <h3>${spreads[r.spread].label}</h3><p>${historyDate(entry)}</p>
    <div><button data-action="open" data-row="${index}">Open Reading</button><button data-action="delete" data-row="${index}">Delete Reading</button></div></article>`;
       })
@@ -978,7 +995,7 @@ document.addEventListener('click', (event) => {
     case 'reading-top':
       if (setup.hidden) focusStage();
       else {
-        el(guidedTool ? '.guidedDeck' : daily ? '.dailyBack' : yesTool ? '.answerCard' : '[name="spread"]:checked').focus({ preventScroll: true });
+        el(sixTool ? '.sixDeck' : guidedTool ? '.guidedDeck' : daily ? '.dailyBack' : yesTool ? '.answerCard' : '[name="spread"]:checked').focus({ preventScroll: true });
         scrollTo(0, 0);
       }
       break;

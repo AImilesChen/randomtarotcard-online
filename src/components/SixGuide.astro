@@ -1,0 +1,66 @@
+---
+import { blocks, html } from '../lib/content';
+import { spreads } from '../lib/model';
+interface Props { sections: string[] }
+const [positions, pairs, garden, writers, ...notes] = Astro.props.sections;
+const cases = [
+  { text: garden, cards: ['the-hermit', 'three-of-cups', 'five-of-wands', 'three-of-pentacles', 'ten-of-wands', 'temperance'], reversed: [] as number[] },
+  { text: writers, cards: ['ace-of-swords', 'wheel-of-fortune', 'five-of-cups', 'six-of-cups', 'eight-of-wands', 'queen-of-pentacles'], reversed: [2, 5] },
+];
+const [title, ...parts] = blocks(positions);
+---
+<div class="sixGuide prose">
+  <nav aria-label="Six-card reading guide">
+    <a class="jumpTopics" href="#six-positions">Positions</a>
+    <a class="jumpTopics" href="#six-examples">Examples</a>
+    <a class="jumpTopics" href="#six-faq">FAQ</a>
+  </nav>
+  <h2 id="six-positions">{title}</h2>
+  <ol class="positions">
+    {spreads.six.slots.map((label, i) => (
+      <li><h3>{i+1} · {label}</h3><p>{parts[i*2].replace(/^### \d+\. /, '')}</p><p>{parts[i*2+1]}</p></li>
+    ))}
+  </ol>
+  <div set:html={html('## ' + pairs)} />
+  <h2 id="six-examples">Two six-card tarot reading examples</h2>
+  {cases.map(({text, cards, reversed}, index) => {
+    const [question, intro, ...body] = blocks(text.trim());
+    if (body.length !== cards.length * 2 + 1) throw Error('Check the six example positions');
+    return <section>
+      <h3>{index + 1}. {question}</h3>
+      <p>{intro}</p>
+      <ol class="examples">
+        {cards.map((slug, i) => (
+          <li>
+            <img src={'/cards/'+slug+'.webp'} alt="" loading="lazy" width="80" height="140" class:list={{inverted: reversed.includes(i)}} />
+            <div>
+              <strong>{i+1} · {spreads.six.slots[i]}</strong>
+              <h4><a href={'/tarot-card-meanings/'+slug}>{body[i*2].slice(4)}</a>{reversed.includes(i) && ' (reversed)'}</h4>
+              <p>{body[i*2+1]}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="conclusion" set:html={html(body.at(-1)!)} />
+    </section>
+  })}
+  <div set:html={html(notes.map(s => '## ' + s).join('\n\n'))} />
+</div>
+<style>
+  nav { display:flex; gap:12px 24px; justify-content:center; flex-wrap:wrap; padding:16px 0; border-block:1px solid var(--line); }
+  nav a { font-size:16px; }
+  ol.positions, ol.examples { list-style:none; padding:0; }
+  .positions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:34px; }
+  li { border-top:1px solid var(--line); padding-top:16px; }
+  li h3, li p { margin:0 0 6px; }
+  .positions p:first-of-type { color:var(--ivory); font-weight:600; }
+  section { margin-block:36px 52px; }
+  section > h3 { font: 560 clamp(25px,3vw,31px)/1.2 var(--serif); }
+  .examples li { display:grid; grid-template-columns:auto 1fr; gap:clamp(14px,3vw,26px); }
+  .examples img { width:clamp(56px,16vw,80px); height:auto; margin:4px 0; border-radius:5px; rotate:0deg; }
+  .examples .inverted { rotate:180deg; }
+  .examples strong { font-size:14px; color:var(--mist); }
+  h4 { margin:4px 0 8px; font:560 24px/1.15 var(--serif); }
+  .conclusion { padding:2px 20px; border-left:2px solid var(--gold); background:var(--panel); }
+  @media(max-width:620px) { .positions {grid-template-columns:1fr} }
+</style>

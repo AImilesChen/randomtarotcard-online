@@ -6,6 +6,12 @@ A free English-language site for adults to explore 78 tarot cards, draw one card
 
 Use Node.js 24. Run **npm ci** and **npm run dev**. Run **npm test**, **npm run check**, **npm run build** and **npm run preview** to verify the static output.
 
+## Six-card reading
+
+The six-card decision spread and Free Reading use the same pick history, pair prompts and direction labels. Two illustrated examples live in content/en/six-card.md and src/components/SixGuide.astro. With the local preview running, run **node test/six-browser.mjs**. Set BASE_URL for a different localhost port, CHROME_PATH for a local Chromium executable and optionally QA_DIR for screenshots.
+
+The HTML cache rules opt out of automatic Cloudflare beacon injection while leaving CSP intact. Keep the rules aligned with content/routes.json. Verify the no-transform response directive and the absence of the injected script again at the production edge. Font CSS uses Latin WOFF2 subsets of the original variable fonts in public/fonts. Keep the OFL notices with the originals and subsets.
+
 ## Single readings
 
 The one-card result and 78 static guides share editorial copy in content/one-card.json, the card Markdown and the existing practice prompts. The build produces /single-readings.json. Only single draws request it, alongside /deck.json. The daily, yes/no and positional readings keep their own formats. The optional GA4 events single_topics_viewed and single_practice_viewed measure section visibility on opted-in original draws, without a card ID or direction.

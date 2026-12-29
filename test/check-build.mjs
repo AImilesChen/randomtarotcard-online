@@ -13,6 +13,23 @@ assert.equal(new Set(sitemap).size, routes.length);
 assert.match(read('dist/robots.txt'), /^User-agent: \*\s+Allow: \/\s+Sitemap: https:\/\/randomtarotcard\.online\/sitemap\.xml\s*$/);
 assert.match(read('dist/_headers'), /workers\.dev\/\*\s+X-Robots-Tag: noindex/);
 assert.match(read('dist/404.html'), /noindex/);
+// HTML alone opts out of proxy injection. Never relax script-src for the beacon.
+const headers = read('dist/_headers');
+assert.ok(!headers.includes('static.cloudflareinsights.com'));
+for (const [path, page] of pages) {
+  const rule = path.startsWith('/tarot-card-meanings/') ? '/tarot-card-meanings/*' : path;
+  assert.ok(headers.includes('\n' + rule + '\n  Cache-Control: public, no-transform, no-cache'), path);
+  assert.ok(!page.includes('static.cloudflareinsights.com'),path);
+  for (const [icon, sizes] of [['ico', '16x16 32x32 48x48'],['svg','any'],['192.png','192x192']]) {
+    assert.ok([...page.matchAll(/<link rel="icon"[^>]*>/g)].some(([tag]) =>
+      tag.includes(icon + '"') && tag.includes('sizes="'+sizes+'"')), path);
+  }
+}
+const sixGuide = pages.get('/six-card-tarot');
+assert.ok(sixGuide.includes('id="six-examples"'));
+assert.equal((sixGuide.match(/<summary[ >]/g)||[]).length,9);
+assert.equal((sixGuide.match(/<img src="\/cards\//g)||[]).length,12);
+assert.equal((sixGuide.match(/class="inverted"/g)||[]).length,2);
 const titles = new Set();
 const tools = [
   '/', '/tarot-card-generator', '/free-tarot-reading', '/tarot-spreads', '/three-card-tarot',
