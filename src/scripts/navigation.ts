@@ -4,7 +4,6 @@ export function setupNavigation() {
   const menu = header.querySelector<HTMLButtonElement>('#menu')!;
   const panels = header.querySelectorAll<HTMLElement>('[popover]');
   const native = typeof HTMLElement.prototype.showPopover === 'function';
-  const banner = document.querySelector<HTMLElement>('#analytics');
   const isOpen = (panel: HTMLElement) => native ? panel.matches(':popover-open') : panel.classList.contains('open');
   function close(panel: HTMLElement) {
     if (!isOpen(panel)) return;
@@ -28,8 +27,7 @@ export function setupNavigation() {
   }
   function position(panel: HTMLElement, trigger: HTMLElement) {
     const bounds = header.getBoundingClientRect();
-    const limit = banner && !banner.hidden && getComputedStyle(banner).position === 'fixed' ? banner.getBoundingClientRect().top - 8 : window.innerHeight;
-    panel.style.setProperty('--available', Math.max(100, limit - bounds.bottom - 8) + 'px');
+    panel.style.setProperty('--available', Math.max(100, window.innerHeight - bounds.bottom - 8) + 'px');
     if (trigger !== menu) {
       const group = trigger.parentElement!.getBoundingClientRect();
       panel.style.setProperty('--center', group.left + group.width / 2 + 'px');
@@ -44,7 +42,6 @@ export function setupNavigation() {
     });
   }
   window.addEventListener('resize', fit);
-  if (banner) new ResizeObserver(fit).observe(banner);
   panels.forEach(panel => {
     const trigger = header.querySelector<HTMLButtonElement>('[popovertarget="' + panel.id + '"]')!;
     if (native) {

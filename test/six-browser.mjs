@@ -50,7 +50,7 @@ try {
     const box = await cta.boundingBox();
     console.log(width, height, 'Shuffle bottom', Math.ceil(box.y + box.height));
     if ([320, 375, 390, 430].includes(width)) assert.ok(box.y + box.height <= height);
-    if (width <= 960) assert.ok((await el('#analytics').boundingBox()).y >= box.y + box.height);
+    assert.ok((await el('footer #analytics').boundingBox()).y >= box.y + box.height);
     await cta.click({ trial: true });
     await el('#reverse').focus();
     if (width === 390) {
@@ -159,7 +159,7 @@ try {
   assert.equal(await el('#analytics').isVisible(), false);
   await snap('declined');
   await el('#privacy-settings').click();
-  assert.equal(await el('#analytics').evaluate((n) => getComputedStyle(n).position), 'fixed');
+  assert.equal(await el('#analytics').evaluate((n) => getComputedStyle(n).position), 'static');
   await el('#allow').click();
   await el('#privacy-settings').click();
   await el('#decline').click();

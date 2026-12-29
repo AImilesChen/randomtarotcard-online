@@ -54,6 +54,7 @@ for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
   assert.equal(hrefs(mobile).length, mobileTools.length);
   assert.deepEqual(new Set(hrefs(footer)), new Set(footerPages), route);
   assert.equal(footer.match(/<nav /g)?.length, 4);
+  assert.equal(footer.includes('id="analytics"'), footer.includes('id="privacy-settings"'), route);
   assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card','/six-card-report'].includes(route), route);
   assert.equal(header.match(/data-action="history"/g)?.length, 1);
   for (const id of ['nav-spreads','nav-tools','mobile-links']) {

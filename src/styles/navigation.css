@@ -191,7 +191,6 @@ footer nav a:hover, footer #privacy-settings:hover { color: var(--gold); text-de
     border-radius: 0 0 14px 14px;
     border-top: none;
   }
-  body:has(#analytics:not([hidden])) #mobile-links { max-height: var(--available, calc(100dvh - 226px)); }
   .navBlock .navTitle { padding: 20px 6px 6px; }
   #mobile-links a {
     display: flex;

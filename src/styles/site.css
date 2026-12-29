@@ -899,44 +899,6 @@ legend {
     font-size: clamp(16px, 4.5vw, 20px);
   }
 }
-@media (max-height: 940px) {
-  body:has(#analytics:not([hidden])) #setup.themed h1:before {
-    display: none;
-  }
-  body:has(#analytics:not([hidden])) #setup.themed .slots {
-    margin-block: 12px 6px;
-  }
-}
-@media (max-height: 740px) {
-  body:has(#analytics:not([hidden])) #setup.themed .back {
-    max-width: min(22vw, clamp(46px, 24svh - 90px, 88px));
-  }
-  body:has(#analytics:not([hidden])) #stage .selecting .slots.themed :is(.back, .slot) {
-    max-width: clamp(38px, 25svh - 104px, 68px);
-    margin-bottom: 4px;
-  }
-  body:has(#analytics:not([hidden])) #stage .selecting:has(.themed) .ready {
-    font-size: 22px;
-    margin-block: 24px;
-  }
-}
-@media (max-height: 610px) {
-  body:has(#analytics:not([hidden])) #setup.money .slots {
-    margin-block: 6px 0;
-  }
-  body:has(#analytics:not([hidden])) #setup.money .slots .back {
-    margin-bottom: 4px;
-  }
-  body:has(#analytics:not([hidden])) #setup.money .trust {
-    margin-top: 6px;
-    font-size: 14px;
-    line-height: 1.23;
-  }
-  body:has(#analytics:not([hidden])) #setup.themed .lead {
-    font-size: 14px;
-    margin-block: 6px;
-  }
-}
 .summary.money3 b { text-wrap: balance; }
 .slots:is(.career3, .money3) em {
   font-size: clamp(17px, 2vw, 22px);
@@ -1491,64 +1453,39 @@ dialog details {
 #privacy-settings {
   text-align: left;
 }
-#analytics {
-  position: fixed;
-  bottom: max(14px, env(safe-area-inset-bottom));
-  left: 16px;
-  z-index: 45;
+footer #analytics {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9px;
-  width: min(338px, calc(100% - 32px));
-  padding: 14px;
-  background: var(--panel);
-  color: var(--ivory);
-  box-shadow: 0 6px 24px #05031866;
-  border: 1px solid #68577a;
-  border-radius: 16px;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  width: min(1260px, 92%);
+  margin: 24px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
   font-size: 14px;
-  line-height: 1.4;
-  max-height: 75svh;
-  overflow: auto;
+  line-height: 1.5;
 }
-#analytics p, #analytics small {
-  grid-column: 1/-1;
-  margin: 0;
-}
+#analytics p, #analytics small { max-width: none; margin: 0; }
+#analytics p a { color: var(--gold); text-decoration: underline; }
+#analytics small { grid-column: 1; }
 #analytics button {
+  grid-row: 1 / span 2;
+  min-width: 146px;
   min-height: 44px;
   border: 1px solid var(--gold);
   border-radius: 22px;
   color: var(--gold);
 }
+#analytics #decline { grid-column: 2; }
+#analytics #allow { grid-column: 3; }
 #analytics button:hover, #analytics button[aria-pressed=true] {
   background: var(--gold);
   color: var(--ink);
 }
-body:has(#analytics:not([hidden])) {
-  padding-bottom: 180px;
-}
-@media (max-width: 960px) {
-  #analytics {
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(460px, calc(100% - 20px));
-    bottom: max(8px, env(safe-area-inset-bottom));
-    padding: 10px 12px;
-  }
-  #analytics[data-manual="false"] {
-    position: static;
-    transform: none;
-    margin: 12px auto max(24px, env(safe-area-inset-bottom));
-    max-height: none;
-  }
-  body:has(#analytics[data-manual="false"]:not([hidden])) {
-    padding-bottom: 0;
-  }
-  body:has(#analytics[data-manual="false"]:not([hidden])) #setup.six-card {
-    min-height: 0;
-    padding-bottom: 12px;
-  }
+@media (max-width: 800px) {
+  footer #analytics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #analytics p, #analytics small { grid-column: 1 / -1; }
+  #analytics #decline, #analytics #allow { grid-column: auto; grid-row: auto; min-width: 0; }
 }
 .record p {
   margin: 0;

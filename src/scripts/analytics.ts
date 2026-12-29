@@ -205,8 +205,7 @@ export function setupAnalytics(whenReady?: () => void) {
   settings.hidden = false;
   let choice = readChoice();
 
-  function render(open: boolean, manual = false) {
-    panel.setAttribute('data-manual', String(manual));
+  function render(open: boolean) {
     panel.hidden = !open;
     settings.setAttribute('aria-expanded', String(open));
     note.hidden = !running;
@@ -239,11 +238,12 @@ export function setupAnalytics(whenReady?: () => void) {
       /* The choice applies only to this page. */
     }
     applyChoice();
+    settings.focus({ preventScroll: true });
   }
   deny.onclick = () => choose(false);
   allow.onclick = () => choose(true);
   settings.onclick = () => {
-    render(true, true);
+    render(true);
     deny.focus();
   };
   panel.onkeydown = (e) => {

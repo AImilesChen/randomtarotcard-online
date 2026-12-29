@@ -1,3 +1,4 @@
+import { readingOffer } from './reading-offer';
 import { reportPrice } from '../lib/report-price';
 import {
   sizes,
@@ -77,19 +78,6 @@ directory?.addEventListener('click', e => {
   const link = (e.target as Element).closest<HTMLAnchorElement>('a[data-spread]');
   if (link) metric('spread_opened', 'spreads', link.dataset.spread);
 });
-// Keep the first-visit choice in the reading flow on smaller screens.
-// The footer can still reopen settings in place after a decision.
-const consentPanel = el('#analytics');
-const narrow = matchMedia('(max-width: 960px)');
-function placeConsent() {
-  if (!consentPanel) return;
-  const anchor = narrow.matches
-    ? document.querySelector('#workspace, #pair-tool, #spread-guide, .guideSky, #library .libSingle, .information')
-    : null;
-  (anchor ?? document.querySelector('footer'))?.after(consentPanel);
-}
-placeConsent();
-narrow.addEventListener('change', placeConsent);
 setupAnalytics(() => {
   if (el('article.detail')) metric('card_meaning_viewed', 'detail', undefined, 'direct');
   else if (pairTool) metric('tool_view', 'combinations');
@@ -122,12 +110,10 @@ setupNavigation();
 if (tool || pairTool || el('#library'))
   enableMeaningReturn(
     () => {
-      placeConsent();
       syncHash();
       if (daily) refreshDay();
     },
     () => {
-      placeConsent();
       if (pairTool) return;
       if (!tool || (source === 'own' && !meaningCounted)) {
         meaningCounted = metric(
@@ -248,12 +234,6 @@ dialog.addEventListener('click', (e) => {
 });
 function focusStage() {
   stage.focus({ preventScroll: true });
-  // On short screens reserve room above the fixed consent panel for the reveal button.
-  if (!narrow.matches && stage.querySelector('.selecting .slots.themed') && innerHeight <= 740 &&
-      document.querySelector('#analytics:not([hidden])')) {
-    stage.scrollIntoView({ block: 'start', behavior: 'instant' });
-    return;
-  }
   scrollTo({ top: 0, behavior: 'instant' });
 }
 let depth: IntersectionObserver | undefined;
@@ -597,7 +577,7 @@ function loadSingles() {
   return singleRequest;
 }
 
-function extended(c: Picked, guide: SingleGuide, actions: string) {
+function extended(c: Picked, guide: SingleGuide, actions: string, reminder: string) {
   const a = side(c);
   const topics = [
     ['Love & relationships', guide.love],
@@ -616,7 +596,7 @@ function extended(c: Picked, guide: SingleGuide, actions: string) {
       <a class="jumpTopics" href="#reading-topics">Love, work &amp; money ↓</a>
     </div>
   </div>
-  <div class="quickActions">${actions}</div>
+  <div class="quickActions">${actions}</div>${reminder}
   <section class="readingMore">
     <h2 class="topicStart" id="reading-topics">What this card means for you</h2>
     <div class="aspects">${topics.map(([label, topic]) => `<article>
@@ -693,7 +673,7 @@ function single(c: Picked) {
  <h1>${a.name}</h1><span class="badge">${display(c)}</span>
  ${intro}<hr><b>A question to consider</b><em>${a.question}</em>${detail(c)}</div></div>`;
 }
-function multi(r: Reading, theme?: ThemeReadings, combined?: Combined) {
+function multi(r: Reading, panel: string, theme?: ThemeReadings, combined?: Combined) {
   const layout = spreads[r.spread];
   const slots = r.cards.map((c, i) => {
     const index = r.spread === 'career3' || r.spread === 'money3' ? '<small>0' + (i + 1) + '</small>' : (i + 1) + ' · ';
@@ -725,14 +705,15 @@ function multi(r: Reading, theme?: ThemeReadings, combined?: Combined) {
     : theme ? 'Your ' + layout.title.toLowerCase() + ' reading' : `Your <span class="cardCount">${r.cards.length}-card</span> reading`;
   const sharedNote = r.spread === 'three' && source === 'shared' ? '<p class="timelineShared">Someone shared these cards with you. Their question is private.</p>' : '';
   const pairs = !combined && !theme && (r.spread === 'three' || r.spread === 'six') ? readTogether(r.cards.map(c => side(c))) : [];
+  const jump = '<a class="jumpTopics freeDetailLink" href="#pos-1">Read all ' + r.cards.length + ' card meanings free ↓</a>';
   const connection = combined ? `<section class="guidedTogether" id="cards-together">
     <h2>Your three cards together</h2><p>${combined.together}</p>
     <h3>${r.spread === 'money3' ? 'Try this without spending' : 'One thing to try'}</h3><p>${combined.action}</p>
-    ${combined.check ? '<h3>' + (r.spread === 'money3' ? 'What to notice' : 'What to look for') + '</h3><p>' + combined.check + '</p>' : ''}</section>`
+    ${combined.check ? '<h3>' + (r.spread === 'money3' ? 'What to notice' : 'What to look for') + '</h3><p>' + combined.check + '</p>' : ''}${jump}</section>`
     : guidedSpread(r.spread) ? '<p>Only the individual meanings loaded.</p>' + button('reload', 'Retry Combined Reading')
     : pairs.length ? `<section class="freeConnections"><h2>Reading your cards together</h2>
-    ${pairs.map(([label, prompt]) => `<p><strong>${label}</strong> ${prompt}</p>`).join('')}${r.spread === 'three' ? '<p>The full timeline didn’t load. Your cards are still here.</p>' + button('reload', 'Retry Combined Reading') : ''}</section>` : '';
-  return `<h1>${heading}</h1>${sharedNote}<div class="summary ${r.spread}">${slots}</div>${connection}<div class="rows">${rows}</div>`;
+    ${pairs.map(([label, prompt]) => `<p><strong>${label}</strong> ${prompt}</p>`).join('')}${r.spread === 'three' ? '<p>The full timeline didn’t load. Your cards are still here.</p>' + button('reload', 'Retry Combined Reading') : ''}${jump}</section>` : '';
+  return `<h1>${heading}</h1>${sharedNote}<div class="summary ${r.spread}">${slots}</div>${connection}${panel}<div class="rows">${rows}</div>`;
 }
 async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLElement | null) {
   reading = r;
@@ -817,16 +798,8 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   const limit = money
     ? 'This reading is for reflection and entertainment. It can’t predict gains or losses or tell you how to manage your money.'
     : u('result.limit');
-  const body = dayNote ? dailyResult(r.cards[0], dayNote) : guide
-    ? extended(r.cards[0], guide, controls + next + (generator && from === 'own'
-        ? '<button class="changeSettings" data-action="settings">Change Draw Settings</button>' : ''))
-    : answer
-      ? answerResult(r.cards[0], answer)
-      : r.cards.length === 1
-        ? single(r.cards[0])
-        : multi(r, theme, combined);
   const commerce=import.meta.env.PUBLIC_REPORT_COMMERCE==='1';
-  const reportOffer = commerce && from==='own' && r.spread==='six' ? `
+  const privateOffer = commerce && from==='own' && r.spread==='six' ? `
     <aside class="sixOffer scUpgrade" aria-label="Personal Tarot Report">
       <span class="eyebrow">✦ &nbsp; Personal Report</span>
       <h2>Still deciding what to do?</h2>
@@ -834,17 +807,6 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
       <a class="btn primary" target="_blank" rel="noopener" href="/six-card-report/create#draw=${encode(r)}">Preview My Report →</a>
       <small>Free preview · ${reportPrice} once · Demo only</small>
       <a href="/six-card-report#samples" target="_blank" rel="noopener">View complete samples ↗</a>
-    </aside>` : from==='own' && generator && r.spread==='one' ?
-    `<p class="reportMention"><a target="_blank" rel="noopener" href="/six-card-tarot">✦ Explore a free six-card spread ↗</a></p>` :
-    from==='own' && ((home && r.spread==='one')||r.spread==='love3'||r.spread==='career3'||r.spread==='three') ?
-    `<p class="reportMention"><a target="_blank" rel="noopener" href="/six-card-report#${r.spread==='love3'?'love':r.spread==='career3'?'career':'samples'}">✦ ${r.spread==='love3'?'See a six-card love report sample':r.spread==='career3'?'See a six-card career report sample':'Explore a personal six-card report'} ↗</a></p>` :
-    !commerce && import.meta.env.PUBLIC_REPORT_PILOT!=='1' && r.spread==='six' && from==='own' ? `
-    <aside class="sixOffer scUpgrade" aria-label="Sample tarot reports">
-      <span class="eyebrow">✦ Personal Report</span>
-      <h2>How could you use these six positions?</h2>
-      <p>Explore three fictional readings that turn a choice into two possible paths, words to use and a seven-day plan.</p>
-      <a class="btn primary" href="/six-card-report#samples" target="_blank" rel="noopener">Read Free Samples ↗</a>
-      <small>Planned price ${reportPrice} USD per report · Orders aren’t open yet</small>
     </aside>` :
     import.meta.env.PUBLIC_REPORT_PILOT === '1' && sixTool && r.spread === 'six' && from === 'own' ? `
     <aside class="sixOffer" aria-label="Six-card report sample">
@@ -855,10 +817,25 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
       <a target="_blank" rel="noopener" href="/six-card-report">Read a full sample ↗</a>
       <small>${import.meta.env.PUBLIC_REPORT_PILOT === '1' ? 'Private trial · No payment' : 'Sample only · Not for sale yet'}</small>
     </aside>` : '';
+  const generatorLink = from==='own' && generator && r.spread==='one' ?
+    `<p class="reportMention"><a target="_blank" rel="noopener" href="/six-card-tarot">✦ Explore a free six-card spread ↗</a></p>` :
+    '';
+  const canExtend = r.cards.length === 3 && pile.length >= 3;
+  const { panel, compact } = from === 'own' && !privateOffer && !generatorLink && import.meta.env.PUBLIC_REPORT_PILOT !== '1'
+    ? readingOffer(r.spread, canExtend)
+    : { panel: '', compact: '' };
+  const body = dayNote ? dailyResult(r.cards[0], dayNote) : guide
+    ? extended(r.cards[0], guide, controls + next + (generator && from === 'own'
+        ? '<button class="changeSettings" data-action="settings">Change Draw Settings</button>' : ''), compact)
+    : answer
+      ? answerResult(r.cards[0], answer)
+      : r.cards.length === 1
+        ? single(r.cards[0])
+        : multi(r, panel, theme, combined);
   const isGuided = guidedSpread(r.spread) || r.spread === 'three';
-  show(`<section class="scene result${isGuided ? ' guidedResult' : ''}${r.spread === 'three' ? ' timelineResult' : ''}">${lead}${body}
+  show(`<section class="scene result${isGuided ? ' guidedResult' : ''}${r.spread === 'three' ? ' timelineResult' : ''}">${lead}${body}${r.cards.length > 1 ? compact : panel}
     <div class="actions">${guide ? '' : isGuided ? controls + next + '<a href="/tarot-spreads">Try Another Spread →</a>' : (dayNote && from === 'own') ? controls + next : next + controls}
-    <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div>${reportOffer}</section>`);
+    <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div>${privateOffer}${generatorLink}</section>`);
   if (guide && from === 'own' && measuring) observeReading();
   if (from === 'own' && measuring) {
     measuring = false;
@@ -1018,6 +995,28 @@ document.addEventListener('click', (event) => {
     return;
   }
   switch (target.dataset.action) {
+    case 'extra-cards': {
+      if (!reading || source !== 'own' || reading.cards.length !== 3 || pile.length < 3) break;
+      // Picks were spliced out of the shuffled deck. Leave the original spread intact for save and share.
+      const extra = el('#extraCards');
+      if (!extra.childElementCount) {
+        const slots = [['want', 'What You Hope For'], ['fear', 'What You Fear'], ['support', 'What Could Support You']];
+        extra.innerHTML = slots.map(([key, title], i) => {
+          const c = pile[i];
+          const note = data.interpretations[[c.id, direction(c), 'six', key].join(':')];
+          return `<article>${face(c)}<div><b>${i + 4} · ${title}</b>
+            <h3>${side(c).name} · ${display(c)}</h3><p>${note || side(c).meaning}</p></div></article>`;
+        }).join('') + '<small>These extra cards stay on this page. Save and Share include only your original three cards.</small>';
+      }
+      extra.hidden = !extra.hidden;
+      target.setAttribute('aria-expanded', String(!extra.hidden));
+      target.textContent = extra.hidden ? 'Show Extra Cards' : 'Hide Extra Cards';
+      if (!extra.hidden) {
+        extra.focus({ preventScroll: true });
+        target.scrollIntoView({ block: 'start' });
+      }
+      break;
+    }
     case 'answer-zoom':
       if (reading?.spread === 'yes' || reading?.spread === 'daily') {
         const card = reading.cards[0];

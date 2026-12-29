@@ -1,6 +1,24 @@
 export function setupGallery(root: HTMLElement) {
   const all = (q: string) => Array.from(root.querySelectorAll<HTMLElement>(q));
   const covers = all('[data-cover]');
+  const label = root.querySelector<HTMLElement>('.sfIntro .sfOver')!;
+  const sampleButton = root.querySelector<HTMLAnchorElement>('.sfCopy .primary[href="#samples"]');
+  const targeted = location.hash.startsWith('#report-');
+  const intro = root.querySelector<HTMLElement>('.sfCopy > p')!;
+  const topics = [
+    [
+      'Personal Love Report',
+      'Explore the pattern between you, compare two ways forward and find words for a conversation about what you need.',
+    ],
+    [
+      'Personal Career Report',
+      'Compare two paths at work, prepare a question for your next conversation and plan a small experiment this week.',
+    ],
+    [
+      'Personal Decision Report',
+      'Compare two options through six cards, consider the support you have and sketch out a first step for the week ahead.',
+    ],
+  ];
   const modal = root.querySelector<HTMLDialogElement>('#sfZoom')!;
   const panel = modal.querySelector<HTMLElement>('.sfZoomBody')!;
   const scale = modal.querySelector<HTMLButtonElement>('#sfScale')!;
@@ -41,6 +59,14 @@ export function setupGallery(root: HTMLElement) {
   function choose(i: number) {
     topic = i;
     page = 1;
+    if (targeted) {
+      label.textContent = '✦ ' + topics[i][0];
+      intro.textContent = topics[i][1];
+      if (sampleButton) {
+        sampleButton.href = '#' + covers[i].dataset.cover + '/read';
+        sampleButton.textContent = 'Read Free Sample →';
+      }
+    }
     covers.forEach((e, j) => (e.hidden = i !== j));
     all('[data-excerpt]').forEach((e, j) => (e.hidden = i !== j));
     all('[data-sf-topic]').forEach((b) =>
@@ -108,7 +134,11 @@ export function setupGallery(root: HTMLElement) {
   }
   function sync() {
     if (modal.open) modal.close();
-    const i = covers.findIndex((e) => e.dataset.cover === location.hash.slice(1).split('/')[0]);
+    const key = location.hash
+      .slice(1)
+      .split('/')[0]
+      .replace(/^report-/, '');
+    const i = covers.findIndex((e) => e.dataset.cover === key);
     if (i >= 0) choose(i);
   }
   window.addEventListener('hashchange', sync);

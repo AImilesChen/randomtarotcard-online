@@ -45,7 +45,6 @@
 }
 .spreadGrid a:is(:hover, :focus-visible) { border-color: var(--gold); background-color: #372648; }
 .spreadGrid a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-body:has(#analytics[data-manual="true"]:not([hidden])) .spreadGrid a { scroll-margin-bottom: 150px; }
 .spreadCaption strong {
   display: flex;
   align-items: center;
@@ -227,9 +226,4 @@ body:has(#analytics[data-manual="true"]:not([hidden])) .spreadGrid a { scroll-ma
   .spreadGrid .spreadChoice { grid-template-columns: 70px 1fr auto; padding-inline: 7px; }
   .spreadChoice .spreadDiagram { --size: 20px; }
   #spread-guide h1::before, #spread-guide h1::after { display: none; }
-}
-@media (max-width: 760px) and (max-height: 610px) {
-  body:has(#analytics:not([hidden])) #spread-guide.scene { padding-top: 12px; }
-  body:has(#analytics:not([hidden])) #spread-guide .lead { display: none; }
-  body:has(#analytics:not([hidden])) .spreadGrid { margin-top: 12px; }
 }

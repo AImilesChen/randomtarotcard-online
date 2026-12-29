@@ -141,15 +141,15 @@ const active = report ? '/six-card-report' : detail ? destinations.library[0] : 
           </nav>
         ))}
       </div>
+      {!privatePage && <aside id="analytics" aria-label="Analytics settings" hidden>
+        <p>{route === '/money-tarot' || route === '/tarot-card-combinations'
+          ? 'Allow analytics here and masked replays on other pages?'
+          : 'Allow optional analytics cookies and masked session recordings?'} <a href="/cookie-policy">Details</a></p>
+        <small hidden>Turning analytics off reloads this page. Save your reading first.</small>
+        <button id="decline">Decline</button>
+        <button id="allow">Allow analytics</button>
+      </aside>}
     </footer>
-    {!privatePage && <aside id="analytics" aria-label="Analytics settings" hidden>
-      <p>{route === '/money-tarot' || route === '/tarot-card-combinations'
-        ? 'Allow analytics here and masked replays on other pages?'
-        : 'Allow optional analytics cookies and masked session recordings?'} <a href="/cookie-policy">Details</a></p>
-      <small hidden>Turning analytics off reloads this page. Save your reading first.</small>
-      <button id="decline">Decline</button>
-      <button id="allow">Allow analytics</button>
-    </aside>}
     <dialog aria-labelledby="dialog-title" id="dialog" data-clarity-mask="true"></dialog>
     <div id="toast" role="status"></div>
     <script>

@@ -64,7 +64,6 @@
   #workspace #setup.daily h1 { font-size: clamp(28px, 8.7vw, 46px); }
   #workspace #setup.daily .lead { font-size: 16px; line-height: 1.4; max-width: 330px; }
   #workspace #setup.daily .trust { font-size: 14px; }
-  body:has(#analytics:not([hidden])) #workspace #setup.daily { --card: min(46vw, 20svh, 184px); }
 }
 @media (max-height: 720px) {
   #workspace #setup.daily .dailyBack { margin-block: calc(var(--card) * .17); }
@@ -72,29 +71,14 @@
   #workspace #setup.daily .lead { margin-top: 6px; }
 }
 @media (max-width: 960px) and (max-height: 740px) {
-  body:has(#analytics:not([hidden])) #workspace #setup.daily { --card: clamp(94px, calc(36svh - 115px), 152px); padding-top: 12px; }
   #workspace #setup.daily h1 { margin-top: 5px; }
   #workspace #setup.daily .lead { font-size: 15px; }
-}
-@media (max-height: 620px) and (max-width: 960px) {
-  body:has(#analytics:not([hidden])) #workspace #setup.daily .lead { display: none; }
-}
-@media (max-height: 740px) and (max-width: 960px) {
-  body:has(#analytics:not([hidden])) #workspace #setup.daily:not(.storageWarning) .trust { display: none; }
-}
-/* Above 960px the consent panel docks at the left edge of the window. */
-@media (min-width: 961px) and (max-width: 1090px) {
-  body:has(#analytics:not([hidden])) #workspace #setup.daily .btn,
-  body:has(#analytics:not([hidden])) #workspace #setup.daily .trust {
-    width: min(332px, calc(100vw - 750px));
-    padding-inline: 10px;
-  }
 }
 @media (min-width: 961px) and (max-height: 740px) {
   #workspace #setup.daily { --card: min(25svh,184px); }
 }
 @media (max-height: 480px) and (orientation: landscape) {
-  #workspace #setup.daily, body:has(#analytics:not([hidden])) #workspace #setup.daily {
+  #workspace #setup.daily {
     --card: min(30svh, 120px);
     display: grid;
     grid-template-columns: 36% 60%;
@@ -105,7 +89,6 @@
   #workspace #setup.daily > * { grid-column: 2; }
   #workspace #setup.daily h1 { font-size: clamp(25px,4.4vw,38px); }
   #workspace #setup.daily .dailyBack { grid-column: 1; grid-row: 1/span 5; margin-block: 16px; }
-  body:has(#analytics:not([hidden])) #workspace #setup.daily { --card: clamp(60px, calc(45svh - 89px), 120px); }
   #workspace #setup.daily .lead { display: none; }
   #workspace #setup.daily .btn { margin: 12px auto 0; min-width: 0; }
 }

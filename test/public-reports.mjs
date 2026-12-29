@@ -35,9 +35,14 @@ try {
   await page.goto(origin + '/six-card-report');
   await page.evaluate(() => document.fonts.ready);
   const sources = JSON.parse(readFileSync('content/reports/samples.json', 'utf8'));
-  const chapters = await page.locator('.sfChapters li').evaluateAll((items) =>
-    items.map((li) => [li.querySelector('a').hash, li.querySelector('blockquote').textContent.slice(1, -1)]),
-  );
+  const chapters = await page
+    .locator('.sfChapters li')
+    .evaluateAll((items) =>
+      items.map((li) => [
+        li.querySelector('a').hash,
+        li.querySelector('blockquote').textContent.slice(1, -1),
+      ]),
+    );
   const topics = ['love', 'career', 'love', 'personal', 'career', 'love', 'career', 'personal'];
   assert.equal(chapters.length, topics.length);
   for (const [i, [hash, quote]] of chapters.entries()) {
@@ -99,11 +104,158 @@ try {
   }
   await page.goto(origin + '/six-card-report#love/read');
   await visible('[data-reader="love"] .rpCover');
-  await page.goto(origin + '/six-card-tarot');
-  await page.locator('.sixDeck').press('Enter');
-  for (let i = 0; i < 6; i++) await page.locator('[data-index="1"]').click();
-  await page.locator('[data-action=reveal]').click();
-  assert.equal(await page.locator('.scUpgrade .primary').getAttribute('href'), '/six-card-report#samples');
+  for (const [path, spread, count, topic] of [
+    ['/love-tarot', 'love3', 3, 'love'],
+    ['/career-tarot', 'career3', 3, 'career'],
+    ['/three-card-tarot', 'three', 3, 'personal'],
+    ['/money-tarot', 'money3', 3, 'personal'],
+    ['/six-card-tarot', 'six', 6, 'personal'],
+    ['/free-tarot-reading', 'one', 1, 'personal'],
+    ['/free-tarot-reading', 'three', 3, 'personal'],
+    ['/free-tarot-reading', 'six', 6, 'personal'],
+    ['/', 'one', 0, 'personal'],
+    ['/yes-or-no-tarot', 'yes', 0, 'personal'],
+    ['/daily-tarot', 'daily', 0, 'personal'],
+  ]) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(origin + path);
+    if (path === '/free-tarot-reading') {
+      await page.locator('#spreadChoices label:has([value="' + spread + '"])').click();
+      await page.locator('#readingQuestion summary').click();
+      await page.locator('#question').fill('Private test question');
+    }
+    if (spread === 'career3') await page.locator('#setup .switch').click();
+    await page.locator('#setup [data-action=start]').first().press('Enter');
+    for (let i = 0; i < count; i++) await page.locator('[data-index="1"]').press('Enter');
+    if (count) await page.locator('[data-action=reveal]').click();
+    const offer = page.locator('#stage .readingOffer');
+    await offer.waitFor();
+    assert.match(await offer.innerText(), /\$6\.99/);
+    assert.match(await offer.innerText(), /Not yet for sale/);
+    assert.equal(await offer.locator('.primary').getAttribute('href'), '/six-card-report#report-' + topic);
+    assert.equal(
+      await offer.locator('.offerSample').getAttribute('href'),
+      '/six-card-report#' + topic + '/read',
+    );
+    assert.equal(await page.locator('.result .actions a[href*="six-card-report"]').count(), 0);
+    if (count > 1) {
+      assert.equal(
+        await page.locator('.result .readingReminder a').getAttribute('href'),
+        '/six-card-report#report-' + topic,
+      );
+      assert.equal(
+        await page.locator(':is(.guidedTogether,.freeConnections) + .readingOffer + .rows').count(),
+        1,
+      );
+      assert.equal(await page.locator('.rows article').count(), count);
+      await page.locator('.freeDetailLink').click();
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'pos-1');
+    }
+    if (spread === 'money3') assert.match(await offer.innerText(), /No financial advice/);
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.ok(
+        await offer.evaluate(
+          (e) => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().right <= innerWidth,
+        ),
+        path + width,
+      );
+      if (topic === 'love') {
+        const consent = page.locator('footer #analytics');
+        await consent.waitFor();
+        assert.equal(await page.locator('main #analytics').count(), 0);
+        assert.ok(await consent.evaluate(e => getComputedStyle(e).position === 'static'
+          && e.getBoundingClientRect().top >= document.querySelector('main').getBoundingClientRect().bottom
+          && e.scrollWidth <= e.clientWidth + 1));
+        if (!process.env.OFFER_SHOTS) continue;
+        if (width === 390 || width === 1440) {
+          await consent.screenshot({ path: '../tmp/consent-footer-' + width + '.png' });
+        }
+        await offer.scrollIntoViewIfNeeded();
+        await offer.locator('img').evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));
+        await page.mouse.move(0, 0);
+        await offer.screenshot({ path: '../tmp/offer-' + width + '.png' });
+        if (width === 1440 || width === 390) {
+          await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+          const bounds = await offer.evaluate((e) => {
+            const s = e.previousElementSibling.getBoundingClientRect();
+            const b = e.getBoundingClientRect();
+            return {
+              x: s.left - 14,
+              y: s.top + scrollY - 14,
+              width: s.width + 28,
+              height: b.bottom - s.top + 28,
+            };
+          });
+          await page.screenshot({
+            path: '../tmp/love-result-' + width + '.png',
+            clip: bounds,
+            fullPage: true,
+          });
+        }
+      }
+    }
+    if (['love3', 'career3', 'six'].includes(spread) && path !== '/free-tarot-reading') {
+      for (const selector of ['.primary', '.offerSample']) {
+        const popup = page.waitForEvent('popup');
+        await offer.locator(selector).click();
+        const tab = await popup;
+        if (selector === '.primary') {
+          await tab.locator('.sfBook[data-cover="' + topic + '"]').waitFor({ timeout: 5000 });
+          assert.match(await tab.locator('.sfIntro .sfOver').innerText(), new RegExp(topic, 'i'));
+          assert.equal(await tab.locator('.sfCopy .primary').getAttribute('href'), '#' + topic + '/read');
+        } else {
+          await tab.locator('[data-reader="' + topic + '"] .rpCover').waitFor({ timeout: 5000 });
+        }
+        await tab.close();
+      }
+    }
+    const extend = offer.locator('[data-action=extra-cards]');
+    assert.equal(await extend.count(), count === 3 ? 1 : 0);
+    if (count === 3) {
+      await page.setViewportSize({ width: 390, height: 844 });
+      const original = page.locator('.summary img');
+      const cards = (els) => els.evaluateAll((imgs) => imgs.map((img) => img.src));
+      const first = await cards(original);
+      await extend.press('Enter');
+      const detail = offer.locator('#extraCards');
+      await detail.waitFor();
+      const extra = await cards(detail.locator('img'));
+      assert.equal(new Set([...first, ...extra]).size, 6);
+      assert.deepEqual(await cards(original), first);
+      if (spread === 'career3') assert.equal(await page.locator('.result img.reversed').count(), 0);
+      assert.equal(await detail.locator('article p').count(), 3);
+      await extend.click();
+      assert.equal(await detail.isVisible(), false);
+      await extend.click();
+      assert.deepEqual(await cards(detail.locator('img')), extra);
+      if (topic === 'love') {
+        if (process.env.OFFER_SHOTS) await detail.screenshot({ path: '../tmp/extra-cards.png' });
+        await page.locator('[data-action=save]').click();
+        await page.locator('[data-action=confirm-save]').click();
+        const [saved] = await page.evaluate(() =>
+          JSON.parse(localStorage.getItem('random-tarot:history:v1')),
+        );
+        assert.equal(saved.key.split('.').length, 5);
+        for (const src of first) assert.ok(saved.key.includes(src.split('/').pop().split('.')[0]));
+        await page.evaluate(() => {
+          Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} } });
+        });
+        await page.locator('[data-action=share]').click();
+        await page.locator('[data-action=copy]').click();
+        assert.equal(await page.locator('#manual').inputValue(), origin + '/#reading=' + saved.key);
+        await page.locator('#dialog .primary[data-action=close]').click();
+        await page.locator('[data-action=again]').click();
+        assert.equal(await offer.isVisible(), false);
+        await page.goto(origin + '/#saved=' + saved.ref);
+        await visible('.summary.love3');
+        assert.equal(await page.locator('.readingOffer,.readingReminder').count(), 0);
+      }
+    }
+  }
+  await page.goto(origin + '/#reading=v1.love3.ace-of-wands~r.ten-of-swords~r.eight-of-pentacles~u');
+  await visible('.summary.love3');
+  assert.equal(await page.locator('.readingOffer,.readingReminder').count(), 0);
   assert.deepEqual(errors, []);
   console.log(
     'Public build passed. Sample reader, deep links, 21 pages, mobile, menus, free draw, no private routes or external calls.',
