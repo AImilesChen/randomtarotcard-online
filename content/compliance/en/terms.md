@@ -1,6 +1,6 @@
 # Terms of Use
 
-Effective date **27 December 2026**
+Effective date **30 December 2026**
 
 These terms govern your use of [randomtarotcard.online](https://randomtarotcard.online/), a free tarot reading and learning site operated by **mileschen**, an individual based in mainland China. See [Contact](/contact) for support options.
 
@@ -10,7 +10,7 @@ The site is intended for adults. Use it only if you can lawfully agree to these 
 
 You can draw cards, choose a spread, read interpretations and explore card meanings without paying or creating an account. There is no subscription or automatic renewal.
 
-Google sign-in is optional. Only link email addresses you control. Signing in does not extend the 30-day access period for a delivered report. Deleting an account does not cancel a purchase or erase downloaded copies. Keep your order number and delivery email for recovery. Only a separate order confirmed at Stripe can incur a charge.
+Signing in with email or Google is optional. Keep sign-in codes private. Only link email addresses you control. Signing in does not extend the 30-day access period for a delivered report. Deleting an account does not cancel a purchase or erase downloaded copies. Keep your order number and delivery email for recovery. Only a separate order confirmed at Stripe can incur a charge.
 
 ## Optional personal reports
 

@@ -37,4 +37,36 @@ header .savedBtn:has(.accountInitial:not([hidden])) .accountIcon { display:none;
 #accountBox .btn { margin:10px auto 0; width:100%; min-height:48px; }
 #accountBox .acctLink { color:var(--gold); padding:10px 0; min-height:44px; font-weight:550; }
 #accountBox .acctLink { margin:6px 0; }
+#accountBox form { text-align:left; }
+#accountBox label { display:block; margin-bottom:7px; color:var(--ivory); font-size:15px; font-weight:600; }
+#accountBox input {
+  width:100%; min-width:0; min-height:50px; padding:10px 14px;
+  background:#0e0d21; color:var(--ivory); border:1px solid #847392; border-radius:10px;
+  font: 16px/1.4 DM,sans-serif;
+}
+#accountBox input:focus { outline:2px solid var(--gold); outline-offset:2px; }
+#accountBox #loginCode { text-align:center; font-size:24px; letter-spacing:.35em; font-variant-numeric:tabular-nums; }
+#accountBox .btn:hover { transform:none; }
+#accountBox .primary { margin-top:16px; }
+#accountBox #googleLogin {
+  justify-content:center; gap:10px; padding-inline:12px;
+  background:#fff; border:1px solid #747775; color:#1f1f1f;
+  font:500 14px/20px "Google Sans",DM,sans-serif;
+}
+/* Center the original 20px G from Google's 40px light web asset at 4x. */
+#googleLogin::before {
+  content:""; flex:0 0 20px; height:20px;
+  background:url("/icons/google-sign-in.png") center / 40px 40px no-repeat;
+}
+#accountBox #googleLogin:hover:not(:disabled) { box-shadow:0 0 0 2px #fff5; }
+#accountBox #googleLogin:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+#accountBox .acctOr { margin:16px 0; display:flex; align-items:center; gap:14px; font-size:14px; }
+#accountBox .acctOr::before, #accountBox .acctOr::after { content:""; height:1px; background:var(--line); flex:1; }
+#accountBox small { display:block; font:14px/1.5 DM,sans-serif; margin-top:16px; }
+#accountBox small a { color:var(--gold); }
+#accountBox strong { color:var(--gold); }
+#accountBox .acctError { color:#ffc4bb; font-size:14px; margin-top:10px; }
+#accountBox .acctActions { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px; font-size:14px; }
+#accountBox .acctLink:disabled { color:var(--mist); cursor:default; text-decoration:none; }
+#accountBox #useEmail, #accountBox #stayGuest { display:block; width:100%; }
 @media print { #accountBox {display:none!important;} }

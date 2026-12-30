@@ -62,7 +62,7 @@ for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
     ['/free-tarot-reading','/love-tarot','/career-tarot','/yes-or-no-tarot','/daily-tarot']);
   assert.ok(footer.includes('href="/my-reports#recover"'));
   assert.ok(!header.includes('nav-library')&&!header.includes('/my-reports'));
-  assert.match(header,/<button [^>]*data-account[^>]*aria-label="Sign in with Google"/);
+  assert.match(header,/<button [^>]*data-account[^>]*aria-label="Sign in"/);
   assert.equal(header.match(/data-account\b/g)?.length,1);
   assert.ok(!header.includes('My Library') && !mobile.includes('data-account'));
   assert.equal(hrefs(header).filter(href => href === '/').length, 1, route);

@@ -47,7 +47,7 @@ function guest(){
   side.querySelector('.mhEmail')!.textContent='';
   side.querySelector('.mhAvatar')!.textContent='';
   note.textContent='';
-  const go=el('button','btn primary','Sign in with Google');go.dataset.account='';
+  const go=el('button','btn primary','Sign in');go.dataset.account='';
   body.replaceChildren(empty('My Account','Sign in to see your reports, saved readings and orders.',go,link('Find a guest order →','/my-reports#recover')));
 }
 function art(cards:Picked[]){
@@ -172,7 +172,7 @@ function missing(email=''){
   label.append(input);
   const submit=el('button','btn primary','Send code');submit.type='submit';
   form.append(label,submit);
-  box.append(el('p','',profile.trusted?'Active guest reports for your Google email appear automatically. To link reports bought with another email, verify it below.':'Enter the email used for your guest purchase. We’ll send a six-digit verification code.'),form,
+  box.append(el('p','',profile.trusted?'Active guest reports for your sign-in email appear automatically. To link reports bought with another email, verify it below.':'Enter the email used for your guest purchase. We’ll send a six-digit verification code.'),form,
     link('Use an order number instead →','/my-reports#recover'));
   body.append(box,link('← Back to reports','/my-account','mhText mhMissing'));
   form.onsubmit=e=>{
@@ -206,7 +206,7 @@ async function leave(remove=false){
 }
 function settings(){
   const box=el('section','mhPanel');
-  box.append(el('h3','','Google account'),el('p','',profile.email!),el('p','','Your delivery email is filled in at checkout. You can change it for each purchase.'),link('Privacy policy →','/privacy-policy'));
+  box.append(el('h3','','Sign-in email'),el('p','',profile.email!),el('p','','Your delivery email is filled in at checkout. You can change it for each purchase.'),link('Privacy policy →','/privacy-policy'));
   const deletion=el('section','mhPanel');
   const controls=el('div','mhTools');
   controls.append(btn('Delete account',()=>confirmAction(controls,'Delete your account and all synced readings? This cannot be undone.','Delete permanently',()=>leave(true)),'mhDanger'));

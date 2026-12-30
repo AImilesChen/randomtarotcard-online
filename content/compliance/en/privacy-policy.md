@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Effective date **27 December 2026**
+Effective date **30 December 2026**
 
 I’m **mileschen**, an individual operating Random Tarot Card from mainland China. This English-language service is intended for adults around the world. [Contact](/contact) explains available support channels.
 
@@ -10,11 +10,13 @@ Your browser shuffles the cards and selects written interpretations. An optional
 
 Please keep names, medical details, financial information and other sensitive details out of your question. You can leave the box blank.
 
-## Optional Google sign-in
+## Optional sign-in
 
-You can draw cards and buy reports as a guest. Choosing **Sign in** opens the [Google account chooser](https://policies.google.com/privacy). The site starts this connection only when you request it. Google receives browser and network details and the site origin. If you continue, the site checks Google's signed response on Cloudflare. It uses your Google account identifier, verified email and email verification information for sign-in, delivery and matching purchases. It does not request your contacts, calendar or inbox. I do not send your cards, questions or report text to Google for sign-in.
+You can draw cards and buy reports as a guest. You can also sign in with an email code or Google. If you choose email, Cloudflare sends a six-digit code to the address you enter. Enter it in the same browser within ten minutes. The service keeps a temporary verification record and limits requests by address and network to prevent abuse. The email is for signing in only. It does not subscribe you to marketing.
 
-A protected session lasts up to seven days. The service stores a hashed Google identifier and an internal account reference until you delete your account. It holds your email for the session and uses it to prefill checkout. Orders also retain delivery information as described below. If Google can confirm ownership of your delivery address, matching active guest reports are linked automatically. Otherwise, choose **Missing a report?** in [My Account](/my-account). A code sent to that address lasts ten minutes. Verifying an additional address links eligible purchases already made, without changing your Google sign-in or subscribing you to mail.
+Choosing **Continue with Google** opens the [Google account chooser](https://policies.google.com/privacy). The site starts this connection only when you request it. Google receives browser and network details and the site origin. If you continue, the site checks Google's signed response on Cloudflare. It uses your Google account identifier, verified email and email verification information for sign-in, delivery and matching purchases. It does not request your contacts, calendar or inbox. I do not send your cards, questions or report text to Google for sign-in.
+
+A protected session lasts up to seven days. The service stores a hashed sign-in identifier (your email address or Google account ID) and an internal account reference until you delete your account. It holds your email for the session and uses it to prefill checkout. Orders also retain delivery information as described below. If you verify your delivery address with a sign-in code or Google confirms ownership, matching active guest reports are linked automatically. For a verified Gmail account the service can keep a hashed Gmail address so either method opens the same account. Other Google addresses and existing separate accounts stay separate. Use your original sign-in method to find your saved readings. To find another guest purchase, choose **Missing a report?** in [My Account](/my-account). A code sent to that address lasts ten minutes. Verifying an additional address links eligible purchases already made, without changing your sign-in or subscribing you to mail.
 
 Use **My Account** to sign out. Under **Account Settings**, deleting your account ends all its sessions and removes sign-in, account-saved readings and report associations. This does not cancel paid orders, erase necessary transaction records or delete local downloads and browser copies. Unexpired reports remain retrievable by delivery email. To remove report content, delete the individual report in My Reports. If you sign in again, available reports may link again. Contact me if you need help.
 

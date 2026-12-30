@@ -323,7 +323,7 @@ function recovery(id = "") {
 async function list(offset = 0) {
   const v = version,
     d = panel("My Reports", "Orders on this browser");
-  const profile = node("button", "Sign in with Google to find your reports", "btn");
+  const profile = node("button", "Sign in to find your reports", "btn");
   profile.type = "button";
   profile.setAttribute("data-account", "");
   const recoveryLinks = node("div", "", "reportAccess");

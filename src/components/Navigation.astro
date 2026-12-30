@@ -27,7 +27,7 @@ const report = link('/six-card-report');
     <a {...report} class="navPremium"><span aria-hidden="true">✦</span> Personal Report</a>
   </nav>
   <a {...report} class="navPremium mobileReport" aria-label="Personal Report"><span aria-hidden="true">✦</span> Report</a>
-  <button type="button" class="savedBtn" data-account={shop ? "" : undefined} data-action={shop ? undefined : "history"} aria-label={shop ? "Sign in with Google" : "Saved Readings"}>
+  <button type="button" class="savedBtn" data-account={shop ? "" : undefined} data-action={shop ? undefined : "history"} aria-haspopup={shop ? "dialog" : undefined} aria-label={shop ? "Sign in" : "Saved Readings"}>
     {shop ? <>
       <svg class="accountIcon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
         <circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-1.5a7.5 5.5 0 0 1 15 0V21"/>
