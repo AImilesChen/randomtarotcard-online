@@ -42,7 +42,6 @@ export const mainLinks = ['free', 'love', 'career', 'yes', 'daily'] as const;
 export const toolGroups = [
   ['Tarot Readings', [
     ['generator', 'Tarot Card Generator', 'M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3'],
-    ['home', 'One Card Tarot', 'M6 3h12v18H6z M12 8l2 4-2 4-2-4z'],
     ['three', 'Three Card Tarot', 'M8 4h8v16H8z M5 6l-4 1 3 12 1-.3 M19 6l4 1-3 12-1-.3'],
     ['six', 'Six Card Tarot', 'M2 3h5v8H2z M10 3h5v8h-5z M18 3h5v8h-5z M2 14h5v8H2z M10 14h5v8h-5z M18 14h5v8h-5z'],
   ]],
@@ -52,14 +51,4 @@ export const toolGroups = [
     ['spreads', 'Tarot Spreads', 'M9 2h6v9H9z M2 13h6v9H2z M16 13h6v9h-6z'],
     ['combinations', 'Tarot Card Combinations', 'M2 5h8v14H2z M14 5h8v14h-8z M5 12h2 M17 12h2'],
   ]],
-] as const;
-
-export const meaningLinks = [
-  ['', 'All 78 Tarot Cards'],
-  ['major-arcana', 'Major Arcana'],
-  ['minor-arcana', 'Minor Arcana'],
-  ['cups', 'Suit of Cups'],
-  ['wands', 'Suit of Wands'],
-  ['swords', 'Suit of Swords'],
-  ['pentacles', 'Suit of Pentacles'],
 ] as const;

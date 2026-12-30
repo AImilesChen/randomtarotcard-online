@@ -52,6 +52,7 @@ try {
       await page.locator('[popovertarget="nav-tools"]').press('ArrowDown');
       assert.ok(await page.locator('#nav-tools a:first-of-type').first().evaluate(a => a === document.activeElement));
     }
+    assert.equal(await page.locator('header .toolColumns a:visible').count(), 7);
     await click('header a[href="/six-card-tarot"]:visible');
     await page.waitForURL(origin + '/six-card-tarot');
     assert.equal(await page.locator('header [data-account]').getAttribute('popovertarget'),null);
@@ -66,15 +67,30 @@ try {
     await page.getByRole('button', { name: 'Email me a link' }).waitFor();
     await click('header .navPremium:visible');
     await page.waitForURL(origin + '/six-card-report');
-    for (const hash of ['minor-arcana', 'cups', 'cups', 'major-arcana', 'pentacles', 'swords', 'wands']) {
-      if (page.url().includes('/tarot-card-meanings')) await page.fill('#find', 'the moon');
-      if (mobile) {
-        await click('#menu');
-        if (!await page.locator('#mobile-links .meaningLinks').isVisible())
-          await click('#mobile-links details:last-of-type summary');
-      } else await click('[popovertarget="nav-meanings"]');
-      await click('header a[href$="#' + hash + '"]:visible');
-      await page.waitForURL(origin + '/tarot-card-meanings#' + hash);
+    await click('header .brand');
+    await page.waitForURL(origin + '/');
+    if (mobile) await click('#menu');
+    const libraryLink = (mobile ? '#mobile-links' : '#links') + ' > a[href="/tarot-card-meanings"]';
+    await click(libraryLink);
+    const library = origin + '/tarot-card-meanings';
+    await page.waitForURL(library);
+    assert.equal(await page.locator(libraryLink).getAttribute('aria-current'), 'page');
+    for (const suit of ['Major Arcana', 'Cups', 'Wands', 'Swords', 'Pentacles', '']) {
+      await click('#library button[data-suit="' + suit + '"]');
+      assert.equal(await page.locator('#groups a[data-name]:visible').count(), !suit ? 78 : suit === 'Major Arcana' ? 22 : 14);
+    }
+    await page.fill('#find', 'the moon');
+    await click('.libFull');
+    await page.waitForURL(library + '/the-moon');
+    assert.equal(await page.locator(libraryLink).getAttribute('aria-current'), 'page');
+    await click('header .brand');
+    await click('main a[href="/tarot-card-meanings#cups"]');
+    await page.waitForURL(library + '#cups');
+    for (const hash of ['cups', 'minor-arcana', 'major-arcana', 'pentacles', 'swords', 'wands']) {
+      if (hash !== 'cups') {
+        await page.fill('#find', 'the moon');
+        await page.goto(library + '#' + hash);
+      }
       await page.waitForFunction(id => {
         const rect = document.getElementById(id)?.getBoundingClientRect();
         return rect && rect.height > 0 && rect.top >= -1 && rect.top < 100;

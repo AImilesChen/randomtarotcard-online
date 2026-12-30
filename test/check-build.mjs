@@ -34,7 +34,7 @@ assert.equal((sixGuide.match(/<img src="\/cards\//g)||[]).length,12);
 assert.equal((sixGuide.match(/class="inverted"/g)||[]).length,2);
 const titles = new Set();
 const tools = [
-  '/', '/tarot-card-generator', '/free-tarot-reading', '/tarot-spreads', '/three-card-tarot',
+  '/tarot-card-generator', '/free-tarot-reading', '/tarot-spreads', '/three-card-tarot',
   '/six-card-tarot', '/tarot-card-meanings', '/yes-or-no-tarot', '/daily-tarot',
   '/love-tarot', '/career-tarot', '/money-tarot', '/birth-tarot-card', '/tarot-card-combinations','/six-card-report',
 ];
@@ -42,10 +42,10 @@ const privateReports=['/my-account','/my-reports','/six-card-report/create'];
 const categories = ['major-arcana','minor-arcana','cups','wands','swords','pentacles'];
 for (const id of categories) {
   assert.ok(pages.get('/tarot-card-meanings').includes('id="' + id + '"'));
-  tools.push('/tarot-card-meanings#' + id);
+  if (id !== 'minor-arcana') assert.ok(mainContent(pages.get('/')).includes('href="/tarot-card-meanings#' + id + '"'));
 }
 const mobileTools = [...tools, '/about', '/contact'];
-const footerPages = ['/my-reports#recover','/my-reports', ...mobileTools.filter(path => !path.includes('#')), '/about#sources-and-credits', '/privacy-policy', '/terms', '/disclaimer', '/cookie-policy'];
+const footerPages = ['/my-reports#recover','/my-reports', '/', ...mobileTools, '/about#sources-and-credits', '/privacy-policy', '/terms', '/disclaimer', '/cookie-policy'];
 const hrefs = text => [...text.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]);
 for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
   const header = doc.match(/<header>(.*?)<\/header>/s)[1];
@@ -54,7 +54,7 @@ for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
   const mobile = header.match(/<nav id="mobile-links".*?<\/nav>/s)[0];
   const active = route.startsWith('/tarot-card-meanings/') ? '/tarot-card-meanings' : route;
   for (const [markup, links] of [[desktop, tools], [mobile, mobileTools]]) {
-    assert.deepEqual(new Set(hrefs(markup)), new Set(links), route);
+    assert.deepEqual(hrefs(markup).sort(), [...links].sort(), route);
     const current = markup.match(/<a\b[^>]*aria-current="page"[^>]*>/g) ?? [];
     assert.deepEqual(hrefs(current.join('')), links.includes(active) ? [active] : [], route);
   }
@@ -65,13 +65,16 @@ for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
   assert.match(header,/<button [^>]*data-account[^>]*aria-label="Sign in with Google"/);
   assert.equal(header.match(/data-account\b/g)?.length,1);
   assert.ok(!header.includes('My Library') && !mobile.includes('data-account'));
-  assert.equal(hrefs(mobile).length, mobileTools.length);
+  assert.equal(hrefs(header).filter(href => href === '/').length, 1, route);
+  assert.equal((desktop.match(/<button /g) ?? []).length, 1, route);
+  assert.equal((mobile.match(/<summary[ >]/g) ?? []).length, 1, route);
+  assert.ok(!header.includes('nav-meanings'), route);
   assert.deepEqual(new Set(hrefs(footer)), new Set(footerPages), route);
   assert.equal(footer.match(/<nav /g)?.length, 4);
   assert.equal(footer.includes('id="analytics"'), footer.includes('id="privacy-settings"'), route);
   assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card','/six-card-report'].includes(route), route);
   assert.equal(footer.match(/data-action="history"/g)?.length, 1);
-  for (const id of ['nav-tools','nav-meanings','mobile-links']) {
+  for (const id of ['nav-tools','mobile-links']) {
     assert.ok(header.includes('popovertarget="' + id + '"'), route);
     assert.ok(header.includes('id="' + id + '"'), route);
   }

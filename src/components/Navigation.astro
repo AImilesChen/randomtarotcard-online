@@ -8,7 +8,7 @@ const link = (href: string) => ({
   href,
   'aria-current': href === active ? 'page' as const : undefined,
 });
-const groups = [['tools', 'Tarot Tools'], ['meanings', 'Card Meanings']] as const;
+const [libraryHref, libraryLabel] = destinations.library;
 const report = link('/six-card-report');
 ---
 <header>
@@ -17,14 +17,13 @@ const report = link('/six-card-report');
   </a>
   <nav id="links" aria-label="Main">
     {mainLinks.map(key => <a {...link(destinations[key][0])}>{destinations[key][1]}</a>)}
-    {groups.map(([section, title]) => (
-      <div class="navGroup">
-        <button popovertarget={'nav-' + section}>{title}<span class="navChevron" aria-hidden="true"></span></button>
-        <div class="navPanel" id={'nav-' + section} popover="auto">
-          <NavList {active} {section} />
-        </div>
+    <div class="navGroup">
+      <button popovertarget="nav-tools">Tarot Tools<span class="navChevron" aria-hidden="true"></span></button>
+      <div class="navPanel" id="nav-tools" popover="auto">
+        <NavList {active} />
       </div>
-    ))}
+    </div>
+    <a {...link(libraryHref)}>{libraryLabel}</a>
     <a {...report} class="navPremium"><span aria-hidden="true">✦</span> Personal Report</a>
   </nav>
   <a {...report} class="navPremium mobileReport" aria-label="Personal Report"><span aria-hidden="true">✦</span> Report</a>
@@ -42,12 +41,11 @@ const report = link('/six-card-report');
     {mainLinks.map(key => (
       <a {...link(destinations[key][0])}>{destinations[key][1]}<span aria-hidden="true">→</span></a>
     ))}
-    {groups.map(([section, title]) => (
-      <details>
-        <summary>{title}<span class="navChevron" aria-hidden="true"></span></summary>
-        <NavList {active} {section} />
-      </details>
-    ))}
+    <details>
+      <summary>Tarot Tools<span class="navChevron" aria-hidden="true"></span></summary>
+      <NavList {active} />
+    </details>
+    <a {...link(libraryHref)}>{libraryLabel}<span aria-hidden="true">→</span></a>
     <a {...report} class="navReportLink">Personal Report <span aria-hidden="true">✦</span></a>
     <div class="navInfo"><a {...link('/about')}>About</a><a {...link('/contact')}>Contact</a></div>
   </nav>

@@ -122,11 +122,6 @@ export function setupLibrary(root: HTMLElement) {
     target.scrollIntoView();
   }
   window.addEventListener('hashchange', () => revealGroup(location.hash));
-  document.querySelector('header')?.addEventListener('click', e => {
-    const link = (e.target as Element).closest('a');
-    if (link && link.pathname === location.pathname && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey)
-      revealGroup(link.hash);
-  });
 
   // In-page jumps should not add a history step or place the query in a URL.
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#library"],a[href="#learn"]'))
