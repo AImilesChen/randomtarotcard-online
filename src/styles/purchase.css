@@ -1,0 +1,360 @@
+#reports #purchase [hidden],
+#reports #purchase[hidden] {
+  display: none !important;
+}
+#purchase {
+  width: min(1040px, 92%);
+  margin: 0 auto;
+  padding: 24px 0 90px;
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.buyNav,
+.buyPrice,
+#purchase small,
+#chosen {
+  font-size: 15px;
+}
+.buyNav {
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 42px);
+  padding: 18px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+.buyNav a,
+#purchase a:not(.btn),
+#purchase summary {
+  color: var(--gold);
+  text-underline-offset: 4px;
+}
+.buyNav a:not([aria-current]) {
+  color: inherit;
+  text-decoration: none;
+}
+#purchase .purchaseTop {
+  text-align: center;
+  margin: 12px auto 28px;
+}
+#reports #purchase h1 {
+  font-size: clamp(37px, 4vw, 56px);
+  margin: 10px 0 12px;
+}
+#reports #purchase h2 {
+  font-size: clamp(27px, 2.3vw, 35px);
+  margin: 14px 0 8px;
+  line-height: 1.14;
+}
+#purchase p {
+  margin: 8px 0 16px;
+}
+#chosen {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  text-align: center;
+  padding: 0;
+  list-style: none;
+  margin: 0 auto 36px;
+  max-width: 950px;
+}
+#chosen img {
+  width: clamp(74px, 9vw, 118px);
+  height: auto;
+  aspect-ratio: 78/137;
+  border-radius: 7px;
+  display: block;
+  margin: 0 auto 12px;
+  box-shadow: 0 8px 20px #02021599;
+  outline: 1px solid #dbb6758a;
+}
+#chosen b {
+  display: block;
+  color: var(--gold);
+  font-size: 14px;
+}
+#chosen small {
+  display: block;
+  color: #c5bbdc;
+  font-size: 13px;
+}
+.buyColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.buyPanel {
+  border: 1px solid #554568;
+  border-radius: 18px;
+  background: linear-gradient(137deg, #251f39ed, #121226f7);
+  padding: clamp(20px, 3vw, 36px);
+  min-width: 0;
+}
+.buyPanel.gold {
+  border-color: #ac8953;
+  background: linear-gradient(152deg, #332541ed, #18142cf5);
+}
+#purchase blockquote {
+  font:
+    italic 25px/1.34 Georgia,
+    serif;
+  color: #fbebd0;
+  margin: 22px 0;
+}
+.buyPanel ul {
+  padding-left: 21px;
+  margin: 16px 0;
+}
+.buyPrice b {
+  color: var(--gold);
+  font-size: 26px;
+  margin-right: 6px;
+}
+#purchase .btn {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  min-height: 50px;
+  height: auto;
+  padding: 12px;
+  text-align: center;
+  white-space: normal;
+  margin: 14px 0;
+}
+#purchase .btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+#availability {
+  display: block;
+  text-align: center;
+  color: #ded6f6;
+}
+#reportQuestion,
+#orderView {
+  max-width: 680px;
+  margin: 24px auto;
+  scroll-margin: 110px;
+}
+#purchase label {
+  font-size: 16px;
+  font-weight: 600;
+  display: block;
+  margin: 18px 0;
+}
+#purchase :is(textarea, input:not([type="checkbox"]), select) {
+  appearance: auto;
+  display: block;
+  width: 100%;
+  background: #0d0d20;
+  color: #fff;
+  border: 1px solid #837493;
+  border-radius: 9px;
+  padding: 13px 14px;
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-top: 6px;
+  resize: vertical;
+}
+#purchase label.agree {
+  font-size: 15px;
+  font-weight: 400;
+}
+#purchase input[type="checkbox"] {
+  accent-color: var(--gold);
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  margin: 0 6px 2px 0;
+}
+#purchase :is(a, input, textarea, summary, button, select):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+#purchase summary {
+  cursor: pointer;
+}
+#buyError {
+  max-width: 680px;
+  margin: 16px auto;
+  color: #ffdedc;
+  background: #371e31;
+  padding: 14px 20px;
+  border-left: 3px solid #ec9d96;
+  scroll-margin-top: 110px;
+}
+#orderView .buyPanel {
+  margin-bottom: 18px;
+}
+#purchase .orderLink {
+  display: block;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+@media (max-width: 760px) {
+  .buyColumns {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  #chosen {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px 8px;
+    font-size: 14px;
+    margin-bottom: 26px;
+  }
+  #chosen img {
+    width: min(19vw, 96px);
+    margin-bottom: 7px;
+  }
+  #chosen b {
+    font-size: 13px;
+  }
+  #purchase {
+    font-size: 16px;
+    padding-top: 12px;
+  }
+  .buyNav {
+    font-size: 14px;
+  }
+}
+@media print {
+  #purchase,
+  .buyNav {
+    display: none !important;
+  }
+}
+
+.buyNav {
+  padding: 7px 6px;
+  align-items: center;
+}
+.buyNav a,
+#purchase .editOrder,
+.copyOrder,
+.readerHelp a,
+.deliveryIssue a,
+.readerHelp summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+#purchase .editOrder,
+.copyOrder,
+.readerHelp summary,
+.readerHelp a,
+.deliveryIssue a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 4px;
+  font-size: 15px;
+}
+#quickStart {
+  max-width: 340px;
+  margin: 18px auto 0;
+}
+#purchase #begin {
+  margin: 0 auto 6px;
+}
+#quickStart small {
+  color: #ded6f6;
+}
+#purchase .fieldError,
+.deliveryIssue {
+  color: #ffe2dd;
+}
+#purchase input[aria-invalid="true"] {
+  border-color: #ec9d96;
+}
+#emailError {
+  display: block;
+  margin: -9px 0 14px;
+}
+.answerSummary {
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding-top: 14px;
+}
+#editAnswers.buyPanel {
+  background: none;
+  padding: 0;
+  border: none;
+}
+#purchase .answerSummary summary {
+  min-height: 38px;
+}
+.statusReader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#document .rpBar {
+  margin-bottom: 8px;
+}
+.readerHelp,
+.deliveryIssue {
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.readerHelp {
+  margin: 0 auto 20px;
+}
+.readerHelp summary::after {
+  position: static;
+  line-height: 1;
+  content: "+";
+  margin-left: 10px;
+}
+.readerHelp[open] summary::after {
+  content: "−";
+}
+.readerHelp p,
+.deliveryIssue p {
+  margin: 8px 0;
+}
+.deliveryIssue {
+  border-left: 3px solid #ec9d96;
+  padding: 16px;
+  background: #371e31;
+  margin: 16px auto;
+}
+.readerHelp a,
+.deliveryIssue a {
+  margin-right: 12px;
+}
+#purchase .btn,
+#document .rpBar button {
+  font-variant-numeric: lining-nums;
+}
+@media (max-width: 380px) {
+  #document .rpBar {
+    gap: 5px;
+    font-size: 13px;
+  }
+  #document .rpBar :is(a, button) {
+    white-space: nowrap;
+    font-size: inherit;
+    min-height: 44px;
+    padding: 0;
+  }
+  #purchase #orderView .primary {
+    font-size: 14px;
+    line-height: 1.45;
+    padding-inline: 6px;
+  }
+  .buyNav {
+    gap: 10px;
+    font-size: 13px;
+  }
+}

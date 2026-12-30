@@ -1,0 +1,8 @@
+---
+import Report from '../six-card-report.astro';
+import Store from "../../components/Purchase.astro";
+export function getStaticPaths() {
+ return import.meta.env.PUBLIC_REPORT_PILOT !== '1' ? [{params:{step:'create'}}] : [];
+}
+---
+{import.meta.env.PUBLIC_REPORT_COMMERCE === "1" ? <Report /> : <Store portal={false} />}

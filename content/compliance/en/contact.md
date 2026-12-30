@@ -2,6 +2,12 @@
 
 **mileschen** runs Random Tarot Card from mainland China for adults around the world. The site is in English.
 
+## Help with a paid report
+
+[Open My Reports](/my-reports) to check the status of a payment or [request a new private link](/my-reports#recover). You do not need to buy the report again.
+
+For help with a missing report, a charge or a refund, email [contact@randomtarotcard.online](mailto:contact@randomtarotcard.online) privately. Include your order number if available. If you lost it, write from your checkout address and include the approximate purchase date. Never post order details on GitHub or send card details, private links or your reading.
+
 ## Email me
 
 For site questions, corrections, privacy requests or copyright concerns, email [contact@randomtarotcard.online](mailto:contact@randomtarotcard.online).

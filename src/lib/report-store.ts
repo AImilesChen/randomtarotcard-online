@@ -170,14 +170,14 @@ export const sampleFaq = [
   faq[0],
   [
     'Can I order a personal report now?',
-    'Personal orders aren’t open yet. The planned price is ' +
+    'The price is ' +
       reportPrice +
-      ' USD for one report on a single question, with no subscription. You can read every chapter of all three samples, save the PDFs and use the free six-card spread today. There is no payment or sign-up step.',
+      ' USD for one report on a single question, with no subscription. You can read every chapter of all three samples, save the PDFs and use the free six-card spread today. Preview your six cards for free. Add your question and review the order before paying through Stripe.',
   ],
   faq[2],
   [
     'Can I use my own six cards with a sample?',
-    'You can use the chapter guide to reflect on a free spread of your own. Find the card in each position and write a short note about what you see. The examples keep their original cards and questions. This page does not create a new report from your draw.',
+    'You can use the chapter guide to reflect on a free spread of your own. Find the card in each position and write a short note about what you see. The examples keep their original cards and questions. Choose Preview My Report after a six-card reading to see your own spread.',
   ],
   faq[4],
   faq[5],
@@ -187,7 +187,7 @@ export const sampleFaq = [
   ],
   [
     'Are these live AI readings?',
-    'These are edited examples written around fictional situations. Opening a sample shows the same complete text each time. The planned personalized service would use AI to help prepare a report. This page does not send your question to an AI model or run a live reading.',
+    'These are edited examples written around fictional situations. Opening a sample shows the same complete text each time. For a personal report, AI uses your six cards, question and context only after Stripe confirms payment. Free previews and samples use no AI.',
   ],
   [
     'What is included in the free samples?',

@@ -18,7 +18,7 @@ const focus: Record<Spread, string> = {
   one: 'Have a choice in mind? See how a six-card report compares two paths and gives you a concrete first step for each.',
 };
 
-export function readingOffer(spread: Spread, canExtend: boolean) {
+export function readingOffer(spread: Spread, canExtend: boolean, draw?: string) {
   const love = spread === 'love3',
     career = spread === 'career3';
   const topic = love ? 'love' : career ? 'career' : 'personal';
@@ -38,7 +38,7 @@ export function readingOffer(spread: Spread, canExtend: boolean) {
   const sample = '/six-card-report#' + topic + '/read';
   const attrs = 'target="_blank" rel="noopener noreferrer"';
   const demo = import.meta.env.PUBLIC_REPORT_COMMERCE === '1';
-  const note = demo ? 'Local demo only · No charge' : 'Planned price · Not yet for sale';
+  const note = draw ? 'Free preview · Check availability' : demo ? 'Local demo only · No charge' : 'One report · Check availability';
   const compact = `<div class="readingReminder"><a href="${product}" ${attrs}>
     <span aria-hidden="true">✦</span> Explore the ${title}&nbsp;<span aria-hidden="true">↗</span>
   </a></div>`;
@@ -48,12 +48,12 @@ export function readingOffer(spread: Spread, canExtend: boolean) {
         <div class="offerLabel"><span aria-hidden="true">✦</span> Six-card report</div>
         <h2 id="offerTitle">${title}</h2>
         <p>${focus[spread]}</p>
-        <ul><li>8 chapters</li><li>7-day plan</li><li>PDF included</li></ul>
+        <ul><li>8 chapters</li><li>7-day plan</li><li>Print or save as PDF</li></ul>
       </div>
       <div class="offerPurchase">
         <div class="offerPrice"><strong>${reportPrice}</strong> USD · One-time fee</div>
         <small>${note}</small>
-        <a class="btn primary" href="${product}" ${attrs}>${explore} ↗</a>
+        <a class="btn primary" href="${draw ? '/six-card-report/create#draw='+draw : product}" ${attrs}>${draw ? 'Preview My Report' : explore} ↗</a>
       </div>
       <a class="offerSample" href="${sample}" ${attrs}>
         <span class="offerPages" aria-hidden="true">

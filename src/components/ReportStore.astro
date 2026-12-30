@@ -52,12 +52,12 @@ const features = [
       </p>
       <div class="sfBenefits">
         <span>8 chapters</span>
-        <span>Printable PDF</span>
+        <span>Print or save as PDF</span>
         <span>No subscription</span>
       </div>
       <div class="sfPrice">
         <b>{reportPrice}</b>
-        <span>USD · {demo ? 'One report' : 'Planned price per report'}</span>
+        <span>USD · One report</span>
       </div>
       <div class="sfActions">
         {demo ? (
@@ -65,12 +65,12 @@ const features = [
             Create My Report →
           </a>
         ) : (
-          <a class="btn primary" href="#samples">
-            Read Free Samples ↓
+          <a class="btn primary" href="/six-card-report/create">
+            Preview My Report →
           </a>
         )}
-        <a class="btn" href="#inside">
-          {demo ? 'View Sample ↓' : 'Look Inside ↓'}
+        <a class="btn" href={demo ? "#inside":"#samples"}>
+          {demo ? 'View Sample ↓' : 'Read Free Samples ↓'}
         </a>
       </div>
       <small>
@@ -80,7 +80,7 @@ const features = [
           </>
         ) : (
           <>
-            Personal orders aren’t open yet. <a href="/six-card-tarot">Draw six cards free →</a>
+            <span data-order-note>Preview for free before you pay.</span> <a href="/my-reports">My Reports →</a>
           </>
         )}
       </small>
@@ -350,7 +350,7 @@ const features = [
             </tr>
           ))}
           <tr>
-            <th scope="row">{demo ? 'Price in USD' : 'Planned price in USD'}</th>
+            <th scope="row">Price in USD</th>
             <td>Free</td>
             <td>{reportPrice}</td>
           </tr>
@@ -382,7 +382,7 @@ const features = [
       </ol>
       <div class="sfBuy" id="pricing">
         <div>
-          <span class="sfOver">✦ &nbsp; {demo ? 'One-time purchase' : 'Planned one-time price'}</span>
+          <span class="sfOver">✦ &nbsp; {demo ? 'One-time purchase' : 'One-time price'}</span>
           <h2>Personalized Tarot Reading Report</h2>
           <p>
             One question, six cards and eight chapters. Compare two paths, keep words you can adapt and follow
@@ -401,12 +401,12 @@ const features = [
               Create My Report →
             </a>
           ) : (
-            <a class="btn primary" href="#samples">
-              Read Free Samples ↑
+            <a class="btn primary" href="/six-card-report/create">
+              Preview My Report →
             </a>
           )}
           <small>
-            {demo ? 'No subscription · Demo only, no charge' : 'No subscription · Not yet for sale'}
+            {demo ? 'No subscription · Demo only, no charge' : 'No subscription · Free preview'}
           </small>
         </div>
       </div>
@@ -430,8 +430,7 @@ const features = [
           <h3>Keep your question private</h3>
           <p>
             Read the examples without sharing a question, a name or an email address. All three stories are
-            fictional. The links beneath a free reading bring you to the samples without passing along the
-            cards you drew or the question on your mind.
+            fictional. The preview uses your six cards in this browser. A question entered in a free reading never carries over.
           </p>
           <p>
             If you want to try the exercise, write your question on paper. Mark the parts of a sample that

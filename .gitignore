@@ -1,7 +1,14 @@
 node_modules/
 dist/
+dist-pilot/
 .astro/
 .wrangler/
 .env*
 .dev.vars*
 *.log
+
+dist-commerce/
+.commerce/
+
+*stripe*key*.txt
+*.pem

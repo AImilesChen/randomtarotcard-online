@@ -821,7 +821,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
     '';
   const canExtend = r.cards.length === 3 && pile.length >= 3;
   const { panel, compact } = from === 'own' && !privateOffer && !generatorLink && import.meta.env.PUBLIC_REPORT_PILOT !== '1'
-    ? readingOffer(r.spread, canExtend)
+    ? readingOffer(r.spread, canExtend, r.spread==='six'?encode(r):undefined)
     : { panel: '', compact: '' };
   const body = dayNote ? dailyResult(r.cards[0], dayNote) : guide
     ? extended(r.cards[0], guide, controls + next + (generator && from === 'own'
@@ -869,7 +869,7 @@ async function historyList() {
     modal(
       u('history.heading'),
       `<p>${u('history.note')}</p>${list || '<p>' + (daily ? 'No saved readings here yet. Draw a card, then choose Save to Readings.' : u('history.empty')) + '</p><a class="btn primary" href="/">Draw a Card</a>'}
-  ${import.meta.env.PUBLIC_REPORT_COMMERCE==='1'?'<p><a href="/my-reports">Looking for a decision report? Open My Reports →</a></p>':''}
+  ${import.meta.env.PUBLIC_REPORT_PILOT!=='1'?'<p><a href="/my-reports">Looking for a decision report? Open My Reports →</a></p>':''}
   <details><summary>Can I see my saved cards on another device?</summary>${u('share.notice')}</details>
   <details><summary>Will deleting a reading remove a link I sent?</summary>${u('share.extra')}</details>`,
       'bookmark',
@@ -1005,7 +1005,8 @@ document.addEventListener('click', (event) => {
           const note = data.interpretations[[c.id, direction(c), 'six', key].join(':')];
           return `<article>${face(c)}<div><b>${i + 4} · ${title}</b>
             <h3>${side(c).name} · ${display(c)}</h3><p>${note || side(c).meaning}</p></div></article>`;
-        }).join('') + '<small>These extra cards stay on this page. Save and Share include only your original three cards.</small>';
+        }).join('') + '<small>The preview places these cards in positions 2–4. Your original cards move to 1, 5 and 6, with the same orientations. Save and Share keep only the original three.</small>' +
+        `<a class="btn" href="/six-card-report/create#draw=${encode({spread:'six',cards:[reading.cards[0],...pile.slice(0,3),reading.cards[1],reading.cards[2]]})}" target="_blank" rel="noopener noreferrer">Preview all six in a new spread ↗</a>`;
       }
       extra.hidden = !extra.hidden;
       target.setAttribute('aria-expanded', String(!extra.hidden));

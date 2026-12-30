@@ -1,7 +1,7 @@
 ---
 import { destinations, layoutLinks, mobileGroups, toolLinks } from '../lib/navigation';
 interface Props { active: string }
-const shop=import.meta.env.PUBLIC_REPORT_COMMERCE==='1';
+const shop=import.meta.env.PUBLIC_REPORT_PILOT!=='1';
 const { active } = Astro.props;
 const link = (key: keyof typeof destinations) => ({
   href: destinations[key][0],

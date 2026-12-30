@@ -6,7 +6,7 @@ const origin = 'http://127.0.0.1:4321';
 const chrome = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const errors = [];
 const deny =
-  /\/my-reports|\/six-card-report\/create|@example\.test|Simulate payment|\/api\/(?:checkout|preview|manage|simulate)|\/six-card-report#draw=|\/pilot\/|Local demo|Demo only/i;
+  /sk_(test|live)_|whsec_|@example\.test|Simulate payment|\/api\/(?:checkout|preview|manage|simulate)|\/six-card-report#draw=|\/pilot\/|Local demo|Demo only/i;
 for (const file of readdirSync('dist', { recursive: true }).filter((f) => /\.(?:html|js)$/.test(f))) {
   if (deny.test(readFileSync('dist/' + file, 'utf8'))) throw Error('Private feature in ' + file);
 }
@@ -18,6 +18,7 @@ try {
   const ctx = await browser.newContext({ serviceWorkers: 'block', reducedMotion: 'reduce' });
   await ctx.route('**/*', (r) => {
     const u = new URL(r.request().url());
+    if(u.origin===origin && u.pathname==='/api/stripe/status' && r.request().method()==='GET')return r.fulfill({json:{sales:false}});
     const path = u.pathname === '/' ? '/index' : u.pathname;
     const file = 'dist' + path + (path.includes('.') ? '' : '.html');
     if (u.origin !== origin || r.request().method() !== 'GET' || !existsSync(file)) {
@@ -70,7 +71,7 @@ try {
   for (const w of [390, 1440]) {
     await page.setViewportSize({ width: w, height: 900 });
     await page.goto(origin + '/six-card-report');
-    await page.locator('.sfActions .primary').click();
+    await page.locator('.sfActions [href="#samples"]').click();
     assert.ok(page.url().endsWith('#samples'));
     for (const key of ['love', 'career', 'personal']) {
       await page.locator('#sample-' + key + ' .btn').click();
@@ -131,8 +132,8 @@ try {
     const offer = page.locator('#stage .readingOffer');
     await offer.waitFor();
     assert.match(await offer.innerText(), /\$6\.99/);
-    assert.match(await offer.innerText(), /Not yet for sale/);
-    assert.equal(await offer.locator('.primary').getAttribute('href'), '/six-card-report#report-' + topic);
+    assert.match(await offer.innerText(), /Check availability/);
+    if(count===6)assert.match(await offer.locator('.primary').getAttribute('href'),/^\/six-card-report\/create#draw=v1\.six\./);else assert.equal(await offer.locator('.primary').getAttribute('href'), '/six-card-report#report-' + topic);
     assert.equal(
       await offer.locator('.offerSample').getAttribute('href'),
       '/six-card-report#' + topic + '/read',
@@ -208,10 +209,11 @@ try {
         const popup = page.waitForEvent('popup');
         await offer.locator(selector).click();
         const tab = await popup;
-        if (selector === '.primary') {
+        if(selector==='.primary' && count===6){await tab.locator('#chosen li').last().waitFor({timeout:5000});assert.equal(await tab.locator('#chosen li').count(),6);assert.equal(await tab.locator('#begin').isVisible(),false);}else if (selector === '.primary') {
           await tab.locator('.sfBook[data-cover="' + topic + '"]').waitFor({ timeout: 5000 });
+          await tab.locator('.sfCopy .btn[href="#'+topic+'/read"]').waitFor({timeout:5000});
           assert.match(await tab.locator('.sfIntro .sfOver').innerText(), new RegExp(topic, 'i'));
-          assert.equal(await tab.locator('.sfCopy .primary').getAttribute('href'), '#' + topic + '/read');
+          assert.equal(await tab.locator('.sfCopy .btn:not(.primary)').getAttribute('href'), '#' + topic + '/read');
         } else {
           await tab.locator('[data-reader="' + topic + '"] .rpCover').waitFor({ timeout: 5000 });
         }
@@ -275,7 +277,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    'Public build passed. Sample reader, deep links, 21 pages, mobile, menus, free draw, no private routes or external calls.',
+    'Public build passed. Sample reader, deep links, 21 pages, mobile, menus, free draw, no simulator or external calls.',
   );
 } finally {
   await browser.close();

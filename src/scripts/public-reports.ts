@@ -1,3 +1,4 @@
+import { bindReader } from './reader-controls';
 import { setupGallery } from './report-gallery';
 const root = document.getElementById('reports')!;
 const front = document.getElementById('storeFront')!;
@@ -34,50 +35,12 @@ function highlight() {
     button.setAttribute('aria-current', button.dataset.jump === current ? 'location' : 'false');
   });
 }
-function bindReader(root: HTMLElement) {
-  root.querySelectorAll<HTMLButtonElement>('[data-jump]').forEach(
-    (b) =>
-      (b.onclick = () => {
-        const target = b
-          .closest('.rpReader')!
-          .querySelector<HTMLElement>('[data-chapter="' + b.dataset.jump + '"]')!;
-        target.tabIndex = -1;
-        target.scrollIntoView({ block: 'start' });
-        target.focus({ preventScroll: true });
-      }),
-  );
-  root.querySelectorAll<HTMLSelectElement>('.rpMobileIndex label select').forEach(
-    (select) =>
-      (select.onchange = () => {
-        if (select.value)
-          select
-            .closest('.rpReader')!
-            .querySelector<HTMLButtonElement>('[data-jump="' + select.value + '"]')!
-            .click();
-        select.value = '';
-      }),
-  );
-  root.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach(
-    (b) =>
-      (b.onclick = async () => {
-        const original = (b.dataset.label ??= b.textContent!);
-        const text = b.parentElement!.querySelector('p')!;
-        try {
-          await navigator.clipboard.writeText(text.textContent!);
-          b.textContent = 'Copied ✓';
-        } catch {
-          const range = document.createRange();
-          range.selectNodeContents(text);
-          const selection = window.getSelection();
-          selection?.removeAllRanges();
-          selection?.addRange(range);
-          b.textContent = 'Text selected · Copy manually';
-        }
-        window.setTimeout(() => (b.textContent = original), 3200);
-      }),
-  );
-}
 bindReader(root);
 window.addEventListener('scroll', highlight, { passive: true });
 window.addEventListener('hashchange', route);
 route();
+
+const availability = document.querySelector('[data-order-note]');
+if(availability) fetch('/api/stripe/status',{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():null).then(status=>{
+if(status) availability.textContent=status.sales ? 'Pay once through Stripe. No subscription.' : 'Orders are temporarily unavailable. Samples are free.';
+}).catch(()=>{availability.textContent='Check availability in the preview.'});

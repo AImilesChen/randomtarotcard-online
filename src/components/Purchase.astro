@@ -1,0 +1,78 @@
+---
+import Site from '../layouts/Site.astro';
+import DecisionReport from './DecisionReport.astro';
+import {ids} from '../lib/content';
+import {sampleCards} from '../lib/reports';
+import samples from '../../content/reports/samples.json';
+import deck from '../../content/deck.json';
+import {reportPrice} from '../lib/report-price';
+import '../styles/report.css';
+import '../styles/purchase.css';
+const {portal}=Astro.props;
+const page={route:portal?'/my-reports':'/six-card-report/create',title:portal?'My Reports':'Preview My Tarot Report',h1:portal?'My Reports':'Your six cards',meta_description:'Review a six-card spread or open your private report.'};
+const data=Object.entries(deck.sides).map(([key,side])=>[key,side.name,side.meaning,side.question]);
+---
+<Site page={page}>
+  <div id="reports" data-clarity-mask="true">
+    <nav class="buyNav rpScreen" aria-label="Personal reports">
+      <a href="/six-card-report">About the report</a>
+      <a href="/six-card-report/create" aria-current={!portal?'page':undefined}>Free preview</a>
+      <a href="/my-reports" aria-current={portal?'page':undefined}>My Reports</a>
+    </nav>
+    <section id="purchase" data-portal={String(portal)} data-deck={JSON.stringify(data)}>
+      <div id="buyer" hidden={portal}>
+        <div class="purchaseTop">
+          <div class="rpLabel">Free preview · Six-card spread</div>
+          <h1>Your six cards</h1>
+          <p id="drawSource">See how the first and last cards frame your choice.</p>
+          <div id="quickStart" hidden>
+            <a class="btn primary" id="begin" href="#reportQuestion">Add my question →</a>
+            <small>Review for free · {reportPrice} USD only if you buy</small>
+          </div>
+        </div>
+        <ol id="chosen"></ol>
+        <div class="buyColumns">
+          <section class="buyPanel start">
+            <div class="rpLabel">A starting point</div>
+            <h2 id="firstTitle"></h2>
+            <p id="firstText"></p>
+            <h2 id="lastTitle"></h2>
+            <p id="lastText"></p>
+            <blockquote id="prompt"></blockquote>
+            <a class="buyLink" href="/six-card-tarot">Draw another six cards →</a>
+          </section>
+          <section class="buyPanel gold">
+            <div class="rpLabel">Personalized report</div>
+            <h2>What would each path ask of you?</h2>
+            <p>Bring one decision. Explore how your six cards fit together, compare two options and leave with words or a small experiment to try.</p>
+            <ul><li>Eight chapters around your question</li><li>30 days online · Print or save as PDF</li><li>AI-assisted, for adults and reflection only</li></ul>
+            <div class="buyPrice"><b>{reportPrice}</b> USD · One report · No subscription</div>
+            <a class="btn primary" id="beginBelow" hidden href="#reportQuestion">Add my question →</a>
+            <a id="sampleLink" class="btn" href="/six-card-report#samples">Read a complete sample →</a>
+            <small id="availability" role="status">Checking availability…</small>
+          </section>
+        </div>
+        <form class="buyPanel" id="reportQuestion" hidden>
+          <div class="rpLabel">Your question · Step 1 of 2</div>
+          <h2>What are you deciding?</h2>
+          <p>Write in English. Leave out names, sensitive information and contact details. Please avoid medical, legal and financial decisions.</p>
+          <label>One question<textarea required name="question" maxlength="180" rows="2" placeholder="Should I accept a role with more travel?"></textarea></label>
+          <label>What matters to you? (at least four words)<textarea required name="context" maxlength="300" rows="3" placeholder="I want more responsibility, but I value evenings at home."></textarea></label>
+          <label>Focus<select name="focus"><option value="0">Compare two options</option><option value="1">Find the words</option><option value="2">Take a first step</option></select></label>
+          <details><summary>Options and timing (optional)</summary>
+          <label>Options<input name="choices" maxlength="150"/></label>
+          <label>Deadline<input name="deadline" maxlength="48"/></label></details>
+          <label class="agree"><input type="checkbox" required/> I’m 18 or older. I agree to send my cards and answers to prepare this order. Cloudflare will process them for an AI-assisted report after payment. <a href="/privacy-policy" target="_blank" rel="noopener">Privacy</a></label>
+          <button class="btn primary">Review my order →</button>
+        </form>
+      </div>
+      <div id="orderView" hidden={!portal}><p role="status">Opening My Reports…</p></div>
+      <span id="liveStatus" class="statusReader" role="status" aria-atomic="true"></span>
+      <div id="buyError" role="alert" hidden></div>
+      <noscript>JavaScript is required. <a href="/six-card-report#samples">Open free samples</a></noscript>
+    </section>
+    {portal && <template id="paper"><DecisionReport sample={samples[0]} hand={sampleCards(samples[0],new Set(ids))}/></template>}
+    <div id="document"></div>
+  </div>
+  <script>import '../scripts/purchase';</script>
+</Site>

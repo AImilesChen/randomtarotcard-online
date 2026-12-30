@@ -136,7 +136,7 @@ const active = report ? '/six-card-report' : detail ? destinations.library[0] : 
           <nav aria-label={title}>
             <div class="navTitle">{title}</div>
             {items.map(key => <a href={destinations[key][0]}>{destinations[key][1]}</a>)}
-            {title==='Tarot Readings' && <><a href="/six-card-report">Personal Report</a>{import.meta.env.PUBLIC_REPORT_COMMERCE==='1' && <a href="/my-reports">My Reports</a>}</>}
+            {title==='Tarot Readings' && <><a href="/six-card-report">Personal Report</a>{import.meta.env.PUBLIC_REPORT_PILOT!=='1' && <a href="/my-reports">My Reports</a>}</>}
             {title === 'Legal' && !privatePage && <button id="privacy-settings" aria-controls="analytics" hidden>Analytics settings</button>}
           </nav>
         ))}

@@ -8,11 +8,17 @@ These terms govern your use of [randomtarotcard.online](https://randomtarotcard.
 
 The site is intended for adults. Use it only if you can lawfully agree to these terms where you live. If you disagree with the terms, please do not use the site.
 
-You can draw cards, choose a spread, read interpretations and explore card meanings without paying or creating an account. There is no subscription or automatic renewal. These terms do not authorize any charge.
+You can draw cards, choose a spread, read interpretations and explore card meanings without paying or creating an account. There is no subscription or automatic renewal. Only a separate order confirmed at Stripe can incur a charge.
+
+## Optional personal reports
+
+If orders are open, one digital six-card report costs USD 6.99. Check the final amount on Stripe before confirming. You can leave checkout without paying. The free preview and public samples are separate from the AI-assisted report prepared after payment. Results can be inaccurate and are for adult reflection and entertainment only.
+
+Keep your order number. Open [My Reports](/my-reports) or use the private link emailed to you. Access lasts 30 days after generation. You can print or save a PDF during this period. Deleting the report ends access. If generation fails, I will initiate a full refund to the original payment method. For a missing delivery, incorrect charge, cancellation or refund request, [contact me](/contact) with your order number. Please omit card details and personal questions. Your applicable consumer rights remain unaffected.
 
 ## How to read a result
 
-A reading uses a shuffled deck and written interpretations. If you choose cards yourself, your selection determines which concealed cards are revealed. A question can help you focus, but the site does not interpret the words you type or verify any facts about your life.
+A reading uses a shuffled deck and written interpretations. If you choose cards yourself, your selection determines which concealed cards are revealed. In free readings, a question can help you focus, but the tool does not interpret the words you type or verify any facts about your life.
 
 The [birth card calculator](/birth-tarot-card) uses a fixed calculation based on the date you enter. Other methods may give a different result. The prompts are for entertainment and personal reflection. A result cannot establish facts about your character or predict future events.
 

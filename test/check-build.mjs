@@ -37,7 +37,8 @@ const tools = [
   '/six-card-tarot', '/tarot-card-meanings', '/yes-or-no-tarot', '/daily-tarot',
   '/love-tarot', '/career-tarot', '/money-tarot', '/birth-tarot-card', '/tarot-card-combinations','/six-card-report',
 ];
-const mobileTools = [...tools, '/about', '/contact'];
+const privateReports=['/my-reports','/six-card-report/create'];
+const mobileTools = [...tools,'/my-reports', '/about', '/contact'];
 const footerPages = [...mobileTools, '/about#sources-and-credits', '/privacy-policy', '/terms', '/disclaimer', '/cookie-policy'];
 const hrefs = text => [...text.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]);
 for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
@@ -71,14 +72,20 @@ console.log('Verified both menus, footer, active links and privacy controls acro
 for (const [route, html] of pages) {
   if (route === '/six-card-report') {
     assert.match(html,/\$6\.99/);
-    assert.match(html,/orders aren’t open yet/i);
+    assert.match(html,/Preview for free before you pay/i);
     assert.equal((html.match(/data-reader="/g)||[]).length,3);
     assert.equal((html.match(/data-chapter="/g)||[]).length,24);
-    assert.doesNotMatch(html,/Simulate payment|\/my-reports|\/six-card-report\/create|<script type="module">|ahrefs-tag|@example\.test|Local demo|\$4\.99|id="shop"/i);
+    assert.doesNotMatch(html,/Simulate payment|sk_live_|whsec_|<script type="module">|ahrefs-tag|@example\.test|Local demo|\$4\.99|id="shop"/i);
     for(const id of ['love','career','personal']){
       for(let n=1;n<=7;n++)for(const size of ['','-sm'])assert.ok(existsSync('dist/report-samples/pages/'+id+'-'+n+size+'.webp'));
     }
-    assert.ok(!existsSync('dist/my-reports.html')&&!existsSync('dist/six-card-report/create.html'));
+    for (const path of privateReports){
+      const page=read('dist'+path+'.html');
+      assert.match(page,/noindex,nofollow/);
+      assert.doesNotMatch(page,/Simulate payment|@example\.test|ahrefs-tag|id="shop"|sk_live_|whsec_/i);
+      assert.ok(!sitemap.includes(origin+path));
+      assert.ok(html.includes('href="'+path+'"'));
+    }
   } else if (route === '/birth-tarot-card') {
     assert.match(html, /data-private-tool="birth"/);
     assert.doesNotMatch(html, /<script type="module">/);
@@ -168,7 +175,7 @@ for (const [route, html] of pages) {
   assert.equal(graph[1].url, origin + route);
   for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const [path, fragment] = url.split('#');
-    assert.ok(pages.has(path) || existsSync('dist' + path), route + ' links to ' + url);
+    assert.ok(pages.has(path) || privateReports.includes(path) || existsSync('dist' + path), route + ' links to ' + url);
     if (fragment && path==='/tarot-card-combinations' && fragment.startsWith('card=')) {
       const id=route.slice('/tarot-card-meanings/'.length);
       assert.equal(route, '/tarot-card-meanings/'+id);

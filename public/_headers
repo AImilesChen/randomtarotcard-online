@@ -117,3 +117,11 @@ https://randomtarotcard-online.chenminjian08.workers.dev/*
 
 /tarot-card-meanings/*
   Cache-Control: public, no-transform, no-cache
+
+/my-reports
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow
+
+/six-card-report/create
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow

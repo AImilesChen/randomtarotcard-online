@@ -2,7 +2,7 @@ export function setupGallery(root: HTMLElement) {
   const all = (q: string) => Array.from(root.querySelectorAll<HTMLElement>(q));
   const covers = all('[data-cover]');
   const label = root.querySelector<HTMLElement>('.sfIntro .sfOver')!;
-  const sampleButton = root.querySelector<HTMLAnchorElement>('.sfCopy .primary[href="#samples"]');
+  const sampleButton = root.querySelector<HTMLAnchorElement>('.sfCopy .btn[href="#samples"]');
   const targeted = location.hash.startsWith('#report-');
   const intro = root.querySelector<HTMLElement>('.sfCopy > p')!;
   const topics = [

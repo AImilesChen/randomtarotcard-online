@@ -10,6 +10,16 @@ Your browser shuffles the cards and selects written interpretations. The optiona
 
 Please keep names, medical details, financial information and other sensitive details out of your question. You can leave the box blank.
 
+## Personal reports and checkout
+
+The free preview displays cards in your browser. The link from your reading can include the card IDs and orientations after the # symbol. Keep that link private. It carries no typed question.
+
+When orders are available, submitting the separate order form sends your cards, question, context, focus and optional constraints to this site's Cloudflare service. I use these details to prepare your order. Only after confirmed payment does Cloudflare Workers AI process them to write your report. Leave out identifying details. The report pages do not load optional analytics or session recordings.
+
+[Stripe](https://stripe.com/privacy) processes payment details on its own checkout page. It receives the delivery email, order and checkout references, product and price. I do not send Stripe your question, cards or report. Stripe returns payment and refund status and transaction references. Cloudflare handles access emails, which include a private single-use link rather than the report text.
+
+An unpaid draft lasts 20 minutes, extended to one hour when checkout begins. A completed report and its delivery email address are kept for 30 days after generation or until earlier deletion. The order service keeps limited transaction records, including order and payment references, amount, dates and status, for support, fraud prevention and reconciliation. Deleting a report does not remove those records or copies you downloaded. [Contact me](/contact) with your order number for help.
+
 ## How does the birth card calculator use my date?
 
 The [calculator](/birth-tarot-card) works in your browser. The site does not send your birth date to a server or put it in URLs, cookies, browser storage, shared links or saved readings. The page holds the calculation in memory until you start another calculation or leave. Showing the full calculation reveals the digits of your date to anyone looking at your screen.
