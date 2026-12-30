@@ -44,8 +44,8 @@ for (const id of categories) {
   assert.ok(pages.get('/tarot-card-meanings').includes('id="' + id + '"'));
   tools.push('/tarot-card-meanings#' + id);
 }
-const mobileTools = [...tools,'/my-reports', '/about', '/contact'];
-const footerPages = [...mobileTools.filter(path => !path.includes('#')), '/about#sources-and-credits', '/privacy-policy', '/terms', '/disclaimer', '/cookie-policy'];
+const mobileTools = [...tools, '/about', '/contact'];
+const footerPages = ['/my-reports', ...mobileTools.filter(path => !path.includes('#')), '/about#sources-and-credits', '/privacy-policy', '/terms', '/disclaimer', '/cookie-policy'];
 const hrefs = text => [...text.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]);
 for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
   const header = doc.match(/<header>(.*?)<\/header>/s)[1];
@@ -61,6 +61,10 @@ for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
   assert.deepEqual(hrefs(desktop.split('<div class="navGroup"')[0]),
     ['/free-tarot-reading','/love-tarot','/career-tarot','/yes-or-no-tarot','/daily-tarot']);
   assert.ok(header.includes('href="/my-reports#recover"'));
+  assert.equal(hrefs(header).filter(url=>url==='/my-reports').length,1);
+  assert.equal(header.match(/popovertarget="nav-library"/g)?.length,1);
+  assert.equal(header.match(/data-account\b/g)?.length,1);
+  assert.ok(!header.includes('My Library') && !mobile.includes('data-account'));
   assert.equal(hrefs(mobile).length, mobileTools.length);
   assert.deepEqual(new Set(hrefs(footer)), new Set(footerPages), route);
   assert.equal(footer.match(/<nav /g)?.length, 4);

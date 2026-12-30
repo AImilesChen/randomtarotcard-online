@@ -181,9 +181,6 @@ footer nav a:hover, footer #privacy-settings:hover { color: var(--gold); text-de
   header .brand img { width: 184px; }
   #links { gap: 14px; }
 }
-@media (max-width: 1279px) {
-  .savedBtn span { display: none; }
-}
 @media (min-width: 1101px) and (max-width: 1210px) {
   header { font-size: 14px; gap: 11px; padding-inline: 12px; }
   header .brand img { width: 164px; }

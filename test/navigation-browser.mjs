@@ -31,12 +31,12 @@ try {
   const size = (width, height = 844) => page.setViewportSize({ width, height });
   await page.goto(origin + '/love-tarot');
   await page.evaluate(() => document.fonts.ready);
-  for (const w of [320, 360, 390, 430, 480, 481, 519, 520, 768, 1024, 1100, 1101, 1210, 1211, 1279, 1280, 1310, 1311, 1351, 1440, 1540, 1541, 1610, 1611, 1840, 1920]) {
+  for (const w of [320, 360, 390, 430, 480, 481, 519, 520, 615, 616, 768, 1024, 1100, 1101, 1179, 1180, 1210, 1211, 1279, 1280, 1310, 1311, 1351, 1440, 1540, 1541, 1610, 1611, 1840, 1920]) {
     await size(w);
     const fits = await page.evaluate(() => {
-      const boxes = [...document.querySelectorAll('header .brand, #links > a, .navGroup > button, .mobileReport, .accountEntry, .savedBtn, #menu')]
+      const boxes = [...document.querySelectorAll('header .brand, #links > a, .navGroup > button, .mobileReport, .savedBtn, #menu')]
         .map(el => el.getBoundingClientRect()).filter(r => r.width);
-      return boxes.length === (innerWidth < 520 ? 4 : innerWidth <= 1100 ? 5 : 11) &&
+      return boxes.length === (innerWidth <= 1100 ? 4 : 10) &&
         boxes.every((r, i) => r.height >= 44 && r.right <= innerWidth && (!i || boxes[i-1].right < r.left));
     });
     assert.ok(fits, 'Header at ' + w);
@@ -54,7 +54,9 @@ try {
     }
     await click('header a[href="/six-card-tarot"]:visible');
     await page.waitForURL(origin + '/six-card-tarot');
-    await click('.savedBtn');
+    await page.locator('.savedBtn').press('ArrowDown');
+    await page.locator('#nav-library [data-account]:focus').waitFor();
+    assert.equal(await page.locator('#nav-library [data-member]:visible').count(),0);
     await click('#nav-library [data-action="history"]');
     await page.locator('dialog[open] a[href="/my-reports"]').waitFor();
     assert.equal(await page.locator('#nav-library').isVisible(), false);
@@ -93,7 +95,7 @@ try {
   await click('#mobile-links a[href="/tarot-card-combinations"]');
   await page.waitForURL(origin + '/tarot-card-combinations');
   assert.deepEqual(errors, []);
-  console.log('Passed 26 header widths and short-screen menu checks.');
+  console.log('Passed 30 header widths and short-screen menu checks.');
 } finally {
   await browser.close();
 }

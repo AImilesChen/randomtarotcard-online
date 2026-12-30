@@ -63,7 +63,7 @@ export function setupNavigation() {
       if (e.key !== 'ArrowDown') return;
       e.preventDefault();
       if (!isOpen(panel)) trigger.click();
-      panel.querySelector<HTMLElement>('a, button')?.focus({ preventScroll: true });
+      panel.querySelector<HTMLElement>('a:not([hidden]), button:not([hidden])')?.focus({ preventScroll: true });
     });
     panel.addEventListener('click', e => {
       const action = (e.target as Element).closest('a, button');

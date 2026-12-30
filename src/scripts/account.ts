@@ -64,8 +64,38 @@ export function setupAccount(){
   const channel=typeof BroadcastChannel==='function'? new BroadcastChannel('rtc-account'):null;
   let cycle=0;
   let busy=false;
-  const nav=()=>document.querySelectorAll<HTMLElement>('header [data-account]').forEach(el=>{
-    el.textContent=signedIn()?'Account':'Sign in';
+  const trigger=document.querySelector<HTMLButtonElement>('[popovertarget="nav-library"]')!;
+  const panel=document.querySelector<HTMLElement>('#nav-library')!;
+  const label=trigger.querySelector<HTMLElement>('.accountLabel')!;
+  const initial=trigger.querySelector<HTMLElement>('.accountInitial')!;
+  function nav(){
+    const member=signedIn();
+    const text=member?'My Account':'Sign in';
+    label.textContent=text;
+    trigger.setAttribute('aria-label',text);
+    trigger.toggleAttribute('data-signed-in',member);
+    panel.querySelectorAll<HTMLElement>('[data-guest]').forEach(el=>el.hidden=member);
+    panel.querySelectorAll<HTMLElement>('[data-member]').forEach(el=>el.hidden=!member);
+    initial.hidden=true;
+    initial.textContent='';
+    if(!member)return;
+    const pending=current();
+    pending.then(p=>{
+      if(pending!==profile)return;
+      if(!p.email || !signedIn()){
+        profile=undefined;
+        if(!signedIn())update(false);
+        return;
+      }
+      initial.textContent=p.email[0].toUpperCase();
+      initial.hidden=false;
+    }).catch(()=>{ /* Keep the user icon when the profile is offline. */ });
+  }
+  trigger.addEventListener('click',()=>{
+    if(trigger.hasAttribute('data-signed-in')!==signedIn()){
+      profile=undefined;
+      update(false);
+    }
   });
   function update(broadcast=true){
     nav();
@@ -192,7 +222,7 @@ export function setupAccount(){
       }else update();
     });
   }
-  function account(p:Profile,notice=''){
+  function account(p:Profile,notice='',settings=false){
     render('Your account',`<p class="acctAddress"></p>
       <p class="acctNotice"></p>
       <a href="/my-reports" class="btn primary" id="openReports">My Reports →</a>
@@ -206,18 +236,29 @@ export function setupAccount(){
     box.querySelector<HTMLAnchorElement>('#openReports')!.onclick=()=>box.close();
     button('linkOrders',()=>linkOrders(p));
     button('signOut',()=>leave());
+    if(settings){
+      box.querySelector('h2')!.textContent='Account Settings';
+      box.querySelector('details')!.open=true;
+      box.querySelector('summary')!.textContent='Account deletion';
+    }
     button('removeAccount',()=>{
       render('Delete your account?',`<p>This removes your sign-in and account links on all devices. It won’t cancel orders or delete payment records.</p>
         <button id="cancelDelete" class="btn primary">Keep account</button>
         <button id="confirmDelete" class="acctLink">Delete my account</button>`);
-      button('cancelDelete',()=>account(p));
+      button('cancelDelete',()=>account(p,notice,settings));
       button('confirmDelete',()=>leave(true));
     });
   }
   document.addEventListener('click',async e=>{
-    const target=(e.target as Element).closest('[data-account],[data-link-orders]');
+    const target=(e.target as Element).closest('[data-account],[data-link-orders],[data-settings],[data-logout]');
     if(!target)return;
     endReplay();
+    if(target.hasAttribute('data-logout')){
+      if(!signedIn()){update(false);return;}
+      render('Signing out…','');
+      leave();
+      return;
+    }
     if(!signedIn()) return login();
     render('Your account','<p>Loading…</p>');
     const version=cycle;
@@ -226,7 +267,7 @@ export function setupAccount(){
       const p=await current();
       if(version!==cycle)return;
       if(!p.email){update(false);return login();}
-      if(target.hasAttribute('data-link-orders'))linkOrders(p);else account(p);
+      if(target.hasAttribute('data-link-orders'))linkOrders(p);else account(p,'',target.hasAttribute('data-settings'));
     }catch(e){if(version===cycle)error(e);}
   });
 }

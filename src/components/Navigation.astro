@@ -28,29 +28,49 @@ const report = link('/six-card-report');
     <a {...report} class="navPremium"><span aria-hidden="true">✦</span> Personal Report</a>
   </nav>
   <a {...report} class="navPremium mobileReport" aria-label="Personal Report"><span aria-hidden="true">✦</span> Report</a>
-  {shop && <button type="button" class="accountEntry" data-account aria-haspopup="dialog">Sign in</button>}
-  <button class="savedBtn" popovertarget="nav-library" aria-label="My Library">
-    <i class="icon bookmark" aria-hidden="true"></i>
-    <span>My Library</span><span class="navChevron" aria-hidden="true"></span>
+  <button type="button" class="savedBtn" popovertarget="nav-library" aria-controls="nav-library" aria-label={shop ? 'Sign in' : 'Saved Readings'}>
+    {shop ? <>
+      <svg class="accountIcon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+        <circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-1.5a7.5 5.5 0 0 1 15 0V21"/>
+      </svg>
+      <span class="accountInitial" aria-hidden="true" data-clarity-mask="true" hidden></span>
+    </> : <i class="icon bookmark" aria-hidden="true"></i>}
+    <span class="accountLabel">{shop ? 'Sign in' : 'Saved Readings'}</span>
+    <span class="navChevron" aria-hidden="true"></span>
   </button>
   <div class="navPanel" id="nav-library" popover="auto">
-    <div class="navTitle">My Library</div>
-    {shop && <button type="button" data-account aria-haspopup="dialog">Sign in</button>}
-    <button data-action="history"><i class="icon bookmark" aria-hidden="true"></i>Saved Readings</button>
     {shop && <>
+      <button type="button" data-guest data-account aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5M3 12h12m-5-5 5 5-5 5"/></svg>
+        Sign in with Google
+      </button>
       <a {...link('/my-reports')}>
-        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6m-6 4h6"/></svg>
         My Reports
       </a>
-      <a href="/my-reports#recover">
-        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        Recover a Report
+    </>}
+    <button type="button" data-action="history"><i class="icon bookmark" aria-hidden="true"></i>Saved Readings</button>
+    {shop && <>
+      <a data-guest href="/my-reports#recover">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        Find My Order
       </a>
+      <button type="button" hidden data-member data-link-orders aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6M7 11 4 14a4.24 4.24 0 0 0 6 6l3-3m-2-10 3-3a4.24 4.24 0 0 1 6 6l-3 3"/></svg>
+        Link Previous Orders
+      </button>
+      <button type="button" hidden data-member data-settings aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>
+        Account Settings
+      </button>
+      <button type="button" hidden data-member data-logout>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5m0-8h11m-5-5 5 5-5 5"/></svg>
+        Sign Out
+      </button>
     </>}
   </div>
   <button id="menu" popovertarget="mobile-links" aria-label="Open menu"><i class="icon menu"></i></button>
   <nav id="mobile-links" aria-label="Main" popover="auto">
-    {shop && <button type="button" data-account aria-haspopup="dialog">Sign in</button>}
     {mainLinks.map(key => (
       <a {...link(destinations[key][0])}>{destinations[key][1]}<span aria-hidden="true">→</span></a>
     ))}
@@ -61,7 +81,6 @@ const report = link('/six-card-report');
       </details>
     ))}
     <a {...report} class="navReportLink">Personal Report <span aria-hidden="true">✦</span></a>
-    {shop && <a {...link('/my-reports')}>My Reports <span aria-hidden="true">→</span></a>}
     <div class="navInfo"><a {...link('/about')}>About</a><a {...link('/contact')}>Contact</a></div>
   </nav>
 </header>
