@@ -1,0 +1,36 @@
+---
+import Site from '../layouts/Site.astro';
+import {cards} from '../lib/content';
+import '../styles/member.css';
+const page={route:'/my-account',title:'My Account',h1:'My Account',meta_description:'Your personal reports, saved readings and orders.'};
+const tabs=[
+ ['reports','My Reports','M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h4'],
+ ['saved','Saved Readings','M6 4h12v17l-6-4-6 4z'],
+ ['orders','Order History','M3 12a9 9 0 1 0 2-5 M3 3v5h5 M12 7v5l3 2'],
+ ['settings','Settings','M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M4 21a8 7 0 0 1 16 0']
+];
+---
+<Site page={page}>
+  <section class="scene" id="memberHub" data-clarity-mask="true" data-names={JSON.stringify(cards.map(c=>[c.id,c.name]))}>
+    <div class="mhLayout">
+      <aside hidden class="mhSide">
+        <div class="mhProfile">
+          <span class="mhAvatar" aria-hidden="true"></span>
+          <div><h1>My Account</h1><div class="mhEmail"></div></div>
+        </div>
+        <nav aria-label="My Account">
+          {tabs.map(([id,label,d])=><a href={id==='reports'?'/my-account':'#'+id} data-section={id}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d}/></svg>{label}
+          </a>)}
+        </nav>
+        <button id="signOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6 M9 12h12 M17 8l4 4-4 4"/></svg>Sign out</button>
+      </aside>
+      <div class="mhMain">
+        <div id="mhNotice" role="status"></div>
+        <div id="mhBody"><p role="status">Opening your account…</p></div>
+        <noscript>Enable JavaScript to view your account.</noscript>
+      </div>
+    </div>
+  </section>
+  <script>import '../scripts/member';</script>
+</Site>

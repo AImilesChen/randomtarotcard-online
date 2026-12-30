@@ -154,6 +154,6 @@ Yes. Find its name in the [card meanings guide](/tarot-card-meanings). Compare t
 
 ### Can I keep or share a single reading?
 
-Choose Save in This Browser to keep a copy in this browser profile. Others who use the same profile may see it. Share Reading lets you copy a link that shows the draw to anyone who has it. Deleting a saved reading won’t disable a link you’ve already shared.
+Choose Save in This Browser to keep a copy in this browser profile. Others who use the same profile may see it. To access your reading across devices, sign in and choose Save to account. Share Reading lets you copy a link that shows the draw to anyone who has it. Deleting a saved reading won’t disable a link you’ve already shared.
 
 For reflection and entertainment. [Read the Tarot Disclaimer](/disclaimer)

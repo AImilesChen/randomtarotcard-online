@@ -1,0 +1,93 @@
+#memberHub {padding:clamp(36px,6vw,84px) 5% 100px;text-align:left;min-height:88svh}
+#memberHub:before {height:min(900px,100%);opacity:.84}
+.mhLayout {width:min(1080px,100%);margin:auto;display:grid;grid-template-columns:270px minmax(0,1fr);align-items:start;gap:clamp(28px,4vw,64px);font:450 16px/1.55 DM,sans-serif}
+.mhSide,.mhRow,.mhOrder,.mhPanel,.mhEmpty {border:1px solid #534662;border-radius:18px;background:linear-gradient(115deg,#26203bf7,#15152bf7 90%);box-shadow:0 12px 42px #08071d24}
+.mhSide {padding:32px 16px 14px;text-align:center}
+.mhProfile {padding-bottom:24px;border-bottom:1px solid #49405c}
+.mhAvatar {display:grid;place-items:center;width:62px;height:62px;margin:4px auto 20px;position:relative;border-radius:50%;font:600 34px/1 var(--serif);color:var(--gold);background:radial-gradient(circle at top,#513455,#291f3c);border:1px solid #d5b470;outline:1px solid #826451;outline-offset:5px}
+.mhAvatar:after {content:'✦';font:18px DM;position:absolute;top:-9px;right:-6px;text-shadow:0 0 8px #dda955}
+.mhProfile h1 {font-size:31px}
+.mhEmail {margin-top:6px;font-size:14px;overflow-wrap:anywhere}
+.mhSide nav {display:grid;gap:6px;padding:20px 0;border-bottom:1px solid #49405c}
+.mhSide nav a,#signOut {display:flex;align-items:center;gap:13px;min-height:48px;border-radius:10px;padding:8px 14px;color:var(--mist);font-size:15px;font-weight:590;text-decoration:none}
+.mhSide svg {width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.mhSide a[aria-current],.mhSide nav a:hover,#signOut:hover {color:var(--gold);background:#3c304e}
+#signOut {margin-top:12px;width:100%;justify-content:start}
+.mhMain {min-width:0}
+.mhSide[hidden]+.mhMain {grid-column:1/-1;max-width:580px;width:100%;margin:auto;text-align:center}
+#mhNotice:not(:empty) {background:#29213e;padding:12px 18px;margin-bottom:16px;border-left:2px solid var(--gold);color:var(--ivory)}
+.mhTop,.mhTools {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mhTop {margin:0 0 26px}
+.mhTop h2 {font-size:clamp(38px,3.7vw,54px)}
+.mhTop .btn {border-color:#957747;color:var(--gold);min-height:44px;background:#18162cc7;padding-inline:18px}
+#memberHub .btn {white-space:normal;text-align:center}
+.mhRow {display:grid;grid-template-columns:132px minmax(0,1fr) 155px;gap:26px;align-items:center;padding:26px 28px;margin-bottom:18px}
+.mhArt {display:grid;place-items:center;min-height:128px}
+.mhArt img,.mhBack:before {grid-area:1/1;width:68px;aspect-ratio:9/16;object-fit:cover;border-radius:6px;border:1px solid #d1b076;box-shadow:0 5px 14px #050414a6}
+.mhBack:before {content:'';background:var(--deck-art) center/cover}
+.mhInfo h3 {margin:6px 0;font-size:clamp(27px,2.2vw,33px)}
+.mhInfo p,.mhInfo small,.mhOrder small {margin:0;font-size:14px;display:block}
+.mhInfo small,.mhOrder small {font-size:13px;margin-top:3px}
+.mhBadge {display:inline-flex;align-items:center;gap:7px;color:var(--gold);font-size:13px;font-weight:650}
+.mhBadge:before {content:'';display:block;background:currentColor;width:7px;height:7px;border-radius:50%}
+.mhBadge.isReady {color:#9edbc4}
+.mhActions {display:grid;text-align:center;justify-items:center;gap:4px}
+.mhActions .btn {min-height:46px;width:100%;font-size:15px;padding-inline:10px;margin:3px 0}
+.mhText,.mhQuiet,.mhDanger {display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:620;min-height:36px;text-decoration:none;color:var(--gold);padding:0}
+.mhQuiet {color:var(--mist)}
+.mhDanger {color:#ffbdaf}
+.mhText:hover,.mhQuiet:hover,.mhDanger:hover {text-decoration:underline;color:var(--ivory)}
+.mhMissing {display:flex;width:fit-content;margin:15px auto;font-size:15px;min-height:44px}
+.mhOrder {display:grid;grid-template-columns:1.5fr 1fr 1fr auto;align-items:center;gap:12px;padding:22px;margin-bottom:14px;font-size:15px}
+.mhOrder strong {font-weight:600;color:var(--ivory)}
+.mhEmpty,.mhPanel {padding:clamp(24px,4vw,48px);margin-bottom:20px}
+.mhEmpty {display:grid;justify-items:center;gap:14px;text-align:center;padding-block:60px}
+.mhStar {font-size:34px;color:var(--gold)}
+.mhEmpty h3,.mhPanel h3,.mhSub {font-size:32px}
+.mhEmpty p {max-width:430px;margin:0 auto 12px}
+.mhPanel p:first-child {margin-top:0}
+.mhPanel form {display:grid;gap:16px;margin:24px 0}
+.mhPanel label {font-weight:620;color:var(--ivory)}
+.mhPanel input {display:block;padding:12px 14px;border:1px solid #7a6b90;background:var(--nav);border-radius:10px;width:100%;margin-top:8px;font-weight:440}
+.mhPanel .mhTools {justify-content:start}
+.mhSub {margin-top:42px}
+.mhHint {margin:0 0 22px}
+@media(max-width:1060px){
+ .mhLayout {grid-template-columns:232px minmax(0,1fr);gap:24px}
+ .mhRow {grid-template-columns:100px minmax(0,1fr) 128px;gap:16px;padding:20px 16px}
+ .mhArt img,.mhBack:before {width:52px}
+ .mhOrder {grid-template-columns:1fr auto}
+}
+@media(max-width:890px){
+ #memberHub {padding:22px 4% 64px}
+ .mhLayout {grid-template-columns:1fr;display:block}
+ .mhSide {padding:0;background:none;box-shadow:none;border:none;position:relative;margin-bottom:28px}
+ .mhProfile {text-align:left;display:flex;align-items:center;gap:16px;padding:0 82px 18px 4px;border:none}
+ .mhAvatar {width:40px;height:40px;flex:none;margin:0;outline-offset:3px;font-size:23px}
+ .mhAvatar:after {font-size:14px}
+ .mhEmail {font-size:13px;margin:2px 0 0}
+ .mhProfile h1 {font-size:25px}
+ #signOut {width:auto;padding:4px;position:absolute;right:0;top:0;margin:0;font-size:14px}
+ #signOut svg {display:none}
+ .mhSide nav {grid-template-columns:repeat(4,1fr);border:1px solid #574767;border-radius:13px;background:#19172de6;padding:5px;gap:3px}
+ .mhSide nav a {justify-content:center;font-size:14px;padding:6px;gap:6px}
+ .mhTop {margin-bottom:18px}
+}
+@media(max-width:670px){
+ .mhSide nav {grid-template-columns:repeat(2,1fr)}
+ .mhSide nav a {min-height:43px;justify-content:start;padding-inline:10px;font-size:clamp(12px,3.6vw,15px)}
+ .mhSide svg {width:17px}
+ .mhTop h2 {font-size:clamp(30px,8.3vw,38px)}
+ .mhTop .btn {font-size:14px;padding:8px 12px}
+ .mhRow {grid-template-columns:29% 1fr;gap:13px 18px;padding:18px 16px 14px}
+ .mhInfo h3 {font-size:25px}
+ .mhArt img,.mhBack:before {width:min(12vw,62px)}
+ .mhArt {min-height:94px}
+ .mhActions {grid-column:1/-1;display:flex;align-items:center;justify-content:space-evenly;gap:10px;border-top:1px solid #52445f;padding-top:11px;flex-wrap:wrap}
+ .mhActions .btn {width:auto;padding:10px 15px;font-size:14px}
+ .mhText,.mhQuiet,.mhDanger {min-height:44px}
+ .mhInfo p,.mhInfo small {font-size:13px}
+ .mhOrder {padding:16px;font-size:14px;gap:8px}
+ .mhOrder small {font-size:12px}
+ .mhSide {margin-bottom:22px}
+}

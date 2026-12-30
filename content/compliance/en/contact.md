@@ -22,6 +22,6 @@ You can [open a public issue on GitHub](https://github.com/AImilesChen/randomtar
 
 ## Your saved readings
 
-To delete a reading, open Saved Readings and choose Delete Reading. Clearing site data removes all saved readings for this address in your browser. I cannot access those records remotely.
+Open Saved Readings and choose Remove or Delete Reading. Account copies and browser copies are separate. Clearing site data removes local copies only. I cannot access browser-only records remotely.
 
 For information about network requests and the hosting provider’s privacy contact, see the [Privacy Policy](/privacy-policy). For illustration and data credits, see [Sources and Credits](/about#sources-and-credits).

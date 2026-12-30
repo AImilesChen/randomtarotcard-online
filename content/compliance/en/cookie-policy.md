@@ -40,11 +40,11 @@ Until you choose **Allow analytics**, the site does not load Google Analytics, M
 
 The [birth card calculator](/birth-tarot-card) does not run these services or save your date. Your browser may independently restore tabs or form fields.
 
-Open **Analytics settings** in the footer of the [home page](/) and select **Decline** to withdraw consent. If analytics is running, the page reloads to stop the scripts, so save any reading you want to keep first. The site attempts to remove its Google Analytics and Clarity cookies. Your browser controls cookies on other domains. Clearing site data also clears your saved readings.
+Open **Analytics settings** in the footer of the [home page](/) and select **Decline** to withdraw consent. If analytics is running, the page reloads to stop the scripts, so save any reading you want to keep first. The site attempts to remove its Google Analytics and Clarity cookies. Your browser controls cookies on other domains. Clearing site data also clears browser-only readings. It leaves account copies intact.
 
 ## Sharing is separate from browser storage
 
-Opening a saved reading puts a local reference after #saved= in the address bar. It looks up a record in this browser profile. A link made with Share Reading contains card information after #reading= so another browser can display the draw. A browser, clipboard, messaging app or person receiving the link may keep a copy. Clearing this site's storage does not remove those copies or your browser's separate browsing history.
+Opening a saved reading puts a reference after #saved= in the address bar. It looks up a record in this browser profile or, for a synced reading, in your signed-in account. Choosing Save to account stores your spread and cards on the server without the question. Remove those copies from Saved Readings in [My Account](/my-account). A link made with Share Reading contains card information after #reading= so another browser can display the draw. A browser, clipboard, messaging app or person receiving the link may keep a copy. Clearing this site's storage does not remove those copies or your browser's separate browsing history.
 
 ## How to manage your choices
 

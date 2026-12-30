@@ -1,9 +1,9 @@
 import { endReplay } from './analytics';
 import '../styles/account.css';
 
-type Profile = { email: string | null; trusted?: boolean };
+export type Profile = { email: string | null; trusted?: boolean };
 export const signedIn = () => document.cookie.split(/;\s*/).includes('__Host-rtc-member=1');
-const messages: Record<string,string> = {
+export const messages: Record<string,string> = {
   code:'That code is incorrect or expired. Check the email address and code.',
   limit:'Please wait before trying again. You can request a new code after a minute.',
   mail_unavailable:'We couldn’t send the code. Please try again later.',
@@ -13,7 +13,7 @@ const messages: Record<string,string> = {
   identity:'Google sign-in could not be verified. Please try again.',
   unavailable:'Sign-in is unavailable. You can still buy as a guest.',
 };
-async function request<T>(path:string, data:Record<string,string>={}):Promise<T>{
+export async function request<T>(path:string, data:Record<string,unknown>={}):Promise<T>{
   const res=await fetch('/api/stripe/auth/'+path,{method:'POST',headers:{'Content-Type':'application/json'},
     credentials:'same-origin',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',
     body:JSON.stringify(data),signal:AbortSignal.timeout(16000)});
@@ -23,7 +23,7 @@ async function request<T>(path:string, data:Record<string,string>={}):Promise<T>
 }
 
 let profile:Promise<Profile>|undefined;
-const current = () => profile ??= request<Profile>('me').catch(e=>{profile=undefined;throw e;});
+export const current = () => profile ??= request<Profile>('me').catch(e=>{profile=undefined;throw e;});
 export function fillDeliveryEmail(input:HTMLInputElement){
   if(!signedIn())return;
   const pending=current();
@@ -36,13 +36,14 @@ export function fillDeliveryEmail(input:HTMLInputElement){
   }).catch(()=>{ /* Email remains editable without profile access. */ });
 }
 
+let channel:BroadcastChannel|null=null;
+export function notifyOtherTabs(){channel?.postMessage('changed');}
 export function setupAccount(){
   const dialog=document.querySelector<HTMLDialogElement>('#accountBox');
   if(!dialog || !document.querySelector('header [data-account]')) return;
   const box=dialog;
-  const channel=typeof BroadcastChannel==='function'? new BroadcastChannel('rtc-account'):null;
-  let cycle=0;
-  let busy=false;
+  channel=typeof BroadcastChannel==='function'? new BroadcastChannel('rtc-account'):null;
+  const center=location.pathname==='/my-account';
   const trigger=document.querySelector<HTMLButtonElement>('header [data-account]')!;
   const label=trigger.querySelector<HTMLElement>('.accountLabel')!;
   const initial=trigger.querySelector<HTMLElement>('.accountInitial')!;
@@ -51,7 +52,7 @@ export function setupAccount(){
     const text=member?'My Account':'Sign in';
     label.textContent=text;
     trigger.setAttribute('aria-label',member?text:'Sign in with Google');
-    if(member)trigger.setAttribute('aria-haspopup','dialog');else trigger.removeAttribute('aria-haspopup');
+    if(center && member)trigger.setAttribute('aria-current','page');else trigger.removeAttribute('aria-current');
     trigger.toggleAttribute('data-signed-in',member);
     initial.hidden=true;
     initial.textContent='';
@@ -75,21 +76,19 @@ export function setupAccount(){
       fillDeliveryEmail(input);
     }
     window.dispatchEvent(new Event('rtc-account-change'));
-    if(broadcast) channel?.postMessage('changed');
+    if(broadcast) notifyOtherTabs();
   }
   const refresh=()=>{
     profile=undefined;
-    if(location.pathname==='/my-reports'){location.reload();return;}
+    if(center||location.pathname==='/my-reports'||location.hash.startsWith('#saved=cloud-')){location.reload();return;}
     box.close();
     update(false);
   };
   if(channel) channel.onmessage=refresh;
   window.addEventListener('pageshow',e=>{if(e.persisted) refresh();});
   nav();
-  box.onclose=()=>{cycle++;box.replaceChildren();};
-  box.oncancel=e=>{if(busy)e.preventDefault();};
+  box.onclose=()=>box.replaceChildren();
   function render(title:string,content:string){
-    cycle++;
     box.innerHTML='<button class="acctClose" aria-label="Close" type="button">×</button>'+
       '<div class="acctStar" aria-hidden="true">✦</div><h2 id="accountTitle"></h2>'+content+
       '<div class="acctError" role="alert" hidden></div>';
@@ -99,19 +98,6 @@ export function setupAccount(){
     box.scrollTop=0;
   }
   function button(id:string,fn:()=>void){box.querySelector<HTMLButtonElement>('#'+id)!.onclick=fn;}
-  function error(e:unknown){
-    const el=box.querySelector<HTMLElement>('.acctError');
-    if(!el)return;
-    el.hidden=false;
-    el.textContent=messages[(e as Error).message]||'We couldn’t complete this step. Please try again.';
-  }
-  async function run(fn:()=>Promise<void>){
-    if(busy)return;
-    busy=true;
-    const controls=box.querySelectorAll<HTMLInputElement|HTMLButtonElement>('input,button');
-    controls.forEach(el=>el.disabled=true);
-    try{await fn();}catch(e){error(e);}finally{busy=false;controls.forEach(el=>el.disabled=false);}
-  }
   let popup:Window|null=null;
   let watch=0;
   const results=typeof BroadcastChannel==='function'?new BroadcastChannel('rtc-google-result'):null;
@@ -185,93 +171,11 @@ export function setupAccount(){
     if(popup&&signedIn())void finishLogin();
   });
   window.addEventListener('pagehide',resetPopup);
-  function linkOrders(p:Profile){
-    render('Link previous orders',`<p>Use the email you paid with. We’ll send a six-digit code to link available guest reports.</p>
-      <form id="linkEmail"><label>Delivery email<input required type="email" maxlength="120" autocomplete="email"></label>
-      <button type="submit" class="btn primary">Send code</button></form>
-      <button class="acctLink" id="backAccount">Back to account</button>`);
-    button('backAccount',()=>account(p));
-    const form=box.querySelector('form')!;
-    const input=form.querySelector('input')!;
-    if(!p.trusted)input.value=p.email||'';
-    form.onsubmit=e=>{
-      e.preventDefault();
-      const email=input.value.trim();
-      void run(async()=>{
-        await request('send',{email});
-        render('Check your email',`<p>Enter the code sent to <strong></strong>. It expires in 10 minutes.</p>
-          <form><label>Verification code<input required type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label>
-          <button type="submit" class="btn primary">Link reports</button></form>
-          <button class="acctLink" id="backEmail">Change email or request a new code</button>`);
-        box.querySelector('strong')!.textContent=email;
-        button('backEmail',()=>linkOrders(p));
-        const code=box.querySelector('input')!;
-        code.focus();
-        box.querySelector('form')!.onsubmit=ev=>{
-          ev.preventDefault();
-          void run(async()=>{
-            const {count}=await request<{count:number}>('link',{email,code:code.value});
-            update();
-            account(p,count===0?'No new guest reports were found for this address.':count===1?'One report linked.':count+' reports linked.');
-          });
-        };
-      });
-    };
-  }
-  function leave(remove=false){
-    void run(async()=>{
-      await request(remove?'delete':'logout',remove?{confirm:'delete-account'}:{});
-      profile=undefined;
-      box.close();
-      if(location.pathname==='/my-reports'){
-        channel?.postMessage('changed');
-        history.replaceState(null,'','/my-reports');
-        location.reload();
-      }else update();
-    });
-  }
-  function account(p:Profile,notice=''){
-    render('My Account',`<p class="acctAddress"></p>
-      <p class="acctNotice"></p>
-      <a href="/my-reports" class="btn primary" id="openReports">My Reports →</a>
-      <button class="btn acctSaved" id="openSaved">Saved Readings <small>This browser</small></button>
-      <button class="acctLink" id="linkOrders">Link Previous Orders</button>
-      <a href="/my-reports#recover" class="acctLink" id="findOrder">Find My Order</a>
-      <button class="acctLink" id="signOut">Sign out</button>
-      <details><summary>Account settings</summary>
-      <p>Deleting the account signs you out everywhere. Paid reports remain available by email until expiry. To delete a report, open it in My Reports first.</p>
-      <button class="acctLink" id="removeAccount">Delete account</button></details>`);
-    box.querySelector('.acctAddress')!.textContent=p.email;
-    box.querySelector('.acctNotice')!.textContent=notice||(p.trusted?'':'Verify your delivery email to link earlier guest purchases.');
-    box.querySelector<HTMLAnchorElement>('#openReports')!.onclick=()=>box.close();
-    box.querySelector<HTMLAnchorElement>('#findOrder')!.onclick=()=>box.close();
-    button('openSaved',()=>{
-      box.close();
-      document.querySelector<HTMLButtonElement>('footer [data-action="history"]')?.click();
-    });
-    button('linkOrders',()=>linkOrders(p));
-    button('signOut',()=>leave());
-    button('removeAccount',()=>{
-      render('Delete your account?',`<p>This removes your sign-in and account links on all devices. It won’t cancel orders or delete payment records.</p>
-        <button id="cancelDelete" class="btn primary">Keep account</button>
-        <button id="confirmDelete" class="acctLink">Delete my account</button>`);
-      button('cancelDelete',()=>account(p,notice));
-      button('confirmDelete',()=>leave(true));
-    });
-  }
-  document.addEventListener('click',async e=>{
-    const target=(e.target as Element).closest('[data-account],[data-link-orders]');
+  document.addEventListener('click',e=>{
+    const target=(e.target as Element).closest('[data-account]');
     if(!target)return;
     endReplay();
-    if(!signedIn()) return login();
-    render('Your account','<p>Loading…</p>');
-    const version=cycle;
-    try{
-      profile=undefined;
-      const p=await current();
-      if(version!==cycle)return;
-      if(!p.email){update(false);return retryLogin(messages.access);}
-      if(target.hasAttribute('data-link-orders'))linkOrders(p);else account(p);
-    }catch(e){if(version===cycle)error(e);}
+    if(!signedIn())return login();
+    location.assign('/my-account');
   });
 }

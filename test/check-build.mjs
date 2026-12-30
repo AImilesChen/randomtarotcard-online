@@ -38,7 +38,7 @@ const tools = [
   '/six-card-tarot', '/tarot-card-meanings', '/yes-or-no-tarot', '/daily-tarot',
   '/love-tarot', '/career-tarot', '/money-tarot', '/birth-tarot-card', '/tarot-card-combinations','/six-card-report',
 ];
-const privateReports=['/my-reports','/six-card-report/create'];
+const privateReports=['/my-account','/my-reports','/six-card-report/create'];
 const categories = ['major-arcana','minor-arcana','cups','wands','swords','pentacles'];
 for (const id of categories) {
   assert.ok(pages.get('/tarot-card-meanings').includes('id="' + id + '"'));
@@ -97,7 +97,11 @@ for (const [route, html] of pages) {
       assert.match(page,/noindex,nofollow/);
       assert.doesNotMatch(page,/Simulate payment|@example\.test|ahrefs-tag|id="shop"|sk_live_|whsec_/i);
       assert.ok(!sitemap.includes(origin+path));
-      assert.ok(html.includes('href="'+path+'"'));
+      if(path==='/my-account'){
+      assert.match(page,/id="memberHub"/);
+      assert.doesNotMatch(page,/analytics\.ahrefs|clarity\.ms|googletagmanager/);
+      assert.match(headers,/\/my-account\s+Cache-Control: private, no-store/);
+    }else assert.ok(html.includes('href="'+path+'"'));
     }
   } else if (route === '/birth-tarot-card') {
     assert.match(html, /data-private-tool="birth"/);

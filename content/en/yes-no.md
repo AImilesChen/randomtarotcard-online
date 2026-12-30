@@ -100,4 +100,4 @@ A card offers a symbolic perspective. It can’t confirm facts, reveal another p
 
 ### What can someone see if I share my reading?
 
-Anyone with the link can open the card, its direction and the reading. Your typed question is left out. Saved readings stay in this browser profile.
+Anyone with the link can open the card, its direction and the reading. Your typed question is left out. Browser copies stay on this device. Sign in and choose Save to account to revisit a reading elsewhere.

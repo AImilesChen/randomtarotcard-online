@@ -206,7 +206,7 @@ This relationship tarot spread looks at a need, a pattern and a possible action.
 
 ### Where does my saved reading go?
 
-Saved Readings uses [storage in this browser](/cookie-policy). Someone using the same browser profile may see it. Clearing site data can remove saved readings, and they won’t automatically appear on another device.
+A copy saved in [this browser](/cookie-policy) is visible to others using this profile. Clearing site data can remove it. If you sign in and choose Save to account, you can revisit your spread on another device.
 
 ### What does a shared link include?
 

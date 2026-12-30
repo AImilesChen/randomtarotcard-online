@@ -110,7 +110,7 @@ The Chariot in the past can recall a goal you pursued. As an obstacle, it might 
 
 ### Can I open a saved reading on another device?
 
-Saved readings stay in one browser profile. To open the same cards elsewhere, copy the reading link and keep it somewhere private.
+Yes. Sign in and choose Save to account. To bring an earlier local reading with you, open Saved Readings in the original browser and choose Copy to account.
 
 ### Can I do another reading?
 

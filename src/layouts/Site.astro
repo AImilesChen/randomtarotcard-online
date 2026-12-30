@@ -30,7 +30,7 @@ const canonical = origin + route;
 const birth = route === '/birth-tarot-card';
 const free = route === '/free-tarot-reading';
 const yes = route === '/yes-or-no-tarot';
-const report = route === '/six-card-report' || route === '/my-reports' || route === '/six-card-report/create';
+const report = route === '/my-account' || route === '/six-card-report' || route === '/my-reports' || route === '/six-card-report/create';
 const pilot = import.meta.env.PUBLIC_REPORT_PILOT === '1';
 const privatePage = import.meta.env.PUBLIC_REPORT_COMMERCE === '1' || birth || free || yes || report || pilot;
 const detail = route.startsWith('/tarot-card-meanings/');

@@ -18,7 +18,7 @@ That small detail can be more useful than a long list of keywords. What would yo
 
 ## What stays with you
 
-You can keep a question in mind or use the optional question box. The tool doesn’t analyze the text. Saved readings live in the browser where you save them. Anyone with a reading link can see the cards, so share it with care.
+You can keep a question in mind or use the optional question box. The tool doesn’t analyze the text. Save a reading in this browser or sign in and choose Save to account for access on other devices. Anyone with a reading link can see the cards, so share it with care.
 
 [Read the Privacy Policy](/privacy-policy) · [Understand the Limits of a Reading](/disclaimer)
 

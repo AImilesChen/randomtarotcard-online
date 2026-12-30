@@ -274,7 +274,7 @@ The [three-card timeline](/three-card-tarot) looks at past, present and future. 
 
 ### Where are my saved career readings kept?
 
-An explicit save keeps your reading in [this browser’s storage](/cookie-policy). People using the same browser profile may see it. Clearing site data can remove it, and it won’t automatically appear on another device.
+If you save in [this browser](/cookie-policy), people using the same profile may see your reading. Clearing site data can remove it. Sign in and choose Save to account to revisit your cards on another device.
 
 ### What can someone see if I share a link?
 

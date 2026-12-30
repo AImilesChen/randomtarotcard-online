@@ -112,7 +112,7 @@ Choose six cards when different pressures are easy to confuse. The deadline belo
 
 ## A short note to keep after the reading
 
-Write down one thing you want, one worry and one detail you can check. For the garden, that might read “I want to meet my neighbors. I worry I’ll end up with every shift. I can ask who holds the second key.” Keep that note somewhere private. Saving a reading here keeps the cards and their directions in this browser.
+Write down one thing you want, one worry and one detail you can check. For the garden, that might read “I want to meet my neighbors. I worry I’ll end up with every shift. I can ask who holds the second key.” Keep that note somewhere private. Save the cards and their directions in this browser or sign in and choose Save to account to access them on other devices.
 
 ## Common questions
 

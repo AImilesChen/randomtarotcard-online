@@ -32,24 +32,9 @@ header .savedBtn:has(.accountInitial:not([hidden])) .accountIcon { display:none;
 #accountBox::backdrop { background:#070719d9; }
 #accountBox h2 { margin:8px auto 12px; color:var(--ivory); font:600 clamp(29px,5vw,38px)/1.08 var(--serif); }
 #accountBox p { font:450 16px/1.5 DM,sans-serif; margin:10px auto 18px; }
-#accountBox .acctAddress { color:var(--gold); margin-bottom:8px; }
 #accountBox .acctStar { font-size:22px; color:var(--gold); }
 #accountBox .acctClose { position:absolute; top:8px; right:8px; width:44px; height:44px; font-size:26px; color:var(--mist); }
 #accountBox .btn { margin:10px auto 0; width:100%; min-height:48px; }
-#accountBox .acctLink, #accountBox summary { color:var(--gold); padding:10px 0; min-height:44px; font-weight:550; }
+#accountBox .acctLink { color:var(--gold); padding:10px 0; min-height:44px; font-weight:550; }
 #accountBox .acctLink { margin:6px 0; }
-#accountBox small { display:block; font-size:14px; line-height:1.5; }
-#accountBox label { display:block; text-align:left; font-weight:600; color:var(--ivory); }
-#accountBox input { display:block; background:#0d0d20; border:1px solid #817397; width:100%; border-radius:10px; padding:13px; margin:8px auto; color:var(--ivory); font:16px DM,sans-serif; }
-#accountBox .acctError { margin:12px auto 0; color:#ffcabd; }
-#accountBox details { border-top:1px solid var(--line); font-size:14px; }
-#accountBox summary { cursor:pointer; color:var(--mist); }
-#accountBox #confirmDelete, #accountBox #removeAccount { color:#ffb7a6; }
-#accountBox .acctSaved { font-weight:550; justify-content:space-between; padding-inline:18px; }
-#accountBox :is(#linkOrders,#findOrder,#signOut) {display:flex; align-items:center; justify-content:space-between; width:100%; margin:2px 0; font-size:15px; text-decoration:none;}
-#accountBox :is(#linkOrders,#findOrder)::after {content:'→';}
-#accountBox #signOut {color:var(--mist);}
-#accountBox #linkOrders {margin-top:12px;}
-#accountBox .acctNotice:empty {display:none;}
-#accountBox .acctSaved small { font-weight:400; color:var(--mist); }
 @media print { #accountBox {display:none!important;} }

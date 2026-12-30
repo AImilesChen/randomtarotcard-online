@@ -284,7 +284,7 @@ There’s no waiting period. If you want to draw again straight away, pause to n
 
 ### Can I save my three cards and return later?
 
-Choose Save in This Browser after you reveal your reading. You can find it under Saved Readings in the same browser. Clearing site data or ending a private browsing session may remove it. Your saved cards won’t automatically appear on another device.
+Choose Save in This Browser after you reveal your reading. You can find it under Saved Readings in the same browser. Clearing site data or ending a private browsing session may remove it. To open a spread on other devices, sign in and choose Save to account.
 
 ### What can someone see if I share my reading?
 

@@ -124,7 +124,7 @@ For distinct cards in one reading, try a [three-card spread](/three-card-tarot) 
 
 ### Where are saved readings kept?
 
-Choose **Save in This Browser** and confirm. You can revisit the draw under **Saved Readings** in that browser. Your list doesn’t sync across devices. Clearing site data can remove it.
+Choose **Save in This Browser** and confirm. You can revisit the draw under **Saved Readings** in that browser. Clearing site data can remove browser copies. To see a reading across devices, sign in and choose Save to account.
 
 ### What can someone see when I share a reading?
 

@@ -272,7 +272,7 @@ No. The final position offers a private exercise you can do in your head or on p
 
 ### Where do my saved readings go?
 
-Choose Save in This Browser to keep a reading in [this browser profile](/cookie-policy). Other people using the same profile may see it. Clearing site data can remove saved readings. They don’t automatically appear on another device.
+Choose Save in This Browser to keep a reading in [this browser profile](/cookie-policy). Other people using the same profile may see it. Clearing site data can remove local copies. To see the reading on another device, sign in and choose Save to account.
 
 ### What can someone see if I share a link?
 

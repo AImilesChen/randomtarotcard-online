@@ -322,11 +322,10 @@ function recovery(id = "") {
 }
 async function list(offset = 0) {
   const v = version,
-    d = panel("My Reports", signedIn() ? "Your account" : "Orders on this browser");
-  const profile = node("button", signedIn() ? "Link Previous Orders" : "Sign in with Google to find your reports", "btn");
+    d = panel("My Reports", "Orders on this browser");
+  const profile = node("button", "Sign in with Google to find your reports", "btn");
   profile.type = "button";
-  if(signedIn()) profile.setAttribute("aria-haspopup","dialog");
-  profile.setAttribute(signedIn() ? "data-link-orders" : "data-account", "");
+  profile.setAttribute("data-account", "");
   const recoveryLinks = node("div", "", "reportAccess");
   recoveryLinks.append(profile, link("Find with order number and email →", "#recover", "orderLink"));
   d.append(recoveryLinks);
@@ -338,14 +337,14 @@ async function list(offset = 0) {
     d.append(
       node(
         "p",
-        signedIn() ? "Reports are available for 30 days after delivery." : "This list includes reports opened here from your email while their 30-minute access is active.",
+        "This list includes reports opened here from your email while their 30-minute access is active.",
       ),
     );
   if (!rows.length)
     d.append(
       node(
         "p",
-        signedIn() ? "No reports yet. Bought as a guest? Link your previous orders using your delivery email." : "No orders saved or active on this browser. Already paid? Use your order number and email to reopen a report without paying again.",
+        "No orders saved or active on this browser. Already paid? Use your order number and email to reopen a report without paying again.",
       ),
       link("Get help with a purchase", "/contact", "orderLink"),
       link("Start a six-card report →", "/six-card-report/create", "btn"),
@@ -426,7 +425,7 @@ function showReport(o: Row) {
     () => {
       const bar = node("div", "", "rpBar rpScreen");
       bar.append(
-        link("Reports", "/my-reports"),
+        link("Reports", signedIn()?"/my-account":"/my-reports"),
         link("Details", "#details/" + o.id),
       );
       return bar;
@@ -444,6 +443,13 @@ function showReport(o: Row) {
   const bar = doc.querySelector<HTMLElement>(".rpBar")!;
   const print = bar.querySelector("button");
   if (print) print.textContent = "Print / PDF";
+  if (location.hash === "#pdf/"+o.id) {
+    history.replaceState(null,"","#order/"+o.id);
+    void Promise.all([document.fonts.ready,...Array.from(reader.querySelectorAll('img'),async img=>{
+      img.loading='eager';
+      try{await img.decode();}catch{ /* Keep the text printable if artwork is unavailable. */ }
+    })]).then(()=>{if(reader.isConnected && location.hash==="#order/"+o.id) print?.click();});
+  }
   const reportHelp = node("details", "", "readerHelp rpScreen");
   reportHelp.append(
     node("summary", "Save or reopen this report"),
@@ -642,8 +648,9 @@ async function route() {
   }
   if (key === "order" || key === "details") view.append(link("Find with order number and email →", "#recover"));
   if (key === "recover") return recovery(/^R-[0-9A-F]{16}$/.test(id) ? id : "");
-  if ((key === "order" || key === "details") && /^R-[0-9A-F]{16}$/.test(id))
+  if ((key === "order" || key === "details" || key === "pdf") && /^R-[0-9A-F]{16}$/.test(id))
     return order(id, key === "details");
+  if(signedIn())return location.replace("/my-account");
   return list(key === "page" && /^\d{1,6}$/.test(id) ? Number(id) : 0);
 }
 async function start() {

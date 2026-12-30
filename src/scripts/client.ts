@@ -26,7 +26,7 @@ import { loveReading, validateLove } from '../lib/love';
 import { undoLastPick, readTogether } from '../lib/free-reading';
 import { pageOffset, browseDeck, selectedCard } from '../lib/generator';
 import { enableMeaningReturn, setupMeaningGuide } from './meaning';
-import { setupAccount } from './account';
+import { setupAccount, signedIn, request as accountRequest } from './account';
 import { setupNavigation } from './navigation';
 import { endReplay, setupAnalytics, metric } from './analytics';
 
@@ -844,7 +844,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
           );
   const money = r.spread === 'money3';
   const keep = dayNote && from === 'saved' ? '' :
-    button('save', dayNote ? 'Save to Readings' : u('history.save'), dayNote && from === 'own' ? 'primary' : '', 'bookmark');
+    button('save', signedIn() || dayNote ? 'Save to Readings' : u('history.save'), dayNote && from === 'own' ? 'primary' : '', 'bookmark');
   const controls = `<div>${keep}${button('share', u('share.open'), '', 'share')}</div>`;
   const limit = money
     ? 'This reading is for reflection and entertainment. It can’t predict gains or losses or tell you how to manage your money.'
@@ -919,7 +919,7 @@ async function historyList() {
       u('history.heading'),
       `<p>${u('history.note')}</p>${list || '<p>' + (daily ? 'No saved readings here yet. Draw a card, then choose Save to Readings.' : u('history.empty')) + '</p><a class="btn primary" href="/">Draw a Card</a>'}
   ${import.meta.env.PUBLIC_REPORT_PILOT!=='1'?'<p><a href="/my-reports">Looking for your tarot report? Open My Reports →</a></p>':''}
-  <details><summary>Can I see my saved cards on another device?</summary>${u('share.notice')}</details>
+  <details><summary>Can I see my saved cards on another device?</summary>Sign in, open Saved Readings and choose Copy to account for each reading you want to take with you.</details>
   <details><summary>Will deleting a reading remove a link I sent?</summary>${u('share.extra')}</details>`,
       'bookmark',
     );
@@ -991,7 +991,7 @@ function savedRecord(ref: string) {
     return undefined;
   }
 }
-function syncHash() {
+async function syncHash() {
   // The full meaning can temporarily replace this tool on the same document.
   // Validate saved state when the tool is visible again.
   if (!home || !setup.isConnected) return;
@@ -1003,7 +1003,20 @@ function syncHash() {
   dialog.close();
   clearNotice();
   const isSaved = match[1] === 'saved';
-  const record = isSaved ? savedRecord(match[2]) : undefined;
+  const cloud=isSaved && /^cloud-[0-9a-f]{48}$/.test(match[2]);
+  let record:Entry|undefined;
+  if(cloud){
+    const hash=location.hash;
+    try{
+      record=await accountRequest<Entry>('library',{action:'get',ref:match[2].slice(6)});
+      if(location.hash!==hash||!setup.isConnected)return;
+    }catch{
+      if(location.hash!==hash)return;
+      reset();
+      notice('This reading is unavailable. Check your connection and sign in to the account that saved it.');
+      return;
+    }
+  }else if(isSaved)record=savedRecord(match[2]);
   const key = isSaved ? record?.key : match[2];
   const r = key && decode(key, ids);
   if (!r) {
@@ -1153,6 +1166,7 @@ document.addEventListener('click', (event) => {
       location.assign('/tarot-spreads');
       break;
     case 'history':
+      if(signedIn()){location.assign('/my-account#saved');break;}
       void historyList();
       break;
     case 'close':
@@ -1160,6 +1174,12 @@ document.addEventListener('click', (event) => {
       dialog.close();
       break;
     case 'save':
+      if(signedIn()){
+        endReplay();
+        modal('Save reading','<p>Save the cards, positions and date across your signed-in devices or keep a copy here. Your question stays out.</p>'+
+          button('account-save','Save to account','primary')+button('confirm-save','Save in this browser')+button('close','Cancel'),'bookmark');
+        break;
+      }
       modal(
         u('history.save'),
         `<p>${u('history.notice')}</p><p>${daily ? 'This copy includes your local draw date.' : u('history.excludes')} <a href="/cookie-policy">How browser storage works</a></p>` +
@@ -1168,6 +1188,21 @@ document.addEventListener('click', (event) => {
         'bookmark',
       );
       break;
+    case 'account-save': {
+      if(!reading || target.hasAttribute('disabled'))break;
+      target.setAttribute('disabled','');
+      void accountRequest<{added:boolean}>('library',{action:'save',key:encode(reading),drawDate:daily&&source==='own'?day:savedEntry?.drawDate})
+        .then(({added})=>{
+          if(!target.isConnected||!dialog.open)return;
+          dialog.close();
+          notice(added?'Saved to your account.':'Already saved to your account.');
+        }).catch(e=>{
+          if(!target.isConnected||!dialog.open)return;
+          modal('Couldn’t save to account','<p>'+(e.message==='full'?'Remove an account reading to make room.':'Check your connection and sign in again, or save a copy in this browser.')+'</p>'+
+            button('confirm-save','Save in this browser')+button('close','Close'));
+        });
+      break;
+    }
     case 'confirm-save':
       confirmSave();
       break;
@@ -1315,5 +1350,10 @@ if (singleDraw) {
   if (document.readyState === 'complete') idle();
   else window.addEventListener('load', idle, {once:true});
 }
+window.addEventListener('rtc-account-change',()=>{
+  if(location.hash.startsWith('#saved=cloud-'))return location.reload();
+  const saveLabel=document.querySelector('#stage [data-action="save"]')?.lastChild;
+  if(saveLabel?.nodeType===Node.TEXT_NODE && signedIn())saveLabel.textContent='Save to Readings';
+});
 window.addEventListener('hashchange', syncHash);
 syncHash();
