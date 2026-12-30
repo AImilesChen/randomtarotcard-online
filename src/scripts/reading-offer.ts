@@ -36,9 +36,23 @@ export function readingOffer(spread: Spread, firstCard: string) {
       </div>
       <form id="reportCheckout" class="offerPurchase" autocomplete="off" method="post" data-clarity-mask="true">
         <div class="offerPrice"><strong>${reportPrice}</strong> USD · One-time payment</div>
+        <button type="button" class="offerQuestion" aria-expanded="false" aria-controls="reportFocus">
+          <span class="focusTitle">Personalize your report <span class="optional">(optional)</span></span>
+          <span class="focusAdded" hidden>✓ Question added · Edit</span>
+        </button>
+        <div id="reportFocus" hidden>
+          <label for="reportPrompt">What would you like to focus on?</label>
+          <textarea id="reportPrompt" rows="3" maxlength="300" autocomplete="off" spellcheck="false"
+            aria-describedby="focusHint" placeholder="Add a question or a little background…"></textarea>
+          <div class="focusTools">
+            <button type="button" class="useQuestion" hidden>Use my earlier question</button>
+            <button type="button" class="clearQuestion" hidden>Clear</button>
+            <span class="focusCount">0 / 300</span>
+          </div>
+          <small id="focusHint">Write in English. Leave out names and sensitive details.</small>
+        </div>
         <label for="reportEmail">Delivery email</label>
         <input id="reportEmail" type="email" placeholder="you@example.com" autocomplete="email" maxlength="120" required>
-        <button type="button" class="offerQuestion" aria-pressed="false" hidden>+ Include my question in the report</button>
         <small id="reportNotice">By continuing, I confirm I’m 18+, accept the <a href="/terms" ${attrs}>Terms</a> and request my AI report immediately after payment. <a href="/privacy-policy" ${attrs}>Privacy</a></small>
         <button type="submit" value="request-report" aria-describedby="reportNotice" class="btn primary">Continue to Stripe · ${reportPrice} →</button>
         <small class="inline-foot">Email delivery · 30-day access</small>
@@ -58,7 +72,6 @@ export function readingOffer(spread: Spread, firstCard: string) {
 export function bindOffer(stage: HTMLElement, reading: Reading, question: string) {
   const form = stage.querySelector<HTMLFormElement>('#reportCheckout')!;
   const email = form.querySelector<HTMLInputElement>('#reportEmail')!;
-  const toggle = form.querySelector<HTMLButtonElement>('.offerQuestion')!;
   const message = form.querySelector<HTMLElement>('[role=alert]')!;
   const reminder = stage.querySelector<HTMLAnchorElement>('.readingReminder a');
   if (reminder) reminder.onclick = event => {
@@ -66,21 +79,58 @@ export function bindOffer(stage: HTMLElement, reading: Reading, question: string
     form.scrollIntoView({ block: 'center' });
     email.focus({ preventScroll: true });
   };
-  let include = false;
-  if (question && question.length <= 300) {
-    toggle.hidden = false;
-    toggle.onclick = () => {
-      include = !include;
-      toggle.setAttribute('aria-pressed', String(include));
-      toggle.textContent = include ? '✓ Question included · Remove' : '+ Include my question in the report';
-      message.hidden = true;
-    };
-  }
-  bindCheckout(form, reading.spread, reading.cards, message, () => include ? question : '', true);
+  const resetPrompt = bindPersonalization(form, question);
+  bindCheckout(form, reading.spread, reading.cards, message,
+    () => form.querySelector<HTMLTextAreaElement>('#reportPrompt')!.value.trim(), true);
+  return () => {
+    resetPrompt();
+    email.value = '';
+  };
+}
+
+function bindPersonalization(form: HTMLFormElement, question: string) {
+  const toggle = form.querySelector<HTMLButtonElement>('.offerQuestion')!;
+  const title = form.querySelector<HTMLElement>('.focusTitle')!;
+  const editor = form.querySelector<HTMLElement>('#reportFocus')!;
+  const prompt = form.querySelector<HTMLTextAreaElement>('#reportPrompt')!;
+  const reuse = form.querySelector<HTMLButtonElement>('.useQuestion')!;
+  const clear = form.querySelector<HTMLButtonElement>('.clearQuestion')!;
+  const count = form.querySelector<HTMLElement>('.focusCount')!;
+  const added = form.querySelector<HTMLElement>('.focusAdded')!;
+  const sync = () => {
+    const hasText = !!prompt.value.trim();
+    reuse.hidden = !!prompt.value || !question;
+    clear.hidden = !prompt.value;
+    count.textContent = `${prompt.value.length} / ${prompt.maxLength}`;
+    const tooLong = prompt.value.length > prompt.maxLength;
+    prompt.setCustomValidity(tooLong ? 'Shorten your question to 300 characters or fewer.' : '');
+    count.classList.toggle('tooLong', tooLong);
+    added.hidden = !hasText || !editor.hidden;
+    title.hidden = !added.hidden;
+  };
+  const expand = (open: boolean) => {
+    editor.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    sync();
+  };
+  toggle.onclick = () => {
+    if (!editor.hidden && !prompt.reportValidity()) return;
+    expand(editor.hidden);
+    if (!editor.hidden && reuse.hidden) prompt.focus();
+  };
+  prompt.oninput = sync;
+  const replace = (value: string) => {
+    prompt.value = value;
+    prompt.dispatchEvent(new Event('input', { bubbles: true }));
+    prompt.focus();
+  };
+  // Only an explicit action copies a free-reading question into the paid order.
+  reuse.onclick = () => replace(question);
+  clear.onclick = () => replace('');
+  sync();
   return () => {
     question = '';
-    include = false;
-    toggle.hidden = true;
-    email.value = '';
+    prompt.value = '';
+    expand(false);
   };
 }

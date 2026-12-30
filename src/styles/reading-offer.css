@@ -51,8 +51,9 @@
   min-width: 0;
   margin: 0;
 }
-#stage .offerPurchase label { color: var(--ivory); font: 600 16px DM,sans-serif; display: block; margin: 20px 0 8px; }
-#stage .offerPurchase input {
+#stage .offerPurchase label { color: var(--ivory); font: 600 16px DM,sans-serif; display: block; margin: 12px 0 8px; }
+#stage .offerPurchase input,
+#stage .offerPurchase textarea {
   display: block;
   text-align: left;
   width: 100%;
@@ -63,8 +64,38 @@
   padding: 14px;
   font: 16px DM,sans-serif;
 }
-#stage .offerPurchase input::placeholder { color: #b7afcb; }
-#stage .offerPurchase .offerQuestion { text-align: left; min-height: 44px; font: 520 15px DM,sans-serif; color: var(--gold); background: transparent; border: 0; padding: 0; }
+#stage .offerPurchase :is(input, textarea)::placeholder { color: #b7afcb; }
+#stage .offerPurchase :is(input, textarea):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+#stage .offerPurchase textarea { resize: vertical; min-height: 104px; line-height: 1.45; }
+#stage .offerPurchase .offerQuestion, #stage .focusTools button {
+  min-height: 44px;
+  text-align: left;
+  font: 580 15px/1.4 DM,sans-serif;
+  color: var(--gold);
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+#stage .offerPurchase .offerQuestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-block: 8px;
+  border-block-end: 1px solid #695974;
+  min-height: 48px;
+}
+#stage .offerQuestion::after { content: '+'; font-size: 22px; font-weight: 400; }
+#stage .offerQuestion[aria-expanded=true]::after { content: '−'; }
+#stage .offerQuestion .optional, #stage .focusCount { color: var(--mist); font-weight: 400; font-size: 14px; }
+#stage .offerQuestion:hover > span, #stage .focusTools button:hover { text-decoration: underline; }
+#stage .focusTools { display: flex; align-items: center; justify-content: space-between; min-height: 32px; gap: 6px; }
+#stage .focusTools button { font-size: 14px; }
+#stage .focusCount { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#stage .focusCount.tooLong { color: #ffc8be; }
+#stage .offerPurchase #focusHint { margin: 0 0 4px; }
+#stage .offerPurchase [hidden] { display: none; }
 #stage .offerPurchase a { color: var(--gold); }
 #stage .offerPurchase .inline-foot { margin: 12px 0 0; text-align: center; }
 #stage .offerPurchase [role=alert] { margin-top: 10px; font: 500 15px/1.45 DM,sans-serif; color: #ffc8be; }
@@ -105,7 +136,6 @@
   .offerIntro ul { gap: 6px 10px; font-size: 13px; }
   #stage .offerIntro h2 { font-size: 30px; }
   #stage .offerPurchase { border: 0; border-top: 1px solid #725a7d; padding: 16px 0 0; }
-  #stage .offerPurchase label { margin-top: 12px; }
   #stage .offerPurchase .btn { width: 100%; }
   #stage .offerSample { width: 100%; display: flex; align-items: center; justify-content: center; min-height: 48px; gap: 10px; font-size: 15px; }
   .offerPages { width: 44px; padding-block: 5px; flex-shrink: 0; }

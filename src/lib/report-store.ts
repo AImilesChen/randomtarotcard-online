@@ -92,7 +92,7 @@ export const faq = [
   ],
   [
     'Can I use the cards I’ve already drawn?',
-    'Enter your delivery email on your reading and choose Continue to Stripe. Your cards keep their positions and orientations. We never draw extra cards to fill a spread. Shared readings and saved copies stay separate.',
+    'On your reading, open Personalize your report to add a question if you wish. Enter your delivery email and choose Continue to Stripe. Your cards keep their positions and orientations. We never draw extra cards to fill a spread. Shared readings and saved copies stay separate.',
   ],
   [
     'Which topic should I choose?',

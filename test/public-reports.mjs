@@ -129,7 +129,7 @@ try {
     if (path === '/free-tarot-reading') {
       await page.locator('#spreadChoices label:has([value="' + spread + '"])').click();
       await page.locator('#readingQuestion summary').click();
-      await page.locator('#question').fill('Private test question');
+      await page.locator('#question').fill(spread === 'six' ? 'Private test question'.repeat(15) : 'Private test question');
     }
     if (spread === 'career3') await page.locator('#setup .switch').click();
     await page.locator('#setup [data-action=start]').first().press('Enter');
@@ -139,10 +139,41 @@ try {
     await offer.waitFor();
     assert.match(await offer.innerText(), /\$6\.99/);
     const checkout = '#reportCheckout';
-    assert.equal(await offer.locator('input, textarea, select').count(), 1);
+    assert.equal(await offer.locator('input:visible, textarea:visible, select:visible').count(), 1);
     assert.equal(await offer.locator('.primary').getAttribute('type'), 'submit');
     assert.equal(await offer.locator('a[href*="create"]').count(), 0);
-    assert.equal(await offer.locator('.offerQuestion').isVisible(), path === '/free-tarot-reading');
+    const toggle = offer.locator('.offerQuestion');
+    const prompt = offer.locator('#reportPrompt');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    assert.ok(await toggle.isVisible());
+    assert.equal(await prompt.isVisible(),false);
+    assert.equal(await prompt.getAttribute('name'),null);
+    await toggle.press('Enter');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    assert.equal(await prompt.inputValue(),'');
+    assert.equal(await offer.locator('.useQuestion').isVisible(), path === '/free-tarot-reading');
+    if (path === '/free-tarot-reading') {
+      await offer.locator('.useQuestion').click();
+      if (spread === 'six') {
+        assert.equal(await prompt.inputValue(), 'Private test question'.repeat(15));
+        assert.equal(await prompt.evaluate(f=>f.checkValidity()),false);
+        await toggle.click();
+        assert.ok(await prompt.isVisible());
+        await offer.locator('.clearQuestion').click();
+        assert.ok(await prompt.evaluate(f=>f.checkValidity()));
+      } else assert.equal(await prompt.inputValue(),'Private test question');
+    }
+    await prompt.fill('x'.repeat(350));
+    assert.equal((await prompt.inputValue()).length,300);
+    await prompt.fill('Private note for this order only');
+    await toggle.click();
+    assert.ok(await offer.locator('.focusAdded').isVisible());
+    await toggle.press('Space');
+    assert.equal(await prompt.inputValue(),'Private note for this order only');
+    await offer.locator('.clearQuestion').click();
+    assert.equal(await prompt.inputValue(), '');
+    await toggle.click();
+    assert.ok(await offer.locator('.focusTitle').isVisible());
     if (count > 1) {
       await page.locator('.readingReminder a').click();
       assert.equal(await page.evaluate(()=>document.activeElement.id), 'reportEmail');
@@ -209,6 +240,9 @@ try {
         ),
         path + width,
       );
+      await toggle.click();
+      assert.ok(await offer.evaluate(el => el.scrollWidth <= el.clientWidth + 1), path + width);
+      await toggle.click();
       if (topic === 'love') {
         const consent = page.locator('footer #analytics');
         await consent.waitFor();
