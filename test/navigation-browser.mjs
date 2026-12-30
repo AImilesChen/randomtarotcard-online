@@ -54,19 +54,15 @@ try {
     }
     await click('header a[href="/six-card-tarot"]:visible');
     await page.waitForURL(origin + '/six-card-tarot');
-    await page.locator('.savedBtn').press('ArrowDown');
-    await page.locator('#nav-library [data-account]:focus').waitFor();
-    assert.equal(await page.locator('#nav-library [data-member]:visible').count(),0);
-    await click('#nav-library [data-action="history"]');
+    assert.equal(await page.locator('header [data-account]').getAttribute('popovertarget'),null);
+    assert.equal(await page.locator('#nav-library').count(),0);
+    await click('footer [data-action="history"]');
     await page.locator('dialog[open] a[href="/my-reports"]').waitFor();
-    assert.equal(await page.locator('#nav-library').isVisible(), false);
     await page.keyboard.press('Escape');
-    await page.locator('.savedBtn:focus').waitFor();
-    await click('.savedBtn');
-    await click('#nav-library a[href="/my-reports"]');
+    await page.locator('footer [data-action="history"]:focus').waitFor();
+    await click('footer a[href="/my-reports"]');
     await page.getByText('No orders saved', { exact: false }).waitFor();
-    await click('.savedBtn');
-    await click('#nav-library a[href$="#recover"]');
+    await click('footer a[href$="#recover"]');
     await page.getByRole('button', { name: 'Email me a link' }).waitFor();
     await click('header .navPremium:visible');
     await page.waitForURL(origin + '/six-card-report');

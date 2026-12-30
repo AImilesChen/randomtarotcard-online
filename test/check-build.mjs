@@ -45,7 +45,7 @@ for (const id of categories) {
   tools.push('/tarot-card-meanings#' + id);
 }
 const mobileTools = [...tools, '/about', '/contact'];
-const footerPages = ['/my-reports', ...mobileTools.filter(path => !path.includes('#')), '/about#sources-and-credits', '/privacy-policy', '/terms', '/disclaimer', '/cookie-policy'];
+const footerPages = ['/my-reports#recover','/my-reports', ...mobileTools.filter(path => !path.includes('#')), '/about#sources-and-credits', '/privacy-policy', '/terms', '/disclaimer', '/cookie-policy'];
 const hrefs = text => [...text.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]);
 for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
   const header = doc.match(/<header>(.*?)<\/header>/s)[1];
@@ -60,9 +60,9 @@ for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
   }
   assert.deepEqual(hrefs(desktop.split('<div class="navGroup"')[0]),
     ['/free-tarot-reading','/love-tarot','/career-tarot','/yes-or-no-tarot','/daily-tarot']);
-  assert.ok(header.includes('href="/my-reports#recover"'));
-  assert.equal(hrefs(header).filter(url=>url==='/my-reports').length,1);
-  assert.equal(header.match(/popovertarget="nav-library"/g)?.length,1);
+  assert.ok(footer.includes('href="/my-reports#recover"'));
+  assert.ok(!header.includes('nav-library')&&!header.includes('/my-reports'));
+  assert.match(header,/<button [^>]*data-account[^>]*aria-label="Sign in with Google"/);
   assert.equal(header.match(/data-account\b/g)?.length,1);
   assert.ok(!header.includes('My Library') && !mobile.includes('data-account'));
   assert.equal(hrefs(mobile).length, mobileTools.length);
@@ -70,8 +70,8 @@ for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
   assert.equal(footer.match(/<nav /g)?.length, 4);
   assert.equal(footer.includes('id="analytics"'), footer.includes('id="privacy-settings"'), route);
   assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card','/six-card-report'].includes(route), route);
-  assert.equal(header.match(/data-action="history"/g)?.length, 1);
-  for (const id of ['nav-tools','nav-meanings','nav-library','mobile-links']) {
+  assert.equal(footer.match(/data-action="history"/g)?.length, 1);
+  for (const id of ['nav-tools','nav-meanings','mobile-links']) {
     assert.ok(header.includes('popovertarget="' + id + '"'), route);
     assert.ok(header.includes('id="' + id + '"'), route);
   }

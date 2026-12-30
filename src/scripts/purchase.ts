@@ -325,7 +325,7 @@ async function list(offset = 0) {
     d = panel("My Reports", signedIn() ? "Your account" : "Orders on this browser");
   const profile = node("button", signedIn() ? "Link Previous Orders" : "Sign in with Google to find your reports", "btn");
   profile.type = "button";
-  profile.setAttribute("aria-haspopup","dialog");
+  if(signedIn()) profile.setAttribute("aria-haspopup","dialog");
   profile.setAttribute(signedIn() ? "data-link-orders" : "data-account", "");
   const recoveryLinks = node("div", "", "reportAccess");
   recoveryLinks.append(profile, link("Find with order number and email →", "#recover", "orderLink"));

@@ -70,7 +70,7 @@ const active = route === '/six-card-report/create' ? '/six-card-report' : detail
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    {(birth || report) && <meta http-equiv="Content-Security-Policy" content="script-src 'self' https://accounts.google.com/gsi/client; connect-src 'self' https://accounts.google.com/gsi/; img-src 'self' data:; form-action 'none'; base-uri 'none'" />}
+    {(birth || report) && <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <link rel="preload" href={titleFont} as="font" type="font/woff2" crossorigin="anonymous" />
@@ -156,7 +156,7 @@ const active = route === '/six-card-report/create' ? '/six-card-report' : detail
           <nav aria-label={title}>
             <div class="navTitle">{title}</div>
             {items.map(key => <a href={destinations[key][0]}>{destinations[key][1]}</a>)}
-            {title==='Tarot Readings' && <><a href="/six-card-report">Personal Report</a>{import.meta.env.PUBLIC_REPORT_PILOT!=='1' && <a href="/my-reports">My Reports</a>}</>}
+            {title==='Tarot Readings' && <><a href="/six-card-report">Personal Report</a>{import.meta.env.PUBLIC_REPORT_PILOT!=='1' && <><a href="/my-reports">My Reports</a><button type="button" data-action="history">Saved Readings</button><a href="/my-reports#recover">Find My Order</a></>}</>}
             {title === 'Legal' && !privatePage && <button id="privacy-settings" aria-controls="analytics" hidden>Analytics settings</button>}
           </nav>
         ))}

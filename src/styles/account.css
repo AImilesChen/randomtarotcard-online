@@ -6,15 +6,6 @@ header .accountInitial {
   color:var(--gold); font:650 15px/1 DM,sans-serif;
 }
 header .savedBtn:has(.accountInitial:not([hidden])) .accountIcon { display:none; }
-header .savedBtn .navChevron { margin:0 3px; }
-header #nav-library { --width:min(266px,100% - 24px); padding:9px; }
-#nav-library svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-#nav-library i { width:20px; height:20px; }
-#nav-library :is(a,button) { text-align:left; font-size:15px; font-weight:530; }
-#nav-library [data-account] { background:#ffffff0b; color:var(--gold); font-weight:650; margin-bottom:6px; }
-#nav-library [data-account]:hover { background:#49385d88; }
-#nav-library [data-logout] { position:relative; margin-top:9px; }
-#nav-library [data-logout]::before { content:''; position:absolute; inset:-5px 10px auto; border-top:1px solid var(--line); }
 #accountBox .acctLink:hover { text-decoration: underline; }
 @media (min-width:1101px) and (max-width:1350px) {
   header:has(.savedBtn) { font-size:14px; padding-inline:12px; gap:10px; }
@@ -22,7 +13,7 @@ header #nav-library { --width:min(266px,100% - 24px); padding:9px; }
   header .navPremium { padding-inline:10px; }
 }
 @media (max-width:519px), (min-width:1101px) and (max-width:1179px) {
-  header .savedBtn :is(.accountLabel,.navChevron) { display:none; }
+  header .savedBtn .accountLabel { display:none; }
 }
 @media (min-width:520px) and (max-width:615px) {
   header .brand img { width:clamp(166px,32vw,196px); }
@@ -54,5 +45,11 @@ header #nav-library { --width:min(266px,100% - 24px); padding:9px; }
 #accountBox details { border-top:1px solid var(--line); font-size:14px; }
 #accountBox summary { cursor:pointer; color:var(--mist); }
 #accountBox #confirmDelete, #accountBox #removeAccount { color:#ffb7a6; }
-#googleSlot { margin:22px auto 4px; width:min(320px,100%); min-height:44px; display:grid; place-items:center; }
+#accountBox .acctSaved { font-weight:550; justify-content:space-between; padding-inline:18px; }
+#accountBox :is(#linkOrders,#findOrder,#signOut) {display:flex; align-items:center; justify-content:space-between; width:100%; margin:2px 0; font-size:15px; text-decoration:none;}
+#accountBox :is(#linkOrders,#findOrder)::after {content:'→';}
+#accountBox #signOut {color:var(--mist);}
+#accountBox #linkOrders {margin-top:12px;}
+#accountBox .acctNotice:empty {display:none;}
+#accountBox .acctSaved small { font-weight:400; color:var(--mist); }
 @media print { #accountBox {display:none!important;} }
