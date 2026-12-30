@@ -1,10 +1,18 @@
 ---
+import { dataVersion } from '../lib/reading-files';
+import titleFont from '../assets/CormorantGaramond-Variable-latin.woff2?url';
+import bodyFont from '../assets/DMSans-Variable-latin.woff2?url';
+import back from '../assets/back.avif?url';
+import smallBack from '../assets/back-small.avif?url';
 import { origin, language as ui, ids } from '../lib/content';
 import Navigation from '../components/Navigation.astro';
 import { destinations, footerGroups } from '../lib/navigation';
 import '../styles/site.css';
 import '../styles/navigation.css';
 import '../styles/reading.css';
+import '../styles/reading-offer.css';
+import detailStyles from '../styles/card-detail.css?url';
+import sixStyles from '../styles/six-guide.css?url';
 import '../styles/generator.css';
 import pairStyles from '../styles/combinations.css?url';
 import dailyStyles from '../styles/daily.css?url';
@@ -65,12 +73,20 @@ const active = route === '/six-card-report/create' ? '/six-card-report' : detail
     {(birth || report) && <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <link rel="preload" href={titleFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    {route === '/' && <>
+      <link rel="preload" href={smallBack} as="image" type="image/avif" fetchpriority="high" media="(max-width: 480px) and (max-resolution: 1.5dppx)" />
+      <link rel="preload" href={back} as="image" type="image/avif" fetchpriority="high" media="not all and (max-width: 480px) and (max-resolution: 1.5dppx)" />
+    </>}
+    {detail && <link rel="stylesheet" href={detailStyles} />}
+    {route === '/six-card-tarot' && <link rel="stylesheet" href={sixStyles} />}
     {route === '/tarot-card-meanings' && <link rel="stylesheet" href={libraryStyles} />}
     {route === '/tarot-card-combinations' && <link rel="stylesheet" href={pairStyles} />}
     {route === '/tarot-spreads' && <link rel="stylesheet" href={spreadStyles} />}
-    {(route === '/daily-tarot' || route === '/') && <link rel="stylesheet" href={dailyStyles} />}
-    {(yes || route === '/') && <link rel="stylesheet" href={yesStyles} />}
-    {(free || route === '/three-card-tarot' || route === '/love-tarot' || route === '/career-tarot' || route === '/money-tarot' || route === '/') && <link rel="stylesheet" href={topicStyles} />}
+    {route === '/daily-tarot' && <link rel="stylesheet" href={dailyStyles} />}
+    {yes && <link rel="stylesheet" href={yesStyles} />}
+    {(free || route === '/three-card-tarot' || route === '/love-tarot' || route === '/career-tarot' || route === '/money-tarot') && <link rel="stylesheet" href={topicStyles} />}
     {(free || route === '/six-card-tarot') && <link rel="stylesheet" href={freeStyles} />}
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0C0D21" />
@@ -86,7 +102,11 @@ const active = route === '/six-card-report/create' ? '/six-card-report' : detail
     </template>}
     {(pilot || (report && (route !== '/six-card-report' || import.meta.env.PUBLIC_REPORT_COMMERCE === '1'))) && <meta name="robots" content="noindex,nofollow" />}
     {route === '/404' && <meta name="robots" content="noindex,follow" />}
-    {route === '/' && <link rel="preload" href="/iris-back.webp" as="image" />}
+    {route === '/' && <template id="reading-styles">
+      <link rel="stylesheet" data-style="daily" href={dailyStyles} />
+      <link rel="stylesheet" data-style="yes" href={yesStyles} />
+      <link rel="stylesheet" data-style="topic" href={topicStyles} />
+    </template>}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
@@ -108,7 +128,7 @@ const active = route === '/six-card-report/create' ? '/six-card-report' : detail
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structured)}></script>
   </head>
-  <body data-ids={ids.join(',')} data-private-tool={import.meta.env.PUBLIC_REPORT_COMMERCE === '1' ? 'local' : pilot ? 'pilot' : report ? 'report' : birth ? 'birth' : free ? 'free-reading' : yes ? 'yes-no' : undefined}>
+  <body data-readings={dataVersion} data-ids={ids.join(',')} data-private-tool={import.meta.env.PUBLIC_REPORT_COMMERCE === '1' ? 'local' : pilot ? 'pilot' : report ? 'report' : birth ? 'birth' : free ? 'free-reading' : yes ? 'yes-no' : undefined}>
     <a href="#main" class="skip">
       {ui['nav.skip']}
     </a>

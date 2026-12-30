@@ -1,0 +1,16 @@
+.sixGuide nav { display:flex; gap:12px 24px; justify-content:center; flex-wrap:wrap; padding:16px 0; border-block:1px solid var(--line); }
+.sixGuide nav a { font-size:16px; }
+.sixGuide ol.positions, .sixGuide ol.examples { list-style:none; padding:0; }
+.sixGuide .positions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:34px; }
+.sixGuide li { border-top:1px solid var(--line); padding-top:16px; }
+.sixGuide li h3, .sixGuide li p { margin:0 0 6px; }
+.sixGuide .positions p:first-of-type { color:var(--ivory); font-weight:600; }
+.sixGuide section { margin-block:36px 52px; }
+.sixGuide section > h3 { font: 560 clamp(25px,3vw,31px)/1.2 var(--serif); }
+.sixGuide .examples li { display:grid; grid-template-columns:auto 1fr; gap:clamp(14px,3vw,26px); }
+.sixGuide .examples img { width:clamp(56px,16vw,80px); height:auto; margin:4px 0; border-radius:5px; rotate:0deg; }
+.sixGuide .examples .inverted { rotate:180deg; }
+.sixGuide .examples strong { font-size:14px; color:var(--mist); }
+.sixGuide h4 { margin:4px 0 8px; font:560 24px/1.15 var(--serif); }
+.sixGuide .conclusion { padding:2px 20px; border-left:2px solid var(--gold); background:var(--panel); }
+@media(max-width:620px) { .sixGuide .positions {grid-template-columns:1fr} }

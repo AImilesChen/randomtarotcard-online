@@ -1,4 +1,5 @@
 ---
+import { preview } from '../lib/previews';
 import { blocks, html, cards, suits } from '../lib/content';
 interface Props { sections: string[] }
 const { sections } = Astro.props;
@@ -38,7 +39,7 @@ const paths = [
     </ol>
   </section>
   <section class="sampleReading">
-    <a href="/tarot-card-meanings/page-of-cups"><img class="face" src="/cards/page-of-cups.webp" width="205" height="360" alt="Page of Cups" loading="lazy" /></a>
+    <a href="/tarot-card-meanings/page-of-cups"><img class="face" src="/cards/page-of-cups.webp" width="205" height="360" alt="Page of Cups" loading="lazy" {...preview('page-of-cups', 205)} /></a>
     <div>
       <div class="eyebrow">An example reading</div>
       <h2>{example[0]}</h2>
@@ -50,7 +51,7 @@ const paths = [
     <div class="plainGuide" set:html={html(sides.lead)} />
     <div class="orientationPair">
       {sides.items.map(([name, body],i) => <article>
-        <img class:list={['face', i === 1 && 'reversed']} src="/cards/knight-of-swords.webp" width="112" height="197" alt={'Knight of Swords, ' + (i ? 'reversed' : 'upright')} loading="lazy" />
+        <img class:list={['face', i === 1 && 'reversed']} src="/cards/knight-of-swords.webp" width="112" height="197" alt={'Knight of Swords, ' + (i ? 'reversed' : 'upright')} loading="lazy" {...preview('knight-of-swords', 112)} />
         <div><h3>{name}</h3><p>{body}</p></div>
       </article>)}
     </div>
@@ -62,7 +63,7 @@ const paths = [
       {groups.items.map(([name,body],i) => {
         const example = cards.find(c=>c.id === featured[i])!;
         return <article>
-          <a href={example.href}><img loading="lazy" class="face" width="100" height="176" src={'/cards/' + example.id + '.webp'} alt={example.name} /></a>
+          <a href={example.href}><img loading="lazy" class="face" width="100" height="176" src={'/cards/' + example.id + '.webp'} alt={example.name} {...preview(example.id, 100)} /></a>
           <div>
             <h3>{name}</h3><p>{body}</p>
             <a href={'/tarot-card-meanings#' + suits[i].toLowerCase().replace(' ','-')}>{i ? 'All 14 ' + name : 'All 22 Major Arcana'} →</a>
@@ -88,7 +89,7 @@ const paths = [
     <p class="plainGuide">{tools.lead}</p>
     <div class="readingLinks">
       {tools.items.map(([name,body],i) => <a href={'/' + paths[i][0]}>
-        <img loading="lazy" class="face" width="62" height="109" src={'/cards/' + paths[i][1] + '.webp'} alt="" />
+        <img loading="lazy" class="face" width="62" height="109" src={'/cards/' + paths[i][1] + '.webp'} alt="" {...preview(paths[i][1], 62)} />
         <div><h3>{name}</h3><p>{body}</p><span>{paths[i][2]} →</span></div>
       </a>)}
     </div>

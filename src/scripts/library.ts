@@ -59,7 +59,8 @@ export function setupLibrary(root: HTMLElement) {
     single.hidden = count !== 1;
     if (count === 1) {
       const { link, name } = visible[0];
-      get<HTMLImageElement>('.libSingle img').src = link.querySelector('img')!.src;
+      const source = link.querySelector('img')!;
+      get<HTMLImageElement>('.libSingle img').src = source.currentSrc || source.src;
       get('.libSingle h2').textContent = name;
       for (const direction of ['upright','reversed'] as const)
         get('[data-summary="' + direction + '"] p').textContent = link.dataset[direction]!;

@@ -1,4 +1,5 @@
 ---
+import { preview } from '../lib/previews';
 import { birthCards, blocks, html } from '../lib/content';
 
 interface Props { copy: string }
@@ -34,7 +35,7 @@ const samples = [21,0,6].map(n => chart.find(card => card.number === n)!);
           <div class="birthExamples" id="birth-examples" tabindex="-1">
             {subsections.map((text,j) => (
               <div>
-                <img src={'/cards/'+samples[j].id+'.webp'} width="94" height="165" alt="" loading="lazy" />
+                <img src={'/cards/'+samples[j].id+'.webp'} width="94" height="165" alt="" loading="lazy" {...preview(samples[j].id, 94)} />
                 <div set:html={html('### '+text)} />
               </div>
             ))}

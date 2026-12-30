@@ -1,4 +1,5 @@
 ---
+import CardBack from './CardBack.astro';
 import { birthCards } from '../lib/content';
 interface Props { lead: string; action: string }
 const { lead, action } = Astro.props;
@@ -8,7 +9,7 @@ const months = ['January','February','March','April','May','June','July','August
   <div id="birth-entry">
     <div class="birthArt" aria-hidden="true">
       <div class="birthHalo">
-        <img src="/iris-back.webp" width="240" height="426" alt="" fetchpriority="high" />
+        <CardBack width={240} height={426} />
       </div>
     </div>
     <div class="birthControls">

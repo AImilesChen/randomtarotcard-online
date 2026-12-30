@@ -58,22 +58,38 @@
 }
 @font-face {
   font-family: Card;
-  src: url(/fonts/CormorantGaramond-Variable.woff2) format("woff2");
+  src: url(../assets/CormorantGaramond-Variable-latin.woff2) format("woff2");
   font-weight: 300 700;
   font-display: swap;
 }
 @font-face {
   font-family: Card;
-  src: url(/fonts/CormorantGaramond-Italic-Variable.woff2) format("woff2");
+  src: url(../assets/CormorantGaramond-Italic-Variable-latin.woff2) format("woff2");
   font-weight: 300 700;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: DM;
-  src: url(/fonts/DMSans-Variable.woff2) format("woff2");
+  src: url(../assets/DMSans-Variable-latin.woff2) format("woff2");
   font-weight: 100 1000;
   font-display: swap;
+}
+:root {
+  --lake-art: url(/night-lake.webp);
+  --deck-art: url(/iris-back.webp);
+}
+@supports (background-image: image-set(url("a.avif") type("image/avif"))) {
+  :root {
+    --lake-art: image-set(url(../assets/lake.avif) type("image/avif"), url(/night-lake.webp) type("image/webp"));
+    --deck-art: image-set(url(../assets/back.avif) type("image/avif"), url(/iris-back.webp) type("image/webp"));
+  }
+  @media (max-width: 760px) {
+    :root { --lake-art: image-set(url(../assets/lake-small.avif) type("image/avif"), url(/night-lake.webp) type("image/webp")); }
+  }
+  @media (max-width: 480px) and (max-resolution: 1.5dppx) {
+    :root { --deck-art: image-set(url(../assets/back-small.avif) type("image/avif"), url(/iris-back.webp) type("image/webp")); }
+  }
 }
 :root {
   color-scheme: dark;
@@ -322,7 +338,7 @@ header a:hover,
   background:
     linear-gradient(to bottom, transparent 78%, var(--night)),
     linear-gradient(#0c0d217d, #0c0d217d),
-    url(/night-lake.webp) center / 100% 100% no-repeat;
+    var(--lake-art) center / 100% 100% no-repeat;
 }
 .lead {
   max-width: 720px;
@@ -351,7 +367,7 @@ header a:hover,
   background:
     linear-gradient(transparent 82%, var(--night)),
     linear-gradient(#0c0d211a, #0c0d211a),
-    url(/night-lake.webp) center / 100% 100%;
+    var(--lake-art) center / 100% 100%;
 }
 .home h1 {
   font-size: clamp(52px, 5.3vw, 76px);
@@ -405,7 +421,7 @@ header a:hover,
 }
 .back {
   display: block;
-  background: #271236 url(/iris-back.webp) center/cover;
+  background: #271236 var(--deck-art) center/cover;
   aspect-ratio: 941/1672;
 }
 .fan,
@@ -2383,7 +2399,7 @@ footer #analytics {
   background:
     linear-gradient(transparent 82%, var(--night)),
     radial-gradient(ellipse at 50% 49%, #64418152, transparent 52%),
-    url(/night-lake.webp) center / 100% 100% no-repeat;
+    var(--lake-art) center / 100% 100% no-repeat;
 }
 #setup.oneDraw h1 {
   font-size: clamp(34px, min(9vw, 7.2svh), 70px);
@@ -2396,6 +2412,7 @@ footer #analytics {
   color: var(--gold);
   font-size: inherit;
 }
+.backImage { display: contents; }
 .revealCard {
   display: grid;
   justify-items: center;

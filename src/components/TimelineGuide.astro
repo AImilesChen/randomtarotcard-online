@@ -1,4 +1,5 @@
 ---
+import { preview } from '../lib/previews';
 import { blocks, cards, html } from '../lib/content';
 import { spreads } from '../lib/model';
 
@@ -48,7 +49,7 @@ if (parts.length !== 7 || questions.groups.length !== 7 || positions.groups.leng
     <h2>{positions.title}</h2>
     <div set:html={html(positions.intro)} />
     <div class="timelineLesson">
-      <a href={same.href}><img loading="lazy" src={'/cards/'+same.id+'.webp'} width="136" height="239" alt={same.name} />Full meaning →</a>
+      <a href={same.href}><img loading="lazy" src={'/cards/'+same.id+'.webp'} width="136" height="239" alt={same.name} {...preview(same.id, 136)} />Full meaning →</a>
       <div>{positions.groups.map(([title,...body]) => (
         <div><h3>{title}</h3><div set:html={html(body.join('\n\n'))} /></div>
       ))}</div>
@@ -70,7 +71,7 @@ if (parts.length !== 7 || questions.groups.length !== 7 || positions.groups.leng
             const reversed = i === 2 || (i === 1 && j > 0);
             return <div>
               <a href={card.href}>
-                <img src={'/cards/'+id+'.webp'} width="102" height="179" alt="" loading="lazy" class:list={{reversed}} />
+                <img src={'/cards/'+id+'.webp'} width="102" height="179" alt="" loading="lazy" class:list={{reversed}} {...preview(id, 102)} />
                 <span>{labels[j]} · {reversed ? 'Reversed' : 'Upright'}</span>
                 <b>{card.name}</b>
               </a>

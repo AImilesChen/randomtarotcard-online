@@ -1,3 +1,23 @@
+import detailStyles from '../styles/card-detail.css?url';
+
+// In-page detail visits replace only <main>, so start fetching the shared
+// stylesheet alongside the article, before switching the visible content.
+let guideStyles: Promise<void> | undefined;
+function ensureGuideStyles() {
+  return guideStyles ??= new Promise<void>((resolve, reject) => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = detailStyles;
+    link.onload = () => resolve();
+    link.onerror = () => {
+      link.remove();
+      guideStyles = undefined;
+      reject(Error('Guide stylesheet unavailable'));
+    };
+    document.head.append(link);
+  });
+}
+
 export function setupMeaningGuide(article: HTMLElement, from?: HTMLAnchorElement, back?: HTMLButtonElement) {
   const lightbox = article.querySelector<HTMLDialogElement>('.guideLightbox')!;
   article.querySelector('.guideZoom')!.addEventListener('click', () => lightbox.showModal());
@@ -98,7 +118,7 @@ export function enableMeaningReturn(onRestore: () => void, onOpen: () => void) {
       (!a.closest('#library, #pair-tool') || (a.getClientRects().length > 0 && href === a.href));
     a.setAttribute('aria-busy', 'true');
     try {
-      const res = await fetch(href, { signal: control.signal });
+      const [res] = await Promise.all([fetch(href, { signal: control.signal }), ensureGuideStyles()]);
       if (!res.ok) throw Error();
       const page = new DOMParser().parseFromString(await res.text(), 'text/html');
       if (!page.querySelector('article.meaningGuide')) throw Error();

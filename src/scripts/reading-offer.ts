@@ -1,6 +1,5 @@
 import type { Spread } from '../lib/model';
 import { reportPrice } from '../lib/report-price';
-import '../styles/reading-offer.css';
 
 const focus: Record<Spread, string> = {
   love3:

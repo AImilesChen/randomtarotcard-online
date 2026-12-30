@@ -17,7 +17,7 @@
   background:
     linear-gradient(transparent 55%, var(--night) 99%),
     linear-gradient(#0d0c215e, #0d0c2140),
-    url(/night-lake.webp) center/cover;
+    var(--lake-art) center/cover;
 }
 #reports :where(h1, h2):focus,
 #reports [data-chapter]:focus {

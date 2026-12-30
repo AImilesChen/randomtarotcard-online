@@ -1,0 +1,11 @@
+---
+import large from '../assets/back.avif?url';
+import small from '../assets/back-small.avif?url';
+interface Props { width: number; height: number; lazy?: boolean }
+const { width, height, lazy = false } = Astro.props;
+---
+<picture class="backImage">
+  <source type="image/avif" media="(max-width: 480px) and (max-resolution: 1.5dppx)" srcset={small} />
+  <source type="image/avif" srcset={large} />
+  <img src="/iris-back.webp" {width} {height} alt="" loading={lazy ? 'lazy' : 'eager'} fetchpriority={lazy ? undefined : 'high'} />
+</picture>

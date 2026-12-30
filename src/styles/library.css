@@ -7,7 +7,7 @@
 }
 main:has(#library) {
   background: linear-gradient(to bottom, #0c0d2150, var(--night) 610px),
-    url(/night-lake.webp) center top / max(100%, 1050px) 620px no-repeat;
+    var(--lake-art) center top / max(100%, 1050px) 620px no-repeat;
 }
 #library h1::before { height: 20px; margin-bottom: 6px; background-size: 19px,10px,10px,84px 1px,84px 1px; }
 #library h1 { font-size: clamp(42px,4vw,54px); }
@@ -24,6 +24,11 @@ main:has(#library) {
   background: #101025bd; border: 1px solid #534969; color: var(--ivory);
 }
 #library button:hover { color: var(--gold); border-color: var(--gold); }
+/* Reserve the hydrated controls' footprint even when the module arrives late. */
+@media (scripting: enabled) {
+  #library .lookup[hidden] { display: block !important; visibility: hidden; }
+  #library .libTools[hidden] { display: flex !important; visibility: hidden; }
+}
 #library .libTools {
   display: flex; align-items: center; gap: 24px; justify-content: end;
   position: relative; z-index: 1; float: right; margin-top: 26px;

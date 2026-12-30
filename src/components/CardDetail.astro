@@ -1,7 +1,8 @@
 ---
+import CardBack from './CardBack.astro';
+import { preview } from '../lib/previews';
 import { cardDetail, heading } from '../lib/card-details';
 import { deck, cards } from '../lib/content';
-import style from '../styles/card-detail.css?inline';
 
 interface Props { card: typeof cards[number] }
 const {card} = Astro.props;
@@ -22,7 +23,6 @@ const icons = [
 ];
 ---
 <article class="detail meaningGuide" data-card={name}>
-  <style is:inline set:html={style} />
   <div class="guideSky">
     <div class="guideWrap">
       <div class="guideTrail">
@@ -122,7 +122,7 @@ const icons = [
       <h2>Where does {subject} fall?</h2>
       <p>{copy.spreadIntro}</p>
       <ol>{copy.spread.map((position,i)=><li>
-        <div aria-hidden="true">{[0,1,2].map(j => <img loading="lazy" width="54" height="95" alt="" src={i===j ? image : '/iris-back.webp'} />)}</div>
+        <div aria-hidden="true">{[0,1,2].map(j => i === j ? <img loading="lazy" width="54" height="95" alt="" src={image} /> : <CardBack width={54} height={95} lazy />)}</div>
         <h3>{position.label}</h3>
         {'reverse' in position ? <>
           <p><b>Upright</b> {position.copy}</p>
@@ -136,7 +136,7 @@ const icons = [
       <div>{copy.related.map(({id,copy})=>{
         const card = cards.find(c=>c.id===id)!;
         return <a href={card.href}>
-          <img src={'/cards/'+id+'.webp'} loading="lazy" width="84" height="148" alt=""/>
+          <img src={'/cards/'+id+'.webp'} loading="lazy" width="84" height="148" alt="" {...preview(id, 84)} />
           <div><h3>{card.name} <span>↗</span></h3><p>{copy}</p></div>
         </a>;
       })}</div>

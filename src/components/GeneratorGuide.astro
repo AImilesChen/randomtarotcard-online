@@ -1,4 +1,5 @@
 ---
+import { preview } from '../lib/previews';
 import { blocks, html } from '../lib/content';
 interface Props { sections: string[] }
 const { sections } = Astro.props;
@@ -34,14 +35,14 @@ const paths = [
   <section class="deckLesson">
     <div class="suitFan" aria-hidden="true">
       {['wands','cups','swords','pentacles'].map((suit,i) =>
-        <img class="face" loading="lazy" width="130" height="229" src={'/cards/ace-of-' + suit + '.webp'} style={'--i:'+(i-1.5)} alt="" />)}
+        <img class="face" loading="lazy" width="130" height="229" src={'/cards/ace-of-' + suit + '.webp'} style={'--i:'+(i-1.5)} alt="" {...preview('ace-of-' + suit, 130)} />)}
     </div>
     <div><h2>{shuffle.title}</h2><div set:html={shuffle.text} /></div>
   </section>
   <section class="deckLesson practiceLesson">
     <div class="practiceImage">
       <a href="/tarot-card-meanings/the-hermit">
-        <img class="face" loading="lazy" width="157" height="276" src="/cards/the-hermit.webp" alt="The Hermit, upright" />
+        <img class="face" loading="lazy" width="157" height="276" src="/cards/the-hermit.webp" alt="The Hermit, upright" {...preview('the-hermit', 157)} />
         The Hermit →
       </a>
     </div>
@@ -53,7 +54,7 @@ const paths = [
     <div class="orientationPair">{example.items.map(({name,text},i) =>
       <article>
         <img class:list={['face', i === 1 && 'reversed']} width="103" height="181" loading="lazy" src="/cards/seven-of-cups.webp"
-          alt={i ? 'Seven of Cups, reversed' : 'Seven of Cups, upright'} />
+          alt={i ? 'Seven of Cups, reversed' : 'Seven of Cups, upright'} {...preview('seven-of-cups', 103)} />
         <div><h3>{name}</h3><div set:html={text} /></div>
       </article>)}
     </div>
@@ -63,7 +64,7 @@ const paths = [
     <h2>{tools.title}</h2>
     <div class="readingLinks">{tools.items.map(({name,text},i) =>
       <a href={paths[i][0]}>
-        <img class="face" width="62" height="109" loading="lazy" src={'/cards/'+paths[i][1]+'.webp'} alt="" />
+        <img class="face" width="62" height="109" loading="lazy" src={'/cards/'+paths[i][1]+'.webp'} alt="" {...preview(paths[i][1], 62)} />
         <div><h3>{name} <span>→</span></h3><div set:html={text} /></div>
       </a>)}
     </div>

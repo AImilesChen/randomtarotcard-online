@@ -1,3 +1,4 @@
+import { readingFile } from './reading-files';
 import { readingOffer } from './reading-offer';
 import { reportPrice } from '../lib/report-price';
 import {
@@ -133,7 +134,8 @@ let reading: Reading | undefined,
 let spread: Spread = 'one',
   pickMode = false,
   selecting = false;
-let data: Deck, request: Promise<Deck> | undefined;
+let data: Deck;
+const decks = new Map<string, Promise<Deck>>();
 let savedEntry: Entry | undefined;
 let pendingDelete = '',
   messageTimer = 0;
@@ -145,7 +147,7 @@ type Combined = {
   notes: { scene: string; prompt: string; lead?: string }[];
 };
 async function loadTimeline() {
-  const response = await fetch('/three-context.json', { signal: AbortSignal.timeout(6500) });
+  const response = await readingFile('/three-context.json', AbortSignal.timeout(6500));
   if (!response.ok) throw Error('Three-card guide unavailable');
   const { validateTimeline, timelineReading } = await import('../lib/timeline');
   const context = validateTimeline(await response.json(), ids);
@@ -154,9 +156,7 @@ async function loadTimeline() {
 const contextUrls = { career3: '/career-context.json', money3: '/money-context.json', love3: '/love-context.json' };
 const guidedSpread = (kind: Spread): kind is keyof typeof contextUrls => Object.hasOwn(contextUrls, kind);
 async function loadContext(kind: keyof typeof contextUrls) {
-  const response = await fetch(contextUrls[kind], {
-    signal: AbortSignal.timeout(6500),
-  });
+  const response = await readingFile(contextUrls[kind], AbortSignal.timeout(6500));
   if (!response.ok) throw Error('Spread notes unavailable');
   const value = await response.json();
   if (kind === 'money3') {
@@ -179,7 +179,7 @@ function loadTheme(kind: Spread) {
   const url = layout.readings;
   const pending = themeRequests.get(url);
   if (pending) return pending;
-  const request = fetch(url)
+  const request = readingFile(url)
     .then(response => {
       if (!response.ok) throw Error('Spread readings unavailable');
       return response.json();
@@ -204,7 +204,7 @@ document.addEventListener(
   'error',
   (e) => {
     const img = e.target;
-    if (img instanceof HTMLImageElement && img.src.includes('/cards/')) {
+    if (img instanceof HTMLImageElement && (img.src.includes('/cards/') || img.src.includes('/thumbs/'))) {
       const note = document.createElement('span');
       note.className = 'missing';
       note.textContent = img.alt + '. The picture couldn’t load. You can still read the meaning below.';
@@ -530,6 +530,7 @@ function draw() {
           : tool === 'six-card'
             ? 'six'
             : 'one');
+  if (!singleDraw && !yesTool) warmReading(spread);
   begin(spread, singleDraw || spread === 'yes' ? 'random' : 'pick');
   if (singleDraw || spread === 'yes') {
     void reveal({ spread, cards: pile.slice(0, 1) });
@@ -548,8 +549,10 @@ function pick(index: number) {
   if (offset >= pile.length) offset = 0;
   selectScreen();
 }
-async function load() {
-  request ??= fetch('/deck.json')
+async function load(compact = false) {
+  if (compact && data) return;
+  const url = compact ? '/quick.json' : '/deck.json';
+  const request = decks.get(url) ?? readingFile(url)
     .then((r) => {
       if (!r.ok) throw Error('Unavailable');
       return r.json();
@@ -560,14 +563,17 @@ async function load() {
       return d;
     })
     .catch((e) => {
-      request = undefined;
+      decks.delete(url);
       throw e;
     });
-  data = await request;
+  decks.set(url, request);
+  const result = await request;
+  // A late warmup must not replace complete spread data.
+  if (!compact || !data) data = result;
 }
 let singleRequest: Promise<Record<string, SingleGuide>> | undefined;
 function loadSingles() {
-  singleRequest ??= fetch('/single-readings.json')
+  singleRequest ??= readingFile('/single-readings.json')
     .then(response => {
       if (!response.ok) throw Error('Single readings unavailable');
       return response.json();
@@ -575,6 +581,31 @@ function loadSingles() {
     .then(content => validateGuides(content, ids))
     .catch(error => { singleRequest = undefined; throw error; });
   return singleRequest;
+}
+
+// Share the in-flight request between intent, picking and reveal. A failed
+// optional warmup must never prevent a normal draw from trying again.
+type Topic = keyof typeof contextUrls;
+const contexts = new Map<Topic, ReturnType<typeof loadContext>>();
+function contextFor(kind: Topic) {
+  const existing = contexts.get(kind);
+  if (existing) return existing;
+  const context = loadContext(kind).catch(error => { contexts.delete(kind); throw error; });
+  contexts.set(kind, context);
+  return context;
+}
+let timelineReady: ReturnType<typeof loadTimeline> | undefined;
+function timelineForDraw() {
+  return timelineReady ??= loadTimeline().catch(error => { timelineReady = undefined; throw error; });
+}
+function warmReading(kind: Spread) {
+  void load(sizes[kind] === 1).catch(() => {});
+  if (kind === 'one') void loadSingles().catch(() => {});
+  if (kind === 'three') void timelineForDraw().catch(() => {});
+  if (guidedSpread(kind)) {
+    void loadTheme(kind)?.catch(() => {});
+    void contextFor(kind).catch(() => {});
+  }
 }
 
 function extended(c: Picked, guide: SingleGuide, actions: string, reminder: string) {
@@ -720,6 +751,19 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   selecting = false;
   if (guidedTool) el('#guidedStatus').textContent = '';
   if (question) question.value = '';
+  // The home route can also restore a saved reading from another tool.
+  if (home && r.spread !== 'one') {
+    const style = r.spread === 'daily' || r.spread === 'yes' ? r.spread : 'topic';
+    const sheet = el<HTMLTemplateElement>('#reading-styles').content.querySelector('link[data-style="' + style + '"]');
+    if (sheet) document.head.append(sheet);
+  }
+  // Only fetch faces once the draw has actually been made. Start before
+  // waiting on interpretations so a slow network doesn't cost another round trip.
+  for (const card of r.cards) {
+    const image = new Image();
+    image.src = '/cards/' + card.id + '.webp';
+  }
+  if (selected) warmReading(r.spread);
   if (selected && !reducedMotion.matches) {
     setup.inert = true;
     selected.classList.add('lifting');
@@ -737,11 +781,11 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   try {
     const card = r.cards[0];
     const [, themed, singles, answers, dailyNotes, context, getTimeline] = await Promise.all([
-      load(), loadTheme(r.spread), r.spread === 'one' ? loadSingles() : undefined,
+      load(sizes[r.spread] === 1), loadTheme(r.spread), r.spread === 'one' ? loadSingles() : undefined,
       r.spread === 'yes' ? import('../../content/yes-next.json') : undefined,
       r.spread === 'daily' ? import('../../content/daily-guide.json') : undefined,
-      guidedSpread(r.spread) ? loadContext(r.spread).catch(() => undefined) : undefined,
-      r.spread === 'three' ? loadTimeline().catch(() => undefined) : undefined,
+      guidedSpread(r.spread) ? contextFor(r.spread).catch(() => undefined) : undefined,
+      r.spread === 'three' ? timelineForDraw().catch(() => undefined) : undefined,
     ]);
     if (dailyNotes) {
       const notes: Record<string, DailyGuide> = dailyNotes.default;
@@ -1272,5 +1316,20 @@ window.addEventListener('pageshow', (e) => {
 window.addEventListener('storage', () => {
   if (source === 'saved' && location.hash.startsWith('#saved=')) syncHash();
 });
+if (singleDraw) {
+  const prepare = () => {
+    if (!reading && setup.isConnected && !setup.hidden && !location.hash && !document.hidden)
+      warmReading('one');
+  };
+  for (const type of ['pointerdown', 'focusin']) setup.addEventListener(type, prepare, {once:true});
+  const connection = (navigator as Navigator & { connection?: {saveData?: boolean; effectiveType?: string} }).connection;
+  const idle = () => {
+    if (connection?.saveData || /2g|3g/.test(connection?.effectiveType ?? '')) return;
+    if ('requestIdleCallback' in window) window.requestIdleCallback(prepare);
+    else setTimeout(prepare, 400);
+  };
+  if (document.readyState === 'complete') idle();
+  else window.addEventListener('load', idle, {once:true});
+}
 window.addEventListener('hashchange', syncHash);
 syncHash();

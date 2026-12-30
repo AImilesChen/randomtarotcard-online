@@ -1,4 +1,5 @@
 ---
+import { preview } from '../lib/previews';
 import { cards, suits, html } from '../lib/content';
 import featured from '../../content/combinations/featured.json';
 interface Props { title: string; copy: string }
@@ -60,7 +61,7 @@ const examples = ['the-lovers','the-moon','two-of-pentacles'].map((id,i) =>
     </div>
     <div class="pairGrid">
       {cards.map(card => <button data-choice={card.id} data-suit={card.suit}>
-        <img src={'/cards/'+card.id+'.webp'} alt="" loading="lazy" width="90" height="160"/>
+        <img src={'/cards/'+card.id+'.webp'} alt="" loading="lazy" width="90" height="160" {...preview(card.id, 90)} />
         <span>{card.name}</span><small hidden>Already selected</small>
       </button>)}
       <button id="pair-reset" hidden>Clear search and show all cards</button>
@@ -73,7 +74,7 @@ const examples = ['the-lovers','the-moon','two-of-pentacles'].map((id,i) =>
   <div class="pairStories">{examples.map(({ids,states}) => {
     const duo = ids.map(id=>cards.find(c=>c.id===id)!);
     return <article>
-      <div>{duo.map(c=><img src={'/cards/'+c.id+'.webp'} alt="" width="91" height="162" loading="lazy" />)}</div>
+      <div>{duo.map(c=><img src={'/cards/'+c.id+'.webp'} alt="" width="91" height="162" loading="lazy" {...preview(c.id, 91)} />)}</div>
       <h3><a href={duo[0].href}>{duo[0].name}</a> + <a href={duo[1].href}>{duo[1].name}</a></h3>
       <p>{states[0][1]}</p>
       <a class="pairExample" href={'#pair=v1.'+ids.join('~u.')+'~u'}>Try this pair →</a>

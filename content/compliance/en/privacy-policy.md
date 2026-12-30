@@ -50,7 +50,7 @@ The card directory matches names in your browser. With permission, the search ev
 
 If you choose **Allow analytics**, I use three services to see how visitors find the site and where the tools are hard to use. You can decline and still use every feature.
 
-- [Google Analytics 4](https://policies.google.com/privacy) measures page views, visits and interactions using browser identifiers.
+- [Google Analytics 4](https://policies.google.com/privacy) measures page views, visits and interactions using browser identifiers. On eligible pages, we also measure loading time, responsiveness and layout shifts. Performance events include the metric name, numeric value and unit, without your question or cards.
 - [Ahrefs Web Analytics](https://ahrefs.com/privacy) provides traffic and page statistics without setting analytics cookies.
 - [Microsoft Clarity](https://privacy.microsoft.com/en-us/privacystatement) creates heatmaps and session replays from page layout, clicks, scrolling and pointer movements. I mask the result and dialog areas and stop recording before displaying a result or saved history. This site does not load Clarity on the [Money Tarot](/money-tarot) page.
 

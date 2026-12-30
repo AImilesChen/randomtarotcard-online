@@ -15,7 +15,7 @@
   height: 100%;
   background: linear-gradient(transparent 76%,var(--night)),
     radial-gradient(ellipse at var(--glow-x) 46%, #70468c66, #0c0d214d 57%),
-    url(/night-lake.webp) center / 100% 100% no-repeat;
+    var(--lake-art) center / 100% 100% no-repeat;
 }
 #workspace #setup.yes-no h1 { font-size: clamp(41px, 5vw, 62px); }
 #workspace #setup.yes-no h1::before { display: none; }

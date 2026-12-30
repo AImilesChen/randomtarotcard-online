@@ -1,4 +1,5 @@
 ---
+import { preview } from '../lib/previews';
 import { blocks, html } from '../lib/content';
 import { layouts } from '../lib/spread-guide';
 import SpreadDiagram from './SpreadDiagram.astro';
@@ -49,7 +50,7 @@ const [[choose, ...comparisons], [positions, intro], [instructions, ...steps], [
   <section class="spreadExample">
     <h2>{example}</h2>
     <div>
-      <img src="/cards/two-of-pentacles.webp" alt="A figure juggling two coins inside a looping ribbon" loading="lazy" width="180" height="320"/>
+      <img src="/cards/two-of-pentacles.webp" alt="A figure juggling two coins inside a looping ribbon" loading="lazy" width="180" height="320" {...preview('two-of-pentacles', 180)} />
       <div>
         <div set:html={html(context)} />
         {cases.map((part, i) => part.startsWith('### ') && (

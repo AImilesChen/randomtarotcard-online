@@ -1,4 +1,6 @@
 ---
+import CardBack from './CardBack.astro';
+import { preview } from '../lib/previews';
 import { blocks, cards, html } from '../lib/content';
 import { spreads, themeFor } from '../lib/model';
 interface Props { sections: string[]; name: 'love' | 'career' | 'money' }
@@ -49,7 +51,7 @@ const rewrites = questions.items.pop()!;
   <section class="guidedPositions">
     <h2>{positions.title}</h2>
     {positions.items.map(([heading, body], i) => (
-      <div><img loading="lazy" src="/iris-back.webp" width="94" height="167" alt="" />
+      <div><CardBack width={94} height={167} lazy />
         <div><h3>{i+1} · {heading}</h3><p>{body}</p></div>
       </div>
     ))}
@@ -81,7 +83,7 @@ const rewrites = questions.items.pop()!;
         <div class="guidedTrio">
           {illustrations[i].map((card) => (
             <a href={card.href}>
-              <img loading="lazy" class:list={{reversed:card.reversed}} src={'/cards/' + card.id + '.webp'} width="300" height="527" alt="" />
+              <img loading="lazy" class:list={{reversed:card.reversed}} src={'/cards/' + card.id + '.webp'} width="300" height="527" alt="" {...preview(card.id, 150)} />
               {card.name}<small>{card.reversed ? 'Reversed' : 'Upright'}</small>
             </a>
           ))}
@@ -96,7 +98,7 @@ const rewrites = questions.items.pop()!;
     <div class="guidedGrid">{meanings.items.map(([name, body]) => {
       const card = cards.find(card => card.name === name)!;
       return <div>
-        <img loading="lazy" width="300" height="527" src={'/cards/' + card.id + '.webp'} alt="" />
+        <img loading="lazy" width="300" height="527" src={'/cards/' + card.id + '.webp'} alt="" {...preview(card.id, 150)} />
         <div><h3><a href={card.href}>{name}</a></h3><div set:html={html(body)} /></div>
       </div>;
     })}</div>

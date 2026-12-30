@@ -1,4 +1,5 @@
 ---
+import { thumbnail } from '../lib/previews';
 import type { Sample } from '../lib/reports';
 import type { Picked } from '../lib/model';
 import { chapters } from '../lib/reports';
@@ -68,9 +69,7 @@ const positions = [
               loading="lazy"
               alt=""
               width="78"
-              height="137"
-              src={'/cards/' + c.id + '.webp'}
-            />
+              height="137" {...thumbnail(c.id, 78)} />
           ))}
         </div>
         <div class="rpLabel">{chapter(1)}</div>
@@ -101,10 +100,8 @@ const positions = [
                       loading="lazy"
                       width="36"
                       height="64"
-                      src={'/cards/' + c.id + '.webp'}
                       class:list={{ rpReverse: c.reversed }}
-                      alt=""
-                    />
+                      alt="" {...thumbnail(c.id, 36)} />
                     {cards.find((item) => item.id === c.id)!.name}
                     {c.reversed ? ' reversed' : ''}
                   </span>

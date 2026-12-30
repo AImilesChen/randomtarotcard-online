@@ -11,7 +11,7 @@
 .guideWrap { width: min(1056px, 100% - 80px); margin-inline: auto }
 .guideSky {
   overflow: clip;
-  background: linear-gradient(180deg,#0c0d2180, #0c0d21b8 66%, #0c0d218c 83%,var(--night)), url(/night-lake.webp) center / 100% 100% no-repeat;
+  background: linear-gradient(180deg,#0c0d2180, #0c0d21b8 66%, #0c0d218c 83%,var(--night)), var(--lake-art) center / 100% 100% no-repeat;
 }
 .guideTrail nav, .guideTrail a { display: flex; align-items: center; min-height: 44px }
 .guideTrail nav { gap: 12px; font-size: 14px; color: var(--mist) }

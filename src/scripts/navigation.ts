@@ -1,6 +1,7 @@
 // Native popovers keep links usable before hydration and provide Escape and light dismissal.
 export function setupNavigation() {
   const header = document.querySelector('header')!;
+  prepareNavigation(header);
   const menu = header.querySelector<HTMLButtonElement>('#menu')!;
   const panels = header.querySelectorAll<HTMLElement>('[popover]');
   const native = typeof HTMLElement.prototype.showPopover === 'function';
@@ -86,4 +87,35 @@ export function setupNavigation() {
     }
   });
   window.addEventListener('pagehide', () => panels.forEach(close));
+}
+
+// Use a browser hint only after sustained intent on a public navigation link.
+// Don't fetch on touch scroll, slow networks, private links, report access or checkout.
+function prepareNavigation(header: HTMLElement) {
+  const net = (navigator as Navigator & {connection?: {saveData?: boolean; effectiveType?: string}}).connection;
+  if (document.body.dataset.privateTool || !document.createElement('link').relList.supports('prefetch')) return;
+  const seen = new Set<string>();
+  let pending = 0;
+  const cancel = () => clearTimeout(pending);
+  const intent = (e: Event) => {
+    if (e instanceof PointerEvent && e.pointerType !== 'mouse') return;
+    const a = (e.target as Element).closest('a');
+    if (!a || a.origin !== location.origin || a.search || a.hash || a.pathname === location.pathname ||
+        a.pathname.startsWith('/my-reports') || a.pathname.includes('/create') || seen.has(a.pathname)) return;
+    cancel();
+    pending = window.setTimeout(() => {
+      if (seen.size >= 2 || seen.has(a.pathname) || document.hidden || location.hash || location.search ||
+          !a.getClientRects().length || net?.saveData || /2g|3g/.test(net?.effectiveType ?? '')) return;
+      seen.add(a.pathname);
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.as = 'document';
+      link.href = a.pathname;
+      link.referrerPolicy = 'no-referrer';
+      document.head.append(link);
+    }, 180);
+  };
+  header.addEventListener('pointerover', intent);
+  header.addEventListener('focusin', intent);
+  for (const event of ['pointerout','focusout','click']) header.addEventListener(event, cancel);
 }

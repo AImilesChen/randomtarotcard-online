@@ -304,7 +304,7 @@
   text-align: center;
   border: 1px solid #63506c;
   border-radius: 20px;
-  background: linear-gradient(#181334a3,#110f24e6), url(/night-lake.webp) center/cover;
+  background: linear-gradient(#181334a3,#110f24e6), var(--lake-art) center/cover;
 }
 #stage .sixOffer .eyebrow {font:650 12px DM,sans-serif;letter-spacing:2px;text-transform:uppercase}
 #stage .sixOffer h2 {margin:12px auto;font-size:clamp(32px,4vw,43px)}

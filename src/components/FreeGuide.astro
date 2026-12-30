@@ -1,4 +1,5 @@
 ---
+import { preview } from '../lib/previews';
 import { blocks, html, cards } from '../lib/content';
 interface Props { sections: string[] }
 const { sections } = Astro.props;
@@ -53,7 +54,7 @@ if (sections.length !== 6 || options.length !== 3 || positions.length !== 4 ||
     <ol>{illustration.map((card,i) => (
       <li>
         <a href={card.href} class="freeIllustration" aria-label={'Read the meaning of ' + card.name}>
-          <img loading="lazy" src={'/cards/' + card.id + '.webp'} width="152" height="267" alt={card.name + ', upright'} />
+          <img loading="lazy" src={'/cards/' + card.id + '.webp'} width="152" height="267" alt={card.name + ', upright'} {...preview(card.id, 152)} />
         </a>
         <div>
           <div class="freeKicker">{positions[i][0]} · Upright</div>

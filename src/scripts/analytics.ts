@@ -149,6 +149,20 @@ function start() {
   inject('https://www.googletagmanager.com/gtag/js?id=' + ga);
 
   onStart?.();
+  if ('PerformanceObserver' in window) {
+    // No attribution build, DOM nodes, URLs or reading data in performance events.
+    void import('web-vitals').then(({onLCP, onINP, onCLS}) => {
+      const send = ({name, value}: {name:string; value:number}) => {
+        if (!running || location.pathname !== landing.pathname || location.search || location.hash ||
+            !Number.isFinite(value) || readChoice() !== true) return;
+        browser.gtag?.('event', 'web_vital', {
+          metric_name: name, value: Math.round(name === 'CLS' ? value * 1000 : value),
+          metric_unit: name === 'CLS' ? 'thousandths' : 'ms', send_to: ga,
+        });
+      };
+      if (running) { onLCP(send); onINP(send); onCLS(send); }
+    }).catch(() => { /* Metrics must never block reading. */ });
+  }
   const template = document.querySelector<HTMLTemplateElement>('#ahrefs-tag')!;
   const script = template.content.querySelector('script')!;
   inject(script.src, script.dataset.key);

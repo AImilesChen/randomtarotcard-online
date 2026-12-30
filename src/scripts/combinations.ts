@@ -1,3 +1,4 @@
+import { readingFile } from './reading-files';
 import { shuffle, type Picked } from '../lib/model';
 import { parseSearch, matchesCard } from '../lib/library';
 import { combine, decodePair, fragment, validatePairs, type PairData, type Slots } from '../lib/combinations';
@@ -34,7 +35,7 @@ export function setupPairs(root: HTMLElement) {
   const side = (c: Picked) => (c.reversed ? 'Reversed' : 'Upright');
   const image = (c: Picked) => '/cards/' + c.id + '.webp';
   function load() {
-    book ??= fetch('/combinations.json')
+    book ??= readingFile('/combinations.json')
       .then((res) => {
         if (!res.ok) throw Error('Pair data unavailable');
         return res.json();

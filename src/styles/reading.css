@@ -123,7 +123,7 @@
 .littleSpread { display: flex; height: 54px; gap: 6px; margin-bottom: 16px; }
 .littleSpread span {
   width: 30px;
-  background: var(--plum) url('/iris-back.webp') center/cover;
+  background: var(--plum) var(--deck-art) center/cover;
   border-radius: 3px;
   border: 1px solid #ba9363;
 }

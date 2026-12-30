@@ -269,7 +269,7 @@
   margin-top: 24px;
   background:
     linear-gradient(120deg, #241831f2, #18142ba8),
-    url(/night-lake.webp) center/cover;
+    var(--lake-art) center/cover;
 }
 .sfBuy > div + div {
   text-align: center;
@@ -477,7 +477,7 @@
   background:
     linear-gradient(90deg, #06041688, transparent 3%, #fee4bd33 4%, #03031b50 5%, transparent 7%),
     linear-gradient(#130f2be8, #2a1646b3 60%, #120c29dd),
-    url(/night-lake.webp) center/cover;
+    var(--lake-art) center/cover;
   box-shadow:
     0 3cqw 6cqw #0a0719bb,
     inset 0 0 0 0.8cqw #221732,
