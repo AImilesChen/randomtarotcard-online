@@ -134,17 +134,17 @@ export function forget(storage: Storage, ids: Set<string>, ref: string) {
 export function localDate(now = new Date()) {
   return [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('-');
 }
-export function todaysCard(storage: Storage, ids: Set<string>, date = localDate()) {
-  const value = JSON.parse(storage.getItem(dailyKey) ?? 'null');
+export function todaysCard(storage: Storage, ids: Set<string>, date = localDate(), slot = dailyKey) {
+  const value = JSON.parse(storage.getItem(slot) ?? 'null');
   const reading = value?.date === date ? decode(value.key, ids) : null;
   return reading?.spread === 'one' ? { ...reading, spread: 'daily' as const } : reading?.spread === 'daily' ? reading : null;
 }
 
 // Store the first successful draw for the device's current calendar date.
-export function dailyDraw(storage: Storage, ids: Set<string>, card: Picked, date = localDate()) {
+export function dailyDraw(storage: Storage, ids: Set<string>, card: Picked, date = localDate(), slot = dailyKey) {
   let previous;
   try {
-    previous = JSON.parse(storage.getItem(dailyKey) ?? 'null');
+    previous = JSON.parse(storage.getItem(slot) ?? 'null');
   } catch {
     previous = null;
   }
@@ -154,7 +154,7 @@ export function dailyDraw(storage: Storage, ids: Set<string>, card: Picked, date
   const reading: Reading = { spread: 'daily', cards: [card] };
   const key = encode(reading);
   if (!decode(key, ids)) throw Error('Invalid daily card');
-  storage.setItem(dailyKey, JSON.stringify({ key, date }));
+  storage.setItem(slot, JSON.stringify({ key, date }));
   return {
     reading,
     kind:

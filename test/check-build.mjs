@@ -105,6 +105,8 @@ for (const [route, html] of pages) {
       assert.ok(!sitemap.includes(origin+path));
       if(path==='/my-account'){
       assert.match(page,/id="memberHub"/);
+      assert.match(page,/data-section="journal"/);
+      assert.match(page,/data-thumbs=/);
       assert.doesNotMatch(page,/analytics\.ahrefs|clarity\.ms|googletagmanager/);
       assert.match(headers,/\/my-account\s+Cache-Control: private, no-store/);
     }else assert.ok(html.includes('href="'+path+'"'));
@@ -217,6 +219,7 @@ assert.equal(daily.match(/src="\/cards\/temperance.webp"/g)?.length, 3);
 assert.ok(daily.includes('src="/cards/ten-of-swords.webp"') && daily.includes('data-action="reading-top"'));
 assert.ok(daily.includes('href="/three-card-tarot"') && daily.includes('href="/tarot-card-generator"'));
 assert.ok(!daily.includes('id="reverse"'));
+assert.ok(daily.includes('href="/my-account#journal"'));
 assert.equal(pages.size, 99);
 const pairMain=pages.get('/tarot-card-combinations').match(/<main\b.*?<\/main>/s)[0];
 assert.equal(pairMain.match(/data-choice=/g).length,78);

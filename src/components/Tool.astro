@@ -165,6 +165,7 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
       {page.primary_action}
     </button>
     {!free && !timeline && <p class="trust">{generator ? text[5] : hint}</p>}
+    {daily && <a href="/my-account#journal" class="journalLink">My Tarot Journal →</a>}
     {timeline && <a href="#three-questions" class="jumpTopics">Need a question? ↓</a>}
     {theme && <a href={'#' + name + '-questions'} class="jumpTopics">See {name === 'love' ? 'example' : name} questions ↓</a>}
     {free && <p class="compareSpreads"><a href="#compare-spreads" class="jumpTopics">Compare spreads ↓</a></p>}

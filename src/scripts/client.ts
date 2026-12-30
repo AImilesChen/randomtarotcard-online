@@ -1,3 +1,4 @@
+import { guestScope, currentCard, resolveDay, remember, drawKey, record, type DayState } from './journal-data';
 import { readingFile } from './reading-files';
 import { readingOffer, bindOffer } from './reading-offer';
 import { reportPrice } from '../lib/report-price';
@@ -13,11 +14,9 @@ import {
   entries,
   save,
   forget,
-  todaysCard,
   dailyDraw,
   localDate,
   parseDrawDate,
-  dailyKey,
 } from '../lib/model';
 import type { Entry, Picked, Reading, Spread, ThemeReadings } from '../lib/model';
 import type { Deck } from '../lib/content';
@@ -695,6 +694,7 @@ function dailyResult(c: Picked, note: DailyGuide) {
       <section class="dayAction"><h2>Try this today</h2><p>${data.daily[c.id + ':' + direction(c)]}</p></section>
       <section><h2>What it means today</h2><p>${a.meaning} ${note.context}</p></section>
       <section id="tonight"><h2>Tonight’s reflection</h2><p>${note.evening}</p></section>
+      ${source==='own' ? '<div class="dayJournal"><a href="/my-account#journal/today">Add a private note →</a><a href="/my-account#journal">My Tarot Journal</a></div>' : ''}
       ${detail(c)}
     </div>
   </div>`;
@@ -884,6 +884,13 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
     <div class="actions">${guide ? '' : isGuided ? controls + next + '<a href="/tarot-spreads">Try Another Spread →</a>' : (dayNote && from === 'own') ? controls + next : next + controls}
     <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div>${privateOffer}</section>`);
   if (panel) clearOffer = bindOffer(stage, r, optionalText, tool, from === 'saved' ? savedEntry?.ref : undefined);
+  if (daily && from==='own' && journalDay) {
+    try {
+      const saved=journalDay.item ?? record(journalDay.scope,day,ids);
+      const offer=stage.querySelector<HTMLFormElement>('#reportCheckout');
+      if(offer && saved?.key===encode(r))offer.dataset.savedRef=saved.ref;
+    } catch { /* Optional journal storage can be disabled. */ }
+  }
   if (guide && from === 'own' && measuring) observeReading();
   if (from === 'own' && measuring) {
     measuring = false;
@@ -1247,6 +1254,24 @@ document.addEventListener('click', (event) => {
       break;
   }
 });
+let journalDay:DayState|undefined;
+let journalDate='';
+let resolving:Promise<void>|undefined;
+function prepareDay(){
+  const date=localDate();
+  if(journalDay && journalDate===date)return Promise.resolve();
+  if(resolving)return resolving;
+  resolving=resolveDay(signedIn(),date,ids).then(info=>{
+    journalDay=info;
+    journalDate=date;
+  }).catch(()=>{
+    if(signedIn()){
+      journalDay=undefined;
+      notice('Couldn’t load your account’s daily card. Check your connection and try again.');
+    } else { journalDay={scope:guestScope,sync:false};journalDate=date; }
+  }).finally(()=>{resolving=undefined;});
+  return resolving;
+}
 let temporaryDaily = false;
 let day = localDate(),
   drawing = false;
@@ -1254,8 +1279,22 @@ let pendingReturn: 'daily_tarot_return' | 'daily_restored' | undefined;
 function dayLabel() {
   return new Date().toLocaleDateString('en', { weekday: 'long', month: 'long', day: 'numeric' });
 }
-function refreshDay() {
+async function refreshDay() {
   if (!setup.isConnected || drawing) return;
+  if(day!==localDate() && reading){
+    if(!stage.querySelector('.newDay')){
+      const write=stage.querySelector<HTMLAnchorElement>('.dayJournal a');
+      if(write){write.href='/my-account#journal';write.textContent='View earlier entries →';}
+      const link=document.createElement('a');
+      link.className='btn primary newDay';
+      link.textContent='A new day · Draw today’s card →';
+      link.href='/daily-tarot';
+      stage.prepend(link);
+    }
+    return;
+  }
+  await prepareDay();
+  if(!journalDay || journalDate!==localDate() || drawing || !setup.isConnected)return;
   el('#local-day').textContent = dayLabel();
   if (day !== localDate()) {
     day = localDate();
@@ -1264,7 +1303,7 @@ function refreshDay() {
     notice('It’s a new day. You can draw today’s card when you’re ready.');
   }
   try {
-    const card = todaysCard(localStorage, ids);
+    const card = currentCard(journalDay.scope,day,ids) ?? (journalDay.item && decode(journalDay.item.key,ids));
     if (card && (!reading || encode(card) !== encode(reading))) {
       temporaryDaily = false;
       pendingReturn = 'daily_restored';
@@ -1281,15 +1320,30 @@ function dailyStorageWarning() {
 async function drawToday(card: Picked) {
   if (drawing || reading) return;
   drawing = true;
+  // Preferences can change in a second tab while the card is face down.
+  if(signedIn())journalDay=undefined;
+  await prepareDay();
+  const info=journalDay;
+  if(!info || journalDate!==localDate()){drawing=false;return;}
+  const slot=drawKey(info.scope);
   const commit = () => {
     day = localDate();
-    return dailyDraw(localStorage, ids, card, day);
+    const prior=currentCard(info.scope,day,ids) ?? (info.sync && info.item && decode(info.item.key,ids));
+    if(prior)return {kind:'restore',reading:prior} as const;
+    return dailyDraw(localStorage, ids, card, day, slot);
   };
   let result;
   try {
-    result = navigator.locks ? await navigator.locks.request(dailyKey, commit) : commit();
+    result = navigator.locks ? await navigator.locks.request(slot, commit) : commit();
+    if(result.kind!=='restore'){
+      try{
+        const warning=await remember(info,day,result.reading,ids);
+        if(warning)notice(warning);
+      }catch{notice('Your card is here. Journal saving failed. Open My Tarot Journal to try again.');}
+    }
   } catch {
-    result = { kind: 'temporary', reading: { spread: 'daily' as const, cards: [card] } };
+    const accountCard=info.item && decode(info.item.key,ids);
+    result = { kind: 'temporary', reading: accountCard || { spread: 'daily' as const, cards: [card] } };
     dailyStorageWarning();
     notice('This browser couldn’t save today’s card. Reloading may give you a different one.');
   } finally {
@@ -1312,7 +1366,7 @@ if (daily) {
   });
   window.addEventListener('focus', refreshDay);
   window.addEventListener('storage', (e) => {
-    if (e.key === dailyKey) refreshDay();
+    if (journalDay && e.key === drawKey(journalDay.scope)) refreshDay();
   });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) refreshDay();
@@ -1356,7 +1410,7 @@ if (singleDraw) {
   else window.addEventListener('load', idle, {once:true});
 }
 window.addEventListener('rtc-account-change',()=>{
-  if(location.hash.startsWith('#saved=cloud-'))return location.reload();
+  if(daily || location.hash.startsWith('#saved=cloud-'))return location.reload();
   const saveLabel=document.querySelector('#stage [data-action="save"]')?.lastChild;
   if(saveLabel?.nodeType===Node.TEXT_NODE && signedIn())saveLabel.textContent='Save to Readings';
 });

@@ -180,7 +180,7 @@ function start() {
   }
 }
 
-function readChoice(): boolean | null {
+export function readChoice(): boolean | null {
   try {
     const saved = JSON.parse(localStorage.getItem(key) ?? 'null');
     if (

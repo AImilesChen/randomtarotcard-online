@@ -1,17 +1,19 @@
 ---
 import Site from '../layouts/Site.astro';
+import {thumbnail} from '../lib/previews';
 import {cards} from '../lib/content';
 import '../styles/member.css';
 const page={route:'/my-account',title:'My Account',h1:'My Account',meta_description:'Your personal reports, saved readings and orders.'};
 const tabs=[
  ['reports','My Reports','M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h4'],
+ ['journal','Tarot Journal','M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16 M8 14h2 M14 14h2 M8 17h2'],
  ['saved','Saved Readings','M6 4h12v17l-6-4-6 4z'],
  ['orders','Order History','M3 12a9 9 0 1 0 2-5 M3 3v5h5 M12 7v5l3 2'],
  ['settings','Settings','M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M4 21a8 7 0 0 1 16 0']
 ];
 ---
 <Site page={page}>
-  <section class="scene" id="memberHub" data-clarity-mask="true" data-names={JSON.stringify(cards.map(c=>[c.id,c.name]))}>
+  <section class="scene" id="memberHub" data-clarity-mask="true" data-names={JSON.stringify(cards.map(c=>[c.id,c.name]))} data-thumbs={JSON.stringify(cards.map(c=>[c.id,thumbnail(c.id,48).src]))}>
     <div class="mhLayout">
       <aside hidden class="mhSide">
         <div class="mhProfile">

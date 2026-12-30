@@ -20,6 +20,18 @@ const ids = new Set(read('cards.json').map((c) => c.id));
 const a = { id: 'the-star', reversed: true };
 const b = { id: 'the-moon', reversed: false };
 
+test('daily draws remain separate for guests and different accounts in one browser', () => {
+  const db = new Map();
+  const storage = { getItem: k => db.get(k), setItem: (k,v) => db.set(k,v) };
+  const day = '2027-1-3';
+  dailyDraw(storage, ids, a, day);
+  assert.equal(todaysCard(storage, ids, day, 'member1'), null);
+  dailyDraw(storage, ids, b, day, 'member1');
+  assert.deepEqual(todaysCard(storage, ids, day).cards, [a]);
+  assert.deepEqual(dailyDraw(storage, ids, a, day, 'member1').reading.cards, [b]);
+  assert.equal(todaysCard(storage, ids, day, 'member2'), null);
+});
+
 test('daily examples and evening reflections cover 156 sides and remain plain text', () => {
   const deck = read('deck.json');
   const notes = read('daily-guide.json');

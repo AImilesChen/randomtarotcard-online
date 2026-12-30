@@ -1,0 +1,78 @@
+.jGuest .mhLayout {display:block;max-width:850px}
+.jGuest .mhTop {justify-content:center}
+.journal {color:var(--mist);scroll-margin-top:85px}
+.journal :is(h3,h4) {color:var(--ivory);margin:0}
+.journal small {font:500 13px/1.45 DM,sans-serif}
+.journal button:disabled {opacity:.5;cursor:default}
+.journal .mhText,.journal .mhDanger {min-height:44px}
+.jNotice:not(:empty) {color:var(--gold);margin:0 0 20px}
+.jIntro {display:flex;align-items:center;justify-content:center;gap:12px 24px;margin:0 0 20px;flex-wrap:wrap}
+.jIntro p {margin:0;flex:1 0 230px;max-width:44ch;font-size:15px}
+.jIntro small {width:100%;text-align:center}
+.jIntro .btn {min-height:46px;padding:10px 20px}
+.jCalendar,.jDetail {background:radial-gradient(circle at 50% -10%,#38284d99,transparent 60%),linear-gradient(135deg,#1c1831f7,#11112af5);border:1px solid #6a536d;border-radius:20px;padding:clamp(14px,2.3vw,32px)}
+.jStats {display:grid;grid-template-columns:repeat(4,1fr);padding:16px 0;margin-bottom:24px;border-block:1px solid #574767}
+.jStats div {display:grid;text-align:center;align-content:center;gap:6px}
+.jStats div+div {border-left:1px solid #574767}
+.jStats strong {font:600 31px/1 var(--serif);color:var(--gold)}
+.jStats div:last-child strong {font-size:23px}
+.jMonth,.jTools,.jNoteControls {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.jMonth {flex-wrap:nowrap;margin-bottom:20px}
+.jMonth h3 {font:600 clamp(25px,3.5vw,37px)/1 var(--serif);text-align:center}
+.jMonth .mhText {border-radius:50%;border:1px solid #755f7c;width:44px;height:44px;flex:none;font:400 30px/1 var(--serif);padding-bottom:5px;text-decoration:none}
+.jMonth button:enabled:hover,.jCell:enabled:hover {background:#3d304d;border-color:var(--gold)}
+.jGrid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.jGrid>span {text-align:center;color:var(--mist);font-size:13px;letter-spacing:.04em;margin-bottom:5px}
+.jCell {display:flex;align-items:center;flex-direction:column;gap:5px;border:1px solid #4b3c60;border-radius:10px;min-height:105px;padding:6px 1px 9px;background:#3024439e;color:var(--ivory);position:relative}
+.jCell b {font:550 14px/1.3 DM,sans-serif}
+.jCell.blank {color:#a49bb8;background:#12112577;border-color:#413851}
+.jCell[aria-current] {color:var(--gold);border:1px solid var(--gold);box-shadow:inset 0 0 16px #dba55222}
+.jFace {display:block;border-radius:4px;box-shadow:0 3px 9px #08061190;width:min(67%,42px);aspect-ratio:9/16;object-fit:cover;outline:1px solid #c0985d}
+.jReverse {transform:rotate(180deg)}
+.jPair {position:absolute;right:1px;bottom:2px;background:#382749;border-radius:5px;padding:2px}
+.jCell.marked:after {content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);position:absolute;top:9px;right:12%}
+.jTools {margin-top:16px;border-top:1px solid #54435f;padding-top:10px}
+.jTools [aria-pressed=false] {color:#c4bad6}
+.jTools [aria-pressed=true] {text-decoration:underline;text-underline-offset:4px}
+.jBottom {text-align:center;margin:24px 0}
+.jSettings {border-block:1px solid #574767;padding:12px 0}
+.jSettings summary {cursor:pointer;font-size:17px;padding:10px 0;color:var(--ivory)}
+.jSettings button {margin-right:20px}
+.jSettings p,.jDetail p {font-size:16px;line-height:1.65;margin:6px 0 10px}
+.jFocus {display:flex;align-items:center;gap:6%;margin-bottom:24px}
+.jFocus img {width:22%;max-width:125px}
+.jFocus small,.jDetail section small {color:var(--gold)}
+.jFocus h3 {font:600 clamp(29px,4vw,42px)/1 var(--serif);margin:9px 0 14px}
+.jFocus strong {font-size:14px}
+.jDetail,.jNote {text-align:left}
+.jDetail h4 {font:600 25px/1.15 var(--serif);margin-top:20px}
+.jNote {margin-top:20px;border-top:1px solid #5a4969;padding-top:20px}
+.jNote label {display:block;font-size:17px;color:var(--ivory);font-weight:600;margin-bottom:9px}
+.jNote textarea {width:100%;padding:14px;color:var(--ivory);background:#0f0e23;border:1px solid #877698;border-radius:10px;font:450 16px/1.5 DM,sans-serif;resize:vertical;min-height:110px;scroll-margin:110px}
+.jNoteControls {justify-content:start;margin:10px 0}
+.jNoteControls .btn {padding:10px 20px;min-height:44px}
+.jNoteControls small {margin-left:auto}
+#memberHub .jOffer .offerBody {padding:22px;gap:12px 20px}
+#memberHub .jOffer .offerPurchase {padding-left:20px}
+#memberHub .jOffer .offerIntro h2 {font-size:31px}
+@media(max-width:1120px) and (min-width:891px),(max-width:760px){
+ #memberHub .jOffer .offerBody {display:flex;flex-direction:column;align-items:stretch;padding:18px}
+ #memberHub .jOffer .offerPurchase {padding:16px 0 0;border-left:0;border-top:1px solid #725a7d}
+}
+@media(max-width:600px){
+ .jCalendar {padding:14px 6px 6px;border-radius:14px}
+ .jGrid {gap:3px}
+ .jGrid>span {font-size:11px}
+ .jMonth {margin:0 5px 14px;gap:4px}
+ .jCell {border-radius:6px;min-height:clamp(65px,21vw,98px);gap:4px;padding:4px 1px 6px}
+ .jCell b {font-size:12px}
+ .jCell.marked:after {top:4px;right:4px;width:5px;height:5px}
+ .jCell .jFace {border-radius:2px}
+ .jTools {margin:10px 6px 0;padding:0}
+ .jStats {grid-template-columns:repeat(2,1fr);row-gap:17px}
+ .jStats div:nth-child(3) {border:0}
+ .jIntro p {text-align:center}
+ .jNoteControls {gap:4px 10px}
+ .jNoteControls .btn {width:100%}
+ .jFocus img {width:28%}
+}

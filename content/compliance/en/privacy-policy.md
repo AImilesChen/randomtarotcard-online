@@ -42,6 +42,14 @@ When the page requests a card image or you follow a link to a card meaning, the 
 
 When you draw a [daily card](/daily-tarot), this browser keeps its identity, direction and your local date. The next daily draw on a different date replaces it. Clearing site data removes it. This is separate from choosing to save a reading.
 
+### Tarot Journal and action plans
+
+Starting a journal keeps new daily draws in this browser. Opening “Add a private note” keeps the selected draw here too. Notes stay in local storage and are never included in a shared link, report, AI request or analytics event. Guest and account journals use separate browser storage. Anyone using this browser can see guest notes. Local storage is not an encrypted vault. Avoid sensitive details. Use **Storage & sync** to pause history or delete notes and local entries. Clearing browser data also removes them.
+
+Card sync is off by default. If enabled, new signed-in draws are saved with the account on Cloudflare by local date, card and direction. You can copy an earlier card individually. Turning sync off stops new copies. Previously synced cards remain until you remove them, clear the synced calendar or delete your account. A different local draw for the same day is kept separately.
+
+Action plan checkmarks are stored with your report and available to anyone with valid access to it. They are removed when the report is removed. We keep aggregate counts for plans started, steps tried and plans completed. With optional analytics enabled we also count journal visits, entries opened and notes saved using a first-party endpoint without cookies or note text. We do not use third-party analytics on journal pages.
+
 If you choose to save in this browser, your browser stores the ordered cards, directions, spread, time, version and a local reference. When you save your own daily card, the copy also includes the local draw date. This date stays out of shared links. The order determines the positions. Anyone using that browser profile may be able to see them. The tool sets no automatic expiry. You can delete individual readings or clear site data. Your browser may also remove records. These local copies stay with the website address and browser profile that saved them.
 
 When signed in, you can instead choose **Save to account** or copy individual browser readings to your account. The site stores the spread, ordered card IDs and orientations, save time and, where applicable, the daily draw date with an account reference on Cloudflare. It does not include your typed question. You can open these readings on other signed-in devices. Remove an account reading in **Saved Readings** or delete your account to remove the synced copies. This does not remove separate browser copies.

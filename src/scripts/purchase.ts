@@ -14,7 +14,9 @@ type Draft = {
   choices: string;
   deadline: string;
 };
+type Progress = {done:number;revision:number;stale?:boolean};
 type Row = {
+  planProgress?:Progress;
   id: string;
   status: string;
   amount: number;
@@ -465,6 +467,54 @@ function reportFeedback(reader:HTMLElement, id:string) {
     if (!touched && data) display(data);
   }).catch(() => { /* Reading remains available offline. */ });
 }
+function bindPlan(reader:HTMLElement,o:Row) {
+  const list=reader.querySelector<HTMLOListElement>('.rpWeek')!;
+  const rows=Array.from(list.querySelectorAll('li'));
+  const total=rows.length;
+  if(![3,7].includes(total))return;
+  let state=o.planProgress ?? {done:0,revision:0};
+  const panel=node('div','','planMeter rpScreen');
+  const label=node('strong');
+  const bar=node('progress');
+  bar.max=total;
+  bar.setAttribute('aria-label','Plan progress');
+  const note=node('small');
+  note.setAttribute('role','status');
+  panel.append(label,bar,note);
+  list.before(panel);
+  const boxes=rows.map((li,step)=>{
+    const input=node('input');
+    input.type='checkbox';
+    input.id='step-'+step;
+    const text=node('label');
+    text.htmlFor=input.id;
+    text.append(...li.childNodes);
+    li.append(input,text);
+    li.classList.add('planStep');
+    input.onchange=async()=>{
+      boxes.forEach(b=>b.disabled=true);
+      note.textContent='Saving…';
+      try{
+        state=await api<Progress>('plan',{id:o.id,step,completed:input.checked,revision:state.revision});
+        note.textContent=state.stale?'Updated elsewhere. Check the latest steps and try again.':'Progress saved';
+      }catch{
+        note.textContent='Couldn’t confirm the change. Reopen the report to check your progress.';
+      }finally{
+        boxes.forEach(b=>b.disabled=false);
+        paint();
+      }
+    };
+    return input;
+  });
+  function paint(){
+    boxes.forEach((b,i)=>b.checked=Boolean(state.done & (1<<i)));
+    const n=boxes.filter(b=>b.checked).length;
+    label.textContent=n+' of '+total+' completed · '+Math.round(n*100/total)+'%';
+    bar.value=n;
+  }
+  paint();
+  note.textContent='Choose any step. Progress saves with this report.';
+}
 function showReport(o: Row) {
   const reader = render(
     o.report!,
@@ -490,6 +540,7 @@ function showReport(o: Row) {
   bindReader(reader);
   root.hidden = true;
   doc.replaceChildren(reader);
+  bindPlan(reader,o);
   reportFeedback(reader, o.id);
   const bar = doc.querySelector<HTMLElement>(".rpBar")!;
   const print = bar.querySelector("button");
@@ -540,6 +591,10 @@ function showReport(o: Row) {
     }
   }
   delivery(o);
+  if(location.hash==='#plan/'+o.id) {
+    reader.querySelector<HTMLButtonElement>('[data-jump="8"]')?.click();
+    return;
+  }
   doc.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
@@ -699,7 +754,7 @@ async function route() {
   }
   if (key === "order" || key === "details") view.append(link("Find with order number and email →", "#recover"));
   if (key === "recover") return recovery(/^R-[0-9A-F]{16}$/.test(id) ? id : "");
-  if ((key === "order" || key === "details" || key === "pdf") && /^R-[0-9A-F]{16}$/.test(id))
+  if ((key === "order" || key === "details" || key === "pdf" || key === "plan") && /^R-[0-9A-F]{16}$/.test(id))
     return order(id, key === "details");
   if(signedIn())return location.replace("/my-account");
   return list(key === "page" && /^\d{1,6}$/.test(id) ? Number(id) : 0);

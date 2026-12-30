@@ -1,3 +1,6 @@
+.dayJournal {display:flex;flex-wrap:wrap;gap:4px 20px;border-top:1px solid #665478;margin-top:18px;padding-top:8px}
+.dayJournal a,.journalLink {display:inline-flex;align-items:center;color:var(--gold);font:600 15px/1.35 DM,sans-serif;min-height:44px}
+.newDay {margin:0 auto 20px}
 /* The first draw */
 #workspace #setup.daily {
   --card: clamp(160px, 26svh, 232px);

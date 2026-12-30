@@ -1,7 +1,8 @@
-import { current, signedIn, messages, request, notifyOtherTabs, type Profile } from './account';
+import {journal,closeJournal,discard} from './journal';
+import {current, signedIn, messages, request, notifyOtherTabs, type Profile } from './account';
 import {decode, entries, forget, spreads, parseDrawDate, type Entry, type Picked, type Spread} from '../lib/model';
 
-type Order={id:string;paid:number;amount:number;currency:string;status:string;expires:number;delivery?:string;spread:Spread;theme:string;hand:Picked[]};
+type Order={steps?:number;done?:number;id:string;paid:number;amount:number;currency:string;status:string;expires:number;delivery?:string;spread:Spread;theme:string;hand:Picked[]};
 const hub=document.querySelector<HTMLElement>('#memberHub')!;
 const body=hub.querySelector<HTMLElement>('#mhBody')!;
 const side=hub.querySelector<HTMLElement>('.mhSide')!;
@@ -11,7 +12,7 @@ const ids=new Set(document.body.dataset.ids!.split(','));
 const date=(n:number|Date)=>new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric'}).format(n);
 const library=<T>(action:string,fields:Record<string,unknown>={})=>request<T>('library',{action,...fields});
 let profile:Profile, version=0, timer=0;
-const labels:Record<string,string>={reports:'My Reports',saved:'Saved Readings',orders:'Order History',settings:'Settings',missing:'Missing a report?'};
+const labels:Record<string,string>={reports:'My Reports',journal:'Tarot Journal',saved:'Saved Readings',orders:'Order History',settings:'Settings',missing:'Missing a report?'};
 const status:Record<string,string>={ready:'Ready',queued:'Preparing',working:'In progress',retry:'Preparing',review:'Under review',refunding:'Refund pending',refunded:'Refunded',deleted:'Report deleted',expired:'Expired'};
 const themes:Record<string,string>={general:'Personal',growth:'Personal Growth',love:'Love',career:'Career',money:'Money'};
 function el<K extends keyof HTMLElementTagNameMap>(tag:K,cls='',txt=''){
@@ -77,6 +78,15 @@ function report(o:Order){
   info.append(badge(o),el('h3','',name),el('p','', (o.hand.length===1?'One card':o.hand.length===3?'Three cards':'Six cards')+'  ·  '+date(o.paid)));
   if(ready){
     info.append(el('small','', 'Available until '+date(o.expires)));
+    if(o.steps){
+      const n=(o.done??0).toString(2).replaceAll('0','').length;
+      const progress=el('progress','mhProgress');
+      progress.max=o.steps;
+      progress.value=n;
+      progress.setAttribute('aria-label','Action plan');
+      info.append(el('small','mhPlan','Action plan · '+n+' / '+o.steps),progress);
+      actions.append(link(n===o.steps?'Review plan →':n?'Continue my plan →':'Start my plan →','/my-reports#plan/'+o.id));
+    }
     if(o.delivery==='failed')info.append(el('p','','Email delivery failed. Your report is here.'));
     actions.append(link('Read report →','/my-reports#order/'+o.id,'btn primary'),link('Print / Save PDF','/my-reports#pdf/'+o.id));
   }else{
@@ -215,10 +225,18 @@ function settings(){
 }
 async function render(quiet=false,notice=''){
   const v=++version;
+  closeJournal();
   clearTimeout(timer);
-  const match=location.hash.match(/^#(reports|orders|saved|settings|missing)(?:\/(\d{1,6}))?$/);
+  const match=location.hash.match(/^#(reports|orders|saved|settings|missing|journal)(?:\/(today|\d{1,6}))?$/);
   const tab=match?.[1]||'reports';
-  const offset=Number(match?.[2]||0);
+  const offset=Number(match?.[2])||0;
+  hub.classList.toggle('jGuest',tab==='journal' && !signedIn());
+  const showJournal=async(member:boolean)=>{
+    side.hidden=!member;
+    const j=el('section');
+    body.replaceChildren(top,j);
+    await journal(j,member,names,match?.[2]==='today');
+  };
   note.textContent=notice;
   const top=el('div','mhTop');
   top.append(el('h2','',labels[tab]));
@@ -226,7 +244,10 @@ async function render(quiet=false,notice=''){
   const loading=el('p','','Loading…');loading.setAttribute('role','status');
   if(!quiet)body.replaceChildren(top,loading);
   try{
-    if(!signedIn())return guest();
+    if(!signedIn()){
+      if(tab==='journal')return await showJournal(false);
+      return guest();
+    }
     const p=await current();
     if(v!==version)return;
     if(!p.email)return guest();
@@ -239,7 +260,8 @@ async function render(quiet=false,notice=''){
       else a.removeAttribute('aria-current');
     }
     if(tab==='settings'||tab==='missing'){body.replaceChildren(top);if(tab==='missing')missing();else settings();return;}
-    if(tab==='saved')await saved(v);
+    if(tab==='journal')await showJournal(true);
+    else if(tab==='saved')await saved(v);
     else await orders(tab,v,offset);
   }catch(e){
     if(v!==version)return;
@@ -248,12 +270,15 @@ async function render(quiet=false,notice=''){
   }finally{loading.remove();}
 }
 const signOut=hub.querySelector<HTMLButtonElement>('#signOut')!;
-signOut.onclick=()=>void perform(signOut,()=>leave());
-window.addEventListener('hashchange',()=>{window.scrollTo(0,0);void render();});
+signOut.onclick=()=>{if(discard())void perform(signOut,()=>leave());};
+window.addEventListener('hashchange',e=>{
+  if(!discard()){history.replaceState(null,'',e.oldURL);return;}
+  window.scrollTo(0,0);void render();});
 window.addEventListener('rtc-account-change',()=>location.reload());
 window.addEventListener('pagehide',()=>{guest();body.replaceChildren();});
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){clearTimeout(timer);return;}
+  if(location.hash.startsWith('#journal') && hub.classList.contains('jGuest')===!signedIn())return;
   if(!signedIn())guest();
   else if(!['#missing','#settings'].includes(location.hash))void render();
 });

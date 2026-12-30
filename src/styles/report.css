@@ -1260,6 +1260,20 @@
     background: linear-gradient(#dacec1, #dacec1) center/100% 1px no-repeat;
   }
 }
+.planMeter {display:grid;gap:8px;padding:18px 20px;background:#271e39;border:1px solid #665278;border-radius:14px;margin:20px 0}
+.planMeter strong {color:var(--gold)}
+.planMeter progress,.mhProgress {accent-color:var(--gold);width:100%;height:10px}
+.planMeter small {font:450 14px/1.45 DM,sans-serif;color:var(--mist)}
+.rpWeek li.planStep {display:grid;grid-template-columns:26px 1fr;align-items:start;gap:10px}
+.planStep input {width:21px;height:21px;margin:12px 0 0;accent-color:var(--gold);cursor:pointer}
+.planStep label {display:grid;gap:4px;min-height:44px;cursor:pointer;padding:8px 0}
+.planStep input:checked+label b {color:#a8dfc4}
+@media print {
+  .rpWeek li.planStep {grid-template-columns:5mm 1fr;break-inside:avoid}
+  .planStep label {display:block;padding:0;min-height:0}
+  .planStep input {margin:1mm 0;width:4mm;height:4mm}
+  .planStep label b {padding-right:3mm}
+}
 .rpFeedback { margin: 22px auto; padding: 22px; color: var(--ivory); text-align: center; border: 1px solid #705679; border-radius: 16px; background: linear-gradient(125deg,#2a203c,#16152d); }
 .rpFeedback h3 { color: var(--ivory); margin: 0 0 10px; font: 600 28px/1.2 var(--serif); }
 .rpFeedback button { padding: 10px 16px; min-width: 82px; min-height: 44px; background: transparent; color: var(--gold); border: 1px solid #917995; margin: 4px; font: 600 15px DM,sans-serif; border-radius: 24px; }

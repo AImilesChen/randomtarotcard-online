@@ -78,7 +78,7 @@ This page keeps your first draw for the day. For another card, use the [Tarot Ca
 
 ### Why is my card different on another device?
 
-The card stays in the browser profile where you drew it. A different device or browser has its own [local storage](/cookie-policy). Clearing site data, blocking storage or closing a private session can reset the card.
+Your card normally stays in this browser. Guest and signed-in journals are separate. Open [My Tarot Journal](/my-account#journal) to start a local calendar or turn on card sync for new draws on signed-in devices. Private notes stay in this browser. Clearing [local storage](/cookie-policy) or closing a private session can remove local records.
 
 ### Can the same card appear two days in a row?
 
@@ -86,11 +86,11 @@ Yes. Each new day starts with the full deck. Try noticing a different detail in 
 
 ### What happens if I change time zones?
 
-The page follows your device’s local date. If that date changes, you can draw again. A new draw replaces the previous daily card, even if you travel back across the date boundary.
+The page follows your device’s local date. If it changes while you’re reading, use the new-day link when you’re ready. Returning to a date in your active journal can restore its original card. Without a saved entry, a date change can give you a new draw.
 
 ### How do I keep or share my reading?
 
-Choose **Save to Readings** and confirm to keep a copy in **Saved Readings** beyond today. **Share Reading** gives you a link to the card and its direction. Anyone with the link can open it. The link leaves out your draw date.
+Choose **Save to Readings** and confirm to keep a copy in **Saved Readings** beyond today. **Share Reading** gives you a link to the card and its direction. Anyone with the link can open it. The link leaves out your draw date and private notes.
 
 ### Can daily tarot predict my future?
 
