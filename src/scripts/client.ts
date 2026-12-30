@@ -863,9 +863,20 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   const generatorLink = from==='own' && generator && r.spread==='one' ?
     `<p class="reportMention"><a target="_blank" rel="noopener" href="/six-card-tarot">✦ Explore a free six-card spread ↗</a></p>` :
     '';
+  // The extra cards are drawn from the same deck. Save and share keep the original reading.
+  const checkout = () => {
+    const keep = r.cards.length;
+    const used = new Set(r.cards.map(c => c.id));
+    const rest = pile.filter(c => !used.has(c.id));
+    const extra = rest.length >= 6 - keep ? rest : shuffle([...ids].filter(id => !used.has(id)), true);
+    const cards = keep === 6 ? r.cards : keep === 3
+      ? [r.cards[0], ...extra.slice(0, 3), ...r.cards.slice(1)]
+      : [r.cards[0], ...extra.slice(0, 5)];
+    return '/six-card-report/create#draw=' + encode({spread:'six', cards}) + (keep === 6 ? '' : '&keep=' + keep);
+  };
   const canExtend = r.cards.length === 3 && pile.length >= 3;
   const { panel, compact } = from === 'own' && !privateOffer && !generatorLink && import.meta.env.PUBLIC_REPORT_PILOT !== '1'
-    ? readingOffer(r.spread, canExtend, r.spread==='six'?encode(r):undefined)
+    ? readingOffer(r.spread, canExtend, commerce ? undefined : checkout(), side(r.cards[0]).name)
     : { panel: '', compact: '' };
   const body = dayNote ? dailyResult(r.cards[0], dayNote) : guide
     ? extended(r.cards[0], guide, controls + next + (generator && from === 'own'
@@ -1050,7 +1061,7 @@ document.addEventListener('click', (event) => {
           return `<article>${face(c)}<div><b>${i + 4} · ${title}</b>
             <h3>${side(c).name} · ${display(c)}</h3><p>${note || side(c).meaning}</p></div></article>`;
         }).join('') + '<small>The preview places these cards in positions 2–4. Your original cards move to 1, 5 and 6, with the same orientations. Save and Share keep only the original three.</small>' +
-        `<a class="btn" href="/six-card-report/create#draw=${encode({spread:'six',cards:[reading.cards[0],...pile.slice(0,3),reading.cards[1],reading.cards[2]]})}" target="_blank" rel="noopener noreferrer">Preview all six in a new spread ↗</a>`;
+        `<a class="btn" href="${el<HTMLAnchorElement>('.offerPurchase .primary').getAttribute('href')}">Get My Six-Card Report →</a>`;
       }
       extra.hidden = !extra.hidden;
       target.setAttribute('aria-expanded', String(!extra.hidden));

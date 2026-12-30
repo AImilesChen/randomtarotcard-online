@@ -17,7 +17,7 @@ const focus: Record<Spread, string> = {
   one: 'Have a choice in mind? See how a six-card report compares two paths and gives you a concrete first step for each.',
 };
 
-export function readingOffer(spread: Spread, canExtend: boolean, draw?: string) {
+export function readingOffer(spread: Spread, canExtend: boolean, checkout: string | undefined, firstCard: string) {
   const love = spread === 'love3',
     career = spread === 'career3';
   const topic = love ? 'love' : career ? 'career' : 'personal';
@@ -28,18 +28,16 @@ export function readingOffer(spread: Spread, canExtend: boolean, draw?: string) 
       : spread === 'one' || spread === 'daily'
         ? 'Personal Tarot Report'
         : 'Personal Decision Report';
-  const explore = love
-    ? 'Explore My Love Report'
-    : career
-      ? 'Explore My Career Report'
-      : 'Explore the Report';
   const product = '/six-card-report#report-' + topic;
   const sample = '/six-card-report#' + topic + '/read';
   const attrs = 'target="_blank" rel="noopener noreferrer"';
-  const demo = import.meta.env.PUBLIC_REPORT_COMMERCE === '1';
-  const note = draw ? 'Free preview · Check availability' : demo ? 'Local demo only · No charge' : 'One report · Check availability';
-  const compact = `<div class="readingReminder"><a href="${product}" ${attrs}>
-    <span aria-hidden="true">✦</span> Explore the ${title}&nbsp;<span aria-hidden="true">↗</span>
+  const href = checkout ?? product;
+  const note = import.meta.env.PUBLIC_REPORT_COMMERCE === '1' ? 'Local demo only · No charge' :
+    spread === 'six' ? 'Keep all six cards. Pay securely with Stripe.' :
+    canExtend ? 'Keep your three cards. We’ll add three more.' :
+    'Keep ' + firstCard + ' as your first card. We’ll add five more.';
+  const compact = `<div class="readingReminder"><a href="${href}">
+    <span aria-hidden="true">✦</span> Get My Six-Card Report · ${reportPrice} →
   </a></div>`;
   const panel = `<aside class="readingOffer" aria-labelledby="offerTitle">
     <div class="offerBody">
@@ -52,7 +50,7 @@ export function readingOffer(spread: Spread, canExtend: boolean, draw?: string) 
       <div class="offerPurchase">
         <div class="offerPrice"><strong>${reportPrice}</strong> USD · One-time fee</div>
         <small>${note}</small>
-        <a class="btn primary" href="${draw ? '/six-card-report/create#draw='+draw : product}" ${attrs}>${draw ? 'Preview My Report' : explore} ↗</a>
+        <a class="btn primary" href="${href}">Get My Report →</a>
       </div>
       <a class="offerSample" href="${sample}" ${attrs}>
         <span class="offerPages" aria-hidden="true">

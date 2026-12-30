@@ -1,4 +1,5 @@
 import { decode, encode, shuffle, spreads, type Picked } from "../lib/model";
+import product from "../../content/reports/product.json";
 import { render } from "./report-reader";
 import { bindReader } from "./reader-controls";
 
@@ -235,7 +236,7 @@ function editAnswers(o: Row) {
   window.scrollTo(0, 0);
 }
 function review(o: Row) {
-  const d = panel("Review your order", "One report · Step 2 of 2");
+  const d = panel("Review your order", "One-time payment");
   d.append(
     node("p", o.input!.question),
     node(
@@ -353,6 +354,8 @@ async function openCheckout(id: string) {
     url.password
   )
     throw Error("redirect");
+  // Back from Stripe must resume the same order, never resubmit the creation form.
+  if (!portal) history.replaceState(null, "", "/my-reports#order/" + id);
   location.assign(url.href);
 }
 function recovery(id = "") {
@@ -710,7 +713,9 @@ async function route() {
 }
 async function start() {
   const raw = location.hash.slice(1);
-  const r = raw.startsWith("draw=") ? decode(raw.slice(5), ids) : null;
+  const match = /^draw=([^&]+)(?:&keep=([13]))?$/.exec(raw);
+  const r = match ? decode(match[1], ids) : null;
+  const keep = match?.[2];
   if (r?.spread === "six") hand = r.cards;
   else if (raw.startsWith("draw=")) {
     panel("This spread link is incomplete").append(
@@ -721,11 +726,16 @@ async function start() {
   history.replaceState(
     null,
     "",
-    location.pathname + "#draw=" + encode({ spread: "six", cards: hand }),
+    location.pathname + "#draw=" + encode({ spread: "six", cards: hand }) +
+      (keep ? "&keep=" + keep : ""),
   );
-  by("drawSource").textContent = r
-    ? "Your cards are arranged for this spread. Each keeps its upright or reversed orientation."
-    : "A fresh spread for your preview. Refreshing keeps these cards.";
+  by("drawSource").textContent = keep === "1"
+    ? names.get(hand[0].id) + (hand[0].reversed ? " (reversed)" : " (upright)") +
+      " stays first. We’ve added five cards to complete your spread."
+    : keep === "3"
+      ? "Your three cards keep their orientation in positions 1, 5 and 6. Three new cards fill the middle."
+      : r ? "Your six cards keep their original order and orientation."
+          : "A free six-card preview. Refreshing keeps these cards.";
   const info = hand.map((c) =>
     deck.find(
       ([k]) => k === c.id + ":" + (c.reversed ? "reversed" : "upright"),
@@ -735,6 +745,7 @@ async function start() {
     const li = node("li"),
       img = new Image(106, 188);
     img.alt = "";
+    if (keep && (i === 0 || (keep === "3" && i >= 4))) li.className = "keptCard";
     img.src = "/cards/" + c.id + ".webp";
     if (c.reversed) img.className = "rpReverse";
     li.append(
@@ -744,6 +755,8 @@ async function start() {
       node("small", c.reversed ? "Reversed" : "Upright"),
     );
     by("chosen").append(li);
+    by("cardList").append(node("li", spreads.six.slots[i] + " · " + info[i][1] +
+      (c.reversed ? " (reversed)" : " (upright)")));
   });
   by("firstTitle").textContent = info[0][1];
   by("firstText").textContent = info[0][2];
@@ -759,36 +772,80 @@ async function start() {
   })
     .then((r) => (r.ok ? r.json() : null))
     .catch(() => null);
-  if (!res?.sales) {
+  if (res?.sales !== true) {
     available.textContent = res
       ? "Orders are temporarily unavailable. Your preview and samples are free."
       : "Could not check availability. Your preview is free.";
-    if (!res) available.append(action("Retry", async () => location.reload()));
+    available.append(action("Check availability again", async () => location.reload()),
+      link("Read a free sample ↗", "/six-card-report#samples"));
     return;
   }
-  const form = by<HTMLFormElement>("reportQuestion"),
-    begin = by<HTMLAnchorElement>("begin");
-  by("quickStart").hidden = false;
-  const below = by<HTMLAnchorElement>("beginBelow");
-  below.hidden = false;
-  available.textContent = "Free preview · Payment through Stripe";
-  begin.onclick = below.onclick = (e) => {
-    e.preventDefault();
-    form.hidden = false;
-    form.scrollIntoView();
-    form.querySelector("textarea")?.focus({ preventScroll: true });
-  };
-  const submit = form.querySelector("button")!;
+  const form = by<HTMLFormElement>("reportQuestion");
+  const email = by<HTMLInputElement>("deliveryEmail");
+  const confirm = by<HTMLInputElement>("confirmEmail");
+  const context = form.querySelector<HTMLTextAreaElement>('[name="context"]')!;
+  const error = by("deliveryError");
+  const submit = by<HTMLButtonElement>("payNow");
+  const label = submit.textContent;
+  let leaving = false;
   let requestId = crypto.randomUUID();
-  form.oninput = () => {
-    requestId = crypto.randomUUID();
+  form.oninput = (event) => {
+    const field = event.target as HTMLInputElement;
+    if (field.name) requestId = crypto.randomUUID();
+    if (field === email || field === confirm) {
+      confirm.removeAttribute("aria-invalid");
+      confirm.removeAttribute("aria-describedby");
+      error.hidden = true;
+    }
+    context.setCustomValidity("");
+    msg.hidden = true;
   };
   form.onsubmit = activate(submit, async () => {
+    if (leaving) return;
+    if (context.value.trim().split(/\s+/).length < 4) {
+      context.setCustomValidity(errors.clarify);
+      context.reportValidity();
+      return;
+    }
+    const address = email.value.trim();
+    if (address.toLowerCase() !== confirm.value.trim().toLowerCase()) {
+      confirm.setAttribute("aria-invalid", "true");
+      confirm.setAttribute("aria-describedby", "deliveryError");
+      error.hidden = false;
+      confirm.focus();
+      return;
+    }
+    // Only the reading fields have names. Email is sent separately at checkout.
     const values = Object.fromEntries(new FormData(form));
     const input = { ...values, focus: Number(values.focus), hand };
-    const o = await api<Row>("preview", { input, consent: true, requestId });
-    location.assign("/my-reports#order/" + o.id);
+    const controls = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("input,textarea,select"));
+    controls.forEach(el => el.disabled = true);
+    leaving = true;
+    submit.textContent = "Preparing secure checkout…";
+    let orderId = "";
+    try {
+      const o = await api<Row>("preview", { input, consent: true, requestId });
+      if (o.amount !== product.amount || o.currency !== product.currency ||
+          !/^R-[0-9A-F]{16}$/.test(o.id) || !o.version || o.version !== requestId ||
+          o.status !== "preview") throw Error("conflict");
+      orderId = o.id;
+      await api("checkout", { id: o.id, version: o.version, email: address, accept: true });
+      await openCheckout(o.id);
+    } catch (err) {
+      const code = (err as Error).message;
+      if (orderId && !["email", "closed", "limit"].includes(code)) {
+        // Checkout might already exist. Resume by ID rather than starting over.
+        location.replace("/my-reports#order/" + orderId);
+        return;
+      }
+      leaving = false;
+      controls.forEach(el => el.disabled = false);
+      submit.textContent = label;
+      throw err;
+    }
   });
+  available.hidden = true;
+  form.hidden = false;
 }
 if (portal) {
   window.addEventListener("hashchange", () => void route().catch(warn));
@@ -802,5 +859,5 @@ window.addEventListener("pagehide", () => {
   }
 });
 window.addEventListener("pageshow", (e) => {
-  if (e.persisted && portal) location.reload();
+  if (e.persisted && (portal || location.pathname === "/my-reports")) location.reload();
 });

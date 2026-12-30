@@ -132,8 +132,19 @@ try {
     const offer = page.locator('#stage .readingOffer');
     await offer.waitFor();
     assert.match(await offer.innerText(), /\$6\.99/);
-    assert.match(await offer.innerText(), /Check availability/);
-    if(count===6)assert.match(await offer.locator('.primary').getAttribute('href'),/^\/six-card-report\/create#draw=v1\.six\./);else assert.equal(await offer.locator('.primary').getAttribute('href'), '/six-card-report#report-' + topic);
+    const checkout = await offer.locator('.primary').getAttribute('href');
+    assert.match(checkout, /^\/six-card-report\/create#draw=v1\.six\./);
+    assert.equal(await offer.locator('.primary').getAttribute('target'), null);
+    const draw = new URLSearchParams(checkout.split('#')[1]);
+    assert.equal(draw.get('keep'), count === 6 ? null : count === 3 ? '3' : '1');
+    const spreadCards = draw.get('draw').split('.').slice(2);
+    assert.equal(new Set(spreadCards.map(x=>x.split('~')[0])).size, 6);
+    assert.ok(!checkout.includes('Private'));
+    if (count <= 1) {
+      const face = page.locator('#stage img.face').first();
+      const card = await face.evaluate(img=>img.src.split('/').pop().split('.')[0] + (img.classList.contains('reversed') ? '~r' : '~u'));
+      assert.equal(spreadCards[0], card);
+    }
     assert.equal(
       await offer.locator('.offerSample').getAttribute('href'),
       '/six-card-report#' + topic + '/read',
@@ -142,7 +153,7 @@ try {
     if (count > 1) {
       assert.equal(
         await page.locator('.result .readingReminder a').getAttribute('href'),
-        '/six-card-report#report-' + topic,
+        checkout,
       );
       assert.equal(
         await page.locator(':is(.guidedTogether,.freeConnections) + .readingOffer + .rows').count(),
@@ -205,20 +216,11 @@ try {
       }
     }
     if (['love3', 'career3', 'six'].includes(spread) && path !== '/free-tarot-reading') {
-      for (const selector of ['.primary', '.offerSample']) {
-        const popup = page.waitForEvent('popup');
-        await offer.locator(selector).click();
-        const tab = await popup;
-        if(selector==='.primary' && count===6){await tab.locator('#chosen li').last().waitFor({timeout:5000});assert.equal(await tab.locator('#chosen li').count(),6);assert.equal(await tab.locator('#begin').isVisible(),false);}else if (selector === '.primary') {
-          await tab.locator('.sfBook[data-cover="' + topic + '"]').waitFor({ timeout: 5000 });
-          await tab.locator('.sfCopy .btn[href="#'+topic+'/read"]').waitFor({timeout:5000});
-          assert.match(await tab.locator('.sfIntro .sfOver').innerText(), new RegExp(topic, 'i'));
-          assert.equal(await tab.locator('.sfCopy .btn:not(.primary)').getAttribute('href'), '#' + topic + '/read');
-        } else {
-          await tab.locator('[data-reader="' + topic + '"] .rpCover').waitFor({ timeout: 5000 });
-        }
-        await tab.close();
-      }
+      const popup = page.waitForEvent('popup');
+      await offer.locator('.offerSample').click();
+      const tab = await popup;
+      await tab.locator('[data-reader="' + topic + '"] .rpCover').waitFor({ timeout: 5000 });
+      await tab.close();
     }
     const extend = offer.locator('[data-action=extra-cards]');
     assert.equal(await extend.count(), count === 3 ? 1 : 0);
@@ -233,6 +235,8 @@ try {
       const extra = await cards(detail.locator('img'));
       assert.equal(new Set([...first, ...extra]).size, 6);
       assert.deepEqual(await cards(original), first);
+      assert.equal(await detail.locator('a.btn').getAttribute('href'), checkout);
+      assert.deepEqual(spreadCards.map(c=>c.split('~')[0]), [first[0],...extra,...first.slice(1)].map(x=>x.split('/').pop().split('.')[0]));
       if (spread === 'career3') assert.equal(await page.locator('.result img.reversed').count(), 0);
       assert.equal(await detail.locator('article p').count(), 3);
       await extend.click();

@@ -34,10 +34,42 @@
   color: inherit;
   text-decoration: none;
 }
-#purchase .purchaseTop {
-  text-align: center;
-  margin: 12px auto 28px;
+#buyer {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 60px);
 }
+.orderSummary {
+  padding: 20px 0;
+  text-align: center;
+  min-width: 0;
+}
+#purchase #drawSource {
+  min-height: 3em;
+  margin: 14px auto 22px;
+  color: var(--mist);
+  font-size: 16px;
+}
+#reports #purchase #orderDetails h2 { margin-top: 0; }
+#purchase #orderDetails { padding: clamp(18px, 2vw, 30px); }
+#purchase #orderDetails label { margin: 12px 0; }
+#purchase #orderDetails small { display: block; font-size: 14px; line-height: 1.45; color: var(--mist); }
+#purchase #orderDetails #deliveryError { color: #ffcbbe; }
+#orderDetails .paymentNote { text-align: center; }
+#purchase #orderDetails label.agree { font-size: 14px; line-height: 1.45; }
+#reportQuestion summary, .readingPreview summary { padding: 10px 0; font-size: 15px; }
+.deliveryFields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+#purchase .deliveryFields input { min-width: 0; padding-inline: 10px; }
+#purchase .readingPreview { border-block: 1px solid var(--border); }
+.readingPreview[open] { padding-bottom: 18px; }
+#cardList { display: none; }
+#purchase .reportBenefits { font-size: 14px; color: var(--mist); margin-top: 16px; }
+#purchase .keptCard img { outline: 2px solid var(--gold); outline-offset: 3px; }
+#purchase #reportQuestion { margin: 0; }
+#purchase #chosen li { min-width: 0; line-height: 1.3; }
+#purchase #chosen li small { margin-top: 2px; }
+#purchase #chosen li b { margin-bottom: 4px; }
 #reports #purchase h1 {
   font-size: clamp(37px, 4vw, 56px);
   margin: 10px 0 12px;
@@ -52,7 +84,7 @@
 }
 #chosen {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(3, minmax(0,1fr));
   gap: 16px;
   text-align: center;
   padding: 0;
@@ -61,7 +93,7 @@
   max-width: 950px;
 }
 #chosen img {
-  width: clamp(74px, 9vw, 118px);
+  width: min(80%, 96px);
   height: auto;
   aspect-ratio: 78/137;
   border-radius: 7px;
@@ -80,11 +112,7 @@
   color: #c5bbdc;
   font-size: 13px;
 }
-.buyColumns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
+
 .buyPanel {
   border: 1px solid #554568;
   border-radius: 18px;
@@ -195,11 +223,33 @@
   padding: 18px 0;
   border-bottom: 1px solid var(--border);
 }
+@media (min-width: 901px) and (max-height: 820px) {
+  #purchase[data-portal="false"] { padding-top: 12px; }
+  #purchase #orderDetails { padding-block: 16px; }
+  #purchase #orderDetails label { margin: 8px 0; }
+  #purchase #orderDetails :is(textarea, input:not([type="checkbox"])) { padding-block: 7px; }
+  #purchase #payNow { margin: 10px 0; }
+  #purchase #chosen img { width: min(74%, 76px); }
+  #purchase #chosen { margin-bottom: 18px; }
+}
+@media (max-width: 900px) {
+  #buyer { grid-template-columns: minmax(0,1fr); gap: 14px; max-width: 610px; margin: auto; }
+  .orderSummary { padding: 4px 0; }
+  #purchase #drawSource { min-height: 0; margin: 6px auto 16px; font-size: 15px; }
+  #purchase .reportBenefits { display: none; }
+  #reports #buyer h1 { font-size: clamp(30px,7vw,40px); margin: 5px auto; }
+  #buyer #chosen { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 7px; margin-bottom: 15px; }
+  #buyer #chosen img { width: 90%; margin-bottom: 4px; }
+  #buyer #chosen li { font-size: 0; }
+  #buyer #chosen b, #buyer #chosen small { font-size: 0; margin: 0; }
+  #buyer #chosen .keptCard img { outline-offset: 1px; }
+  #cardList { display: block; padding-left: 22px; font-size: 15px; line-height: 1.6; }
+  #buyer .readingPreview[open] { text-align: left; }
+}
+@media (max-width: 515px) {
+  .deliveryFields { display: block; }
+}
 @media (max-width: 760px) {
-  .buyColumns {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
   #chosen {
     grid-template-columns: repeat(3, 1fr);
     gap: 18px 8px;
@@ -256,16 +306,6 @@
   cursor: pointer;
   padding: 0 4px;
   font-size: 15px;
-}
-#quickStart {
-  max-width: 340px;
-  margin: 18px auto 0;
-}
-#purchase #begin {
-  margin: 0 auto 6px;
-}
-#quickStart small {
-  color: #ded6f6;
 }
 #purchase .fieldError,
 .deliveryIssue {
@@ -348,6 +388,7 @@
     min-height: 44px;
     padding: 0;
   }
+  #purchase #payNow,
   #purchase #orderView .primary {
     font-size: 14px;
     line-height: 1.45;
