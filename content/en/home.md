@@ -2,7 +2,7 @@
 
 ## What is a random tarot card reading?
 
-A single tarot card gives you one picture to spend a little time with. Tap the card above and your browser picks from all 78 cards. You’ll see its name, whether it came up upright or reversed, and a reading you can use right away. You can start with a question or simply see what catches your eye.
+Tap the card above to draw a random tarot card from the full 78-card deck. You’ll see whether it’s upright or reversed, what it can mean for love, work or money, and a short exercise to try. You can keep a question in mind or start with the picture.
 
 Suppose you’re hesitating over an invitation. You might ask, “What part of this am I looking forward to?” A card about friendship could bring a particular person to mind. A card about rest might help you notice how much you’ve been looking forward to an evening at home. Only you know how well either picture fits.
 
@@ -20,11 +20,11 @@ Imagine you’ve been putting off a conversation with a friend. You draw the [Pa
 
 **Connect it to the situation.** You’ve already rehearsed what you plan to say. The fish might remind you that the other person has something surprising to say, too. What question could you ask before explaining your side?
 
-**Try another interpretation.** Perhaps the fish reminds you of a joke the two of you share. In that case, a lighter opening might feel more natural. A useful interpretation is one you can connect to something you know about your life.
+**Try another interpretation.** Perhaps the fish reminds you of a joke the two of you share. You might open with “Remember that time at the aquarium?” One tarot card can suggest several ways into the same conversation.
 
 ## Upright and reversed tarot cards
 
-A card can appear right side up or upside down. A reversal can bring a quieter side of a quality into view or show how it feels when that quality goes too far. Look at the same rider in these two readings of the [Knight of Swords](/tarot-card-meanings/knight-of-swords).
+When a tarot card appears upside down, ask how the same quality might play out differently. Take the [Knight of Swords](/tarot-card-meanings/knight-of-swords). The rider’s speed can look like courage when you’ve been holding back, or impatience when someone else is still speaking.
 
 ### Upright · Finding your voice
 
@@ -36,7 +36,7 @@ The same rush of energy can show up as preparing an answer while somebody else i
 
 ## Explore all 78 tarot cards
 
-The deck has 22 Major Arcana cards and 56 Minor Arcana cards. The Minor Arcana form four suits. Each suit runs from Ace through Ten, followed by the Page, Knight, Queen and King. Follow a group below to see every card in it, or choose a featured card to compare its two directions.
+Looking up a tarot card by name? If it has a suit, like the Queen of Cups, start with that suit below. The four suits make up the 56 Minor Arcana cards. Cards with names like The Star or The Fool belong to the 22 Major Arcana.
 
 ### Major Arcana
 
@@ -64,7 +64,7 @@ Imagine you’re about to start a project with a friend. The way you phrase your
 
 ### One card
 
-“What deserves my attention?” Choose one image when you want a single idea to carry into your next conversation. You can also use a single draw to learn a card.
+“What deserves my attention?” Draw a random tarot card and pick one detail to bring up with your friend. A heavy bundle of wands might make you ask how you’ll split the work.
 
 ### Three cards
 
@@ -80,7 +80,7 @@ Want to choose a card yourself, return to the same card later or try a different
 
 ### Daily Tarot
 
-Draw one card for your local day. Come back in this browser to revisit the exercise and its evening question.
+Draw your tarot card for today. Return in the same browser tonight to revisit the card and its evening question.
 
 ### Love Tarot
 
@@ -116,9 +116,9 @@ Choose a face-down card from a shuffled deck or draw at random. Switch reversals
 
 ## Questions about random draws
 
-### Do I have to ask a question?
+### Can I draw a random tarot card without a question?
 
-No. You can draw a card just to learn it. Look at the picture first, guess what it might mean, then compare your impression with the written reading.
+Yes. Try naming the first feeling you get from the picture. Then read the interpretation and see which details led you to a similar or different impression.
 
 ### Can I draw more than one card?
 
@@ -140,7 +140,7 @@ No. Your browser shuffles the deck without using your question. You decide which
 
 Try [Yes or No Tarot](/yes-or-no-tarot) for a card’s symbolic leaning and the reason behind it. A card can’t verify a fact or decide what you should do.
 
-### How is a random card different from a daily card?
+### How is a random tarot card different from a daily draw?
 
 Each tap on Draw Again starts a fresh draw. [Daily Tarot](/daily-tarot) keeps one card in this browser until your local date changes. Drawing here won’t replace it.
 
@@ -150,7 +150,7 @@ It’s fine to pause or leave a reading there. For example, [The Tower](/tarot-c
 
 ### Can I look up a card from my own deck?
 
-Yes. Find its name in the [card meanings guide](/tarot-card-meanings). Compare the picture you’re holding with the illustration here. Look for a shared object or gesture and one detail that differs between the two versions.
+Yes. Find the card by name in our [tarot card meanings guide](/tarot-card-meanings). Compare the picture you’re holding with the illustration here. Look for a shared object or gesture and one detail that differs between the two versions.
 
 ### Can I keep or share a single reading?
 
