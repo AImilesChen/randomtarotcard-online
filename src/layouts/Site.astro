@@ -55,7 +55,7 @@ const structured = {
         ]),
   ],
 };
-const active = report ? '/six-card-report' : detail ? destinations.library[0] : route;
+const active = route === '/six-card-report/create' ? '/six-card-report' : detail ? destinations.library[0] : route;
 ---
 
 <!doctype html>

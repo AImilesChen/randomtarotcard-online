@@ -26,9 +26,10 @@ for (const [path, page] of pages) {
       tag.includes(icon + '"') && tag.includes('sizes="'+sizes+'"')), path);
   }
 }
+const mainContent = html => html.match(/<main\b.*?<\/main>/s)[0];
 const sixGuide = pages.get('/six-card-tarot');
 assert.ok(sixGuide.includes('id="six-examples"'));
-assert.equal((sixGuide.match(/<summary[ >]/g)||[]).length,9);
+assert.equal((mainContent(sixGuide).match(/<summary[ >]/g)||[]).length,9);
 assert.equal((sixGuide.match(/<img src="\/cards\//g)||[]).length,12);
 assert.equal((sixGuide.match(/class="inverted"/g)||[]).length,2);
 const titles = new Set();
@@ -38,8 +39,13 @@ const tools = [
   '/love-tarot', '/career-tarot', '/money-tarot', '/birth-tarot-card', '/tarot-card-combinations','/six-card-report',
 ];
 const privateReports=['/my-reports','/six-card-report/create'];
+const categories = ['major-arcana','minor-arcana','cups','wands','swords','pentacles'];
+for (const id of categories) {
+  assert.ok(pages.get('/tarot-card-meanings').includes('id="' + id + '"'));
+  tools.push('/tarot-card-meanings#' + id);
+}
 const mobileTools = [...tools,'/my-reports', '/about', '/contact'];
-const footerPages = [...mobileTools, '/about#sources-and-credits', '/privacy-policy', '/terms', '/disclaimer', '/cookie-policy'];
+const footerPages = [...mobileTools.filter(path => !path.includes('#')), '/about#sources-and-credits', '/privacy-policy', '/terms', '/disclaimer', '/cookie-policy'];
 const hrefs = text => [...text.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]);
 for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
   const header = doc.match(/<header>(.*?)<\/header>/s)[1];
@@ -52,13 +58,16 @@ for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
     const current = markup.match(/<a\b[^>]*aria-current="page"[^>]*>/g) ?? [];
     assert.deepEqual(hrefs(current.join('')), links.includes(active) ? [active] : [], route);
   }
+  assert.deepEqual(hrefs(desktop.split('<div class="navGroup"')[0]),
+    ['/free-tarot-reading','/love-tarot','/career-tarot','/yes-or-no-tarot','/daily-tarot']);
+  assert.ok(header.includes('href="/my-reports#recover"'));
   assert.equal(hrefs(mobile).length, mobileTools.length);
   assert.deepEqual(new Set(hrefs(footer)), new Set(footerPages), route);
   assert.equal(footer.match(/<nav /g)?.length, 4);
   assert.equal(footer.includes('id="analytics"'), footer.includes('id="privacy-settings"'), route);
   assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card','/six-card-report'].includes(route), route);
   assert.equal(header.match(/data-action="history"/g)?.length, 1);
-  for (const id of ['nav-spreads','nav-tools','mobile-links']) {
+  for (const id of ['nav-tools','nav-meanings','nav-library','mobile-links']) {
     assert.ok(header.includes('popovertarget="' + id + '"'), route);
     assert.ok(header.includes('id="' + id + '"'), route);
   }
@@ -189,7 +198,7 @@ const home = pages.get('/');
 const daily = pages.get('/daily-tarot');
 assert.ok(daily && daily.includes('data-tool="daily"') && daily.includes('Draw Today’s Card'));
 assert.ok(home.includes('href="/daily-tarot"') && daily.includes('Daily Tarot FAQ'));
-assert.equal(daily.match(/<summary[ >]/g)?.length, 7);
+assert.equal(mainContent(daily).match(/<summary[ >]/g)?.length, 7);
 assert.equal(daily.match(/src="\/cards\/temperance.webp"/g)?.length, 3);
 assert.ok(daily.includes('src="/cards/ten-of-swords.webp"') && daily.includes('data-action="reading-top"'));
 assert.ok(daily.includes('href="/three-card-tarot"') && daily.includes('href="/tarot-card-generator"'));
@@ -211,7 +220,7 @@ const library = pages.get('/tarot-card-meanings');
 const directoryCards = library.split('id="groups"')[1].split('class="libSingle"')[0];
 const libraryDeck = JSON.parse(read('content/deck.json')).sides;
 assert.equal(directoryCards.match(/data-name="/g)?.length, 78);
-assert.equal(library.match(/<summary[ >]/g)?.length, 7);
+assert.equal(mainContent(library).match(/<summary[ >]/g)?.length, 7);
 for (const suit of ['major-arcana','wands','cups','swords','pentacles'])
   assert.ok(directoryCards.includes('id="' + suit + '"'));
 for (const {id, name, href} of JSON.parse(read('content/cards.json'))) {
@@ -332,11 +341,11 @@ assert.match(home.split('</head>')[0], /name="ahrefs-site-verification" content=
 const singles = JSON.parse(read('dist/single-readings.json'));
 const authored = JSON.parse(read('content/one-card.json'));
 assert.equal(Object.keys(singles).length,156);
-assert.equal((home.match(/<summary[ >]/g) || []).length,10);
+assert.equal((mainContent(home).match(/<summary[ >]/g) || []).length,10);
 assert.match(home,/How to interpret one tarot card/);
 assert.match(home,/Explore all 78 tarot cards/);
 assert.match(home,/Upright and reversed tarot cards/);
-assert.equal(home.match(/href="\/tarot-card-meanings#/g)?.length,5);
+assert.equal(mainContent(home).match(/href="\/tarot-card-meanings#/g)?.length,5);
 assert.equal(home.split('class="readingLinks"')[1].split('</section>')[0].match(/<img /g)?.length,9);
 assert.ok(!home.includes(authored['the-fool'].upright.story));
 assert.match(read('dist/_headers'), /\/single-readings\.json\s+Cache-Control: no-cache\s+X-Robots-Tag: noindex/);

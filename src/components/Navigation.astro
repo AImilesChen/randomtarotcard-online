@@ -1,71 +1,64 @@
 ---
-import { destinations, layoutLinks, mobileGroups, toolLinks } from '../lib/navigation';
+import { destinations, mainLinks } from '../lib/navigation';
+import NavList from './NavList.astro';
 interface Props { active: string }
-const shop=import.meta.env.PUBLIC_REPORT_PILOT!=='1';
+const shop = import.meta.env.PUBLIC_REPORT_PILOT !== '1';
 const { active } = Astro.props;
-const link = (key: keyof typeof destinations) => ({
-  href: destinations[key][0],
-  'aria-current': destinations[key][0] === active ? 'page' as const : undefined,
+const link = (href: string) => ({
+  href,
+  'aria-current': href === active ? 'page' as const : undefined,
 });
+const groups = [['tools', 'Tarot Tools'], ['meanings', 'Card Meanings']] as const;
+const report = link('/six-card-report');
 ---
 <header>
   <a class="brand" href="/">
     <img src="/horizontal.svg" alt="Random Tarot Card" width="260" height="36" />
   </a>
   <nav id="links" aria-label="Main">
-    <a {...link('generator')}>Generator</a>
-    <a {...link('free')}>Free Reading</a>
-    <div class="navGroup">
-      <a {...link('spreads')}>Tarot Spreads</a>
-      <button class="spreadToggle" aria-label="Spread options" popovertarget="nav-spreads">
-        <span class="navChevron" aria-hidden="true"></span>
-      </button>
-      <div class="navPanel" id="nav-spreads" popover="auto">
-        <div class="navTitle">Tarot Spreads</div>
-        {layoutLinks.map(([key, count, hint]) => (
-          <a {...link(key)}>
-            <span class="navDeck" aria-hidden="true">
-              {Array.from({ length: count }, () => <i></i>)}
-            </span>
-            <span>{key === 'home' ? 'One Card' : destinations[key][1]}<small>{hint}</small></span>
-          </a>
-        ))}
-        <a href={destinations.spreads[0]} class="navAll">View All Spreads <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-    {(['library', 'yes', 'daily'] as const).map(key => <a {...link(key)}>{destinations[key][1]}</a>)}
-    <div class="navGroup">
-      <button popovertarget="nav-tools">More Tools <span class="navChevron" aria-hidden="true"></span></button>
-      <div class="navPanel" id="nav-tools" popover="auto">
-        <div class="navTitle">Explore Tarot</div>
-        {toolLinks.map(([key, hint, path]) => (
-          <a {...link(key)}>
-            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d={path} /></svg>
-            <span>{destinations[key][1]}<small>{hint}</small></span>
-          </a>
-        ))}
-      </div>
-    </div>
-    <a href="/six-card-report" class="navPremium" aria-current={active==='/six-card-report'?'page':undefined}><span aria-hidden="true">✦</span> Personal Report</a>
-  </nav>
-  <button class="savedBtn" data-action="history" aria-label="Saved Readings">
-    <i class="icon bookmark"></i>
-    <span>Saved Readings</span>
-  </button>
-  <button id="menu" popovertarget="mobile-links" aria-label="Open menu"><i class="icon menu"></i></button>
-  <nav id="mobile-links" aria-label="Main" popover="auto">
-    <div class="navBlock"><a class="navPremium" href="/six-card-report" aria-current={active==='/six-card-report'?'page':undefined}>Personal Report <span aria-hidden="true">✦</span></a>{shop && <a href="/my-reports">My Reports <span aria-hidden="true">→</span></a>}</div>
-    {mobileGroups.map(([title, items]) => (
-      <div class="navBlock">
-        <div class="navTitle">{title}</div>
-        {items.map(key => (
-          <a {...link(key)}>
-            {key === 'spreads' ? 'All Tarot Spreads' : destinations[key][1]}
-            <span aria-hidden="true">→</span>
-          </a>
-        ))}
+    {mainLinks.map(key => <a {...link(destinations[key][0])}>{destinations[key][1]}</a>)}
+    {groups.map(([section, title]) => (
+      <div class="navGroup">
+        <button popovertarget={'nav-' + section}>{title}<span class="navChevron" aria-hidden="true"></span></button>
+        <div class="navPanel" id={'nav-' + section} popover="auto">
+          <NavList {active} {section} />
+        </div>
       </div>
     ))}
-    <div class="navInfo"><a {...link('about')}>About</a><a {...link('contact')}>Contact</a></div>
+    <a {...report} class="navPremium"><span aria-hidden="true">✦</span> Personal Report</a>
+  </nav>
+  <a {...report} class="navPremium mobileReport" aria-label="Personal Report"><span aria-hidden="true">✦</span> Report</a>
+  <button class="savedBtn" popovertarget="nav-library" aria-label="My Library">
+    <i class="icon bookmark" aria-hidden="true"></i>
+    <span>My Library</span><span class="navChevron" aria-hidden="true"></span>
+  </button>
+  <div class="navPanel" id="nav-library" popover="auto">
+    <div class="navTitle">My Library</div>
+    <button data-action="history"><i class="icon bookmark" aria-hidden="true"></i>Saved Readings</button>
+    {shop && <>
+      <a {...link('/my-reports')}>
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6"/></svg>
+        My Reports
+      </a>
+      <a href="/my-reports#recover">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        Recover a Report
+      </a>
+    </>}
+  </div>
+  <button id="menu" popovertarget="mobile-links" aria-label="Open menu"><i class="icon menu"></i></button>
+  <nav id="mobile-links" aria-label="Main" popover="auto">
+    {mainLinks.map(key => (
+      <a {...link(destinations[key][0])}>{destinations[key][1]}<span aria-hidden="true">→</span></a>
+    ))}
+    {groups.map(([section, title]) => (
+      <details>
+        <summary>{title}<span class="navChevron" aria-hidden="true"></span></summary>
+        <NavList {active} {section} />
+      </details>
+    ))}
+    <a {...report} class="navReportLink">Personal Report <span aria-hidden="true">✦</span></a>
+    {shop && <a {...link('/my-reports')}>My Reports <span aria-hidden="true">→</span></a>}
+    <div class="navInfo"><a {...link('/about')}>About</a><a {...link('/contact')}>Contact</a></div>
   </nav>
 </header>

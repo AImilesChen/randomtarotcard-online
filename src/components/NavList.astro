@@ -1,0 +1,29 @@
+---
+import { destinations, meaningLinks, toolGroups } from '../lib/navigation';
+interface Props { active: string; section: 'tools' | 'meanings' }
+const { active, section } = Astro.props;
+const library = destinations.library[0];
+---
+{section === 'tools' ? (
+  <div class="toolColumns">
+    {toolGroups.map(([title, items]) => (
+      <div>
+        <div class="navTitle">{title}</div>
+        {items.map(([key, label, path]) => (
+          <a href={destinations[key][0]} aria-current={destinations[key][0] === active ? 'page' : undefined}>
+            <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d={path} /></svg>
+            {label}
+          </a>
+        ))}
+      </div>
+    ))}
+  </div>
+) : (
+  <div class="meaningLinks">
+    {meaningLinks.map(([id, label]) => (
+      <a href={id ? library + '#' + id : library} aria-current={!id && active === library ? 'page' : undefined}>
+        {label}
+      </a>
+    ))}
+  </div>
+)}

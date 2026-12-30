@@ -110,6 +110,23 @@ export function setupLibrary(root: HTMLElement) {
       field.focus();
     };
 
+  // A category link must still reach its heading after a search hid that group.
+  function revealGroup(hash: string) {
+    if (!root.isConnected || !hash || (!field.value && !suit)) return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target || !root.contains(target) || !target.matches('[data-group], .libMinor')) return;
+    field.value = '';
+    suit = '';
+    filter(true);
+    target.scrollIntoView();
+  }
+  window.addEventListener('hashchange', () => revealGroup(location.hash));
+  document.querySelector('header')?.addEventListener('click', e => {
+    const link = (e.target as Element).closest('a');
+    if (link && link.pathname === location.pathname && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey)
+      revealGroup(link.hash);
+  });
+
   // In-page jumps should not add a history step or place the query in a URL.
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#library"],a[href="#learn"]'))
     link.onclick = e => {

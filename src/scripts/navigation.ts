@@ -29,7 +29,7 @@ export function setupNavigation() {
     const bounds = header.getBoundingClientRect();
     panel.style.setProperty('--available', Math.max(100, window.innerHeight - bounds.bottom - 8) + 'px');
     if (trigger !== menu) {
-      const group = trigger.parentElement!.getBoundingClientRect();
+      const group = trigger.getBoundingClientRect();
       panel.style.setProperty('--center', group.left + group.width / 2 + 'px');
     }
   }
@@ -45,8 +45,12 @@ export function setupNavigation() {
   panels.forEach(panel => {
     const trigger = header.querySelector<HTMLButtonElement>('[popovertarget="' + panel.id + '"]')!;
     if (native) {
+      panel.addEventListener('beforetoggle', () => {
+        if (!isOpen(panel)) position(panel, trigger);
+      });
       panel.addEventListener('toggle', () => update(panel, isOpen(panel)));
     } else {
+      trigger.setAttribute('aria-expanded', 'false');
       trigger.addEventListener('click', () => {
         if (isOpen(panel)) return close(panel);
         panels.forEach(close);
@@ -58,10 +62,13 @@ export function setupNavigation() {
       if (e.key !== 'ArrowDown') return;
       e.preventDefault();
       if (!isOpen(panel)) trigger.click();
-      panel.querySelector('a')?.focus({ preventScroll: true });
+      panel.querySelector<HTMLElement>('a, button')?.focus({ preventScroll: true });
     });
     panel.addEventListener('click', e => {
-      if ((e.target as Element).closest('a')) close(panel);
+      const action = (e.target as Element).closest('a, button');
+      if (!action) return;
+      close(panel);
+      if (action.matches('button')) trigger.focus({ preventScroll: true });
     });
     const outside = (e: Event) => {
       const target = e.target as Node;

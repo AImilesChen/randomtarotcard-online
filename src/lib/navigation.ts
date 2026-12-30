@@ -29,13 +29,6 @@ const spreads = ['spreads', 'three', 'six'] as const;
 const tools = ['love', 'career', 'money', 'birth'] as const;
 type Group = [string, readonly Item[]];
 
-export const mobileGroups: Group[] = [
-  ['Readings', readings],
-  ['Tarot Spreads', spreads],
-  ['Explore Tarot', tools],
-  ['Learn', ['library', 'combinations']],
-];
-
 export const footerGroups: Group[] = [
   ['Tarot Readings', readings],
   ['Explore Tarot', [...spreads, ...tools]],
@@ -43,16 +36,30 @@ export const footerGroups: Group[] = [
   ['Legal', ['privacy', 'terms', 'disclaimer', 'cookies']],
 ];
 
-export const layoutLinks = [
-  ['home', 1, 'A quick focus'],
-  ['three', 3, 'Past, present and future'],
-  ['six', 6, 'Explore a decision'],
+export const mainLinks = ['free', 'love', 'career', 'yes', 'daily'] as const;
+
+// The same destinations and labels are used by both menu layouts.
+export const toolGroups = [
+  ['Tarot Readings', [
+    ['generator', 'Tarot Card Generator', 'M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3'],
+    ['home', 'One Card Tarot', 'M6 3h12v18H6z M12 8l2 4-2 4-2-4z'],
+    ['three', 'Three Card Tarot', 'M8 4h8v16H8z M5 6l-4 1 3 12 1-.3 M19 6l4 1-3 12-1-.3'],
+    ['six', 'Six Card Tarot', 'M2 3h5v8H2z M10 3h5v8h-5z M18 3h5v8h-5z M2 14h5v8H2z M10 14h5v8h-5z M18 14h5v8h-5z'],
+  ]],
+  ['More Tools', [
+    ['money', 'Money Tarot', 'M3 6a7 3 0 1 0 14 0 7 3 0 1 0 -14 0 M3 6v9q0 3 7 3 M3 11q0 3 7 3 M17 6v4 M21 16a5 5 0 1 1 -10 0 5 5 0 1 1 10 0'],
+    ['birth', 'Birth Card Calculator', 'M10 4Q11 12 18 13Q11 14 10 22Q9 14 2 13Q9 12 10 4Z M19 2v6 M16 5h6'],
+    ['spreads', 'Tarot Spreads', 'M9 2h6v9H9z M2 13h6v9H2z M16 13h6v9h-6z'],
+    ['combinations', 'Tarot Card Combinations', 'M2 5h8v14H2z M14 5h8v14h-8z M5 12h2 M17 12h2'],
+  ]],
 ] as const;
 
-export const toolLinks = [
-  ['combinations', 'Read two cards together', 'M2 5h8v14H2z M14 5h8v14h-8z M5 12h2 M17 12h2'],
-  ['love', 'Explore a relationship', 'M12 21 3.6 12.6C-1 7.8 5.8 0 12 6.3 18.2 0 25 7.8 20.4 12.6Z'],
-  ['career', 'Reflect on your work', 'M3 7h18v13H3z M8 7V4h8v3 M3 11q9 5 18 0 M12 12v3'],
-  ['money', 'Explore your spending habits', 'M3 6a7 3 0 1 0 14 0 7 3 0 1 0 -14 0 M3 6v9q0 3 7 3 M3 11q0 3 7 3 M17 6v4 M21 16a5 5 0 1 1 -10 0 5 5 0 1 1 10 0'],
-  ['birth', 'Discover your birth cards', 'M10 4Q11 12 18 13Q11 14 10 22Q9 14 2 13Q9 12 10 4Z M19 2v6 M16 5h6'],
+export const meaningLinks = [
+  ['', 'All 78 Tarot Cards'],
+  ['major-arcana', 'Major Arcana'],
+  ['minor-arcana', 'Minor Arcana'],
+  ['cups', 'Suit of Cups'],
+  ['wands', 'Suit of Wands'],
+  ['swords', 'Suit of Swords'],
+  ['pentacles', 'Suit of Pentacles'],
 ] as const;

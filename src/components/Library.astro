@@ -43,7 +43,7 @@ const themes = (id: string, direction: Direction) =>
       const group = cards.filter(c => c.suit === suit);
       const Tag = i ? 'h3' : 'h2';
       return <>
-        {i === 1 && <h2 class="libMinor">Minor Arcana <small>(56)</small></h2>}
+        {i === 1 && <h2 class="libMinor" id="minor-arcana">Minor Arcana <small>(56)</small></h2>}
         <section data-group={suit} id={suit.toLowerCase().replace(' ','-')}>
           <div class="libHeading">
             <Tag>{suit} <small>({group.length})</small></Tag>
