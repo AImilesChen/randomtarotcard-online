@@ -86,7 +86,7 @@ const active = route === '/six-card-report/create' ? '/six-card-report' : detail
     {route === '/tarot-spreads' && <link rel="stylesheet" href={spreadStyles} />}
     {route === '/daily-tarot' && <link rel="stylesheet" href={dailyStyles} />}
     {yes && <link rel="stylesheet" href={yesStyles} />}
-    {(free || route === '/three-card-tarot' || route === '/love-tarot' || route === '/career-tarot' || route === '/money-tarot') && <link rel="stylesheet" href={topicStyles} />}
+    {(free || route === '/three-card-tarot' || route === '/love-tarot' || route === '/career-tarot' || route === '/next-step-tarot' || route === '/money-tarot') && <link rel="stylesheet" href={topicStyles} />}
     {(free || route === '/six-card-tarot') && <link rel="stylesheet" href={freeStyles} />}
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0C0D21" />
@@ -162,7 +162,7 @@ const active = route === '/six-card-report/create' ? '/six-card-report' : detail
         ))}
       </div>
       {!privatePage && <aside id="analytics" aria-label="Analytics settings" hidden>
-        <p>{route === '/money-tarot' || route === '/tarot-card-combinations'
+        <p>{route === '/next-step-tarot' || route === '/money-tarot' || route === '/tarot-card-combinations'
           ? 'Allow analytics here and masked replays on other pages?'
           : 'Allow optional analytics cookies and masked session recordings?'} <a href="/cookie-policy">Details</a></p>
         <small hidden>Turning analytics off reloads this page. Save your reading first.</small>

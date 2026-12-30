@@ -1,6 +1,6 @@
 import { spreads } from './model';
 
-type DirectoryKey = 'one' | 'three' | 'six' | 'love3' | 'career3' | 'money3';
+type DirectoryKey = 'one' | 'three' | 'six' | 'love3' | 'career3' | 'money3' | 'next3';
 type Layout = {
   [K in DirectoryKey]: {
     key: K;
@@ -61,6 +61,16 @@ const entries: Layout[] = [
       'Strength to Use': 'Which skill could you draw on?',
       'What Gets in the Way': 'Where do you get stuck?',
       'A Small Experiment': 'What could you test this week?',
+    },
+  },
+  {
+    key: 'next3', name: 'Next Step', purpose: 'Try one small action', action: 'Find a next step',
+    question: 'How could I reopen a difficult conversation?',
+    tip: 'Read the final card as a sign to look for after trying the middle card. Pick a moment to check back.',
+    prompts: {
+      Situation: 'What needs attention right now?',
+      Action: 'What could you try once?',
+      'Possible Outcome': 'What would tell you the action helped?',
     },
   },
   {

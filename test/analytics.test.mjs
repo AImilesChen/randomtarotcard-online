@@ -13,7 +13,7 @@ const saved = JSON.stringify({ allow: true, until: Date.now() + 60000 });
 
 test('Spread choices use categories only and respect consent and private links', () => {
   const { metric } = visit({ preference: saved });
-  for (const key of ['one','three','six','love3','career3','money3']) {
+  for (const key of ['one','three','six','love3','career3','money3','next3']) {
     assert.ok(metric('spread_opened', 'spreads', key));
     assert.equal(visit().metric('spread_opened', 'spreads', key), false);
   }
@@ -329,4 +329,17 @@ test('remember opt-in only on clean public production visits', () => {
     const { scripts } = visit({ preference: saved, ...options });
     assert.equal(scripts.length, 0);
   }
+});
+
+test('Next Step uses only opt-in category events and excludes replay and private links',()=>{
+  const url=site+'next-step-tarot';
+  const v=visit({url,preference:saved});
+  assert.equal(v.scripts.length,2);
+  assert.equal(v.window.clarity,undefined);
+  for(const event of ['draw_started','reading_completed','report_offer_viewed','report_sample_opened','report_checkout_started']){
+    assert.ok(v.metric(event,'next','next3','pick'));
+    assert.deepEqual(Object.keys(v.window.dataLayer.at(-1)[2]).sort(),['draw_mode','entry_type','send_to','spread','tool']);
+  }
+  assert.equal(visit({url}).metric('reading_completed','next','next3','pick'),false);
+  assert.equal(visit({url:site+'#reading=v1.next3.the-star~r.the-sun~u.strength~u',preference:saved}).scripts.length,0);
 });

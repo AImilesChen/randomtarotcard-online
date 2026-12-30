@@ -511,5 +511,80 @@
       "Decide what place you want singing to have next month."
     ],
     "closing": "Which part of your answer still feels right a week later?"
+  },
+  {
+    "id": "next3",
+    "topic": "Next Step",
+    "title": "How do I restart a conversation with my friend?",
+    "context": "We disagreed about a weekend trip. I miss our evening walks. I keep drafting a long explanation, then deleting it. I want to reach out without putting pressure on my friend to decide about the trip.",
+    "cards": [
+      "two-of-swords",
+      "page-of-cups",
+      "temperance"
+    ],
+    "insight": "You are trying to fit two different conversations into a single message. One is about what happened on the trip. The other is about whether you would like to share a walk again. A first message can do a good job of the second while leaving the first for a time you both choose.",
+    "ask": "If the trip were off the table for a week, what would you still want to say?",
+    "notes": [
+      "The Two of Swords shows a seated figure holding both blades steady. Your drafts may be doing two jobs at once, protecting your account of the disagreement and protecting the friendship. Look at the first sentence you keep deleting. Which job did you give it?",
+      "The Page of Cups seems genuinely interested in what might come out of that cup. Borrow that curiosity for one short invitation. Give your friend a way to say yes to a walk without implying that they have agreed with your version of events.",
+      "Temperance moves water carefully between two cups. The change to watch for is a little more room for each person to speak. A reply that asks for a different time could be as encouraging as an immediate yes. Silence gives you no reliable information about the reason."
+    ],
+    "want": [
+      "What you miss about the walks",
+      "There was probably a reason you mentioned the walks before describing the details of the trip. Think of the stretch of street where you would normally settle into conversation. What did you appreciate about that time together?",
+      "Use one true detail in the invitation. “I miss our evening walks” tells your friend something they can understand without having to take a position on the disagreement."
+    ],
+    "support": [
+      "What the discarded drafts can do",
+      "Save a copy for yourself. Highlight the sentence you most want your friend to understand. Underline the part you could take responsibility for even if you never agree on what happened.",
+      "These lines may belong in a later conversation. For now they give you somewhere to put the details, so the invitation can stay short without feeling dishonest."
+    ],
+    "pattern": [
+      "When an invitation starts sounding like a defense",
+      "Look for the first “because” in your draft. Read the words before it aloud. Often the message is complete right there.",
+      "Try adding the explanation back. If the first thing a reader would have to do is correct a detail, save that paragraph for another time.",
+      "Could your friend answer the invitation without having to defend their own account?",
+      "If contact is unwelcome or your friend has asked for space, respect that boundary. You can do the writing exercise privately."
+    ],
+    "paths": [
+      [
+        "Offer a short walk",
+        "Suggest a familiar route and a time when you would be happy to walk anyway. Let the invitation stand on its own.",
+        "Your friend might prefer to clear the air first. Leave room for that possibility before you settle on a date.",
+        "Notice whether a time or an alternative is offered freely. Give a decline the same respect."
+      ],
+      [
+        "Acknowledge the awkwardness first",
+        "Open with a sentence about your own part in the tension. Ask if they would be comfortable talking about it on another day.",
+        "A written account can grow long very quickly. Stop before explaining what you think the other person meant.",
+        "Notice whether you can listen to their version without preparing your rebuttal."
+      ]
+    ],
+    "scriptsTitle": "Two openings you can adapt",
+    "scripts": [
+      [
+        "For the walk",
+        "I miss our evening walks. Would you like to take the short route with me on Thursday? It’s fine if you need more time."
+      ],
+      [
+        "For the disagreement",
+        "I’ve been thinking about how we left things. I wish I’d slowed down and listened. Would you be open to talking when it suits you?"
+      ]
+    ],
+    "check": [
+      "Choose the opening you can stand behind.",
+      "Read it once from the receiving end. Is there an easy way to say no? Could a reply wait until tomorrow?",
+      "If you find yourself needing an immediate answer, save the draft and take the walk on your own today."
+    ],
+    "week": [
+      "Write one sentence about what you miss, without mentioning the trip.",
+      "Read your last draft and separate the invitation from the explanation.",
+      "Choose the route that feels honest. Check that contact is welcome.",
+      "Send a short note if you are ready, or keep it private if space was requested.",
+      "Take a walk at your usual time. Leave the phone in your pocket for the first block.",
+      "Write down what has actually happened since the invitation. Put any guesses on a separate line.",
+      "Review the exchange. Decide whether to listen, suggest a time together or leave room for a later reply."
+    ],
+    "closing": "A week from now, what would you be glad you made room for, even if the trip is still undecided?"
   }
 ]

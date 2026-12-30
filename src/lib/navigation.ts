@@ -12,6 +12,7 @@ export const destinations = {
   daily: ['/daily-tarot', 'Daily Tarot'],
   love: ['/love-tarot', 'Love Tarot'],
   career: ['/career-tarot', 'Career Tarot'],
+  next: ['/next-step-tarot', 'Next Step Tarot'],
   money: ['/money-tarot', 'Money Tarot'],
   birth: ['/birth-tarot-card', 'Birth Card Calculator'],
   about: ['/about', 'About'],
@@ -25,7 +26,7 @@ export const destinations = {
 
 type Item = keyof typeof destinations;
 const readings = ['home', 'generator', 'free', 'yes', 'daily'] as const;
-const spreads = ['spreads', 'three', 'six'] as const;
+const spreads = ['spreads', 'three', 'next', 'six'] as const;
 const tools = ['love', 'career', 'money', 'birth'] as const;
 type Group = [string, readonly Item[]];
 
@@ -43,6 +44,7 @@ export const toolGroups = [
   ['Tarot Readings', [
     ['generator', 'Tarot Card Generator', 'M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3'],
     ['three', 'Three Card Tarot', 'M8 4h8v16H8z M5 6l-4 1 3 12 1-.3 M19 6l4 1-3 12-1-.3'],
+    ['next', 'Next Step Tarot', 'M3 12h17m-7-7 7 7-7 7M4 5v3M4 16v3'],
     ['six', 'Six Card Tarot', 'M2 3h5v8H2z M10 3h5v8h-5z M18 3h5v8h-5z M2 14h5v8H2z M10 14h5v8h-5z M18 14h5v8h-5z'],
   ]],
   ['More Tools', [

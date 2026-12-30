@@ -8,6 +8,7 @@ import { spreads } from '../lib/model';
 const focus: Record<Spread, string> = {
   love3: 'Connect your needs with the pattern in your reading and find words for a conversation.',
   career3: 'See how your strength could help with the challenge you drew. Try a small change at work.',
+  next3: 'Explore two ways to take your next step, with words to try and a seven-day plan for your situation.',
   money3: 'Reflect on a habit, a trade-off and one small change. No financial advice or predictions.',
   three: 'Trace a thread from the past to the present and explore two ways the next chapter could unfold.',
   six: 'Compare two options through your hopes, fears, support and obstacles. Try a first step for each.',
@@ -25,7 +26,7 @@ export function readingOffer(spread: Spread, firstCard: string) {
   const sample = '/six-card-report#' + topic + '/read';
   const attrs = 'target="_blank" rel="noopener noreferrer"';
   const compact = `<div class="readingReminder"><a href="#reportCheckout">
-    <span aria-hidden="true">✦</span> Get My ${label} Report · ${reportPrice} →
+    <span aria-hidden="true">✦</span> Get My ${spread === 'next3' ? 'Next Step' : label} Report · ${reportPrice} →
   </a></div>`;
   const panel = `<aside class="readingOffer" aria-labelledby="offerTitle">
     <div class="offerBody">

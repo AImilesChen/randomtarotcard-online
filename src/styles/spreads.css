@@ -24,6 +24,16 @@
   margin-inline: auto;
   gap: 18px 20px;
 }
+@media(min-width:761px) {
+  .spreadGrid { grid-template-columns:repeat(12,minmax(0,1fr)); }
+  .spreadGrid .spreadChoice { grid-column:span 4; }
+  .spreadGrid .spreadChoice.topic { grid-column:span 3; }
+}
+@media(min-width:761px) and (max-width:1000px) {
+  .spreadGrid .topic .spreadCaption strong { flex-wrap:wrap; gap:4px; font-size:20px; }
+  .spreadGrid .topic .spreadCaption small { display:none; }
+  .spreadGrid .topic .spreadDiagram { --size:25px; }
+}
 .spreadGrid .spreadChoice {
   display: flex;
   flex-direction: column;

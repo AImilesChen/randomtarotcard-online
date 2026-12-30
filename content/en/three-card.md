@@ -6,7 +6,7 @@ Explore the past, the present and one possible future.
 
 ## What Is a Three-Card Tarot Reading?
 
-A three-card tarot reading gives you three pictures to explore a single question. In this spread, the first card represents a past influence, the second draws attention to the present and the third suggests a possible future. Read them from left to right. The middle card is the one to come back to when you’re deciding what you can do.
+A three-card tarot reading gives you three pictures to explore a single question. In this spread, the first card represents a past influence, the second draws attention to the present and the third suggests a possible future. Read them from left to right. If you already know the backstory and want an action to try, use [Next Step Tarot](/next-step-tarot). The middle card is the one to come back to when you’re deciding what you can do.
 
 You can try this free reading without an account. Hold a situation in mind, shuffle the deck and pick three cards in order. Each comes from the same deck of 78, so a card you’ve already chosen leaves the pool. You can undo a pick before you reveal the spread.
 

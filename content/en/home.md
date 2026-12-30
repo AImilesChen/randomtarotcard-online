@@ -106,6 +106,10 @@ Read a card’s symbolic leaning and the reasoning behind it. Leave important de
 
 Trace a change over time. Compare the first two cards before considering what the third could suggest.
 
+### Next Step Tarot
+
+Explore a situation, choose a small action and see what to watch for afterward.
+
 ### Six-Card Tarot
 
 Give hopes, worries and support their own places in a more detailed reading about a choice.

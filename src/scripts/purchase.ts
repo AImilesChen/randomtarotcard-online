@@ -792,6 +792,7 @@ async function start() {
     three: "Follow the connection between past and present. Explore a possible future and what you could change today.",
     love3: "Look at how a need can shape a relationship pattern. Find a next step within your control.",
     career3: "Connect your strength to a challenge at work. Design a manageable experiment to test a different approach.",
+    next3: "Compare two ways to act, find words to start and try a seven-day plan with your cards.",
     money3: "Explore a habit, the trade-off behind it and a small change. For reflection only, without financial advice.",
     six: "Compare what you want with what gives you pause. Weigh support and obstacles before choosing a direction."
   })[spread];

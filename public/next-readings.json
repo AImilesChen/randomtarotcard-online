@@ -1,0 +1,782 @@
+{
+  "the-fool:upright": [
+    "The path looks inviting, but you have little first-hand experience.",
+    "Try a ten-minute version with an easy way back.",
+    "What did the first attempt teach you that planning missed?"
+  ],
+  "the-fool:reversed": [
+    "Excitement may be hiding a missing detail.",
+    "Walk through the first minute and check what you need underfoot.",
+    "Can you name a risk you had overlooked?"
+  ],
+  "the-magician:upright": [
+    "The tools you need may already be on your table.",
+    "Use one skill you trust to make a rough demonstration.",
+    "Can someone see what you mean without another explanation?"
+  ],
+  "the-magician:reversed": [
+    "A polished pitch may be getting ahead of your practice.",
+    "Test one promise against something you can actually show.",
+    "Which claim still needs evidence?"
+  ],
+  "the-high-priestess:upright": [
+    "Something you noticed in the quiet keeps coming back.",
+    "Write your hunch beside one fact and leave space between them.",
+    "What becomes clearer after a quiet interval?"
+  ],
+  "the-high-priestess:reversed": [
+    "Other voices may be drowning out your own reservations.",
+    "Put the advice away and write your first unedited thought.",
+    "Can you distinguish your voice from the loudest opinion?"
+  ],
+  "the-empress:upright": [
+    "A small beginning needs regular care to take root.",
+    "Give a neglected idea a comfortable place and a regular time.",
+    "What grows a little easier with steady care?"
+  ],
+  "the-empress:reversed": [
+    "Caring for everything else may have crowded out your project.",
+    "Reclaim one small block of time you usually give away.",
+    "Do you have enough room to keep this up?"
+  ],
+  "the-emperor:upright": [
+    "Unclear responsibility may be slowing a workable idea.",
+    "Name who owns the next task and when to check in.",
+    "Is it clear who can make the next decision?"
+  ],
+  "the-emperor:reversed": [
+    "A rule may have outlived its purpose.",
+    "Try loosening one self-imposed rule for a single attempt.",
+    "Where does flexibility help without creating confusion?"
+  ],
+  "the-hierophant:upright": [
+    "A familiar method offers a useful starting point.",
+    "Ask someone experienced to show you the first step of their routine.",
+    "Which part of the method could you repeat unaided?"
+  ],
+  "the-hierophant:reversed": [
+    "An inherited expectation may clash with what matters to you.",
+    "Rewrite one familiar rule in words you would choose yourself.",
+    "Does the revised rule fit an ordinary day?"
+  ],
+  "the-lovers:upright": [
+    "Two appealing choices may express different values.",
+    "Name the value you want your next choice to protect.",
+    "Can you explain the choice in words that feel like yours?"
+  ],
+  "the-lovers:reversed": [
+    "A quick agreement may conceal a difference in priorities.",
+    "Ask what a good result would look like for each person.",
+    "Where do the two descriptions still differ?"
+  ],
+  "the-chariot:upright": [
+    "Two demands are pulling the same effort in different directions.",
+    "Choose one destination for this session and set the other task aside.",
+    "Did your effort move you toward the destination you chose?"
+  ],
+  "the-chariot:reversed": [
+    "Pushing harder may be making it difficult to steer.",
+    "Pause the busiest task and check its direction against your goal.",
+    "Which part still feels out of your control?"
+  ],
+  "strength:upright": [
+    "A tense moment may call for quiet confidence.",
+    "Say the difficult sentence slowly in a voice you can sustain.",
+    "Can you stay firm without raising the temperature?"
+  ],
+  "strength:reversed": [
+    "The effort to look composed may be wearing you out.",
+    "Rehearse a shorter version of the challenge in private.",
+    "Does a smaller challenge leave energy for another try?"
+  ],
+  "the-hermit:upright": [
+    "You may need distance from a noisy discussion.",
+    "Spend a few minutes alone with one question and a blank page.",
+    "What stands out once the other voices fade?"
+  ],
+  "the-hermit:reversed": [
+    "Time alone may have turned into going round in circles.",
+    "Share one unfinished thought with a trusted listener.",
+    "Did another perspective break a familiar loop?"
+  ],
+  "wheel-of-fortune:upright": [
+    "The timing may be shifting faster than the plan.",
+    "Identify a small opening you can use while it lasts.",
+    "What new option appeared when the timing changed?"
+  ],
+  "wheel-of-fortune:reversed": [
+    "A recurring snag may be easier to see on a second pass.",
+    "Compare the last two times the same obstacle appeared.",
+    "Can you spot the point where the cycle usually starts?"
+  ],
+  "justice:upright": [
+    "An uneven exchange deserves a closer look.",
+    "List what each side agreed to and what actually happened.",
+    "Does the outcome match the standard you agreed on?"
+  ],
+  "justice:reversed": [
+    "An important detail may be missing from your version of events.",
+    "Check one assumption against the original message or agreement.",
+    "What would you describe differently now?"
+  ],
+  "the-hanged-man:upright": [
+    "A delay may be giving you an unfamiliar angle on the problem.",
+    "Describe the situation from the other side of the table.",
+    "What looks different after that shift in perspective?"
+  ],
+  "the-hanged-man:reversed": [
+    "Waiting for perfect clarity may be keeping everything suspended.",
+    "Set a time to revisit the issue and choose one task for today.",
+    "Is the pause serving a clear purpose yet?"
+  ],
+  "death:upright": [
+    "One phase may have ended while its routines carry on.",
+    "Retire one small habit that belonged to the previous phase.",
+    "What now has room to begin?"
+  ],
+  "death:reversed": [
+    "A familiar ending may be taking several attempts.",
+    "Put one reminder of an old commitment away for the week.",
+    "Which part of letting go still feels unfinished?"
+  ],
+  "temperance:upright": [
+    "Two different rhythms need a pace they can share.",
+    "Alternate a short effort with an equally deliberate pause.",
+    "Is there room for both parts to take a turn?"
+  ],
+  "temperance:reversed": [
+    "A compromise may be asking too much of one side.",
+    "Change the proportions of one routine for a day.",
+    "Where does the imbalance show up first?"
+  ],
+  "the-devil:upright": [
+    "An immediate reward may be keeping an unwanted pattern alive.",
+    "Put a brief pause between the familiar cue and your response.",
+    "When does the pull of the old habit feel strongest?"
+  ],
+  "the-devil:reversed": [
+    "A familiar hold on your attention may be loosening.",
+    "Make the alternative easier to reach than the old default.",
+    "Which choice feels more voluntary now?"
+  ],
+  "the-tower:upright": [
+    "A surprise may have exposed a weak assumption.",
+    "Check what still works before you rebuild one small piece.",
+    "Which part held up when the plan changed?"
+  ],
+  "the-tower:reversed": [
+    "You may be working around a crack you already see.",
+    "Name the weak point and test a small repair in isolation.",
+    "Does the same problem surface again elsewhere?"
+  ],
+  "the-star:upright": [
+    "A modest sign of hope may be worth protecting.",
+    "Give a few quiet minutes to something you want to return to.",
+    "What makes another attempt feel possible?"
+  ],
+  "the-star:reversed": [
+    "Disappointment may have made a distant goal hard to picture.",
+    "Collect one small piece of evidence of progress.",
+    "Is there a sign of improvement you can point to?"
+  ],
+  "the-moon:upright": [
+    "Incomplete information leaves plenty of room for imagination.",
+    "Put what you observed in one column and guesses in another.",
+    "What remains uncertain even after you check?"
+  ],
+  "the-moon:reversed": [
+    "A confusing impression may be starting to clear.",
+    "Revisit one ambiguous detail in better light or with more context.",
+    "Which earlier guess can you set aside?"
+  ],
+  "the-sun:upright": [
+    "A visible success may reveal what works for you.",
+    "Show a small finished piece to someone who can appreciate it.",
+    "What can you now share without a long disclaimer?"
+  ],
+  "the-sun:reversed": [
+    "A high standard may be hiding a perfectly good moment.",
+    "Describe what went well before listing any improvements.",
+    "Can you enjoy a partial success on its own terms?"
+  ],
+  "judgement:upright": [
+    "An old choice is coming up for a fresh look.",
+    "Write what you know today that you did not know then.",
+    "What decision would you revisit with this information?"
+  ],
+  "judgement:reversed": [
+    "Self-criticism may be making a useful review difficult.",
+    "Replace one harsh verdict with a specific lesson.",
+    "Can you describe the mistake without judging your whole effort?"
+  ],
+  "the-world:upright": [
+    "Several strands of work may be ready to come together.",
+    "Gather the pieces and mark one clear finish line.",
+    "Can you put the work down with a sense of completion?"
+  ],
+  "the-world:reversed": [
+    "One loose end may be holding an almost finished task open.",
+    "List the final details and close the smallest one.",
+    "What actually remains before you can call it done?"
+  ],
+  "ace-of-wands:upright": [
+    "A fresh idea is asking for a first outing.",
+    "Make a quick sketch while the idea still feels lively.",
+    "What part would you willingly try again tomorrow?"
+  ],
+  "ace-of-wands:reversed": [
+    "Interest is flickering before the work has begun.",
+    "Try a different starting point for five minutes.",
+    "Which part needs a better source of energy?"
+  ],
+  "two-of-wands:upright": [
+    "A plan looks different from the edge of familiar ground.",
+    "Map the first two steps of one route beyond your usual routine.",
+    "Can you see a realistic way out of planning mode?"
+  ],
+  "two-of-wands:reversed": [
+    "Too many possible directions may be keeping you indoors.",
+    "Narrow the map to one place you could actually reach today.",
+    "What obstacle looks smaller up close?"
+  ],
+  "three-of-wands:upright": [
+    "Something you have already set in motion needs a response.",
+    "Check one outward invitation and decide when to follow up.",
+    "Has anything come back that changes your next move?"
+  ],
+  "three-of-wands:reversed": [
+    "A delayed reply may be tying up your attention.",
+    "Work on one part that can proceed without an answer.",
+    "What can continue independently if the wait lasts longer?"
+  ],
+  "four-of-wands:upright": [
+    "A shared milestone may deserve more attention than the next target.",
+    "Invite someone to mark a small finish with you.",
+    "Who feels included in the moment of celebration?"
+  ],
+  "four-of-wands:reversed": [
+    "A shared space may be less settled than it looks.",
+    "Agree on one detail that would make gathering easier.",
+    "What would make the next meeting feel more welcoming?"
+  ],
+  "five-of-wands:upright": [
+    "Several good ideas may be competing for the same space.",
+    "Give each proposal a minute before choosing one to test.",
+    "Did the disagreement produce a useful alternative?"
+  ],
+  "five-of-wands:reversed": [
+    "Avoiding friction may be hiding a practical objection.",
+    "Invite one concern before everyone moves on.",
+    "Can a difference be voiced without stopping the work?"
+  ],
+  "six-of-wands:upright": [
+    "Being seen may be changing how you approach the task.",
+    "Share a specific result and credit one person who helped.",
+    "What recognition feels connected to the actual effort?"
+  ],
+  "six-of-wands:reversed": [
+    "Quiet progress may be going unnoticed.",
+    "Record a recent win that nobody else had reason to see.",
+    "Would the result still matter without applause?"
+  ],
+  "seven-of-wands:upright": [
+    "Your position may be attracting more challenges than you expected.",
+    "Choose one point worth defending and let a minor objection pass.",
+    "Can you hold your ground on the point that matters?"
+  ],
+  "seven-of-wands:reversed": [
+    "Defending every detail may be draining your resolve.",
+    "Decline one unnecessary debate with a short, courteous reply.",
+    "How much effort is still going into defending the choice?"
+  ],
+  "eight-of-wands:upright": [
+    "Several messages or opportunities may be arriving at once.",
+    "Send one clear update with a single next action.",
+    "Did the reply make the next move quicker to arrange?"
+  ],
+  "eight-of-wands:reversed": [
+    "A fast exchange may have left people working from different information.",
+    "Check the destination and timing before resending anything.",
+    "Where is the message still getting stuck?"
+  ],
+  "nine-of-wands:upright": [
+    "Past difficulties may have left you braced for another round.",
+    "Set a stopping point before making one more attempt.",
+    "What helped you finish with some reserves left?"
+  ],
+  "nine-of-wands:reversed": [
+    "Constant vigilance may be more tiring than the task itself.",
+    "Ask for cover on one small responsibility while you pause.",
+    "Can you put down the watch for a while?"
+  ],
+  "ten-of-wands:upright": [
+    "The load may be obscuring the place you meant to reach.",
+    "Hand off one clearly defined task or postpone it explicitly.",
+    "Can you see the goal more clearly with less to carry?"
+  ],
+  "ten-of-wands:reversed": [
+    "Putting something down may feel harder than carrying it.",
+    "Separate what you agreed to do from what you picked up by habit.",
+    "Which responsibility stayed off your list?"
+  ],
+  "page-of-wands:upright": [
+    "Curiosity may be outrunning your experience in an interesting way.",
+    "Ask a beginner’s question before trying the unfamiliar tool.",
+    "What new possibility caught your attention?"
+  ],
+  "page-of-wands:reversed": [
+    "An idea may be losing steam under pressure to impress.",
+    "Play with one rough variation that nobody needs to see.",
+    "Does curiosity return when the stakes drop?"
+  ],
+  "knight-of-wands:upright": [
+    "The desire to move quickly is giving the project momentum.",
+    "Use one short burst of effort to get a prototype moving.",
+    "Did the burst of activity carry through to a usable result?"
+  ],
+  "knight-of-wands:reversed": [
+    "A rush to get going may be scattering your effort.",
+    "Finish the current attempt before opening a new one.",
+    "How many half-started tasks are still competing for attention?"
+  ],
+  "queen-of-wands:upright": [
+    "A visible role may be calling for your own style.",
+    "Lead a small part of the activity in a way you enjoy.",
+    "Do you feel comfortable being seen doing this?"
+  ],
+  "queen-of-wands:reversed": [
+    "Comparison may be dimming your willingness to participate.",
+    "Choose a way to contribute that you would enjoy even in private.",
+    "What feels more natural when you stop performing?"
+  ],
+  "king-of-wands:upright": [
+    "A wider ambition may need someone to give it direction.",
+    "Describe the destination in one sentence and invite a first contribution.",
+    "Can another person explain where the effort is headed?"
+  ],
+  "king-of-wands:reversed": [
+    "A strong vision may leave too little space for other ideas.",
+    "Ask for an alternative before you share your preferred plan.",
+    "Who had room to influence the final direction?"
+  ],
+  "ace-of-cups:upright": [
+    "A new feeling may be looking for a small expression.",
+    "Offer one sincere sentence of appreciation.",
+    "Did a moment of warmth become easier to express?"
+  ],
+  "ace-of-cups:reversed": [
+    "You may have little room left to take in another feeling.",
+    "Reserve a few minutes for yourself before offering more attention.",
+    "What could you receive comfortably this time?"
+  ],
+  "two-of-cups:upright": [
+    "An exchange may depend on both people feeling heard.",
+    "Reflect back one thing you heard and invite a correction.",
+    "Was there a genuine exchange in both directions?"
+  ],
+  "two-of-cups:reversed": [
+    "Two people may be using the same words differently.",
+    "Ask what one important word means to the other person.",
+    "Which difference in expectations is clearer?"
+  ],
+  "three-of-cups:upright": [
+    "A friendly group may be part of what keeps you going.",
+    "Invite one friend to join you for a small shared activity.",
+    "Did sharing the occasion make it easier to return?"
+  ],
+  "three-of-cups:reversed": [
+    "A busy social rhythm may be leaving someone on the edge.",
+    "Try a quieter invitation with room to decline.",
+    "Who had a better chance to join in?"
+  ],
+  "four-of-cups:upright": [
+    "A familiar disappointment may be coloring a new offer.",
+    "Give one overlooked option a second look before answering.",
+    "Did anything interesting emerge from an ordinary offer?"
+  ],
+  "four-of-cups:reversed": [
+    "A spell of disinterest may be easing.",
+    "Take a small invitation off the maybe list and explore it.",
+    "What held your attention longer than expected?"
+  ],
+  "five-of-cups:upright": [
+    "One loss may be taking up most of the picture.",
+    "Name what you miss and one resource that is still within reach.",
+    "What remains available alongside the disappointment?"
+  ],
+  "five-of-cups:reversed": [
+    "A setback may finally leave room for a different response.",
+    "Reopen one small possibility you put aside after a disappointment.",
+    "What has become easier to approach again?"
+  ],
+  "six-of-cups:upright": [
+    "A memory may be shaping what you hope to recreate.",
+    "Bring one detail from a good memory into today’s activity.",
+    "Which familiar detail still brings comfort?"
+  ],
+  "six-of-cups:reversed": [
+    "An old role may no longer fit the person you are today.",
+    "Update one tradition to suit your present circumstances.",
+    "Does the new version fit the people involved today?"
+  ],
+  "seven-of-cups:upright": [
+    "Several appealing possibilities may be difficult to compare.",
+    "Pick one attractive idea and find out what an ordinary hour of it involves.",
+    "Which possibility survived contact with the details?"
+  ],
+  "seven-of-cups:reversed": [
+    "Your list may finally be short enough for a real choice.",
+    "Circle the most workable option and set the others aside until Friday.",
+    "Has narrowing the choice made starting easier?"
+  ],
+  "eight-of-cups:upright": [
+    "A once satisfying pursuit may feel incomplete now.",
+    "Step away from one optional routine for an evening.",
+    "What do you miss when you give yourself some distance?"
+  ],
+  "eight-of-cups:reversed": [
+    "A familiar attachment may be drawing you back repeatedly.",
+    "Write one reason to stay and one reason to take a break.",
+    "What keeps bringing you back to the same point?"
+  ],
+  "nine-of-cups:upright": [
+    "You may already have part of what you hoped for.",
+    "Pause over a small pleasure and describe exactly what you like.",
+    "Did the experience satisfy the wish behind it?"
+  ],
+  "nine-of-cups:reversed": [
+    "Getting what you wanted may have felt surprisingly flat.",
+    "Compare the experience you wanted with the reward you actually chose.",
+    "Which need still feels unmet?"
+  ],
+  "ten-of-cups:upright": [
+    "A picture of shared happiness may be guiding the choice.",
+    "Ask everyone involved for one detail of a good day together.",
+    "Where do your ideas of a good day overlap?"
+  ],
+  "ten-of-cups:reversed": [
+    "An ideal picture may be putting pressure on an ordinary gathering.",
+    "Leave one planned detail open to the people involved.",
+    "Did a less perfect plan leave more room for connection?"
+  ],
+  "page-of-cups:upright": [
+    "An unexpected feeling may have interrupted a familiar routine.",
+    "Offer a gentle invitation that leaves the other person free to choose.",
+    "What unexpected detail surfaced in the conversation?"
+  ],
+  "page-of-cups:reversed": [
+    "A tender thought may feel too exposed to share immediately.",
+    "Draft a message for yourself and read it again later.",
+    "What feels safe enough to express now?"
+  ],
+  "knight-of-cups:upright": [
+    "An appealing invitation may be carrying a lot of hope.",
+    "Turn a warm intention into a specific invitation with a time and place.",
+    "Did the gesture lead to a workable arrangement?"
+  ],
+  "knight-of-cups:reversed": [
+    "The promise of a moment may be brighter than its follow-through.",
+    "Check one practical detail behind an appealing offer.",
+    "Which part of the promise became concrete?"
+  ],
+  "queen-of-cups:upright": [
+    "Your sensitivity to another person may be shaping your response.",
+    "Listen for a full minute before offering your own interpretation.",
+    "What did you hear once you stopped preparing an answer?"
+  ],
+  "queen-of-cups:reversed": [
+    "It may be hard to tell where someone else’s feelings end and yours begin.",
+    "Name your own feeling before trying to interpret another person’s mood.",
+    "Can you stay attentive without taking over the problem?"
+  ],
+  "king-of-cups:upright": [
+    "Strong feelings may need a steady way to be expressed.",
+    "Acknowledge one feeling and follow it with a clear request.",
+    "Was there space for both honesty and composure?"
+  ],
+  "king-of-cups:reversed": [
+    "Keeping the peace may be pushing a strong feeling out of sight.",
+    "Delay a heated reply until you can state the issue plainly.",
+    "Can you discuss the point without the earlier intensity?"
+  ],
+  "ace-of-swords:upright": [
+    "A clear distinction may be cutting through a confusing discussion.",
+    "Write the question in one sentence using only concrete terms.",
+    "Can you state the issue more precisely now?"
+  ],
+  "ace-of-swords:reversed": [
+    "A vague phrase may be creating several different expectations.",
+    "Replace a fuzzy instruction with an example of the finished task.",
+    "Which term still needs a definition?"
+  ],
+  "two-of-swords:upright": [
+    "You may be waiting for certainty before even opening the conversation.",
+    "Name one fact that would help you choose between two options.",
+    "Did one piece of information change the balance?"
+  ],
+  "two-of-swords:reversed": [
+    "Too many conflicting views may be making the choice harder.",
+    "Set aside third-hand opinions and check a single reliable detail.",
+    "What choice remains when the extra noise falls away?"
+  ],
+  "three-of-swords:upright": [
+    "A painful exchange may be coloring the entire picture.",
+    "Write down the words that hurt and the meaning you gave them separately.",
+    "Can you describe the hurt more accurately now?"
+  ],
+  "three-of-swords:reversed": [
+    "An old hurt may be losing some of its sharpness.",
+    "Choose one part of the incident you feel ready to discuss.",
+    "What can you remember with a little more distance?"
+  ],
+  "four-of-swords:upright": [
+    "Constant input may be leaving too little room to think.",
+    "Put the question away for one uninterrupted break.",
+    "Which thought is still there when you return refreshed?"
+  ],
+  "four-of-swords:reversed": [
+    "Even a pause may be filling up with unfinished tasks.",
+    "Write a short return list before stepping away from the desk.",
+    "Were you able to leave the task alone for a little while?"
+  ],
+  "five-of-swords:upright": [
+    "Winning the point may be costing you a useful conversation.",
+    "Let one disputed detail rest and ask what still needs solving.",
+    "Did either side gain something useful from the exchange?"
+  ],
+  "five-of-swords:reversed": [
+    "An argument may be over while its effects linger.",
+    "Offer to revisit one practical consequence of the disagreement.",
+    "What would show that the repair has begun?"
+  ],
+  "six-of-swords:upright": [
+    "A transition may be carrying old concerns into unfamiliar surroundings.",
+    "Choose one familiar routine to carry into the new setting.",
+    "What made the crossing a little smoother?"
+  ],
+  "six-of-swords:reversed": [
+    "A move forward may keep snagging on an unresolved detail.",
+    "Identify one unfinished handoff and clarify who handles it.",
+    "What is still traveling with you from the old situation?"
+  ],
+  "seven-of-swords:upright": [
+    "A private strategy may be doing work that a direct question could do.",
+    "Check which information is yours to share before making a request.",
+    "Where did discretion help and where did it complicate things?"
+  ],
+  "seven-of-swords:reversed": [
+    "Keeping track of an omission may be taking more effort than expected.",
+    "Correct one incomplete account in a setting where it is appropriate.",
+    "What became simpler once the missing detail was clear?"
+  ],
+  "eight-of-swords:upright": [
+    "An assumed restriction may be narrowing your view of the options.",
+    "Test one small limit by asking what is actually allowed.",
+    "Did you find an opening in a rule you thought was fixed?"
+  ],
+  "eight-of-swords:reversed": [
+    "An old restriction may be loosening faster than your habits change.",
+    "Try one choice you recently learned was available.",
+    "Can you use the extra room you now have?"
+  ],
+  "nine-of-swords:upright": [
+    "A feared outcome may be taking up more space than the evidence.",
+    "Write down one worry and one way to check it in daylight.",
+    "What part of the worry changed after a factual check?"
+  ],
+  "nine-of-swords:reversed": [
+    "A recurring concern may be getting easier to put into words.",
+    "Bring one manageable question to someone you trust.",
+    "Did naming the concern make it easier to set down?"
+  ],
+  "ten-of-swords:upright": [
+    "A difficult ending may have exhausted the current approach.",
+    "Mark one approach as finished and leave the next decision for later.",
+    "What became possible once you stopped repeating that attempt?"
+  ],
+  "ten-of-swords:reversed": [
+    "A draining experience may be giving way to a tentative restart.",
+    "Resume the smallest useful part of the routine at half speed.",
+    "Which part can you resume without repeating the old strain?"
+  ],
+  "page-of-swords:upright": [
+    "A sharp question may be more useful than another explanation.",
+    "Look up the source of one claim before passing it on.",
+    "What did the original wording reveal?"
+  ],
+  "page-of-swords:reversed": [
+    "An untested assumption may be traveling faster than the facts.",
+    "Ask for clarification privately before drawing a conclusion.",
+    "What detail turned out to be second-hand?"
+  ],
+  "knight-of-swords:upright": [
+    "A strong conviction may be speeding up the conversation.",
+    "Make one direct request and wait for the full reply.",
+    "Did a clear request cut through the delay?"
+  ],
+  "knight-of-swords:reversed": [
+    "Urgency may be turning a small obstacle into a confrontation.",
+    "Read your reply aloud and remove the most impatient sentence.",
+    "How did a slower pace change the exchange?"
+  ],
+  "queen-of-swords:upright": [
+    "A clear boundary may be the detail everyone needs.",
+    "Say what you can offer and where your availability ends.",
+    "Can the other person accurately describe your limit?"
+  ],
+  "queen-of-swords:reversed": [
+    "A sharp conclusion may leave important context outside the frame.",
+    "Ask what you might have missed before giving your assessment.",
+    "Which detail softened or sharpened your judgment?"
+  ],
+  "king-of-swords:upright": [
+    "A consistent standard may bring order to competing arguments.",
+    "Apply the same written criterion to both alternatives.",
+    "Could you explain your reasoning to someone who disagrees?"
+  ],
+  "king-of-swords:reversed": [
+    "Authority may be giving one opinion more weight than its evidence deserves.",
+    "Ask what evidence would change the current conclusion.",
+    "Can a reasonable objection still change the decision?"
+  ],
+  "ace-of-pentacles:upright": [
+    "A practical opening may be small enough to overlook.",
+    "Put the first material you need within reach for tomorrow.",
+    "Is there a tangible beginning you can build on?"
+  ],
+  "ace-of-pentacles:reversed": [
+    "An appealing offer may lack one practical ingredient.",
+    "Check what the first attempt requires before committing time.",
+    "Which missing resource would still hold up a start?"
+  ],
+  "two-of-pentacles:upright": [
+    "Two important priorities may need to take turns.",
+    "Give each task its own short slot and set a handover time.",
+    "Did switching at a planned point help both tasks move?"
+  ],
+  "two-of-pentacles:reversed": [
+    "Too many moving parts may be breaking your rhythm.",
+    "Remove one optional task from the next busy interval.",
+    "Which task became easier to keep steady?"
+  ],
+  "three-of-pentacles:upright": [
+    "Several kinds of expertise may be needed on the same piece of work.",
+    "Show a rough section to someone who understands a different part of the task.",
+    "Can another person point to one useful improvement?"
+  ],
+  "three-of-pentacles:reversed": [
+    "People may be working from different versions of the plan.",
+    "Compare two working copies and agree which one to use.",
+    "Are you both using the same definition of finished?"
+  ],
+  "four-of-pentacles:upright": [
+    "Holding tightly to a familiar resource may be limiting your movement.",
+    "Decide how much time you can spare for one experiment.",
+    "Did keeping a reserve make it easier to try?"
+  ],
+  "four-of-pentacles:reversed": [
+    "A grip on time or space may be starting to ease.",
+    "Release one unused slot and see what fits there naturally.",
+    "What felt easier to share without feeling stretched?"
+  ],
+  "five-of-pentacles:upright": [
+    "Feeling outside the group may make available support hard to spot.",
+    "Ask one specific person where a newcomer could begin.",
+    "Did you discover a source of help within reach?"
+  ],
+  "five-of-pentacles:reversed": [
+    "A first offer of support may be easier to see than to accept.",
+    "Accept one small, clearly defined piece of help if it fits.",
+    "What has become manageable with a little assistance?"
+  ],
+  "six-of-pentacles:upright": [
+    "An exchange may depend on who gets to set the terms.",
+    "Ask what kind of help would actually be useful before offering it.",
+    "Did the exchange leave both people with a choice?"
+  ],
+  "six-of-pentacles:reversed": [
+    "An unspoken obligation may be attached to a favor.",
+    "Clarify what, if anything, is expected in return.",
+    "Does the arrangement still feel fair once the terms are clear?"
+  ],
+  "seven-of-pentacles:upright": [
+    "The results of steady effort may need more time to appear.",
+    "Record one sign of progress and choose a date to check again.",
+    "What changed over the interval you chose?"
+  ],
+  "seven-of-pentacles:reversed": [
+    "Time already spent may be keeping a weak approach alive.",
+    "Set one condition for continuing the experiment another week.",
+    "Which effort still earns a place in your schedule?"
+  ],
+  "eight-of-pentacles:upright": [
+    "A repeated task may be revealing a skill worth refining.",
+    "Make one small practice piece and compare it with yesterday’s attempt.",
+    "What specific detail improved with repetition?"
+  ],
+  "eight-of-pentacles:reversed": [
+    "Perfecting a small detail may be holding up useful practice.",
+    "Stop after one revision and test the piece in use.",
+    "Did the extra polish change how well it worked?"
+  ],
+  "nine-of-pentacles:upright": [
+    "The freedom to work at your own pace may be especially valuable.",
+    "Protect a short session for a task you can complete independently.",
+    "What did you enjoy doing on your own terms?"
+  ],
+  "nine-of-pentacles:reversed": [
+    "Maintaining an appearance of ease may be taking hidden effort.",
+    "Name one convenience you could give up for a quieter afternoon.",
+    "What did it really take to keep that routine going?"
+  ],
+  "ten-of-pentacles:upright": [
+    "A long-standing arrangement may shape what feels possible today.",
+    "Ask how the next choice would affect people who rely on the routine.",
+    "Could the arrangement still work for everyone next season?"
+  ],
+  "ten-of-pentacles:reversed": [
+    "A shared expectation may no longer suit everyone involved.",
+    "Review one inherited responsibility with the people who share it.",
+    "Whose needs are still missing from the longer plan?"
+  ],
+  "page-of-pentacles:upright": [
+    "A practical skill may be ready for a first lesson.",
+    "Choose one beginner exercise with a visible result.",
+    "Can you show one thing you learned by doing?"
+  ],
+  "page-of-pentacles:reversed": [
+    "Collecting resources may be postponing the first attempt.",
+    "Use the first exercise in a guide you already have.",
+    "Did you spend more time practicing than preparing?"
+  ],
+  "knight-of-pentacles:upright": [
+    "A steady routine may be quietly carrying the project.",
+    "Repeat one useful task at the same time on two days.",
+    "Which part became reliable enough to count on?"
+  ],
+  "knight-of-pentacles:reversed": [
+    "A dependable routine may have become difficult to change.",
+    "Alter just one step in the usual sequence.",
+    "Did a small variation bring back your attention?"
+  ],
+  "queen-of-pentacles:upright": [
+    "An everyday comfort may be essential to making the plan work.",
+    "Prepare the space so the next person can begin comfortably.",
+    "What practical detail helped someone feel at home?"
+  ],
+  "queen-of-pentacles:reversed": [
+    "Looking after the setting may have left your own needs unattended.",
+    "Include a break for yourself in the preparations.",
+    "Is the routine sustainable for the person doing the care?"
+  ],
+  "king-of-pentacles:upright": [
+    "A stable base may give you room to plan further ahead.",
+    "Choose a maintenance task that protects something already working.",
+    "What held up well enough to use again?"
+  ],
+  "king-of-pentacles:reversed": [
+    "Protecting a familiar arrangement may be shutting out useful change.",
+    "Invite a low-cost alternative to one established routine.",
+    "Is the old way still useful enough to keep?"
+  ]
+}

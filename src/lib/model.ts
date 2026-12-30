@@ -7,6 +7,7 @@ export const spreads = {
   yes: { label: 'Yes or No Tarot', title: 'Yes or No', slots: ['Yes or No'], url: '/yes-or-no-tarot' },
   love3: { label: 'Love Tarot', title: 'Love', slots: ['What You Need', 'The Pattern', 'Your Next Step'], url: '/love-tarot', readings: '/love-readings.json' },
   career3: { label: 'Career Tarot', title: 'Career', slots: ['Strength to Use', 'What Gets in the Way', 'A Small Experiment'], url: '/career-tarot', readings: '/career-readings.json' },
+  next3: { label: 'Next Step Tarot', title: 'Next Step', slots: ['Situation', 'Action', 'Possible Outcome'], url: '/next-step-tarot', readings: '/next-readings.json' },
   money3: { label: 'Money Tarot', title: 'Money', slots: ['Your Current Habit', 'The Trade-off', 'One Small Change'], url: '/money-tarot', readings: '/money-readings.json' },
 } as const;
 export const careerLabels = ['Your Strength', 'The Challenge', 'What to Try'] as const;
@@ -19,6 +20,7 @@ export type Spread = keyof typeof spreads;
 export const sizes = Object.fromEntries(Object.entries(spreads).map(([key, value]) => [key, value.slots.length])) as Record<Spread, number>;
 
 export function themeFor(tool?: string) {
+  if (tool === 'next') return 'next3';
   if (tool === 'money') return 'money3';
   return tool === 'career' ? 'career3' : tool === 'love' ? 'love3' : undefined;
 }

@@ -3,7 +3,7 @@ import CardBack from './CardBack.astro';
 import { preview } from '../lib/previews';
 import { blocks, cards, html } from '../lib/content';
 import { spreads, themeFor } from '../lib/model';
-interface Props { sections: string[]; name: 'love' | 'career' | 'money' }
+interface Props { sections: string[]; name: 'love' | 'career' | 'money' | 'next' }
 const { name } = Astro.props;
 const layout = spreads[themeFor(name)!];
 const [steps, positions, situations, questions, examples, meanings, conflict, practice] = Astro.props.sections.map(section => {
@@ -21,6 +21,10 @@ const examplesByTopic = {
     { ids: ['three-of-pentacles', 'two-of-swords', 'the-emperor'], reversed: 1 },
     { ids: ['judgement', 'strength', 'the-world'], reversed: -1 },
     { ids: ['page-of-pentacles', 'seven-of-cups', 'two-of-wands'], reversed: -1 },
+  ],
+  next: [
+    { ids: ['two-of-swords','page-of-cups','temperance'], reversed: -1 },
+    { ids: ['seven-of-cups','eight-of-pentacles','three-of-pentacles'], reversed: 0 },
   ],
   money: [
     { ids: ['seven-of-cups', 'four-of-pentacles', 'temperance'], reversed: 1 },

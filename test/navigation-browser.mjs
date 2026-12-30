@@ -52,7 +52,7 @@ try {
       await page.locator('[popovertarget="nav-tools"]').press('ArrowDown');
       assert.ok(await page.locator('#nav-tools a:first-of-type').first().evaluate(a => a === document.activeElement));
     }
-    assert.equal(await page.locator('header .toolColumns a:visible').count(), 7);
+    assert.equal(await page.locator('header .toolColumns a:visible').count(), 8);
     await click('header a[href="/six-card-tarot"]:visible');
     await page.waitForURL(origin + '/six-card-tarot');
     assert.equal(await page.locator('header [data-account]').getAttribute('popovertarget'),null);

@@ -97,6 +97,7 @@ const prompts = {
   three: ['What shaped this situation?', 'What can you notice or influence now?', 'Where might this pattern lead?'],
   love3: ['What helps you feel close to someone?', 'What keeps happening between you?', 'What could you say or do next?'],
   career3: ['What have you handled well before?', 'Where does this task usually get stuck?', 'What could you test once, on a small scale?'],
+  next3: ['What is happening right now?', 'What is one thing you can try?', 'What change could you notice afterward?'],
   money3: ['What caught your attention first?', 'What two things mattered to you?', 'What could you notice without spending anything?'],
 };
 function labelReadingTop(label: string) {
@@ -154,12 +155,17 @@ async function loadTimeline() {
   const context = validateTimeline(await response.json(), ids);
   return (cards: Picked[], deck: Deck) => timelineReading(cards, deck, context);
 }
-const contextUrls = { career3: '/career-context.json', money3: '/money-context.json', love3: '/love-context.json' };
+const contextUrls = { next3: '/next-context.json', career3: '/career-context.json', money3: '/money-context.json', love3: '/love-context.json' };
 const guidedSpread = (kind: Spread): kind is keyof typeof contextUrls => Object.hasOwn(contextUrls, kind);
 async function loadContext(kind: keyof typeof contextUrls) {
   const response = await readingFile(contextUrls[kind], AbortSignal.timeout(6500));
   if (!response.ok) throw Error('Spread notes unavailable');
   const value = await response.json();
+  if (kind === 'next3') {
+    const { nextReading, validatePictures } = await import('../lib/next');
+    const pictures = validatePictures(value, ids);
+    return (cards: {key: string, name: string}[], theme: ThemeReadings) => nextReading(cards,theme,data.sides,pictures);
+  }
   if (kind === 'money3') {
     const { validateMoney, moneyReading } = await import('../lib/money');
     const context = validateMoney(value, ids);
@@ -715,7 +721,7 @@ function multi(r: Reading, panel: string, theme?: ThemeReadings, combined?: Comb
   const layout = spreads[r.spread];
   const slots = r.cards.map((c, i) => {
     const index = r.spread === 'career3' || r.spread === 'money3' ? '<small>0' + (i + 1) + '</small>' : (i + 1) + ' · ';
-    const orientation = r.spread === 'money3' || r.spread === 'three' || r.spread === 'six' ? '<small class="orientation" aria-hidden="true">' + display(c) + '</small>' : '';
+    const orientation = r.spread === 'next3' || r.spread === 'money3' || r.spread === 'three' || r.spread === 'six' ? '<small class="orientation" aria-hidden="true">' + display(c) + '</small>' : '';
     return `<a href="#pos-${i + 1}">${face(c)}<b>${index}${positionLabel(r.spread, i)}</b><span>${side(c).name}</span>${orientation}</a>`;
   }).join('');
   const rows = r.cards
@@ -738,15 +744,15 @@ function multi(r: Reading, panel: string, theme?: ThemeReadings, combined?: Comb
   ${specific ? '' : '<b>' + u('result.positionprompt') + '</b>'}<em>${specific ? a.question : p.general_prompt}</em>${detail(c)}</div></article>`;
     })
     .join('');
-  const heading = r.spread === 'three' && source !== 'own'
+  const heading = r.spread === 'next3' ? (source === 'shared' ? 'Shared' : source === 'saved' ? 'Saved' : 'Your') + ' next step reading' : r.spread === 'three' && source !== 'own'
     ? (source === 'shared' ? 'Shared three-card reading' : 'Saved three-card reading')
     : theme ? 'Your ' + layout.title.toLowerCase() + ' reading' : `Your <span class="cardCount">${r.cards.length}-card</span> reading`;
   const sharedNote = r.spread === 'three' && source === 'shared' ? '<p class="timelineShared">Someone shared these cards with you. Their question is private.</p>' : '';
   const pairs = !combined && !theme && (r.spread === 'three' || r.spread === 'six') ? readTogether(r.cards.map(c => side(c))) : [];
   const connection = combined ? `<section class="guidedTogether" id="cards-together">
     <h2>Your three cards together</h2><p>${combined.together}</p>
-    <h3>${r.spread === 'money3' ? 'Try this without spending' : 'One thing to try'}</h3><p>${combined.action}</p>
-    ${combined.check ? '<h3>' + (r.spread === 'money3' ? 'What to notice' : 'What to look for') + '</h3><p>' + combined.check + '</p>' : ''}</section>`
+    <h3>${r.spread === 'money3' ? 'Try this without spending' : r.spread === 'next3' ? 'One step you can take' : 'One thing to try'}</h3><p>${combined.action}</p>
+    ${combined.check ? '<h3>' + (r.spread === 'money3' ? 'What to notice' : r.spread === 'next3' ? 'What to watch for' : 'What to look for') + '</h3><p>' + combined.check + '</p>' : ''}</section>`
     : guidedSpread(r.spread) ? '<p>Only the individual meanings loaded.</p>' + button('reload', 'Retry Combined Reading')
     : pairs.length ? `<section class="freeConnections"><h2>Reading your cards together</h2>
     ${pairs.map(([label, prompt]) => `<p><strong>${label}</strong> ${prompt}</p>`).join('')}${r.spread === 'three' ? '<p>The full timeline didn’t load. Your cards are still here.</p>' + button('reload', 'Retry Combined Reading') : ''}</section>` : '';
@@ -1088,6 +1094,7 @@ document.addEventListener('click', (event) => {
       question.focus();
       break;
     case 'three-prompt':
+    case 'next-prompt':
     case 'money-prompt':
     case 'career-prompt':
     case 'love-prompt':
@@ -1163,7 +1170,7 @@ document.addEventListener('click', (event) => {
           : '<p>Changing spreads clears your current selection.</p>') +
           button('close', 'Keep My Cards', 'primary') +
           button('free-spreads', 'Free Reading · 1, 3 or 6 Cards') +
-          button('all-spreads', 'Browse All Six Spreads'),
+          button('all-spreads', 'Browse All Spreads'),
         'shuffle',
       );
       break;

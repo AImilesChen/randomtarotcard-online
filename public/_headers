@@ -58,6 +58,14 @@
   Cache-Control: no-cache
   X-Robots-Tag: noindex
 
+/next-context.json
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+
+/next-readings.json
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+
 /money-readings.json
   Cache-Control: no-cache
   X-Robots-Tag: noindex
@@ -95,6 +103,9 @@ https://randomtarotcard-online.chenminjian08.workers.dev/*
   Cache-Control: public, no-transform, no-cache
 
 /career-tarot
+  Cache-Control: public, no-transform, no-cache
+
+/next-step-tarot
   Cache-Control: public, no-transform, no-cache
 
 /money-tarot

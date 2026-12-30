@@ -24,7 +24,7 @@ Pick one card for a single point of focus. The Ten of Wands might draw your eye 
 
 *What happens when I say yes?*
 
-Use [three cards](/three-card-tarot) to trace an earlier experience, what’s going on now and where things could lead. This is a good fit when you keep noticing a pattern.
+Use [three cards](/three-card-tarot) to trace an earlier experience, what’s going on now and where things could lead. This is a good fit when you keep noticing a pattern. For a small action to try today, choose [Next Step Tarot](/next-step-tarot).
 
 ### Six Cards
 

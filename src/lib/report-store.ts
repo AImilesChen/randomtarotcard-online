@@ -172,7 +172,7 @@ export const sampleFaq = [
     'Can I order a personal report now?',
     'The price is ' +
       reportPrice +
-      ' USD for one report of any spread size, with no subscription. You can read every chapter of all ten samples, save the PDFs and use the free six-card spread today. Check your cards for free. Review the order before paying through Stripe.',
+      ' USD for one report of any spread size, with no subscription. You can read every chapter of all eleven samples, save the PDFs and use the free six-card spread today. Check your cards for free. Review the order before paying through Stripe.',
   ],
   faq[2],
   faq[3],
@@ -196,7 +196,7 @@ export const sampleFaq = [
   ],
   [
     'What is included in the free samples?',
-    'All ten examples have eight chapters. Print any example or save it as a PDF in your browser. The three six-card examples also have seven-page PDFs. The chapters on hopes and fears and on support and obstacles share a page. You can read the complete story online, use the chapter links to jump ahead or open the PDF for a printable copy.',
+    'All eleven examples have eight chapters. Print any example or save it as a PDF in your browser. The three six-card examples also have seven-page PDFs. The chapters on hopes and fears and on support and obstacles share a page. You can read the complete story online, use the chapter links to jump ahead or open the PDF for a printable copy.',
   ],
   [
     'Can I change a sample question?',

@@ -4,9 +4,9 @@ Choose a spread by card count or topic.
 
 ## Which tarot spread should I use?
 
-### Why are there four three-card spreads?
+### Why are there five three-card spreads?
 
-Choose the timeline to trace a change over time. Choose Love, Career or Money when you want to explore a specific situation and find a next step.
+Choose the timeline to trace a change over time. Try Next Step to test one action and watch for a change. Choose Love, Career or Money when you want to explore a specific situation and find a next step.
 
 ### Career or Six-Card Decision?
 
@@ -68,4 +68,4 @@ Yes. The positions stay the same. If your deck uses different names or imagery, 
 
 Choose “Save in This Browser” after the reading. Open Saved Readings in the same browser profile to find your cards again. Your typed question stays out of the saved reading.
 
-[Back to all six spreads ↑](#spread-guide)
+[Back to all seven spreads ↑](#spread-guide)

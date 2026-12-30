@@ -48,6 +48,14 @@
     "primary_action": "Shuffle & Pick 3 Cards"
   },
   {
+    "route": "/next-step-tarot",
+    "file": "en/next.md",
+    "title": "Next Step Tarot – Free Situation, Action & Outcome Spread",
+    "meta_description": "What could you try next? Pick three tarot cards for your situation, an action and a possible outcome. Get a practical step and a sign to watch for.",
+    "h1": "Free Next Step Tarot Reading",
+    "primary_action": "Shuffle & Pick 3 Cards"
+  },
+  {
     "route": "/money-tarot",
     "file": "en/money.md",
     "title": "Free Money Tarot Reading – 3 Cards for Spending Habits",
@@ -74,8 +82,8 @@
   {
     "route": "/tarot-spreads",
     "file": "en/spreads.md",
-    "title": "Tarot Spreads – 6 Layouts and Card Positions",
-    "meta_description": "Compare six tarot spreads with numbered diagrams and sample questions. Learn what each position means, then try a free reading or use your own deck.",
+    "title": "Tarot Spreads – 7 Layouts and Card Positions",
+    "meta_description": "Compare seven tarot spreads with numbered diagrams and sample questions. Learn what each position means, then try a free reading or use your own deck.",
     "h1": "Tarot Spreads",
     "primary_action": "Compare spreads"
   },

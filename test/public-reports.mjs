@@ -83,7 +83,7 @@ try {
     await page.goto(origin + '/six-card-report');
     await page.locator('.sfActions [href="#samples"]').click();
     assert.ok(page.url().endsWith('#samples'));
-    for (const [id,n] of Object.entries({one:1,daily:1,yes:1,love3:3,career3:3,money3:3,three:3})) {
+    for (const [id,n] of Object.entries({one:1,daily:1,yes:1,love3:3,career3:3,money3:3,next3:3,three:3})) {
       await page.locator('#sample-'+id).click();
       const reader=page.locator('[data-reader="'+id+'"]');
       await reader.waitFor();
@@ -130,6 +130,7 @@ try {
     ['/love-tarot', 'love3', 3, 'love'],
     ['/career-tarot', 'career3', 3, 'career'],
     ['/three-card-tarot', 'three', 3, 'personal'],
+    ['/next-step-tarot', 'next3', 3, 'personal'],
     ['/money-tarot', 'money3', 3, 'personal'],
     ['/six-card-tarot', 'six', 6, 'personal'],
     ['/free-tarot-reading', 'one', 1, 'personal'],
@@ -293,7 +294,7 @@ try {
         }
       }
     }
-    if (['love3', 'career3', 'six'].includes(spread) && path !== '/free-tarot-reading') {
+    if (['love3', 'career3', 'next3', 'six'].includes(spread) && path !== '/free-tarot-reading') {
       const popup = page.waitForEvent('popup');
       await offer.locator('.offerSample').click();
       const tab = await popup;

@@ -26,7 +26,7 @@ const eligible =
   !document.querySelector('#question,meta[name="robots"]') &&
   document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ===
     location.origin + location.pathname;
-let replayAllowed = !['/money-tarot', '/tarot-card-combinations'].includes(landing.pathname.replace(/\/$/, '')) &&
+let replayAllowed = !['/next-step-tarot', '/money-tarot', '/tarot-card-combinations'].includes(landing.pathname.replace(/\/$/, '')) &&
   !document.querySelector('#find');
 let running = false;
 let onStart: (() => void) | undefined;
@@ -70,6 +70,7 @@ export function metric(event: Metric, tool?: string, spread?: string, mode?: str
       'generator',
       'love',
       'career',
+      'next',
       'money',
       'spreads',
       'free-reading',
@@ -81,7 +82,7 @@ export function metric(event: Metric, tool?: string, spread?: string, mode?: str
       'combinations',
       'detail',
     ].includes(tool) ||
-    (spread && !['one', 'three', 'love3', 'career3', 'money3', 'six', 'daily', 'yes'].includes(spread)) ||
+    (spread && !['one', 'three', 'love3', 'career3', 'money3', 'next3', 'six', 'daily', 'yes'].includes(spread)) ||
     (mode && !['manual', 'example', 'random', 'pick', 'direct', 'result', 'library'].includes(mode))
   )
     return false;
