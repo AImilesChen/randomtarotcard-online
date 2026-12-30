@@ -13,6 +13,15 @@ header {
   white-space: nowrap;
 }
 header a, footer a { color: inherit; text-decoration: none; }
+#feedbackFloat,.fbLink,#mobile-links .navInfo button,#fbAdmin {border:0;background:transparent;color:var(--gold);font:600 15px DM,sans-serif;cursor:pointer;min-height:44px}
+#mobile-links .navInfo {flex-wrap:wrap;gap:4px 16px}
+#feedbackFloat {position:fixed;z-index:7;right:24px;bottom:24px;border-radius:30px;border:1px solid #a88b60;background:#211b35;display:flex;align-items:center;gap:9px;box-shadow:0 6px 26px #06051c60;padding:10px 18px}
+#feedbackFloat:hover{background:#352849}
+.fbLink:hover,#fbAdmin:hover{text-decoration:underline}
+#fbAdmin:not([hidden]){display:flex;align-items:center;padding:6px 14px}
+body:has(dialog[open],#stage .selecting,#picker:not([hidden]),#mobile-links:popover-open,form:focus-within) #feedbackFloat{display:none}
+@media(max-width:890px),print{#feedbackFloat{display:none}}
+@media print{[data-feedback]{display:none!important}}
 header :is(a,button,summary):focus-visible, footer :is(a,button):focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: -2px;

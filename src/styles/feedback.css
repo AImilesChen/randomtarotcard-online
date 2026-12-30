@@ -1,0 +1,237 @@
+.fbDialog {
+  width: min(470px, 100% - 28px);
+  padding: 30px;
+  text-align: left;
+  background: linear-gradient(145deg, #30233f, #19182f 67%);
+  border-color: #917655;
+  color: var(--ivory);
+  overscroll-behavior: contain;
+}
+.fbDialog h2 {
+  margin: 7px 0 20px;
+  color: var(--ivory);
+  font: 600 38px/1.12 var(--serif);
+  text-align: left;
+}
+.fbKicker {
+  font:
+    700 11px DM,
+    sans-serif;
+  color: var(--gold);
+  letter-spacing: 1.5px;
+}
+.fbX {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  font-size: 24px;
+  width: 44px;
+  height: 44px;
+  color: var(--mist);
+  background: none;
+  border: none;
+}
+.fbDialog fieldset {
+  padding: 0;
+  border: none;
+  margin: 0;
+  min-width: 0;
+}
+.fbFields {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.fbDialog label {
+  display: block;
+  color: var(--ivory);
+  font:
+    600 15px/1.45 DM,
+    sans-serif;
+  min-width: 0;
+}
+.fbDialog label span,
+.fbDialog small {
+  color: var(--mist);
+  font:
+    400 13px/1.45 DM,
+    sans-serif;
+}
+.fbDialog :is(textarea, input[type="email"], select),
+.fbMine textarea {
+  display: block;
+  width: 100%;
+  font:
+    400 16px/1.45 DM,
+    sans-serif;
+  min-height: 46px;
+  padding: 10px 12px;
+  color: var(--ivory);
+  background: #100f24;
+  border: 1px solid #766988;
+  border-radius: 10px;
+  margin-top: 6px;
+  resize: vertical;
+}
+.fbDialog :is(textarea, input, select):focus,
+.fbMine textarea:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.fbDialog textarea {
+  max-height: 30dvh;
+}
+.fbHint {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin: 8px 0 17px;
+}
+.fbLength {
+  white-space: nowrap;
+}
+.fbDialog .fbChannel {
+  display: block;
+  margin: 7px 0 0;
+}
+.fbHelp:not([hidden]) {
+  display: block;
+  margin: -3px 0 15px;
+}
+.fbDialog .btn {
+  max-width: none;
+  width: 100%;
+  margin: 19px 0 0;
+  min-height: 49px;
+}
+.fbDialog .fbError:not(:empty) {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #ffc4b2;
+}
+.fbDialog input.fbTrap {
+  position: absolute;
+  left: -10000px;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.fbMine {
+  color: var(--mist);
+}
+.fbIntro {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.fbIntro p {
+  margin: 0;
+  flex: 1 1 200px;
+}
+.fbIntro .btn,
+.fbThread .btn {
+  width: auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 15px;
+}
+.fbTicket.mhPanel {
+  padding: 22px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 12px;
+  gap: 8px;
+  color: var(--ivory);
+  font: inherit;
+}
+.fbTicket:hover {
+  border-color: var(--gold);
+}
+.fbTicket span,
+.fbTicket small:last-child {
+  grid-column: 1/-1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--mist);
+}
+.fbStage {
+  color: var(--gold);
+}
+.fbThread article {
+  margin: 16px 0;
+  padding: 18px;
+  background: #110f24;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.fbThread .fbReply {
+  background: #302642;
+  border-color: #625174;
+}
+.fbThread strong {
+  color: var(--gold);
+  margin-right: 10px;
+}
+.fbThread article p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 8px 0 0;
+  color: var(--ivory);
+}
+.fbThread form {
+  margin-top: 24px;
+}
+.fbThread textarea {
+  max-height: 230px;
+}
+@media (max-width: 540px) {
+  .fbTicket.mhPanel {
+    display: flex;
+    flex-direction: column;
+    padding: 17px;
+  }
+  .fbTicket span {
+    max-width: 100%;
+  }
+  .fbThread article small {
+    display: block;
+  }
+}
+.fbSuccess a {
+  color: var(--gold);
+}
+@media (max-width: 600px) {
+  .fbDialog {
+    margin: auto 0 0;
+    width: 100%;
+    padding: 25px 20px max(22px, env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+    max-height: 94dvh;
+  }
+  .fbDialog h2 {
+    font-size: 33px;
+    margin-bottom: 16px;
+  }
+  .fbDialog select {
+    padding-inline: 7px;
+  }
+  .fbFields {
+    gap: 8px;
+  }
+}
+@media (max-width: 365px) {
+  .fbFields {
+    grid-template-columns: 1fr;
+  }
+  .fbDialog textarea {
+    height: 92px;
+  }
+}

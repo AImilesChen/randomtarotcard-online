@@ -9,6 +9,7 @@ const tabs=[
  ['journal','Tarot Journal','M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16 M8 14h2 M14 14h2 M8 17h2'],
  ['saved','Saved Readings','M6 4h12v17l-6-4-6 4z'],
  ['orders','Order History','M3 12a9 9 0 1 0 2-5 M3 3v5h5 M12 7v5l3 2'],
+ ['feedback','My Feedback','M5 18H3V4h18v14h-9l-7 4z M7 9h10 M7 13h6'],
  ['settings','Settings','M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M4 21a8 7 0 0 1 16 0']
 ];
 ---
@@ -25,6 +26,7 @@ const tabs=[
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d}/></svg>{label}
           </a>)}
         </nav>
+        <a id="fbAdmin" hidden href="/admin" lang="zh-CN">管理后台 ↗</a>
         <button id="signOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6 M9 12h12 M17 8l4 4-4 4"/></svg>Sign out</button>
       </aside>
       <div class="mhMain">

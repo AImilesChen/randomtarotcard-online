@@ -43,6 +43,7 @@ const data = detail ? cards.find((c) => c.id === name) : null;
         </nav>
         <article class="prose">
           <h1 class:list={{ aboutTitle: about }}>{page.h1}</h1>
+          {name==='contact' && <button type="button" class="btn primary" data-feedback="" aria-haspopup="dialog">Share feedback</button>}
           {about ? (
             <>
               <div

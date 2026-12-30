@@ -110,6 +110,31 @@ const home = tool === 'home',
 const mobile = matchMedia('(max-width: 760px)');
 setupNavigation();
 setupAccount();
+if(import.meta.env.PUBLIC_REPORT_PILOT!=='1'){
+  const floating=document.querySelector<HTMLButtonElement>('#feedbackFloat');
+  if(floating){
+    const visible=new Set<Element>();
+    const update=()=>{floating.hidden=!!visible.size|| (location.pathname==='/'&&!document.querySelector('#stage .result'))};
+    const observer=new IntersectionObserver(entries=>{
+      for(const e of entries)e.isIntersecting?visible.add(e.target):visible.delete(e.target);
+      update();
+    });
+    for(const e of document.querySelectorAll('footer,.guideEnd'))observer.observe(e);
+    const result=document.querySelector('#stage');
+    if(result)new MutationObserver(()=>{
+      for(const e of visible)if(!e.isConnected)visible.delete(e);
+      result.querySelectorAll('.fbLink,#reportCheckout').forEach(e=>observer.observe(e));update();
+    }).observe(result,{childList:true});
+    update();
+  }
+  document.addEventListener('click',async e=>{
+    const trigger=(e.target as Element)?.closest<HTMLElement>('[data-feedback]');
+    if(!trigger)return;
+    endReplay();
+    try{const {compose}=await import('./feedback');compose(trigger)}
+    catch{notice('Feedback is offline. Try Contact.')}
+  });
+}
 if (tool || pairTool || el('#library'))
   enableMeaningReturn(
     () => {
@@ -888,7 +913,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   const isGuided = guidedSpread(r.spread) || r.spread === 'three';
   show(`<section class="scene result${isGuided ? ' guidedResult' : ''}${r.spread === 'three' ? ' timelineResult' : ''}">${lead}${body}${r.cards.length > 1 ? compact : panel}
     <div class="actions">${guide ? '' : isGuided ? controls + next + '<a href="/tarot-spreads">Try Another Spread →</a>' : (dayNote && from === 'own') ? controls + next : next + controls}
-    <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div>${privateOffer}</section>`);
+    <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div>${privateOffer}<button type="button" class="fbLink" data-feedback="">Give feedback</button></section>`);
   if (panel) clearOffer = bindOffer(stage, r, optionalText, tool, from === 'saved' ? savedEntry?.ref : undefined);
   if (daily && from==='own' && journalDay) {
     try {

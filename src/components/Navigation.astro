@@ -47,6 +47,6 @@ const report = link('/six-card-report');
     </details>
     <a {...link(libraryHref)}>{libraryLabel}<span aria-hidden="true">→</span></a>
     <a {...report} class="navReportLink">Personal Report <span aria-hidden="true">✦</span></a>
-    <div class="navInfo"><a {...link('/about')}>About</a><a {...link('/contact')}>Contact</a></div>
+    <div class="navInfo"><a {...link('/about')}>About</a><a {...link('/contact')}>Contact</a>{shop && <button type="button" data-feedback="" aria-haspopup="dialog">Feedback</button>}</div>
   </nav>
 </header>

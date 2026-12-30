@@ -12,7 +12,7 @@ const ids=new Set(document.body.dataset.ids!.split(','));
 const date=(n:number|Date)=>new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric'}).format(n);
 const library=<T>(action:string,fields:Record<string,unknown>={})=>request<T>('library',{action,...fields});
 let profile:Profile, version=0, timer=0;
-const labels:Record<string,string>={reports:'My Reports',journal:'Tarot Journal',saved:'Saved Readings',orders:'Order History',settings:'Settings',missing:'Missing a report?'};
+const labels:Record<string,string>={feedback:'My Feedback',reports:'My Reports',journal:'Tarot Journal',saved:'Saved Readings',orders:'Order History',settings:'Settings',missing:'Missing a report?'};
 const status:Record<string,string>={ready:'Ready',queued:'Preparing',working:'In progress',retry:'Preparing',review:'Under review',refunding:'Refund pending',refunded:'Refunded',deleted:'Report deleted',expired:'Expired'};
 const themes:Record<string,string>={general:'Personal',growth:'Personal Growth',love:'Love',career:'Career',money:'Money'};
 function el<K extends keyof HTMLElementTagNameMap>(tag:K,cls='',txt=''){
@@ -220,14 +220,14 @@ function settings(){
   const deletion=el('section','mhPanel');
   const controls=el('div','mhTools');
   controls.append(btn('Delete account',()=>confirmAction(controls,'Delete your account and all synced readings? This cannot be undone.','Delete permanently',()=>leave(true)),'mhDanger'));
-  deletion.append(el('h3','','Delete account'),el('p','','This signs you out everywhere and removes synced readings and account links. Browser copies and payment records remain. You can still recover unexpired reports by email.'),controls);
+  deletion.append(el('h3','','Delete account'),el('p','','This signs you out everywhere and removes synced readings, feedback conversations and account links. Browser copies and payment records remain. You can still recover unexpired reports by email.'),controls);
   body.append(box,deletion);
 }
 async function render(quiet=false,notice=''){
   const v=++version;
   closeJournal();
   clearTimeout(timer);
-  const match=location.hash.match(/^#(reports|orders|saved|settings|missing|journal)(?:\/(today|\d{1,6}))?$/);
+  const match=location.hash.match(/^#(reports|orders|saved|settings|missing|journal|feedback)(?:\/(today|\d{1,6}))?$/);
   const tab=match?.[1]||'reports';
   const offset=Number(match?.[2])||0;
   hub.classList.toggle('jGuest',tab==='journal' && !signedIn());
@@ -259,6 +259,17 @@ async function render(quiet=false,notice=''){
       if(a.dataset.section===(tab==='missing'?'reports':tab))a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     }
+    const admin=side.querySelector<HTMLAnchorElement>('#fbAdmin')!;
+    admin.hidden=true;
+    void import('./support-api').then(m=>m.access()).then(a=>{
+      if(v===version)admin.hidden=!a.admin
+    }).catch(()=>{});
+    if(tab==='feedback'){
+      const wrap=el('section','fbMine');body.replaceChildren(top,wrap);
+      const m=await import('./my-feedback');
+      if(v===version)await m.myFeedback(wrap);
+      return;
+    }
     if(tab==='settings'||tab==='missing'){body.replaceChildren(top);if(tab==='missing')missing();else settings();return;}
     if(tab==='journal')await showJournal(true);
     else if(tab==='saved')await saved(v);
@@ -271,6 +282,7 @@ async function render(quiet=false,notice=''){
 }
 const signOut=hub.querySelector<HTMLButtonElement>('#signOut')!;
 signOut.onclick=()=>{if(discard())void perform(signOut,()=>leave());};
+window.addEventListener('rtc-feedback-saved',()=>{if(location.hash==='#feedback')void render()});
 window.addEventListener('hashchange',e=>{
   if(!discard()){history.replaceState(null,'',e.oldURL);return;}
   window.scrollTo(0,0);void render();});
@@ -280,6 +292,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){clearTimeout(timer);return;}
   if(location.hash.startsWith('#journal') && hub.classList.contains('jGuest')===!signedIn())return;
   if(!signedIn())guest();
+  else if(location.hash==='#feedback')return;
   else if(!['#missing','#settings'].includes(location.hash))void render();
 });
 void render();

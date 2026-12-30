@@ -2,6 +2,8 @@
 
 **mileschen** runs Random Tarot Card from mainland China for adults around the world. The site is in English.
 
+Use Share feedback for suggestions, site issues or corrections. Sign in to follow up in [My Feedback](/my-account#feedback), or add a reply email as a guest. Leave out private readings and payment information.
+
 ## Help with a paid report
 
 [Open My Reports](/my-reports) to check the status of a payment or [request a new private link](/my-reports#recover). You do not need to buy the report again.

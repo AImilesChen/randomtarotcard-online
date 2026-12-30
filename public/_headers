@@ -159,6 +159,12 @@ https://randomtarotcard-online.chenminjian08.workers.dev/*
 /tarot-card-meanings/*
   Cache-Control: public, no-transform, no-cache
 
+/admin
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; object-src 'none'
+
 /my-account
   Cache-Control: private, no-store
   X-Robots-Tag: noindex, nofollow

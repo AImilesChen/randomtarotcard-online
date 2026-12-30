@@ -29,6 +29,18 @@ const eligible =
 let replayAllowed = !['/next-step-tarot', '/money-tarot', '/tarot-card-combinations'].includes(landing.pathname.replace(/\/$/, '')) &&
   !document.querySelector('#find');
 let running = false;
+let counter: {report(event:string):void;stop():void}|undefined;
+let pending:string[]=[];
+function startCounter(){
+  if (!window.crypto?.randomUUID || readChoice()!==true) return;
+  const permitted=()=>running&&readChoice()===true;
+  void import('./traffic').then(({trackTraffic})=>{
+    if(!permitted())return;
+    counter=trackTraffic(landing,permitted);
+    for (const name of pending) counter?.report(name);
+    pending=[];
+  }).catch(()=>{pending=[]});
+}
 let onStart: (() => void) | undefined;
 type Metric =
   | 'report_offer_viewed'
@@ -87,6 +99,9 @@ export function metric(event: Metric, tool?: string, spread?: string, mode?: str
   )
     return false;
   try {
+    if(event==='draw_completed'||event==='report_offer_viewed'||event==='report_checkout_started'){
+      try{if(counter)counter.report(event);else if(pending.length<20)pending.push(event)}catch{/* Optional counts never block the tool. */}
+    }
     browser.gtag?.('event', event, {
       tool,
       ...(spread && { spread }),
@@ -132,6 +147,7 @@ function start() {
   if (campaign && location.href === landing.href) history.replaceState(history.state, '', location.pathname);
   if (location.search) return;
   running = true;
+  startCounter();
   const layer = (browser.dataLayer ??= []);
   const tag: Tag = function () {
     layer.push(arguments);
@@ -239,6 +255,10 @@ export function setupAnalytics(whenReady?: () => void) {
         browser.clarity?.('consentv2', { analytics_Storage: 'denied', ad_Storage: 'denied' });
         endReplay();
       }
+      counter?.stop();
+      counter=undefined;
+      pending=[];
+      try{localStorage.removeItem('rtc:traffic:v1')}catch{/* storage blocked */}
       clearCookies();
       if (running) {
         running = false;
