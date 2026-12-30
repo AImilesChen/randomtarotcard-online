@@ -1,3 +1,15 @@
+.sfShort { margin: 28px auto 42px; display: grid; gap: 14px; }
+@media(min-width: 860px) {
+  .sfShort { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .sfShort a { grid-column: span 3; }
+  .sfShort a:nth-child(-n+3) { grid-column: span 2; }
+}
+#reports .sfShort a { display:flex; align-items:center; gap:16px; padding:18px; text-align:left; border:1px solid #554861; border-radius: 14px; background:linear-gradient(130deg,#2a203b,#17162c); color:var(--ivory); font:600 22px/1.15 var(--serif); text-decoration:none; }
+#reports .sfShort a:hover, #reports .sfShort a:focus-visible { border-color:var(--gold); }
+.sfShort img { border-radius:4px; flex:none; }
+#reports .sfShort small { display:block; color:var(--gold); font:600 13px/1.3 DM,sans-serif; margin-bottom:7px; }
+.sfShort span:last-child { color:var(--gold); margin-left:auto; }
+#reports .sfSixHeading { text-align:center; margin: 30px 0 22px; font:600 34px/1.1 var(--serif); }
 #storeFront {
   font:
     400 17px/1.65 DM,

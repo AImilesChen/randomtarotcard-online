@@ -31,6 +31,9 @@ let replayAllowed = !['/money-tarot', '/tarot-card-combinations'].includes(landi
 let running = false;
 let onStart: (() => void) | undefined;
 type Metric =
+  | 'report_offer_viewed'
+  | 'report_sample_opened'
+  | 'report_checkout_started'
   | 'draw_mode_selected'
   | 'deck_shuffled'
   | 'deck_browsed'

@@ -1,0 +1,515 @@
+[
+  {
+    "id": "one",
+    "topic": "One-card reading",
+    "title": "Should I show anyone my first draft?",
+    "context": "I write in the quiet hour before the house wakes up. A friend has offered to read my unfinished story. I’m worried I’ll spend that hour trying to please them.",
+    "cards": [
+      "the-hermit"
+    ],
+    "insight": "The Hermit holds a light close enough to see a few steps. You can offer your friend a similarly small view. A reader can tell you when they became curious without taking the pencil out of your hand.",
+    "ask": "What would you like a second pair of eyes to notice?",
+    "notes": [
+      "The lantern illuminates a patch of ground. Think of one scene where you’ve lost your footing, perhaps the moment your two characters stop talking."
+    ],
+    "want": [
+      "A small circle of light",
+      "The first hour of the day is doing two jobs. It gives you time to write and a little privacy to write badly. Keep those jobs together for now.",
+      "Read yesterday’s scene aloud after breakfast. Mark the place your voice speeds up to get through it. That might be a useful passage to share."
+    ],
+    "support": [
+      "The edge of the mountain",
+      "The Hermit stands on high ground, a place that offers perspective and very little company. Solitude can help a new idea grow. It can also make a familiar gap hard to see.",
+      "A reader who doesn’t know the ending may spot the missing clue in a minute. You still decide whether it belongs there."
+    ],
+    "pattern": [
+      "Who gets the first word?",
+      "Imagine opening a page of suggestions at dawn. Which idea would be easiest to hear then, yours or your friend’s?",
+      "An experiment in timing could protect the independence you like about writing early.",
+      "What would happen if you wrote tomorrow’s paragraph before opening any comments?",
+      "Put your own idea on the page first. Later, see which suggestion makes you want to return to the story."
+    ],
+    "paths": [
+      [
+        "Share one scene",
+        "Send the argument without the chapters around it. Ask where each character’s intention becomes clear.",
+        "Your friend may miss a reference an earlier chapter explains.",
+        "If they point to the exact line where they got lost, you have something concrete to test."
+      ],
+      [
+        "Keep one more week private",
+        "Finish a rough ending, then revisit the scene with that destination in mind.",
+        "You’ll have to live with the uncertainty a little longer.",
+        "Set a date to reconsider sharing so that the pause has an end."
+      ]
+    ],
+    "scriptsTitle": "An invitation with a boundary",
+    "scripts": [
+      [
+        "For one scene",
+        "Would you read these two pages and mark the first place you wanted to know what happens next? I’m saving line edits for later."
+      ],
+      [
+        "For a little more time",
+        "I’d love your eyes on this once I have an ending. Can I check back on Sunday?"
+      ]
+    ],
+    "check": [
+      "Choose a passage you’re comfortable sharing.",
+      "Name one kind of feedback you want.",
+      "Decide when to read the reply."
+    ],
+    "week": [
+      "Write for ten minutes before looking at yesterday’s work.",
+      "Read the dialogue aloud.",
+      "Mark a line that needs a listener.",
+      "Draft your own version of the missing clue.",
+      "Send the scene or give the ending another morning.",
+      "Read the page away from your desk.",
+      "Compare the two versions and keep the one that makes you curious."
+    ],
+    "closing": "Which part of the story feels more like yours after this week?"
+  },
+  {
+    "id": "three",
+    "topic": "Past, present, future",
+    "title": "Could our Sunday dinners work again?",
+    "context": "My siblings used to come over every Sunday. We scattered across town and stopped meeting. I miss those dinners, but I remember spending the entire afternoon in the kitchen.",
+    "cards": [
+      "six-of-cups",
+      "two-of-pentacles",
+      "three-of-wands"
+    ],
+    "insight": "The Six of Cups offers a flower, the Two of Pentacles keeps both hands busy and the Three of Wands looks out over distance. Together they raise a practical question about the tradition you want to bring back. How much time at the table did the old arrangement actually give you?",
+    "ask": "Which ten minutes of a Sunday dinner would you most like to repeat?",
+    "notes": [
+      "The Six of Cups recalls a gesture of welcome. Perhaps the part you miss is the door opening and everyone talking at once.",
+      "The Two of Pentacles puts preparation and conversation in competition. Both ask for your attention at the same time.",
+      "The Three of Wands suggests looking beyond your kitchen. A shared halfway point could change who finds it easy to come."
+    ],
+    "want": [
+      "When the cook misses the story",
+      "Memory has a way of saving the laughter and cropping out the washing up. Try recalling where you were standing the last time someone told a really good story.",
+      "If you were carrying plates between rooms, a simpler meal might bring you closer to the evening you remember."
+    ],
+    "support": [
+      "A different view of distance",
+      "The ships behind the juggler become the focus of the figure looking out to sea. An inconvenient trip can become part of the plan once someone names it.",
+      "Ask which journey is hardest on Sunday evening. A lunch near a bus stop may be easier than another late dinner."
+    ],
+    "pattern": [
+      "The invitation sets the pattern",
+      "“Come over for dinner” gives everyone a time and a place. It can also quietly assign you every task.",
+      "Try naming what you can offer before anyone starts choosing dishes.",
+      "What could you comfortably offer even on a tiring weekend?",
+      "That answer can set the size of the first gathering. Let the second one depend on what everyone learns."
+    ],
+    "paths": [
+      [
+        "Open your kitchen",
+        "Make soup and ask someone to bring bread and a second person to clear up.",
+        "Your home still takes the wear and tear.",
+        "Notice whether you get to sit down before the soup cools."
+      ],
+      [
+        "Meet halfway",
+        "Choose a park with tables and invite everyone to bring their own lunch.",
+        "Weather and travel can make plans uncertain.",
+        "Check how many people can stay for a conversation after eating."
+      ]
+    ],
+    "scriptsTitle": "Two invitations to try",
+    "scripts": [
+      [
+        "A shorter Sunday",
+        "I miss catching up. I can make soup at noon if someone brings bread and someone else handles dishes. Who’s free?"
+      ],
+      [
+        "A change of place",
+        "Could we try lunch by the station on Sunday? Let’s bring our own food and spend an hour together."
+      ]
+    ],
+    "check": [
+      "Check the journey home.",
+      "Offer one job you can take on.",
+      "Leave room for someone to suggest another day."
+    ],
+    "week": [
+      "Write down a favorite memory.",
+      "List the jobs behind that moment.",
+      "Circle the one you most want to share.",
+      "Ask about travel times.",
+      "Suggest two possible meeting places.",
+      "Send a short invitation.",
+      "Notice who helped shape the next gathering."
+    ],
+    "closing": "What would make you look forward to hosting a second time?"
+  },
+  {
+    "id": "love3",
+    "topic": "Love",
+    "title": "Do I want a second date, or more time?",
+    "context": "We took a long walk and I liked how easy it was to talk. I didn’t feel much of a spark. I’m still getting used to dating again and there’s an invitation for Friday.",
+    "cards": [
+      "ace-of-wands~r",
+      "ten-of-swords~r",
+      "eight-of-pentacles"
+    ],
+    "insight": "Two reversed cards put a question mark beside the pace of this beginning. The Eight of Pentacles brings the scale down to a single exchange. You might learn more by noticing whether you want to hear the end of a story from that walk than by trying to picture a whole relationship.",
+    "ask": "If there were no Friday deadline, what would you be curious to ask?",
+    "notes": [
+      "The reversed Ace of Wands leaves space for interest to arrive slowly. You are allowed to notice that it might never arrive.",
+      "The reversed Ten of Swords raises the possibility that an old ending has become your measure of readiness. A quiet walk is a small piece of evidence about the present.",
+      "The Eight of Pentacles turns listening into a practice. Try one follow-up question and notice how it feels to stay with the answer."
+    ],
+    "want": [
+      "The second date is a small decision",
+      "You enjoyed the ease of talking. That gives you one reason to be curious. The absence of a spark matters too, especially if the idea of another date feels like a duty.",
+      "Try finishing two sentences separately. “I would enjoy…” and “I feel I should…” Which one has Friday in it?"
+    ],
+    "support": [
+      "A skill you can take either way",
+      "Look at the coins the craftsperson has already finished. Each is separate. You can learn something about the way you like to meet people even if this particular invitation goes no further.",
+      "Listening includes hearing your own answer. A pause in the conversation can give you time to notice it."
+    ],
+    "pattern": [
+      "The test that keeps changing",
+      "If readiness means never thinking about a previous relationship, every reminder can send you back to the beginning.",
+      "A more specific test might be whether you can pay attention to this person for half an hour and say goodbye when you want to.",
+      "How much time would you freely choose to spend together?",
+      "A short answer is enough. There is no requirement to go on another date to justify a no."
+    ],
+    "paths": [
+      [
+        "Offer a short coffee",
+        "Choose a daytime meeting with a clear end. Ask about the story you remember from the walk.",
+        "Another meeting could leave you just as uncertain.",
+        "Afterward, see whether there’s something you genuinely want to tell them."
+      ],
+      [
+        "Take Friday back",
+        "Decline the invitation while you work out what you want from dating right now.",
+        "The other person may choose to move on.",
+        "Notice whether a free Friday brings relief, disappointment or a little of both."
+      ]
+    ],
+    "scriptsTitle": "An honest reply",
+    "scripts": [
+      [
+        "If you’re curious",
+        "I enjoyed our walk. I’d like to keep things slow. Would a short coffee on Friday work for you?"
+      ],
+      [
+        "If you need space",
+        "Thanks for asking. I’m going to pass on Friday. I need a little time to myself and don’t want to keep you waiting."
+      ]
+    ],
+    "check": [
+      "Choose the reply you mean today.",
+      "Remove any promise you’re unsure about.",
+      "Check that the time feels comfortable."
+    ],
+    "week": [
+      "Remember one part of the walk you enjoyed.",
+      "Name one moment you felt unsure.",
+      "Choose how long you’d like a meeting to last.",
+      "Draft a reply in your own voice.",
+      "Send it when you’re ready.",
+      "Make time for something familiar.",
+      "Look back at how easy it was to say what you wanted."
+    ],
+    "closing": "What did you learn about the pace that lets you feel present?"
+  },
+  {
+    "id": "career3",
+    "topic": "Career",
+    "title": "Should I volunteer to lead the next workshop?",
+    "context": "I usually take notes at our team workshops. I’d like to lead one, but the last facilitator ended up writing the slides, running the meeting and chasing every action afterward.",
+    "cards": [
+      "queen-of-swords",
+      "ten-of-wands",
+      "page-of-pentacles"
+    ],
+    "insight": "The Queen of Swords has a clear line of sight. The figure carrying ten wands can barely see the road. Your strongest contribution might be framing one useful question for the group. Taking responsibility for every detail could make it much harder to hear the answers.",
+    "ask": "Which part of leading would you like to practice in front of the team?",
+    "notes": [
+      "The Queen of Swords holds out a hand while keeping the blade upright. A clear invitation can make room for a different opinion.",
+      "The Ten of Wands bundles many small duties into one awkward load. Separate facilitating from preparing the room and recording decisions.",
+      "The Page of Pentacles studies one coin. A short segment gives you a single skill to observe."
+    ],
+    "want": [
+      "The invisible second job",
+      "As the usual note taker, you may be the first person people look to when nobody has opened a document. Imagine trying to capture a disagreement while deciding whose voice the room needs next.",
+      "Name the note taker before the meeting begins. That gives your attention somewhere specific to go."
+    ],
+    "support": [
+      "One question with a visible result",
+      "The Page offers a useful scale for the trial. Pick one agenda item where people need to choose between two proposals.",
+      "At the end, ask someone else to state the choice in their own words. Their answer will tell you more than a polite round of applause."
+    ],
+    "pattern": [
+      "What counts as leading?",
+      "A beautifully finished slide deck is easy to point to. Helping two colleagues see where they agree can be much harder to describe.",
+      "Decide in advance which sign of progress you’ll look for. A newly named disagreement can be progress too.",
+      "What should someone walking out of the room be able to explain?",
+      "Put that sentence at the top of your notes. Use it to bring the discussion back when a side issue grows."
+    ],
+    "paths": [
+      [
+        "Lead one item",
+        "Ask for fifteen minutes and a separate recorder. Open with the choice the team faces.",
+        "You’ll have limited time to recover if the conversation drifts.",
+        "Leave two minutes for a participant to summarize."
+      ],
+      [
+        "Shadow the facilitator",
+        "Offer to design the opening question and observe how the current lead handles disagreement.",
+        "You get less practice speaking in front of the room.",
+        "Ask for the first segment of the next session if this one goes well."
+      ]
+    ],
+    "scriptsTitle": "Ask for a defined role",
+    "scripts": [
+      [
+        "To the organizer",
+        "Could I lead the first decision on Thursday? I’d like to practice keeping the discussion focused. Can someone else capture notes?"
+      ],
+      [
+        "To a colleague",
+        "Would you listen for the point where the choice became clear and tell me what helped?"
+      ]
+    ],
+    "check": [
+      "Check your preparation time.",
+      "Agree on who follows up.",
+      "Choose one person to ask for feedback."
+    ],
+    "week": [
+      "Pick an agenda item.",
+      "Write the decision in plain language.",
+      "Ask for a recorder.",
+      "Rehearse the first minute.",
+      "Try the segment or observe a colleague.",
+      "Compare the summary with your original question.",
+      "Choose one facilitation habit to practice again."
+    ],
+    "closing": "Which responsibility helped you lead, and which one got in the way?"
+  },
+  {
+    "id": "money3",
+    "topic": "Money habits",
+    "title": "Why do I always offer to cover the birthday gift?",
+    "context": "I love organizing birthdays for my friends. Sometimes I offer to take care of everything and then feel awkward when someone asks how to help. I want the celebrations to feel shared.",
+    "cards": [
+      "six-of-pentacles",
+      "four-of-pentacles",
+      "page-of-cups"
+    ],
+    "insight": "In the Six of Pentacles one hand holds scales while the other gives. That is a lot for one person to coordinate. The Four holds tight, and the Page brings a surprising idea in a cup. A birthday tradition could change simply by letting a friend invent part of it.",
+    "ask": "Which piece of the surprise would be fun to give away?",
+    "notes": [
+      "The Six of Pentacles draws attention to the moment you offer. You may be deciding what everyone’s role will be in a single sentence.",
+      "The Four of Pentacles shows how hard it can be to loosen your grip once the plan feels like yours.",
+      "The Page of Cups makes room for an unexpected contribution, perhaps a voice note or a drawing."
+    ],
+    "want": [
+      "The pleasure of being prepared",
+      "It feels good to have an answer when the group chat goes quiet. A quick offer can save everyone a moment of awkwardness.",
+      "It can also close the very opening another person needed. Recall the last time someone asked to help. Was there a real task still available?"
+    ],
+    "support": [
+      "An invitation with room for surprise",
+      "The Page looks into the cup and finds a fish. A friend might bring an idea you would never have planned.",
+      "Consider leaving one part of the celebration completely open. Let the person who volunteers decide what it looks like."
+    ],
+    "pattern": [
+      "The pause before volunteering",
+      "Try recalling the words you typically type first. “I’ve got it” may come almost automatically when a birthday appears on the calendar.",
+      "Replace that line in a draft and read both versions aloud. Notice which one gives a friend something to respond to.",
+      "What would I say if I trusted someone else to start?",
+      "This is an exercise in communication. Keep any spending decisions separate from the cards."
+    ],
+    "paths": [
+      [
+        "Share the planning",
+        "Offer to collect memories and invite another person to organize the surprise.",
+        "You may need to let a detail turn out differently from what you pictured.",
+        "See whether someone suggests a next step without a reminder."
+      ],
+      [
+        "Try a group story",
+        "Ask everyone for one sentence about a favorite shared moment and put them together in a card.",
+        "Collecting replies can become another solo job.",
+        "Ask someone else to gather the final messages."
+      ]
+    ],
+    "scriptsTitle": "Open the group chat",
+    "scripts": [
+      [
+        "Leave a role open",
+        "I’d love to write the birthday card this time. Who has an idea for how we could celebrate together?"
+      ],
+      [
+        "Welcome an offer",
+        "Yes, I’d love some help. Would you like to choose how we present the messages?"
+      ]
+    ],
+    "check": [
+      "Leave out amounts and private details.",
+      "Make participation optional.",
+      "Give people time to suggest an idea."
+    ],
+    "week": [
+      "Recall the last group celebration.",
+      "Identify the moment you took over.",
+      "List two contributions that involve time or creativity.",
+      "Draft an invitation.",
+      "Let someone else answer first.",
+      "Notice what was easier to share.",
+      "Choose a tradition you want to repeat."
+    ],
+    "closing": "When did the celebration start to feel like something you made together?"
+  },
+  {
+    "id": "daily",
+    "topic": "Daily Tarot",
+    "title": "How can I leave work at work today?",
+    "context": "I work at the kitchen table. By dinner the laptop is closed, but I’m still answering imaginary messages in my head. I have ten minutes between finishing and starting dinner.",
+    "cards": [
+      "temperance"
+    ],
+    "insight": "Temperance has a foot on land and a foot in water. The space between those two places is small enough to cross in a step. Your ten minutes could serve as a crossing too, even when the room stays the same.",
+    "ask": "What would make the table feel like a place to eat again?",
+    "notes": [
+      "Water moves between two cups. Watch the small distance it travels. A closing ritual could be as short as moving the last unfinished thought onto a scrap of paper."
+    ],
+    "want": [
+      "Where the next task goes",
+      "An unfinished reply can follow you into dinner because you still need to remember the first sentence. Write that sentence down for tomorrow.",
+      "Put the note inside the closed laptop. Now there’s a place to pick up the thought in the morning."
+    ],
+    "support": [
+      "A change you can see",
+      "A cup on the left and a cup on the right give the water a clear destination. Give your work things a destination too, even if it’s a chair beside the table.",
+      "Choose something that belongs to the evening and put it where the laptop was. A plate or a glass of water will do."
+    ],
+    "pattern": [
+      "When a ritual becomes a chore",
+      "It would be easy to fill ten minutes with a checklist and arrive at dinner still thinking about tasks. Try just one change today.",
+      "If a work thought comes back, notice whether it needs a note or whether you can let it pass.",
+      "What is the shortest ending I would still recognize on a busy day?",
+      "Keep that version for the next evening you finish late."
+    ],
+    "paths": [
+      [
+        "Leave a written cue",
+        "Write one sentence about where to begin tomorrow, then close the laptop.",
+        "Writing can pull you into finishing the task.",
+        "Stop after the first sentence, even if it looks rough."
+      ],
+      [
+        "Change the table",
+        "Put the work things away and set out one thing for dinner.",
+        "A physical change may leave a loose end in your thoughts.",
+        "Notice what you’re thinking about when you sit down."
+      ]
+    ],
+    "scriptsTitle": "A closing line",
+    "scripts": [
+      [
+        "To a teammate",
+        "I’m finishing here for today. I’ve marked the paragraph where I’ll pick up tomorrow."
+      ],
+      [
+        "To someone at home",
+        "I need a minute to put work away. Then I’d love to hear about your day."
+      ]
+    ],
+    "check": [
+      "Check for a real commitment you made.",
+      "Keep tomorrow’s promise small.",
+      "Choose words that sound natural."
+    ],
+    "week": [
+      "Try the one-sentence note.",
+      "Move the laptop away.",
+      "Set the table before checking messages.",
+      "Repeat the easier change.",
+      "Try it on a rushed evening.",
+      "Notice what marks the end of a non-work task.",
+      "Keep the smallest cue that worked."
+    ],
+    "closing": "What was the first evening detail you noticed once work had a place to rest?"
+  },
+  {
+    "id": "yes",
+    "topic": "Yes or No",
+    "title": "Should I say yes to the choir tonight?",
+    "context": "A friend invited me to join a choir. I miss singing with other people, but rehearsals are on a night I usually keep free. The organizer wants an answer tonight.",
+    "cards": [
+      "two-of-swords"
+    ],
+    "insight": "Maybe. The Two of Swords holds two blades in balance. Your interest in singing and your need for an open evening both deserve a hearing. One missing detail could change the question entirely. Can you attend once before committing to the season?",
+    "ask": "Would you give the same answer to one rehearsal and to twelve?",
+    "notes": [
+      "The crossed swords guard the space in front of the seated figure. That space could stand for the one evening you’ve deliberately kept open."
+    ],
+    "want": [
+      "A yes with a clear edge",
+      "Picture the walk home from a rehearsal you enjoyed. Where would the ordinary things you do that evening have gone?",
+      "If you can name a comfortable place for them, a trial may feel possible. If you can’t, enthusiasm alone may have to carry too much."
+    ],
+    "support": [
+      "The freedom inside a no",
+      "A no to this schedule leaves your interest in singing intact. There may be a single afternoon session or a less regular way to sing with friends.",
+      "Ask what you’d miss most. If it’s seeing this friend, a different invitation could meet that need."
+    ],
+    "pattern": [
+      "When a deadline makes two choices look alike",
+      "An answer tonight feels urgent. The commitment itself lasts much longer. Put the date of the last rehearsal beside the date you have to reply.",
+      "Now imagine that no trial is available. Would you prefer to join for the whole run or leave the evening open?",
+      "What information would actually change my answer?",
+      "Ask for that detail once. If the answer doesn’t come in time, decide using the commitment you know is on offer."
+    ],
+    "paths": [
+      [
+        "Ask for one visit",
+        "Offer to attend a rehearsal before giving a final answer.",
+        "The organizer might need a firm commitment now.",
+        "Agree on the date you would decide."
+      ],
+      [
+        "Decline this season",
+        "Thank your friend and keep the evening clear.",
+        "You may miss the pleasure of singing in a group.",
+        "Notice whether you seek out another chance to sing."
+      ]
+    ],
+    "scriptsTitle": "A reply for tonight",
+    "scripts": [
+      [
+        "If a trial would help",
+        "I’d love to sing with you. Is it possible to sit in once before signing up for the season?"
+      ],
+      [
+        "If you’re declining",
+        "Thanks for thinking of me. I’m keeping that evening free this season. Could you let me know about any open afternoons?"
+      ]
+    ],
+    "check": [
+      "Check the actual dates.",
+      "Ask about attendance expectations.",
+      "Avoid promising more than you mean."
+    ],
+    "week": [
+      "Send the reply tonight.",
+      "Mark the commitment you made.",
+      "Notice your reaction the next morning.",
+      "Listen to a piece you enjoy singing.",
+      "Check how much space your evenings have.",
+      "Try a rehearsal if arranged.",
+      "Decide what place you want singing to have next month."
+    ],
+    "closing": "Which part of your answer still feels right a week later?"
+  }
+]

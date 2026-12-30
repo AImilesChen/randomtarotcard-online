@@ -36,11 +36,11 @@ export const chapters = [
   'Seven-day plan',
 ];
 
-export function sampleCards(sample: Sample, ids: Set<string>): Picked[] {
+export function sampleCards(sample: Sample, ids: Set<string>, count = 6): Picked[] {
   const sections: [unknown[], number][] = [
-    [sample.cards, 6],
-    [sample.notes, 6],
-    [sample.art, 3],
+    [sample.cards, count],
+    [sample.notes, count],
+    [sample.art, Math.min(3,count)],
     [sample.want, 3],
     [sample.support, 3],
     [sample.pattern, 5],
@@ -53,12 +53,12 @@ export function sampleCards(sample: Sample, ids: Set<string>): Picked[] {
   for (const row of sample.scripts) sections.push([row, 2]);
   if (sections.some(([a, n]) => a.length !== n || a.some((t) => typeof t === 'string' && !t.trim())))
     throw Error('Incomplete report ' + sample.id);
-  if (sample.art.some((i) => !Number.isInteger(i) || i < 0 || i > 5)) throw Error('Unknown artwork');
+  if (sample.art.some((i) => !Number.isInteger(i) || i < 0 || i >= count)) throw Error('Unknown artwork');
   const chosen = sample.cards.map((code) => {
     const [id, side] = code.split('~');
     if (!ids.has(id) || (code !== id && code !== id + '~r')) throw Error('Bad report card ' + code);
     return { id, reversed: side === 'r' };
   });
-  if (new Set(chosen.map((c) => c.id)).size !== 6) throw Error('Duplicate card');
+  if (new Set(chosen.map((c) => c.id)).size !== count) throw Error('Duplicate card');
   return chosen;
 }

@@ -868,7 +868,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
       <a target="_blank" rel="noopener" href="/six-card-report">Read a full sample ↗</a>
       <small>${import.meta.env.PUBLIC_REPORT_PILOT === '1' ? 'Private trial · No payment' : 'Sample only · Not for sale yet'}</small>
     </aside>` : '';
-  const { panel, compact } = from === 'own' && !privateOffer && import.meta.env.PUBLIC_REPORT_PILOT !== '1'
+  const { panel, compact } = from !== 'shared' && !privateOffer && import.meta.env.PUBLIC_REPORT_PILOT !== '1'
     ? readingOffer(r.spread, side(r.cards[0]).name)
     : { panel: '', compact: '' };
   const body = dayNote ? dailyResult(r.cards[0], dayNote) : guide
@@ -883,7 +883,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   show(`<section class="scene result${isGuided ? ' guidedResult' : ''}${r.spread === 'three' ? ' timelineResult' : ''}">${lead}${body}${r.cards.length > 1 ? compact : panel}
     <div class="actions">${guide ? '' : isGuided ? controls + next + '<a href="/tarot-spreads">Try Another Spread →</a>' : (dayNote && from === 'own') ? controls + next : next + controls}
     <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div>${privateOffer}</section>`);
-  if (panel) clearOffer = bindOffer(stage, r, optionalText);
+  if (panel) clearOffer = bindOffer(stage, r, optionalText, tool, from === 'saved' ? savedEntry?.ref : undefined);
   if (guide && from === 'own' && measuring) observeReading();
   if (from === 'own' && measuring) {
     measuring = false;
@@ -939,6 +939,9 @@ async function historyList() {
 function confirmSave() {
   try {
     const added = save(localStorage, ids, reading!, daily && source === 'own' ? day : undefined);
+    const record = entries(localStorage, ids).find(e => e.key === encode(reading!) && e.drawDate === (daily && source === 'own' ? day : undefined));
+    const form = stage.querySelector<HTMLFormElement>('#reportCheckout');
+    if (form && record) form.dataset.savedRef = record.ref;
     if (added && source === 'own') metric('reading_saved', tool, reading?.spread);
     dialog.close();
     notice(u(added ? 'history.done' : 'history.exists'));
@@ -1191,8 +1194,10 @@ document.addEventListener('click', (event) => {
     case 'account-save': {
       if(!reading || target.hasAttribute('disabled'))break;
       target.setAttribute('disabled','');
-      void accountRequest<{added:boolean}>('library',{action:'save',key:encode(reading),drawDate:daily&&source==='own'?day:savedEntry?.drawDate})
-        .then(({added})=>{
+      const form = stage.querySelector<HTMLFormElement>('#reportCheckout');
+      void accountRequest<{added:boolean;ref:string}>('library',{action:'save',key:encode(reading),drawDate:daily&&source==='own'?day:savedEntry?.drawDate})
+        .then(({added,ref})=>{
+          if (form && ref) form.dataset.savedRef = ref;
           if(!target.isConnected||!dialog.open)return;
           dialog.close();
           notice(added?'Saved to your account.':'Already saved to your account.');

@@ -81,11 +81,20 @@ export async function openCheckout(id: string, beforeRedirect?: () => boolean) {
   location.assign(url.href);
 }
 
+type Existing = {id:string;status:string};
+export type CheckoutResult = {existing?:Existing};
+export function savedOrder(ref:string) {
+  return post<CheckoutResult>("saved-order", {ref});
+}
+export function goToOrder(order:Existing) {
+  if (!/^R-[0-9A-F]{16}$/.test(order.id)) throw Error("conflict");
+  location.assign("/my-reports#order/" + order.id);
+}
 type DraftSummary = {id:string; amount:number; currency:string; version:string; status:string};
 
 export function bindCheckout(
   form: HTMLFormElement, spread: Spread, hand: Picked[], msg: HTMLElement,
-  getQuestion: () => string, inline = false
+  getQuestion: () => string, inline = false, entry = "store", onStart?: () => void
 ) {
   const email = form.querySelector<HTMLInputElement>('input[type=email]')!;
   const submit = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
@@ -123,14 +132,20 @@ export function bindCheckout(
         if ((await res.json()).sales !== true) throw Error("closed");
         if (!current()) return;
       }
-      const o = await api<DraftSummary>("preview", {input, orderAction, requestId});
+      onStart?.();
+      const o = await api<DraftSummary & CheckoutResult>("preview", {input, orderAction, requestId, resume:true});
+      if (!current()) return;
+      if (o.existing) return goToOrder(o.existing);
       if (o.amount !== product.amount || o.currency !== product.currency ||
           !/^R-[0-9A-F]{16}$/.test(o.id) || o.version !== requestId ||
           o.status !== "preview") throw Error("conflict");
       if (!current()) return;
       orderId = o.id;
-      await api("checkout", {id: o.id, version:o.version, email:address, orderAction});
+      const result = await api<CheckoutResult>("checkout", {
+        id: o.id, version:o.version, email:address, orderAction, entry, ref:form.dataset.savedRef
+      });
       if (!current()) return;
+      if (result.existing) return goToOrder(result.existing);
       await openCheckout(o.id, () => {
         if (!current()) return false;
         // Keep order identifiers off public pages that may have analytics loaded.

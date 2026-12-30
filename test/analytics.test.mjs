@@ -55,6 +55,19 @@ test('Single reading depth is opt-in and carries no reading content', () => {
   }
 });
 
+test('Offer activity uses consent and excludes private routes and identifiers', () => {
+  for(const event of ['report_offer_viewed','report_sample_opened','report_checkout_started']){
+    const v=visit({preference:saved});
+    assert.ok(v.metric(event,'home','one'));
+    assert.deepEqual(Object.keys(v.window.dataLayer.at(-1)[2]).sort(),['entry_type','send_to','spread','tool']);
+    for(const opts of [{},{privateTool:true,preference:saved},{url:site+'#saved=abc',preference:saved}]){
+      assert.equal(visit(opts).metric(event,'home','one'),false);
+    }
+    v.nodes['#decline'].onclick();
+    assert.equal(v.metric(event,'home','one'),false);
+  }
+});
+
 function visit({ url = site, privatePage = false, privateTool = false, preference = null, blocked = false } = {}) {
   const timers = [], scripts = [],
     listeners = {},

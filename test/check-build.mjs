@@ -89,8 +89,11 @@ for (const [route, html] of pages) {
   if (route === '/six-card-report') {
     assert.match(html,/\$6\.99/);
     assert.match(html,/Preview for free before you pay/i);
-    assert.equal((html.match(/data-reader="/g)||[]).length,3);
-    assert.equal((html.match(/data-chapter="/g)||[]).length,24);
+    assert.equal((html.match(/data-reader="/g)||[]).length,10);
+    assert.equal((html.match(/data-chapter="/g)||[]).length,80);
+    for (const spread of ['one','daily','yes','three','love3','career3','money3','love','career','personal']) {
+      assert.ok(html.includes('data-reader="'+spread+'"') && html.includes('href="#'+spread+'/read"'), spread);
+    }
     assert.doesNotMatch(html,/Simulate payment|sk_live_|whsec_|<script type="module">|ahrefs-tag|@example\.test|Local demo|\$4\.99|id="shop"/i);
     for(const id of ['love','career','personal']){
       for(let n=1;n<=7;n++)for(const size of ['','-sm'])assert.ok(existsSync('dist/report-samples/pages/'+id+'-'+n+size+'.webp'));

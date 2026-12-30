@@ -155,11 +155,11 @@ export const sampleSteps = [
   ],
   [
     'Read the spread',
-    'Turn to page two and find a card you recognize. See how the position changes its meaning. Next, compare the two cards that describe support and obstacles. Look for something the reader could check in real life.',
+    'Find the card or spread in chapter two. Follow one detail in the picture into the next chapter. In a six-card sample, compare the cards for support and obstacles. Which idea could the reader check in real life?',
   ],
   [
     'Compare both paths',
-    'Read page five with your own choice in mind. Try finishing the sentence “I would choose this if…” for each option. Put a star beside the answer that depends on something you still need to find out.',
+    'Read “Two ways forward” with your own choice in mind. Try finishing the sentence “I would choose this if…” for each option. Put a star beside the answer that depends on something you still need to find out.',
   ],
   [
     'Try one step',
@@ -172,7 +172,7 @@ export const sampleFaq = [
     'Can I order a personal report now?',
     'The price is ' +
       reportPrice +
-      ' USD for one report of any spread size, with no subscription. You can read every chapter of all three samples, save the PDFs and use the free six-card spread today. Check your cards for free. Review the order before paying through Stripe.',
+      ' USD for one report of any spread size, with no subscription. You can read every chapter of all ten samples, save the PDFs and use the free six-card spread today. Check your cards for free. Review the order before paying through Stripe.',
   ],
   faq[2],
   faq[3],
@@ -196,7 +196,7 @@ export const sampleFaq = [
   ],
   [
     'What is included in the free samples?',
-    'Each one has eight chapters across seven PDF pages. The chapters on hopes and fears and on support and obstacles share a page. You can read the complete story online, use the chapter links to jump ahead or open the PDF for a printable copy.',
+    'All ten examples have eight chapters. Print any example or save it as a PDF in your browser. The three six-card examples also have seven-page PDFs. The chapters on hopes and fears and on support and obstacles share a page. You can read the complete story online, use the chapter links to jump ahead or open the PDF for a printable copy.',
   ],
   [
     'Can I change a sample question?',
@@ -209,11 +209,11 @@ export const sampleFaq = [
   ],
   [
     'How do I read a report on a phone?',
-    'Choose Read Full Sample for adjustable text that fits your screen. Use the chapter menu to jump to a particular section. In the sample gallery, swipe to move between pages or tap the middle page to enlarge it. Use the close button to return to the gallery.',
+    'Open any example to read the full text on your screen. Use the chapter menu to jump to a particular section. In the sample gallery, swipe to move between pages or tap the middle page to enlarge it. Use the close button to return to the gallery.',
   ],
   [
     'Can I save or print a PDF?',
-    'Open the PDF link under a sample and use the download or print option in your browser. The final pages include space for your own thoughts. If you add personal notes to a downloaded copy, keep it somewhere private, especially if other people use your device.',
+    'Choose Print / Save PDF or open the PDF link under a six-card sample and use the download or print option in your browser. The final pages include space for your own thoughts. If you add personal notes to a downloaded copy, keep it somewhere private, especially if other people use your device.',
   ],
   [
     'Why do two readings use the same card differently?',

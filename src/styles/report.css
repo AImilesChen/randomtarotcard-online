@@ -1260,6 +1260,11 @@
     background: linear-gradient(#dacec1, #dacec1) center/100% 1px no-repeat;
   }
 }
+.rpFeedback { margin: 22px auto; padding: 22px; color: var(--ivory); text-align: center; border: 1px solid #705679; border-radius: 16px; background: linear-gradient(125deg,#2a203c,#16152d); }
+.rpFeedback h3 { color: var(--ivory); margin: 0 0 10px; font: 600 28px/1.2 var(--serif); }
+.rpFeedback button { padding: 10px 16px; min-width: 82px; min-height: 44px; background: transparent; color: var(--gold); border: 1px solid #917995; margin: 4px; font: 600 15px DM,sans-serif; border-radius: 24px; }
+.rpFeedback button[aria-pressed=true] { color: #181129; background: var(--gold); border-color: var(--gold); }
+.rpFeedback small:not(:empty) { display:block; margin-top: 12px; color:var(--mist); }
 .rpReader[data-size="1"] .rpCoverArt img { width: min(36%,155px); height: auto; }
 .rpReader[data-size="3"] .rpCoverArt img { width: min(28%,122px); height: auto; }
 .rpReader:is([data-size="1"],[data-size="3"]) .rpCoverArt { justify-content: center; gap: 5%; }

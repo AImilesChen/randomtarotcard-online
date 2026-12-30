@@ -20,6 +20,10 @@ try {
   await ctx.route('**/*', (r) => {
     const u = new URL(r.request().url());
     if(u.origin===origin && u.pathname==='/api/stripe/status' && r.request().method()==='GET')return r.fulfill({json:{sales:enabled}});
+    if(u.origin===origin && u.pathname==='/api/stripe/saved-order'){
+      assert.deepEqual(Object.keys(r.request().postDataJSON()),['ref']);
+      return r.fulfill({json:{existing:null}});
+    }
     if(enabled && u.origin===origin && u.pathname==='/api/stripe/session') return r.fulfill({json:{}});
     if(enabled && u.origin===origin && u.pathname==='/api/stripe/preview'){
       submitted = r.request().postDataJSON();
@@ -79,6 +83,17 @@ try {
     await page.goto(origin + '/six-card-report');
     await page.locator('.sfActions [href="#samples"]').click();
     assert.ok(page.url().endsWith('#samples'));
+    for (const [id,n] of Object.entries({one:1,daily:1,yes:1,love3:3,career3:3,money3:3,three:3})) {
+      await page.locator('#sample-'+id).click();
+      const reader=page.locator('[data-reader="'+id+'"]');
+      await reader.waitFor();
+      assert.equal(await reader.locator('.rpNotes li').count(),n);
+      assert.equal(await reader.locator('[data-chapter]').count(),8);
+      assert.equal(await reader.locator('.rpWeek li').count(),7);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await reader.locator('.rpBar a').click();
+      await visible('#storeFront');
+    }
     for (const key of ['love', 'career', 'personal']) {
       await page.locator('#sample-' + key + ' .btn').click();
       const selected = '[data-reader="' + key + '"]';
@@ -207,7 +222,7 @@ try {
     }
     assert.equal(
       await offer.locator('.offerSample').getAttribute('href'),
-      '/six-card-report#' + topic + '/read',
+      '/six-card-report#' + (spread === 'six' ? topic : spread) + '/read',
     );
     assert.equal(await page.locator('.result .actions a[href*="six-card-report"]').count(), 0);
     if (count > 1) {
@@ -282,7 +297,7 @@ try {
       const popup = page.waitForEvent('popup');
       await offer.locator('.offerSample').click();
       const tab = await popup;
-      await tab.locator('[data-reader="' + topic + '"] .rpCover').waitFor({ timeout: 5000 });
+      await tab.locator('[data-reader="' + (spread === 'six' ? topic : spread) + '"] .rpCover').waitFor({ timeout: 5000 });
       await tab.close();
     }
     assert.equal(await offer.locator('[data-action=extra-cards]').count(), 0);
@@ -309,7 +324,9 @@ try {
         assert.equal(await offer.isVisible(), false);
         await page.goto(origin + '/#saved=' + saved.ref);
         await visible('.summary.love3');
-        assert.equal(await page.locator('.readingOffer,.readingReminder').count(), 0);
+        await visible('.readingOffer');
+        assert.equal(await page.locator('#reportPrompt').inputValue(),'');
+        assert.equal(await page.locator('#reportCheckout').getAttribute('data-saved-ref'),saved.ref);
       }
     }
   }

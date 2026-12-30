@@ -1,6 +1,6 @@
 import { signedIn } from "./account";
 import { decode, encode, shuffle, spreads, type Spread, type Picked } from "../lib/model";
-import { api, bindCheckout, deliveryField, errors, openCheckout, readingTheme } from "./report-checkout";
+import { api, bindCheckout, deliveryField, errors, openCheckout, goToOrder, readingTheme, type CheckoutResult } from "./report-checkout";
 import { render } from "./report-reader";
 import { bindReader } from "./reader-controls";
 
@@ -269,12 +269,13 @@ function review(o: Row) {
   form.onsubmit = activate(pay, async () => {
     edit.disabled = true;
     try {
-      await api("checkout", {
+      const result = await api<CheckoutResult>("checkout", {
         id: o.id,
         version: o.version,
         email: email.value.trim(),
         orderAction: pay.value,
       });
+      if (result.existing) return goToOrder(result.existing);
       await openCheckout(o.id);
     } catch (error) {
       if (form.isConnected) {
@@ -415,6 +416,55 @@ function scheduleCheck(fn: () => Promise<void>, delay: number) {
   timer = window.setTimeout(check, delay);
 }
 
+type ResponseState = {vote?:string;reason?:string};
+function reportFeedback(reader:HTMLElement, id:string) {
+  const box = node("section", "", "rpFeedback rpScreen");
+  const prompt = node("h3", "Was this report helpful?");
+  const votes = node("div");
+  const reasons = node("div");
+  const note = node("small");
+  note.setAttribute("role","status");
+  reasons.hidden = true;
+  const buttons:HTMLButtonElement[] = [];
+  let touched = false;
+  function display(data:ResponseState) {
+    const negative = data.vote === "no";
+    reasons.hidden = !negative;
+    for (const b of buttons) b.setAttribute("aria-pressed", String(
+      b.value === data.vote || (negative && b.value === data.reason)));
+    note.textContent = data.vote ? "Thanks. You can change your answer." : "";
+  }
+  function choice(parent:HTMLElement, value:string, label:string) {
+    const b = node("button",label);
+    b.value = value;
+    b.type = "button";
+    b.setAttribute("aria-pressed","false");
+    buttons.push(b);
+    parent.append(b);
+    b.onclick = async () => {
+      touched = true;
+      buttons.forEach(el => el.disabled = true);
+      const answer = parent === votes ? {vote:value} : {vote:"no",reason:value};
+      try {
+        display(await api<ResponseState>("feedback",{id,...answer}));
+      } catch {
+        note.textContent = "Couldn’t save your answer. Please try again.";
+      } finally { buttons.forEach(el => el.disabled = false); }
+    };
+  }
+  choice(votes,"yes","Yes");
+  choice(votes,"no","No");
+  reasons.append(node("p","What could be better? (optional)"));
+  choice(reasons,"generic","Too general");
+  choice(reasons,"question","Missed my question");
+  choice(reasons,"free","Too close to the free reading");
+  choice(reasons,"action","Unclear next steps");
+  box.append(prompt,votes,reasons,note);
+  reader.querySelector(".rpEnd")!.before(box);
+  void api<ResponseState>("opened",{id}).then(data => {
+    if (!touched && data) display(data);
+  }).catch(() => { /* Reading remains available offline. */ });
+}
 function showReport(o: Row) {
   const reader = render(
     o.report!,
@@ -440,6 +490,7 @@ function showReport(o: Row) {
   bindReader(reader);
   root.hidden = true;
   doc.replaceChildren(reader);
+  reportFeedback(reader, o.id);
   const bar = doc.querySelector<HTMLElement>(".rpBar")!;
   const print = bar.querySelector("button");
   if (print) print.textContent = "Print / PDF";
@@ -735,8 +786,7 @@ async function start() {
   }
   const form = by<HTMLFormElement>("reportQuestion");
   form.after(msg);
-  const theme = readingTheme(spread);
-  const topic = theme === "love" || theme === "career" ? theme : "personal";
+  const topic = spread === 'six' ? 'personal' : spread;
   by<HTMLAnchorElement>("fullSample").href = "/six-card-report#" + topic + "/read";
   const question = form.elements.namedItem("question") as HTMLTextAreaElement;
   bindCheckout(form, spread, hand, msg, () => question.value);

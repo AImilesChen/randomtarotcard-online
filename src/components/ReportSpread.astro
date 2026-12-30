@@ -2,12 +2,13 @@
 import { thumbnail } from '../lib/previews';
 import { cards } from '../lib/content';
 import { spreads } from '../lib/model';
-import type { Picked } from '../lib/model';
+import type { Picked, Spread } from '../lib/model';
 interface Props {
   hand: Picked[];
+  spread?: Spread;
   notes?: string[];
 }
-const { hand, notes } = Astro.props;
+const { hand, notes, spread = "six" } = Astro.props;
 ---
 
 <ol class:list={['rpSpread', { rpNotes: !!notes }]}>
@@ -20,7 +21,7 @@ const { hand, notes } = Astro.props;
         class:list={{ rpReverse: reversed }}
         alt="" {...thumbnail(id, 90)} />
       <div>
-        <span class="rpLabel">{spreads.six.slots[i]}</span>
+        <span class="rpLabel">{spreads[spread].slots[i]}</span>
         <b>{cards.find((c) => c.id === id)!.name}</b>
         <small>{reversed ? 'Reversed' : 'Upright'}</small>
         {notes && <p>{notes[i]}</p>}

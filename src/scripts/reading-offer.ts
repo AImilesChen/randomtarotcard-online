@@ -1,4 +1,5 @@
-import { bindCheckout } from "./report-checkout";
+import { metric } from "./analytics";
+import { bindCheckout, savedOrder, goToOrder } from "./report-checkout";
 import type { Spread, Reading } from '../lib/model';
 import { reportPrice } from '../lib/report-price';
 
@@ -18,7 +19,7 @@ const focus: Record<Spread, string> = {
 export function readingOffer(spread: Spread, firstCard: string) {
   const count = spreads[spread].slots.length;
   const label = ['','One-card','','Three-card','','','Six-card'][count];
-  const topic = spread === 'love3' ? 'love' : spread === 'career3' ? 'career' : 'personal';
+  const topic = spread === 'six' ? 'personal' : spread;
   const title = count === 1 ? 'Go deeper with ' + firstCard : 'Your ' +
     (spread === 'six' ? 'Decision' : spread === 'three' ? 'Three-Card' : spreads[spread].title) + ' Report';
   const sample = '/six-card-report#' + topic + '/read';
@@ -60,16 +61,16 @@ export function readingOffer(spread: Spread, firstCard: string) {
       </form>
       <a class="offerSample" href="${sample}" ${attrs}>
         <span class="offerPages" aria-hidden="true">
-          ${[2, 1].map((n) => `<img loading="lazy" src="/report-samples/pages/${topic}-${n}-sm.webp" width="510" height="721" alt="">`).join('')}
+          ${spread !== 'six' ? '<span class="offerBook">✦<br>' + spreads[spread].title + '<br>Report</span>' : [2, 1].map((n) => `<img loading="lazy" src="/report-samples/pages/${topic}-${n}-sm.webp" width="510" height="721" alt="">`).join('')}
         </span>
-        <span>See a sample report&nbsp;↗</span>
+        <span>Read the ${spreads[spread].title.toLowerCase()} sample&nbsp;↗</span>
       </a>
     </div>
   </aside>`;
   return { panel, compact };
 }
 
-export function bindOffer(stage: HTMLElement, reading: Reading, question: string) {
+export function bindOffer(stage: HTMLElement, reading: Reading, question: string, tool?:string, ref?:string) {
   const form = stage.querySelector<HTMLFormElement>('#reportCheckout')!;
   const email = form.querySelector<HTMLInputElement>('#reportEmail')!;
   const message = form.querySelector<HTMLElement>('[role=alert]')!;
@@ -79,10 +80,62 @@ export function bindOffer(stage: HTMLElement, reading: Reading, question: string
     form.scrollIntoView({ block: 'center' });
     email.focus({ preventScroll: true });
   };
+  const offer = form.closest<HTMLElement>('.readingOffer')!;
+  const sample = offer.querySelector<HTMLAnchorElement>('.offerSample')!;
+  const entry = ref ? (ref.length === 48 ? 'saved-account' : 'saved-device') : tool;
+  const track = (event: 'report_offer_viewed'|'report_sample_opened'|'report_checkout_started') =>
+    !ref && metric(event, tool, reading.spread);
+  const observer = !ref && 'IntersectionObserver' in window ? new IntersectionObserver(rows => {
+    if (rows.some(row => row.isIntersecting) && track('report_offer_viewed')) observer?.disconnect();
+  }, { threshold: 0.25 }) : null;
+  observer?.observe(offer);
+  sample.onclick = () => { track('report_sample_opened'); };
+  if (ref && /^(?:[a-f0-9]{32}|[a-f0-9]{48})$/.test(ref)) {
+    form.dataset.savedRef = ref;
+    // Look up only the opaque bookmark. Never send the cards before checkout.
+    void savedOrder(ref).then(({existing}) => {
+      if (!existing || !form.isConnected || form.matches(':focus-within') ||
+          email.disabled || form.querySelector('[aria-expanded=true]') || form.querySelector('textarea')?.value) return;
+      const prior = document.createElement('div');
+      prior.className = 'offerPurchase priorOrder';
+      const title = document.createElement('h3');
+      title.textContent = 'An order for this reading';
+      const open = document.createElement('button');
+      open.className = 'btn primary';
+      open.textContent = existing.status === 'ready' ? 'View report →' :
+        existing.status === 'checkout' ? 'Resume checkout →' : 'Check order status →';
+      open.onclick = () => goToOrder(existing);
+      const start = document.createElement('button');
+      start.className = 'offerQuestion';
+      start.textContent = 'Ask a new question · ' + reportPrice;
+      start.onclick = () => {
+        prior.remove();
+        form.hidden = false;
+        form.querySelector<HTMLButtonElement>('.offerQuestion')!.click();
+        const question = form.querySelector('textarea')!;
+        question.required = true;
+        form.querySelector('.optional')!.textContent = '(new question required)';
+        question.focus();
+        if (reminder) reminder.textContent = 'New report · ' + reportPrice + ' →';
+      };
+      if (reminder) {
+        reminder.textContent = open.textContent;
+        reminder.onclick = e => {
+          e.preventDefault();
+          if (form.hidden) open.click();
+          else form.querySelector('textarea')!.focus();
+        };
+      }
+      prior.append(title, open, start);
+      form.hidden = true;
+      form.after(prior);
+    }).catch(() => { /* The server repeats the check before creating a checkout. */ });
+  }
   const resetPrompt = bindPersonalization(form, question);
   bindCheckout(form, reading.spread, reading.cards, message,
-    () => form.querySelector<HTMLTextAreaElement>('#reportPrompt')!.value.trim(), true);
+    () => form.querySelector<HTMLTextAreaElement>('#reportPrompt')!.value.trim(), true, entry, () => { track('report_checkout_started'); });
   return () => {
+    observer?.disconnect();
     resetPrompt();
     email.value = '';
   };

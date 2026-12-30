@@ -35,6 +35,7 @@ function highlight() {
     button.setAttribute('aria-current', button.dataset.jump === current ? 'location' : 'false');
   });
 }
+root.querySelectorAll<HTMLButtonElement>('[data-print]').forEach(b => b.onclick = () => window.print());
 bindReader(root);
 window.addEventListener('scroll', highlight, { passive: true });
 window.addEventListener('hashchange', route);
