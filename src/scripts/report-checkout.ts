@@ -1,7 +1,9 @@
 import type { Spread, Picked } from "../lib/model";
+import { fillDeliveryEmail } from "./account";
 import product from "../../content/reports/product.json";
 
 let session: Promise<unknown> | undefined;
+window.addEventListener("rtc-account-change", () => { session = undefined; });
 export const errors: Record<string, string> = {
   mail_unavailable:
     "Email recovery is unavailable right now. Please contact support with your order number.",
@@ -46,6 +48,7 @@ export async function api<T>(path: string, body?: unknown) {
   return post<T>(path, body);
 }
 export function deliveryField(email: HTMLInputElement) {
+  fillDeliveryEmail(email);
   email.pattern = String.raw`[\w+.\-]+@[\w.\-]+\.[a-zA-Z]{2,}`;
   email.title = "Enter a complete email address, including the domain.";
 }

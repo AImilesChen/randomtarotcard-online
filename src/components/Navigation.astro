@@ -28,12 +28,14 @@ const report = link('/six-card-report');
     <a {...report} class="navPremium"><span aria-hidden="true">✦</span> Personal Report</a>
   </nav>
   <a {...report} class="navPremium mobileReport" aria-label="Personal Report"><span aria-hidden="true">✦</span> Report</a>
+  {shop && <button type="button" class="accountEntry" data-account aria-haspopup="dialog">Sign in</button>}
   <button class="savedBtn" popovertarget="nav-library" aria-label="My Library">
     <i class="icon bookmark" aria-hidden="true"></i>
     <span>My Library</span><span class="navChevron" aria-hidden="true"></span>
   </button>
   <div class="navPanel" id="nav-library" popover="auto">
     <div class="navTitle">My Library</div>
+    {shop && <button type="button" data-account aria-haspopup="dialog">Sign in</button>}
     <button data-action="history"><i class="icon bookmark" aria-hidden="true"></i>Saved Readings</button>
     {shop && <>
       <a {...link('/my-reports')}>
@@ -48,6 +50,7 @@ const report = link('/six-card-report');
   </div>
   <button id="menu" popovertarget="mobile-links" aria-label="Open menu"><i class="icon menu"></i></button>
   <nav id="mobile-links" aria-label="Main" popover="auto">
+    {shop && <button type="button" data-account aria-haspopup="dialog">Sign in</button>}
     {mainLinks.map(key => (
       <a {...link(destinations[key][0])}>{destinations[key][1]}<span aria-hidden="true">→</span></a>
     ))}

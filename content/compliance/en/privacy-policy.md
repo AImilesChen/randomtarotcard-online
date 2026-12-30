@@ -10,6 +10,14 @@ Your browser shuffles the cards and selects written interpretations. An optional
 
 Please keep names, medical details, financial information and other sensitive details out of your question. You can leave the box blank.
 
+## Optional Google sign-in
+
+You can draw cards and buy reports as a guest. Opening Sign in loads [Google Identity Services](https://policies.google.com/privacy). Google receives browser and network details and the site origin. If you continue, the site checks Google's signed response on Cloudflare. It uses your Google account identifier, verified email and email verification information for sign-in, delivery and matching purchases. It does not request your contacts, calendar or inbox. I do not send your cards, questions or report text to Google for sign-in.
+
+A protected session lasts up to seven days. The service stores a hashed Google identifier and an internal account reference until you delete your account. It holds your email for the session and uses it to prefill checkout. Orders also retain delivery information as described below. If Google can confirm ownership of your delivery address, matching active guest reports are linked automatically. Otherwise, use **Link Previous Orders** in [My Reports](/my-reports). A code sent to that address lasts ten minutes. Verifying an additional address links eligible purchases already made, without changing your Google sign-in or subscribing you to mail.
+
+Use **Account** to sign out. Under **Account settings**, deleting your account ends all its sessions and removes sign-in and report associations. This does not cancel paid orders, erase necessary transaction records or delete local downloads and saved readings. Unexpired reports remain retrievable by delivery email. To remove report content, delete the individual report in My Reports. If you sign in again, available reports may link again. Contact me if you need help.
+
 ## Personal reports and checkout
 
 The free preview displays cards in your browser. A direct preview link can include the card IDs and orientations after the # symbol. Keep that link private. It carries no typed question.
@@ -38,7 +46,7 @@ Opening a saved reading adds a reference after #saved= to find that record local
 
 [Cloudflare, Inc.](https://www.cloudflare.com/privacypolicy/) serves this site and helps protect it from abuse. Requests can include your IP address, time, requested path, browser information and response status. A card image or detail path may reveal a card name. The browser does not send the link fragment after # in HTTP requests.
 
-The website has no account database or server-side reading history. I have not enabled Workers application logging. Cloudflare may process technical information across its global network, including outside your country, and retain operational or security records according to its service and legal requirements. See its [privacy policy and contact information](https://www.cloudflare.com/privacypolicy/).
+Free reading history stays in your browser. Cloudflare stores account and order records separately from free saved readings. I have not enabled Workers application logging. Cloudflare may process technical information across its global network, including outside your country, and retain operational or security records according to its service and legal requirements. See its [privacy policy and contact information](https://www.cloudflare.com/privacypolicy/).
 
 ## Optional analytics
 

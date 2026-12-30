@@ -200,6 +200,20 @@
 #orderView .buyPanel {
   margin-bottom: 18px;
 }
+#purchase .reportRow {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:4px 8px;
+  text-decoration:none;
+  border-top:1px solid var(--border);
+  padding:16px 0;
+}
+#purchase .reportRow:hover strong { text-decoration:underline; }
+#purchase .reportRow span, #purchase .reportRow small { font-size:14px; color:var(--mist); }
+#purchase .reportRow small { grid-column:1 / -1; overflow-wrap:anywhere; }
+#purchase .reportAccess { margin-top:16px; text-align:center; }
+#purchase .reportAccess .orderLink { border-bottom:none; padding:12px 0 4px; font-size:15px; }
 #purchase .orderLink {
   display: block;
   padding: 18px 0;

@@ -26,6 +26,7 @@ import { loveReading, validateLove } from '../lib/love';
 import { undoLastPick, readTogether } from '../lib/free-reading';
 import { pageOffset, browseDeck, selectedCard } from '../lib/generator';
 import { enableMeaningReturn, setupMeaningGuide } from './meaning';
+import { setupAccount } from './account';
 import { setupNavigation } from './navigation';
 import { endReplay, setupAnalytics, metric } from './analytics';
 
@@ -108,6 +109,7 @@ const home = tool === 'home',
   daily = tool === 'daily';
 const mobile = matchMedia('(max-width: 760px)');
 setupNavigation();
+setupAccount();
 if (tool || pairTool || el('#library'))
   enableMeaningReturn(
     () => {

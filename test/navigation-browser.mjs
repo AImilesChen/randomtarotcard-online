@@ -31,12 +31,12 @@ try {
   const size = (width, height = 844) => page.setViewportSize({ width, height });
   await page.goto(origin + '/love-tarot');
   await page.evaluate(() => document.fonts.ready);
-  for (const w of [320, 360, 390, 430, 480, 481, 768, 1024, 1100, 1101, 1210, 1211, 1279, 1280, 1351, 1440, 1540, 1541, 1840, 1920]) {
+  for (const w of [320, 360, 390, 430, 480, 481, 519, 520, 768, 1024, 1100, 1101, 1210, 1211, 1279, 1280, 1310, 1311, 1351, 1440, 1540, 1541, 1610, 1611, 1840, 1920]) {
     await size(w);
     const fits = await page.evaluate(() => {
-      const boxes = [...document.querySelectorAll('header .brand, #links > a, .navGroup > button, .mobileReport, .savedBtn, #menu')]
+      const boxes = [...document.querySelectorAll('header .brand, #links > a, .navGroup > button, .mobileReport, .accountEntry, .savedBtn, #menu')]
         .map(el => el.getBoundingClientRect()).filter(r => r.width);
-      return boxes.length === (innerWidth <= 1100 ? 4 : 10) &&
+      return boxes.length === (innerWidth < 520 ? 4 : innerWidth <= 1100 ? 5 : 11) &&
         boxes.every((r, i) => r.height >= 44 && r.right <= innerWidth && (!i || boxes[i-1].right < r.left));
     });
     assert.ok(fits, 'Header at ' + w);
@@ -93,7 +93,7 @@ try {
   await click('#mobile-links a[href="/tarot-card-combinations"]');
   await page.waitForURL(origin + '/tarot-card-combinations');
   assert.deepEqual(errors, []);
-  console.log('Passed 20 header widths and short-screen menu checks.');
+  console.log('Passed 26 header widths and short-screen menu checks.');
 } finally {
   await browser.close();
 }

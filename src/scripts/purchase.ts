@@ -1,3 +1,4 @@
+import { signedIn } from "./account";
 import { decode, encode, shuffle, spreads, type Spread, type Picked } from "../lib/model";
 import { api, bindCheckout, deliveryField, errors, openCheckout, readingTheme } from "./report-checkout";
 import { render } from "./report-reader";
@@ -321,8 +322,14 @@ function recovery(id = "") {
 }
 async function list(offset = 0) {
   const v = version,
-    d = panel("My Reports", "Orders on this browser");
-  d.append(link("Find with order number and email →", "#recover", "orderLink"));
+    d = panel("My Reports", signedIn() ? "Your account" : "Orders on this browser");
+  const profile = node("button", signedIn() ? "Link Previous Orders" : "Sign in with Google to find your reports", "btn");
+  profile.type = "button";
+  profile.setAttribute("aria-haspopup","dialog");
+  profile.setAttribute(signedIn() ? "data-link-orders" : "data-account", "");
+  const recoveryLinks = node("div", "", "reportAccess");
+  recoveryLinks.append(profile, link("Find with order number and email →", "#recover", "orderLink"));
+  d.append(recoveryLinks);
   const { rows, count } = await api<{ rows: Row[]; count: number }>("orders", {
     offset,
   });
@@ -331,33 +338,34 @@ async function list(offset = 0) {
     d.append(
       node(
         "p",
-        "This list includes reports opened here from your email while their 30-minute access is active.",
+        signedIn() ? "Reports are available for 30 days after delivery." : "This list includes reports opened here from your email while their 30-minute access is active.",
       ),
     );
   if (!rows.length)
     d.append(
       node(
         "p",
-        "No orders saved or active on this browser. Already paid? Use your order number and email to reopen a report without paying again.",
+        signedIn() ? "No reports yet. Bought as a guest? Link your previous orders using your delivery email." : "No orders saved or active on this browser. Already paid? Use your order number and email to reopen a report without paying again.",
       ),
       link("Get help with a purchase", "/contact", "orderLink"),
       link("Start a six-card report →", "/six-card-report/create", "btn"),
     );
-  for (const o of rows)
-    d.append(
-      link(
-        (status[o.status] || o.status) + " · " + total(o) + " →",
-        "#order/" + o.id,
-        "orderLink",
-      ),
+  for (const o of rows) {
+    const row = link("", "#order/" + o.id, "reportRow");
+    const label = o.status === "ready" ? "Read report" : status[o.status] || o.status;
+    row.append(
+      node("strong", label + " →"),
+      node("span", total(o)),
       node("small", stamp(o.created) + " · " + o.id),
-      ...(o.delivery === "failed"
-        ? [node("p", "Email not sent. Open this order for help.", "fieldError")]
-        : []),
     );
+    d.append(row);
+    if (o.delivery === "failed")
+      d.append(node("p", "Email not sent. Open this order for help.", "fieldError"));
+  }
   if (offset) d.append(link("← Newer orders", "#page/" + (offset - 25)));
   if (offset + 25 < count)
     d.append(link("Older orders →", "#page/" + (offset + 25)));
+  if (rows.length) d.append(recoveryLinks);
 }
 function deliveryWarning(id: string) {
   const box = node("aside", "", "deliveryIssue rpScreen");
@@ -447,7 +455,7 @@ function showReport(o: Row) {
       "p",
       "Order " +
         o.id +
-        " · Access lasts 30 minutes after delivery or opening the link in your email. Request a fresh link with your order number and checkout email during the 30-day period.",
+        (signedIn() ? " · Available for 30 days after delivery. You can print or save a copy." : " · Access lasts 30 minutes after delivery or opening the link in your email. Request a fresh link with your order number and checkout email during the 30-day period."),
     ),
     copyNumber(o.id),
     link("Email me a report link", "#recover/" + o.id),
@@ -632,7 +640,7 @@ async function route() {
     );
     return;
   }
-  view.append(link("Find with order number and email →", "#recover"));
+  if (key === "order" || key === "details") view.append(link("Find with order number and email →", "#recover"));
   if (key === "recover") return recovery(/^R-[0-9A-F]{16}$/.test(id) ? id : "");
   if ((key === "order" || key === "details") && /^R-[0-9A-F]{16}$/.test(id))
     return order(id, key === "details");
@@ -729,6 +737,7 @@ async function start() {
   form.hidden = false;
 }
 if (portal) {
+  window.addEventListener("rtc-account-change", () => { if (!location.hash || location.hash.startsWith("#page/")) void route().catch(warn); });
   window.addEventListener("hashchange", () => void route().catch(warn));
   void route().catch(warn);
 } else void start().catch(warn);

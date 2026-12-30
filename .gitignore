@@ -12,3 +12,5 @@ dist-commerce/
 
 *stripe*key*.txt
 *.pem
+
+client_secret*.json

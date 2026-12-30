@@ -14,6 +14,9 @@ You can draw a card without saving a history. A question you type stays in the o
 
 | Technology and provider | Purpose and information | Duration | Your control |
 |---|---|---|---|
+| Optional sign-in, __Host-rtc-login and __Host-rtc-member | A protected random session key and a sign-in indicator. Neither contains your email. | Up to seven days | Sign out in Account or clear site cookies |
+| Sign-in verification, __Host-rtc-challenge | Connects your sign-in attempt to this browser. | Up to ten minutes | Cleared on successful sign-in or expiry |
+| Google Identity Services | When you open Sign in, Google provides the account chooser and can use its own cookies according to the [Google Privacy Policy](https://policies.google.com/privacy). | Managed by Google | Skip sign-in to buy as a guest |
 | Essential first-party cookie, __Host-rtc | Recognizes this browser for private orders and report access. It stores a random identifier, without your question or email. | Up to 31 days | Clear site cookies to remove it. You may need an email link to regain access. |
 | Birth card calculator, page memory only | Uses the date to calculate a card in your browser | Until you reset the tool or leave the page | Choose Calculate Another Date or leave the page |
 | Current page memory, randomtarotcard.online | Keeps the current selection and optional question while you use the reading tool | Until the reading is reset or you leave the page, subject to browser tab restoration | Clear the text, reset the reading or close the page |

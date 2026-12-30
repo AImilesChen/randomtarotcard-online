@@ -205,7 +205,7 @@ export const sampleFaq = [
   faq[10],
   [
     'Do I need an account or an email address?',
-    'No account is needed. Paid orders require an email address for delivery. Read the samples without sharing your email. There is no mailing list, payment form or private question form on this page. You can also start a free reading without registering.',
+    'No account is needed. Paid orders require a delivery email. Sign in with Google to see linked purchases across devices, or use Link Previous Orders to verify a different delivery address. Read the samples without sharing your email. There is no mailing list, payment form or private question form on this page. You can also start a free reading without registering.',
   ],
   [
     'How do I read a report on a phone?',

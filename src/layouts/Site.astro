@@ -70,7 +70,7 @@ const active = route === '/six-card-report/create' ? '/six-card-report' : detail
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    {(birth || report) && <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'" />}
+    {(birth || report) && <meta http-equiv="Content-Security-Policy" content="script-src 'self' https://accounts.google.com/gsi/client; connect-src 'self' https://accounts.google.com/gsi/; img-src 'self' data:; form-action 'none'; base-uri 'none'" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <link rel="preload" href={titleFont} as="font" type="font/woff2" crossorigin="anonymous" />
@@ -90,7 +90,7 @@ const active = route === '/six-card-report/create' ? '/six-card-report' : detail
     {(free || route === '/six-card-tarot') && <link rel="stylesheet" href={freeStyles} />}
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0C0D21" />
-    <meta name="referrer" content="no-referrer" />
+    <meta name="referrer" content="strict-origin" />
     {route === '/' && (
       <>
         <meta name="msvalidate.01" content="5B3F27784F92AB167C79A47A4BC185D0" />
@@ -171,6 +171,7 @@ const active = route === '/six-card-report/create' ? '/six-card-report' : detail
       </aside>}
     </footer>
     <dialog aria-labelledby="dialog-title" id="dialog" data-clarity-mask="true"></dialog>
+    <dialog id="accountBox" aria-labelledby="accountTitle" data-clarity-mask="true"></dialog>
     <div id="toast" role="status"></div>
     <script>
       import '../scripts/client';

@@ -1,0 +1,45 @@
+header [data-account] {
+  color: var(--gold);
+  font-weight: 600;
+  min-height: 44px;
+}
+header .accountEntry { flex: none; padding: 0 4px; }
+header [data-account]:hover, #accountBox .acctLink:hover { text-decoration: underline; }
+header #mobile-links [data-account] { display: block; width: 100%; text-align: left; padding: 10px 12px; }
+@media (max-width: 1610px) { header .savedBtn span { display: none; } }
+@media (max-width: 519px) { header .accountEntry { display:none; } }
+@media (min-width: 1101px) and (max-width: 1310px) {
+  header:has(.accountEntry) { font-size:14px; padding-inline:12px; gap:9px; }
+  header:has(.accountEntry) #links { gap:clamp(9px,calc(5vw - 46px),16px); }
+  header:has(.accountEntry) .navPremium { padding-inline:10px; }
+}
+@media (min-width: 520px) and (max-width: 1100px) { header .accountEntry { display:inline-flex; align-items:center; padding:0 10px; } }
+
+#accountBox {
+  width:min(444px,calc(100% - 28px));
+  max-height:90dvh;
+  padding:30px clamp(18px,5vw,36px) 24px;
+  border:1px solid #846a55;
+  border-radius:20px;
+  background:radial-gradient(ellipse at top,#342544,#15152c 78%);
+  color:var(--mist);
+  overflow-wrap:anywhere;
+}
+#accountBox::backdrop { background:#070719d9; }
+#accountBox h2 { margin:8px auto 12px; color:var(--ivory); font:600 clamp(29px,5vw,38px)/1.08 var(--serif); }
+#accountBox p { font:450 16px/1.5 DM,sans-serif; margin:10px auto 18px; }
+#accountBox .acctAddress { color:var(--gold); margin-bottom:8px; }
+#accountBox .acctStar { font-size:22px; color:var(--gold); }
+#accountBox .acctClose { position:absolute; top:8px; right:8px; width:44px; height:44px; font-size:26px; color:var(--mist); }
+#accountBox .btn { margin:10px auto 0; width:100%; min-height:48px; }
+#accountBox .acctLink, #accountBox summary { color:var(--gold); padding:10px 0; min-height:44px; font-weight:550; }
+#accountBox .acctLink { margin:6px 0; }
+#accountBox small { display:block; font-size:14px; line-height:1.5; }
+#accountBox label { display:block; text-align:left; font-weight:600; color:var(--ivory); }
+#accountBox input { display:block; background:#0d0d20; border:1px solid #817397; width:100%; border-radius:10px; padding:13px; margin:8px auto; color:var(--ivory); font:16px DM,sans-serif; }
+#accountBox .acctError { margin:12px auto 0; color:#ffcabd; }
+#accountBox details { border-top:1px solid var(--line); font-size:14px; }
+#accountBox summary { cursor:pointer; color:var(--mist); }
+#accountBox #confirmDelete, #accountBox #removeAccount { color:#ffb7a6; }
+#googleSlot { margin:22px auto 4px; width:min(320px,100%); min-height:44px; display:grid; place-items:center; }
+@media print { #accountBox {display:none!important;} }
