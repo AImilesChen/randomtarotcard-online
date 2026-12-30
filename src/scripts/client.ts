@@ -1,5 +1,5 @@
 import { readingFile } from './reading-files';
-import { readingOffer } from './reading-offer';
+import { readingOffer, bindOffer } from './reading-offer';
 import { reportPrice } from '../lib/report-price';
 import {
   sizes,
@@ -249,6 +249,7 @@ function observeReading() {
   depth = observer;
   stage.querySelectorAll('.topicStart,.practiceStart').forEach(el => observer.observe(el));
 }
+let clearOffer: (() => void) | undefined;
 function show(markup: string, focus = true) {
   depth?.disconnect();
   endReplay();
@@ -259,6 +260,8 @@ function show(markup: string, focus = true) {
   }
   setup.hidden = true;
   stage.hidden = false;
+  clearOffer?.();
+  clearOffer = undefined;
   stage.innerHTML = markup;
   labelReadingTop(daily ? 'Back to Today’s Reading ↑' : selecting ? 'Back to My Selection ↑' : 'Back to My Reading ↑');
   if (focus) focusStage();
@@ -288,6 +291,8 @@ function reset() {
   if (sixTool) labelReadingTop('Back to the Cards ↑');
   if (daily) labelReadingTop('Back to the Card ↑');
   stage.hidden = true;
+  clearOffer?.();
+  clearOffer = undefined;
   stage.replaceChildren();
   setup.hidden = false;
   if (yesTool) {
@@ -750,6 +755,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   source = from;
   selecting = false;
   if (guidedTool) el('#guidedStatus').textContent = '';
+  const optionalText = from === 'own' ? question?.value.trim() ?? '' : '';
   if (question) question.value = '';
   // The home route can also restore a saved reading from another tool.
   if (home && r.spread !== 'one') {
@@ -860,23 +866,8 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
       <a target="_blank" rel="noopener" href="/six-card-report">Read a full sample ↗</a>
       <small>${import.meta.env.PUBLIC_REPORT_PILOT === '1' ? 'Private trial · No payment' : 'Sample only · Not for sale yet'}</small>
     </aside>` : '';
-  const generatorLink = from==='own' && generator && r.spread==='one' ?
-    `<p class="reportMention"><a target="_blank" rel="noopener" href="/six-card-tarot">✦ Explore a free six-card spread ↗</a></p>` :
-    '';
-  // The extra cards are drawn from the same deck. Save and share keep the original reading.
-  const checkout = () => {
-    const keep = r.cards.length;
-    const used = new Set(r.cards.map(c => c.id));
-    const rest = pile.filter(c => !used.has(c.id));
-    const extra = rest.length >= 6 - keep ? rest : shuffle([...ids].filter(id => !used.has(id)), true);
-    const cards = keep === 6 ? r.cards : keep === 3
-      ? [r.cards[0], ...extra.slice(0, 3), ...r.cards.slice(1)]
-      : [r.cards[0], ...extra.slice(0, 5)];
-    return '/six-card-report/create#draw=' + encode({spread:'six', cards}) + (keep === 6 ? '' : '&keep=' + keep);
-  };
-  const canExtend = r.cards.length === 3 && pile.length >= 3;
-  const { panel, compact } = from === 'own' && !privateOffer && !generatorLink && import.meta.env.PUBLIC_REPORT_PILOT !== '1'
-    ? readingOffer(r.spread, canExtend, commerce ? undefined : checkout(), side(r.cards[0]).name)
+  const { panel, compact } = from === 'own' && !privateOffer && import.meta.env.PUBLIC_REPORT_PILOT !== '1'
+    ? readingOffer(r.spread, side(r.cards[0]).name)
     : { panel: '', compact: '' };
   const body = dayNote ? dailyResult(r.cards[0], dayNote) : guide
     ? extended(r.cards[0], guide, controls + next + (generator && from === 'own'
@@ -889,7 +880,8 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   const isGuided = guidedSpread(r.spread) || r.spread === 'three';
   show(`<section class="scene result${isGuided ? ' guidedResult' : ''}${r.spread === 'three' ? ' timelineResult' : ''}">${lead}${body}${r.cards.length > 1 ? compact : panel}
     <div class="actions">${guide ? '' : isGuided ? controls + next + '<a href="/tarot-spreads">Try Another Spread →</a>' : (dayNote && from === 'own') ? controls + next : next + controls}
-    <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div>${privateOffer}${generatorLink}</section>`);
+    <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div>${privateOffer}</section>`);
+  if (panel) clearOffer = bindOffer(stage, r, optionalText);
   if (guide && from === 'own' && measuring) observeReading();
   if (from === 'own' && measuring) {
     measuring = false;
@@ -924,7 +916,7 @@ async function historyList() {
     modal(
       u('history.heading'),
       `<p>${u('history.note')}</p>${list || '<p>' + (daily ? 'No saved readings here yet. Draw a card, then choose Save to Readings.' : u('history.empty')) + '</p><a class="btn primary" href="/">Draw a Card</a>'}
-  ${import.meta.env.PUBLIC_REPORT_PILOT!=='1'?'<p><a href="/my-reports">Looking for a decision report? Open My Reports →</a></p>':''}
+  ${import.meta.env.PUBLIC_REPORT_PILOT!=='1'?'<p><a href="/my-reports">Looking for your tarot report? Open My Reports →</a></p>':''}
   <details><summary>Can I see my saved cards on another device?</summary>${u('share.notice')}</details>
   <details><summary>Will deleting a reading remove a link I sent?</summary>${u('share.extra')}</details>`,
       'bookmark',
@@ -1049,29 +1041,6 @@ document.addEventListener('click', (event) => {
     return;
   }
   switch (target.dataset.action) {
-    case 'extra-cards': {
-      if (!reading || source !== 'own' || reading.cards.length !== 3 || pile.length < 3) break;
-      // Picks were spliced out of the shuffled deck. Leave the original spread intact for save and share.
-      const extra = el('#extraCards');
-      if (!extra.childElementCount) {
-        const slots = [['want', 'What You Hope For'], ['fear', 'What You Fear'], ['support', 'What Could Support You']];
-        extra.innerHTML = slots.map(([key, title], i) => {
-          const c = pile[i];
-          const note = data.interpretations[[c.id, direction(c), 'six', key].join(':')];
-          return `<article>${face(c)}<div><b>${i + 4} · ${title}</b>
-            <h3>${side(c).name} · ${display(c)}</h3><p>${note || side(c).meaning}</p></div></article>`;
-        }).join('') + '<small>The preview places these cards in positions 2–4. Your original cards move to 1, 5 and 6, with the same orientations. Save and Share keep only the original three.</small>' +
-        `<a class="btn" href="${el<HTMLAnchorElement>('.offerPurchase .primary').getAttribute('href')}">Get My Six-Card Report →</a>`;
-      }
-      extra.hidden = !extra.hidden;
-      target.setAttribute('aria-expanded', String(!extra.hidden));
-      target.textContent = extra.hidden ? 'Show Extra Cards' : 'Hide Extra Cards';
-      if (!extra.hidden) {
-        extra.focus({ preventScroll: true });
-        target.scrollIntoView({ block: 'start' });
-      }
-      break;
-    }
     case 'answer-zoom':
       if (reading?.spread === 'yes' || reading?.spread === 'daily') {
         const card = reading.cards[0];
@@ -1315,9 +1284,11 @@ if (daily) {
   tick();
 }
 window.addEventListener('pagehide', () => {
+  clearOffer?.();
   if (question) question.value = '';
 });
 window.addEventListener('pageshow', (e) => {
+  if (e.persisted && location.pathname === '/my-reports') return location.reload();
   if (e.persisted && question) {
     question.value = '';
     if (yesTool) syncExamples();

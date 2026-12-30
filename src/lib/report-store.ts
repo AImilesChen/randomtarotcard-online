@@ -78,7 +78,7 @@ export const steps = [
 export const faq = [
   [
     'What is a personalized tarot reading report?',
-    'It’s a written reflection on one question using six cards. You bring a situation, a choice and a few details about what matters. The reading connects the six positions, compares two ways forward and gives you an exercise or words you can adapt. Open any sample to see the entire format.',
+    'Your report explores one, three or six cards in eight chapters. We use your reading type. Add a question or a little background if you like. The reading compares two ways forward and suggests small steps to try. The three sample reports illustrate the six-card format.',
   ],
   [
     'How much does one report cost?',
@@ -92,7 +92,7 @@ export const faq = [
   ],
   [
     'Can I use the cards I’ve already drawn?',
-    'Use the report button at the end of your own standard six-card reading. Check the six cards in the preview before continuing. A one-card draw, a three-card spread or someone else’s shared reading needs a fresh six-card draw. We won’t fill in missing cards for you.',
+    'Enter your delivery email on your reading and choose Continue to Stripe. Your cards keep their positions and orientations. We never draw extra cards to fill a spread. Shared readings and saved copies stay separate.',
   ],
   [
     'Which topic should I choose?',
@@ -172,12 +172,17 @@ export const sampleFaq = [
     'Can I order a personal report now?',
     'The price is ' +
       reportPrice +
-      ' USD for one report on a single question, with no subscription. You can read every chapter of all three samples, save the PDFs and use the free six-card spread today. Preview your six cards for free. Add your question and review the order before paying through Stripe.',
+      ' USD for one report of any spread size, with no subscription. You can read every chapter of all three samples, save the PDFs and use the free six-card spread today. Check your cards for free. Review the order before paying through Stripe.',
   ],
   faq[2],
+  faq[3],
   [
-    'Can I use my own six cards with a sample?',
-    'You can use the chapter guide to reflect on a free spread of your own. Find the card in each position and write a short note about what you see. The examples keep their original cards and questions. Choose Preview My Report after a six-card reading to see your own spread.',
+    'How will I receive a paid report?',
+    'We start after Stripe confirms payment. Check My Reports in this browser or open the link we send to your email when your report is ready. Access lasts 30 days. You can print or save a PDF during that time.',
+  ],
+  [
+    'Can I use my own cards with a sample?',
+    'You can use the chapter guide to reflect on a free spread of your own. Find the card in each position and write a short note about what you see. The examples keep their original cards and questions. Order directly from your reading to keep your spread.',
   ],
   faq[4],
   faq[5],
@@ -187,7 +192,7 @@ export const sampleFaq = [
   ],
   [
     'Are these live AI readings?',
-    'These are edited examples written around fictional situations. Opening a sample shows the same complete text each time. For a personal report, AI uses your six cards, question and context only after Stripe confirms payment. Free previews and samples use no AI.',
+    'These are edited examples written around fictional situations. Opening a sample shows the same complete text each time. For a personal report, AI uses your cards, theme and any optional answers only after Stripe confirms payment. Free previews and samples use no AI.',
   ],
   [
     'What is included in the free samples?',
@@ -200,7 +205,7 @@ export const sampleFaq = [
   faq[10],
   [
     'Do I need an account or an email address?',
-    'No. Read the full samples directly in your browser or open any PDF without an account. There is no mailing list, payment form or private question form on this page. You can also start a free reading without registering.',
+    'No account is needed. Paid orders require an email address for delivery. Read the samples without sharing your email. There is no mailing list, payment form or private question form on this page. You can also start a free reading without registering.',
   ],
   [
     'How do I read a report on a phone?',

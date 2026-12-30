@@ -1,9 +1,11 @@
-import { decode, encode, shuffle, spreads, type Picked } from "../lib/model";
-import product from "../../content/reports/product.json";
+import { decode, encode, shuffle, spreads, type Spread, type Picked } from "../lib/model";
+import { api, bindCheckout, deliveryField, errors, openCheckout, readingTheme } from "./report-checkout";
 import { render } from "./report-reader";
 import { bindReader } from "./reader-controls";
 
 type Draft = {
+  spread?: Spread;
+  theme?: string;
   question: string;
   context: string;
   focus: number;
@@ -38,8 +40,7 @@ const names = new Map(deck.map(([k, name]) => [k.split(":")[0], name]));
 const ids = new Set(names.keys());
 let hand: Picked[] = [],
   version = 0,
-  timer = 0,
-  session: Promise<unknown> | undefined;
+  timer = 0;
 const status: Record<string, string> = {
   checkout: "Awaiting payment",
   cancelled: "Checkout closed",
@@ -54,24 +55,6 @@ const status: Record<string, string> = {
   review: "Under review",
   deleted: "Deleted",
   preview: "Order draft",
-};
-const errors: Record<string, string> = {
-  mail_unavailable:
-    "Email recovery is unavailable right now. Please contact support with your order number.",
-  closed: "New orders are paused. No new payment was started.",
-  invalid: "Check your details and try again.",
-  email: "Check your email address.",
-  scope:
-    "Please choose a personal reflection question without medical, legal or financial advice.",
-  revise: "Use plain English without names, links or sensitive information.",
-  clarify: "Please add a little context in English, at least four words.",
-  limit: "Please wait before trying again.",
-  missing:
-    "We could not find that order in this browser. Use the recovery link below.",
-  expired:
-    "This draft or link has expired. Please request a fresh link or preview.",
-  conflict: "The order changed. Open My Reports to see its current status.",
-  access: "Allow essential cookies for this site, then refresh.",
 };
 function node<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -94,29 +77,6 @@ function warn(err: unknown) {
     "Unable to check your order. If you already paid, check My Reports before trying again.";
   msg.hidden = false;
   msg.scrollIntoView({ block: "nearest" });
-}
-async function post<T>(path: string, data: unknown = {}): Promise<T> {
-  const res = await fetch("/api/stripe/" + path, {
-    method: "POST",
-    credentials: "same-origin",
-    cache: "no-store",
-    redirect: "error",
-    referrerPolicy: "no-referrer",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-    signal: AbortSignal.timeout(20000),
-  });
-  const body = await res.json();
-  if (!res.ok) throw Error(body.error);
-  return body;
-}
-async function api<T>(path: string, body?: unknown) {
-  session ??= post("session").catch((e) => {
-    session = undefined;
-    throw e;
-  });
-  await session;
-  return post<T>(path, body);
 }
 function activate(b: HTMLButtonElement, fn: () => Promise<void>) {
   return async (e: Event) => {
@@ -181,12 +141,21 @@ function copyNumber(id: string) {
   return button;
 }
 
+function themeField(form: HTMLFormElement, spread: Spread, value?: string) {
+  const theme = form.elements.namedItem("theme") as HTMLSelectElement;
+  if (spread === "money3") theme.add(new Option("Money habits · reflection only", "money"));
+  theme.value = value ?? readingTheme(spread);
+  return theme;
+}
 function editAnswers(o: Row) {
-  const d = panel("Edit your answers", "Same six cards · No charge");
+  const d = panel("Edit your answers", "Same reading · No charge");
   const form = by<HTMLFormElement>("reportQuestion").cloneNode(
     true,
   ) as HTMLFormElement;
   form.id = "editAnswers";
+  form.querySelector("#orderNotice")!.remove();
+  form.querySelector("button")!.removeAttribute("aria-describedby");
+  themeField(form, o.input!.spread ?? "six", o.input!.theme);
   form.hidden = false;
   form.querySelector(".rpLabel")?.remove();
   const fields = [
@@ -209,6 +178,7 @@ function editAnswers(o: Row) {
   };
   const submit = form.querySelector("button")!;
   submit.textContent = "Save and review";
+  submit.value = "save-changes";
   const back = action("Cancel changes", async () => {
     msg.hidden = true;
     review(o);
@@ -220,9 +190,9 @@ function editAnswers(o: Row) {
     const values = Object.fromEntries(new FormData(form));
     try {
       const updated = await api<Row>("preview", {
-        input: { ...values, focus: Number(values.focus), hand: o.input!.hand },
+        input: { ...values, focus: Number(values.focus), spread: o.input!.spread ?? "six", hand: o.input!.hand },
         requestId,
-        consent: true,
+        orderAction: submit.value,
         revision: { id: o.id, version: o.version },
       });
       if (current === version) {
@@ -238,7 +208,7 @@ function editAnswers(o: Row) {
 function review(o: Row) {
   const d = panel("Review your order", "One-time payment");
   d.append(
-    node("p", o.input!.question),
+    node("p", o.input!.question || "Based on your cards and theme"),
     node(
       "p",
       o
@@ -259,6 +229,7 @@ function review(o: Row) {
   summary.append(
     node("summary", "Review context and focus"),
     node("p", answers.context),
+    node("p", "Theme · " + (answers.theme ?? "general")),
     node(
       "p",
       ["Compare two options", "Find the words", "Take a first step"][
@@ -274,40 +245,18 @@ function review(o: Row) {
   edit.className = "editOrder";
   d.append(summary, edit);
   const form = node("form"),
-    email = input(form, "Delivery email", "email"),
-    confirm = input(form, "Confirm email", "email");
-  confirm.autocomplete = "off";
-  const terms = node("label", "", "agree"),
-    check = node("input");
-  check.type = "checkbox";
-  check.required = true;
-  terms.append(
-    check,
-    " I agree to the ",
-    link("Terms of Use", "/terms"),
-    " and request digital delivery to begin when Stripe confirms payment. If we cannot generate the report, we will initiate a full refund.",
-  );
+    email = input(form, "Email address", "email");
+  deliveryField(email);
+  const terms = by("orderNotice").cloneNode(true) as HTMLElement;
+  terms.id = "resumeNotice";
   const pay = node(
     "button",
     "Continue to Stripe · " + total(o).replace(" ", "\u00a0"),
     "btn primary",
   );
-  const mismatch = node(
-    "small",
-    "Your email addresses don’t match.",
-    "fieldError",
-  );
-  mismatch.id = "emailError";
-  mismatch.hidden = true;
-  mismatch.setAttribute("role", "alert");
-  const resetError = () => {
-    confirm.removeAttribute("aria-invalid");
-    confirm.removeAttribute("aria-describedby");
-    mismatch.hidden = true;
-  };
-  email.oninput = confirm.oninput = resetError;
+  pay.value = "request-report";
+  pay.setAttribute("aria-describedby", terms.id);
   form.append(
-    mismatch,
     node(
       "small",
       "Payment through Chen Studio. Your card statement may include TAROT. Keep your order number for support.",
@@ -317,22 +266,13 @@ function review(o: Row) {
   );
   d.append(form, link("Back to My Reports", "/my-reports"));
   form.onsubmit = activate(pay, async () => {
-    if (
-      email.value.trim().toLowerCase() !== confirm.value.trim().toLowerCase()
-    ) {
-      confirm.setAttribute("aria-invalid", "true");
-      confirm.setAttribute("aria-describedby", "emailError");
-      mismatch.hidden = false;
-      confirm.focus();
-      return;
-    }
     edit.disabled = true;
     try {
       await api("checkout", {
         id: o.id,
         version: o.version,
         email: email.value.trim(),
-        accept: true,
+        orderAction: pay.value,
       });
       await openCheckout(o.id);
     } catch (error) {
@@ -345,21 +285,8 @@ function review(o: Row) {
     }
   });
 }
-async function openCheckout(id: string) {
-  const { redirect } = await api<{ redirect: string }>("open", { id });
-  const url = new URL(redirect);
-  if (
-    url.origin !== "https://checkout.stripe.com" ||
-    url.username ||
-    url.password
-  )
-    throw Error("redirect");
-  // Back from Stripe must resume the same order, never resubmit the creation form.
-  if (!portal) history.replaceState(null, "", "/my-reports#order/" + id);
-  location.assign(url.href);
-}
 function recovery(id = "") {
-  const d = panel("Get a private link", "Report recovery"),
+  const d = panel("Email me a report link", "Report recovery"),
     f = node("form");
   d.append(
     node(
@@ -404,7 +331,7 @@ async function list(offset = 0) {
     d.append(
       node(
         "p",
-        "This list includes reports opened here by private link while their 30-minute access is active.",
+        "This list includes reports opened here from your email while their 30-minute access is active.",
       ),
     );
   if (!rows.length)
@@ -414,7 +341,7 @@ async function list(offset = 0) {
         "No orders saved or active on this browser. Already paid? Use your order number and email to reopen a report without paying again.",
       ),
       link("Get help with a purchase", "/contact", "orderLink"),
-      link("Preview a report →", "/six-card-report/create", "btn"),
+      link("Start a six-card report →", "/six-card-report/create", "btn"),
     );
   for (const o of rows)
     d.append(
@@ -520,10 +447,10 @@ function showReport(o: Row) {
       "p",
       "Order " +
         o.id +
-        " · Access lasts 30 minutes after delivery or opening a private link. Request a fresh link with your order number and checkout email during the 30-day period.",
+        " · Access lasts 30 minutes after delivery or opening the link in your email. Request a fresh link with your order number and checkout email during the 30-day period.",
     ),
     copyNumber(o.id),
-    link("Get a private link", "#recover/" + o.id),
+    link("Email me a report link", "#recover/" + o.id),
   );
   bar.after(reportHelp);
   const v = version;
@@ -554,7 +481,7 @@ function showReport(o: Row) {
 function progressMessage(state: string) {
   return state === "refunding"
     ? "Your refund is being processed. No further payment is needed."
-    : "Your payment is confirmed. We’ll email a private link when your report is ready. Keep your order number to check back here.";
+    : "Your payment is confirmed. Open your report here when it’s ready. We’ll also email you a link. Keep your order number to check back here.";
 }
 let lastView = 0;
 async function order(id: string, details = false, n = 0) {
@@ -716,26 +643,38 @@ async function start() {
   const match = /^draw=([^&]+)(?:&keep=([13]))?$/.exec(raw);
   const r = match ? decode(match[1], ids) : null;
   const keep = match?.[2];
-  if (r?.spread === "six") hand = r.cards;
-  else if (raw.startsWith("draw=")) {
+  if ((!r && raw) || (keep && r?.spread !== "six")) {
+    by("reportGuide").hidden = true;
     panel("This spread link is incomplete").append(
-      link("Draw six cards free", "/six-card-tarot", "btn primary"),
+      link("Start a free reading", "/free-tarot-reading", "btn primary"),
     );
     return;
-  } else hand = shuffle([...ids], true).slice(0, 6);
-  history.replaceState(
-    null,
-    "",
-    location.pathname + "#draw=" + encode({ spread: "six", cards: hand }) +
-      (keep ? "&keep=" + keep : ""),
-  );
-  by("drawSource").textContent = keep === "1"
-    ? names.get(hand[0].id) + (hand[0].reversed ? " (reversed)" : " (upright)") +
-      " stays first. We’ve added five cards to complete your spread."
-    : keep === "3"
-      ? "Your three cards keep their orientation in positions 1, 5 and 6. Three new cards fill the middle."
-      : r ? "Your six cards keep their original order and orientation."
-          : "A free six-card preview. Refreshing keeps these cards.";
+  }
+  // Old purchase URLs inserted three cards in the middle, or five at the end.
+  const spread: Spread = keep === "1" ? "one" : keep === "3" ? "three" : r?.spread ?? "six";
+  hand = !r ? shuffle([...ids], true).slice(0, 6) : keep === "1" ? [r.cards[0]]
+    : keep === "3" ? [r.cards[0], ...r.cards.slice(4)] : r.cards;
+  history.replaceState(null, "", location.pathname + "#draw=" + encode({ spread, cards: hand }));
+  const size = hand.length;
+  const title = ["","one-card","","three-card","","","six-card"][size];
+  by("chosen").dataset.size = String(size);
+  by("reportTitle").textContent = "Your " + title.replace("-", "‑") + " report";
+  by("reportKind").textContent = ({ one:"Personal tarot", three:"Past · Present · Future", six:"Personal decision" } as Record<string,string>)[spread] ?? spreads[spread].label;
+  if (!r) {
+    by("drawSource").hidden = false;
+    by("drawSource").textContent = "A fresh six-card spread for your report.";
+  }
+  by("reportScope").textContent = ({
+    one: "Look closely at your card’s imagery and orientation. Explore where the message might help and where it might mislead.",
+    yes: "Consider what a yes might involve and what saying no could protect. Explore the reason behind the answer without treating it as a prediction.",
+    daily: "Connect today’s card to a moment you can notice, a small change to try and an evening reflection.",
+    three: "Follow the connection between past and present. Explore a possible future and what you could change today.",
+    love3: "Look at how a need can shape a relationship pattern. Find a next step within your control.",
+    career3: "Connect your strength to a challenge at work. Design a manageable experiment to test a different approach.",
+    money3: "Explore a habit, the trade-off behind it and a small change. For reflection only, without financial advice.",
+    six: "Compare what you want with what gives you pause. Weigh support and obstacles before choosing a direction."
+  })[spread];
+  const slots = spreads[spread].slots;
   const info = hand.map((c) =>
     deck.find(
       ([k]) => k === c.id + ":" + (c.reversed ? "reversed" : "upright"),
@@ -745,24 +684,23 @@ async function start() {
     const li = node("li"),
       img = new Image(106, 188);
     img.alt = "";
-    if (keep && (i === 0 || (keep === "3" && i >= 4))) li.className = "keptCard";
     img.src = "/cards/" + c.id + ".webp";
     if (c.reversed) img.className = "rpReverse";
     li.append(
       img,
-      node("b", spreads.six.slots[i]),
+      node("b", slots[i]),
       info[i][1],
       node("small", c.reversed ? "Reversed" : "Upright"),
     );
     by("chosen").append(li);
-    by("cardList").append(node("li", spreads.six.slots[i] + " · " + info[i][1] +
-      (c.reversed ? " (reversed)" : " (upright)")));
+    if (size === 6) {
+      by("cardKey").hidden = false;
+      by("cardKey").querySelector("ol")!.append(node("li", slots[i]+" · "+info[i][1]+(c.reversed ? " (reversed)" : " (upright)")));
+    }
   });
-  by("firstTitle").textContent = info[0][1];
+  by("firstTitle").textContent = info[0][1] + (hand[0].reversed ? " · Reversed" : " · Upright");
   by("firstText").textContent = info[0][2];
-  by("lastTitle").textContent = info[5][1];
-  by("lastText").textContent = info[5][2];
-  by("prompt").textContent = info[5][3];
+  by("prompt").textContent = info[size - 1][3];
   const available = by("availability");
   const res = await fetch("/api/stripe/status", {
     cache: "no-store",
@@ -781,69 +719,12 @@ async function start() {
     return;
   }
   const form = by<HTMLFormElement>("reportQuestion");
-  const email = by<HTMLInputElement>("deliveryEmail");
-  const confirm = by<HTMLInputElement>("confirmEmail");
-  const context = form.querySelector<HTMLTextAreaElement>('[name="context"]')!;
-  const error = by("deliveryError");
-  const submit = by<HTMLButtonElement>("payNow");
-  const label = submit.textContent;
-  let leaving = false;
-  let requestId = crypto.randomUUID();
-  form.oninput = (event) => {
-    const field = event.target as HTMLInputElement;
-    if (field.name) requestId = crypto.randomUUID();
-    if (field === email || field === confirm) {
-      confirm.removeAttribute("aria-invalid");
-      confirm.removeAttribute("aria-describedby");
-      error.hidden = true;
-    }
-    context.setCustomValidity("");
-    msg.hidden = true;
-  };
-  form.onsubmit = activate(submit, async () => {
-    if (leaving) return;
-    if (context.value.trim().split(/\s+/).length < 4) {
-      context.setCustomValidity(errors.clarify);
-      context.reportValidity();
-      return;
-    }
-    const address = email.value.trim();
-    if (address.toLowerCase() !== confirm.value.trim().toLowerCase()) {
-      confirm.setAttribute("aria-invalid", "true");
-      confirm.setAttribute("aria-describedby", "deliveryError");
-      error.hidden = false;
-      confirm.focus();
-      return;
-    }
-    // Only the reading fields have names. Email is sent separately at checkout.
-    const values = Object.fromEntries(new FormData(form));
-    const input = { ...values, focus: Number(values.focus), hand };
-    const controls = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("input,textarea,select"));
-    controls.forEach(el => el.disabled = true);
-    leaving = true;
-    submit.textContent = "Preparing secure checkout…";
-    let orderId = "";
-    try {
-      const o = await api<Row>("preview", { input, consent: true, requestId });
-      if (o.amount !== product.amount || o.currency !== product.currency ||
-          !/^R-[0-9A-F]{16}$/.test(o.id) || !o.version || o.version !== requestId ||
-          o.status !== "preview") throw Error("conflict");
-      orderId = o.id;
-      await api("checkout", { id: o.id, version: o.version, email: address, accept: true });
-      await openCheckout(o.id);
-    } catch (err) {
-      const code = (err as Error).message;
-      if (orderId && !["email", "closed", "limit"].includes(code)) {
-        // Checkout might already exist. Resume by ID rather than starting over.
-        location.replace("/my-reports#order/" + orderId);
-        return;
-      }
-      leaving = false;
-      controls.forEach(el => el.disabled = false);
-      submit.textContent = label;
-      throw err;
-    }
-  });
+  form.after(msg);
+  const theme = readingTheme(spread);
+  const topic = theme === "love" || theme === "career" ? theme : "personal";
+  by<HTMLAnchorElement>("fullSample").href = "/six-card-report#" + topic + "/read";
+  const question = form.elements.namedItem("question") as HTMLTextAreaElement;
+  bindCheckout(form, spread, hand, msg, () => question.value);
   available.hidden = true;
   form.hidden = false;
 }

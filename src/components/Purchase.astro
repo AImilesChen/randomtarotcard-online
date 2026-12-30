@@ -9,7 +9,7 @@ import {reportPrice} from '../lib/report-price';
 import '../styles/report.css';
 import '../styles/purchase.css';
 const {portal}=Astro.props;
-const page={route:portal?'/my-reports':'/six-card-report/create',title:portal?'My Reports':'Personal Tarot Report | Checkout',h1:portal?'My Reports':'Your six-card report',meta_description:'Review a six-card spread or open your private report.'};
+const page={route:portal?'/my-reports':'/six-card-report/create',title:portal?'My Reports':'Personal Tarot Report | Checkout',h1:portal?'My Reports':'Your personal report',meta_description:'Review your cards or open your private report.'};
 const data=Object.entries(deck.sides).map(([key,side])=>[key,side.name,side.meaning,side.question]);
 ---
 <Site page={page}>
@@ -22,46 +22,61 @@ const data=Object.entries(deck.sides).map(([key,side])=>[key,side.name,side.mean
     <section id="purchase" data-portal={String(portal)} data-deck={JSON.stringify(data)}>
       <div id="buyer" hidden={portal}>
         {!portal && <div class="orderSummary">
-          <div class="rpLabel">Personal tarot report</div>
-          <h1>Your six-card report</h1>
+          <div class="rpLabel" id="reportKind">Personal tarot report</div>
+          <h1 id="reportTitle">Your personal report</h1>
           <div class="buyPrice"><b>{reportPrice}</b> USD · One-time payment</div>
-          <p id="drawSource">Your six cards stay the same when you refresh.</p>
-          <ol id="chosen" aria-label="Your six cards"></ol>
-          <details class="readingPreview">
-            <summary>Card details &amp; free preview</summary>
-            <ol id="cardList"></ol>
-            <h2 id="firstTitle"></h2>
-            <p id="firstText"></p>
-            <h2 id="lastTitle"></h2>
-            <p id="lastText"></p>
-            <blockquote id="prompt"></blockquote>
-            <a href="/six-card-report#samples" target="_blank" rel="noopener noreferrer">Read a complete sample ↗</a>
-          </details>
-          <p class="reportBenefits">8 chapters · 7-day plan · Print or save as PDF</p>
+          <p id="drawSource" hidden></p>
+          <ol id="chosen" aria-label="Your reading"></ol>
+          <details id="cardKey" hidden><summary>Card names and positions</summary><ol></ol></details>
+          <p class="reportBenefits">8 chapters &nbsp;·&nbsp; 7-day plan &nbsp;·&nbsp; Save as PDF</p>
         </div>}
         <div class="buyPanel gold" id="orderDetails">
-          <h2>What are you deciding?</h2>
+          <h2>Get Your Report</h2>
           <small id="availability" role="status">Checking availability…</small>
           <form id="reportQuestion" hidden method="post" autocomplete="off">
-          <small>Write in English. Omit names and private details. For reflection only. Avoid medical, legal or financial decisions.</small>
-          <label>Your question<textarea required name="question" maxlength="180" rows="2" placeholder="Should I accept a role with more travel?"></textarea></label>
-          <label>What matters to you? (4+ words)<textarea required name="context" maxlength="300" rows="2" placeholder="I want more responsibility, but I value evenings at home."></textarea></label>
-          <details><summary>Focus, options and timing (optional)</summary>
+          {portal && <label>Reading theme<select name="theme">
+            <option value="general">General</option><option value="love">Love</option>
+            <option value="career">Career</option><option value="growth">Personal growth</option>
+          </select></label>}
+          <label>Your question <span>(optional)</span>
+            <textarea name="question" maxlength={portal ? 180 : 300} rows={portal ? 2 : 3} placeholder="What would you like to know?" aria-describedby={portal ? undefined : "questionHint"}></textarea>
+          </label>
+          {portal ? <label>Background <span>(optional)</span><textarea name="context" maxlength="300" rows="2" placeholder="What matters most to you right now?"></textarea></label>
+            : <small id="questionHint">Write in English. Leave out private details.</small>}
+          {portal && <details><summary>Options and timing</summary>
           <label>Focus<select name="focus"><option value="0">Compare two options</option><option value="1">Find the words</option><option value="2">Take a first step</option></select></label>
           <label>Options<input name="choices" maxlength="150"/></label>
-          <label>Deadline<input name="deadline" maxlength="48"/></label></details>
-          {!portal && <div class="deliveryFields">
-            <label>Delivery email<input id="deliveryEmail" type="email" autocomplete="email" maxlength="120" required/></label>
-            <label>Confirm email<input id="confirmEmail" type="email" autocomplete="off" maxlength="120" required/></label>
-          </div>}
-          {!portal && <small id="deliveryError" role="alert" hidden>Your email addresses don’t match.</small>}
-          <label class="agree"><input id={portal ? undefined : "adultConsent"} type="checkbox" required/> I’m 18 or older. I agree to send my cards and answers to prepare my order. Cloudflare will use AI to write my report after payment. <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy</a></label>
-          {!portal && <label class="agree"><input id="termsConsent" type="checkbox" required/> I accept the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms of Use</a> and request digital delivery once Stripe confirms payment.</label>}
-          <button type="submit" class="btn primary" id={portal ? undefined : "payNow"}>Continue to Stripe · {reportPrice} USD</button>
-          {!portal && <small class="paymentNote">Confirm payment on Stripe. We’ll email your private link. Read online for 30 days. If generation fails, we’ll initiate a full refund. Chen Studio · Your statement may show TAROT.</small>}
+          <label>Deadline<input name="deadline" maxlength="48"/></label></details>}
+          {!portal && <label>Email address<input id="deliveryEmail" type="email" autocomplete="email" placeholder="you@example.com" maxlength="120" required/></label>}
+          <small id="orderNotice" class="orderNotice">
+            By continuing, I confirm I’m 18+, accept the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms</a> and request my AI report immediately after payment. <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy</a>
+          </small>
+          <button type="submit" class="btn primary" id={portal ? undefined : "payNow"} aria-describedby="orderNotice" value="request-report">Get My Report · {reportPrice} →</button>
+          {!portal && <small class="paymentNote">Email delivery · 30-day access · No subscription</small>}
           </form>
         </div>
       </div>
+      {!portal && <section id="reportGuide" aria-label="Report details">
+        <div class="reportInside">
+          <div><span class="rpLabel">01 &nbsp; / &nbsp; Inside the report</span>
+            <h2>From insight to action</h2>
+            <p id="reportScope"></p>
+            <p>Compare two possible responses, try a small experiment and follow a flexible seven-day plan. Print or save your report as a PDF.</p>
+          </div>
+          <div class="buyPanel"><span class="rpLabel">02 &nbsp; / &nbsp; Free preview</span>
+            <h2 id="firstTitle"></h2><p id="firstText"></p>
+            <blockquote id="prompt"></blockquote>
+            <a id="fullSample" href="/six-card-report#samples" target="_blank" rel="noopener noreferrer">Read a full six-card example ↗</a>
+          </div>
+        </div>
+        <div class="reportFaq"><span class="rpLabel">03 &nbsp; / &nbsp; Before you order</span>
+          <h2>Common questions</h2>
+          <details><summary>When will my report be ready?</summary><p>We start writing with AI only after Stripe confirms your payment. Follow progress in <a href="/my-reports" target="_blank" rel="noopener noreferrer">My Reports</a>. We’ll email you as soon as it’s ready. If generation fails, we’ll initiate a full refund.</p></details>
+          <details><summary>What will I pay?</summary><p>{reportPrice} USD once, for the cards shown above. No subscription. Review the amount on Stripe before paying. The seller is Chen Studio and your statement may show TAROT.</p></details>
+          <details><summary>How do I open my report again?</summary><p>Use My Reports in this browser. On another device, use the one-time link in your email within 15 minutes. If it expires, request a new link with your order number and email for 30 days after delivery. No account needed.</p></details>
+          <details><summary>Do I need a question?</summary><p>No. Your cards and reading type are enough. You can add your question and background together. Avoid medical, legal or financial questions. Questions from free draws stay separate. This report is for adult reflection and entertainment only.</p></details>
+        </div>
+      </section>}
       <div id="orderView" hidden={!portal}><p role="status">Loading your order…</p></div>
       <span id="liveStatus" class="statusReader" role="status" aria-atomic="true"></span>
       <div id="buyError" role="alert" hidden></div>

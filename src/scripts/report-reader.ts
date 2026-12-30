@@ -1,8 +1,10 @@
-import type { Picked } from "../lib/model";
+import type { Picked, Spread } from "../lib/model";
 import type { ReportContent } from "../lib/reports";
 import { spreads } from "../lib/model";
 type Report = ReportContent & {
   focus?: number;
+  spread?: Spread;
+  theme?: string;
   mode: "messages" | "experiments";
 };
 const one = (el: ParentNode, q: string) => el.querySelector<HTMLElement>(q)!;
@@ -39,13 +41,13 @@ function button(label: string, fn: () => void, cls = "") {
   btn.onclick = fn;
   return btn;
 }
-function faces(hand: Picked[], names: Map<string, string>) {
+function faces(hand: Picked[], names: Map<string, string>, spread: Spread) {
   const art = node("div", "", "rpCoverArt");
   hand.forEach((card, i) => {
     const img = new Image(78, 137);
     img.src = "/cards/" + card.id + ".webp";
     img.alt =
-      spreads.six.slots[i] +
+      spreads[spread].slots[i] +
       ", " +
       names.get(card.id) +
       (card.reversed ? ", reversed" : ", upright");
@@ -87,14 +89,33 @@ export function render(
     node("small", "Save a copy now. Leaving this page clears your report."),
   );
   one(reader, ".rpEnd").replaceWith(actions);
+  const spread = r.spread ?? "six";
+  const slots = spreads[spread].slots;
+  if (hand.length !== slots.length || hand.length !== r.notes.length) throw Error("invalid");
+  const single = hand.length === 1;
+  const short = hand.length < 6;
+  const title = single ? names.get(hand[0].id)! : spreads[spread].label;
+  const theme = ({love:"Love",career:"Career",growth:"Personal growth",money:"Money habits",general:"General"} as Record<string,string>)[r.theme ?? "general"];
+  reader.dataset.size = String(hand.length);
+  if (short) {
+    const labels = single ? ["Your card", "A closer look", "Limits & choices"] :
+      ["Your three cards", "The connection", "A closer look"];
+    labels.forEach((label,i)=>{
+      const n = i+2;
+      one(reader, '[data-jump="'+n+'"]').replaceChildren(node("small","0"+n),label);
+      set(reader, 'option[value="'+n+'"]', n+". "+label);
+      set(chapter(n), ".rpLabel", "0"+n+" / "+label);
+    });
+    set(chapter(2), "h2", single ? "Your card in focus" : "Your three positions");
+  }
   const cover = chapter(1);
   set(
     cover,
     ".rpLabel",
-    "Six-card decision report · AI-assisted · " + lengthLabel(r),
+    (r.spread ? spreads[spread].label + " · " + theme : "Six-card decision report") + " · AI-assisted · " + lengthLabel(r),
   );
-  set(cover, "h1", question);
-  one(cover, ".rpCoverArt").replaceWith(faces(hand, names));
+  set(cover, "h1", question || title);
+  one(cover, ".rpCoverArt").replaceWith(faces(hand, names, spread));
   fill(cover, "p", [context, r.insight]);
   set(cover, "blockquote", r.ask);
   set(
@@ -102,8 +123,10 @@ export function render(
     "small",
     "For reflection and entertainment · Adults only · AI can make mistakes.",
   );
-  const art = faces(hand, names);
+  const art = faces(hand, names, spread);
   all(chapter(2), "li").forEach((li, i) => {
+    if (!hand[i]) return li.remove();
+    set(li, ".rpLabel", slots[i]);
     one(li, "img").replaceWith(art.children[i].cloneNode());
     set(li, "b", names.get(hand[i].id)!);
     set(li, "small", hand[i].reversed ? "Reversed" : "Upright");
@@ -114,7 +137,8 @@ export function render(
     set(ch, "h2", title);
     fill(ch, "p", [p1, p2]);
     all(ch, ".rpPair span").forEach((n, j) => {
-      const idx = 1 + i * 2 + j;
+      if (single && j) return n.remove();
+      const idx = single ? 0 : short ? i + j : 1 + i * 2 + j;
       n.replaceChildren(
         art.children[idx].cloneNode(),
         names.get(hand[idx].id)! + (hand[idx].reversed ? " reversed" : ""),

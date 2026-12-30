@@ -12,7 +12,7 @@ You can draw cards, choose a spread, read interpretations and explore card meani
 
 ## Optional personal reports
 
-If orders are open, one digital six-card report costs USD 6.99. Check the final amount on Stripe before confirming. You can leave checkout without paying. The free preview and public samples are separate from the AI-assisted report prepared after payment. Results can be inaccurate and are for adult reflection and entertainment only.
+If orders are open, one digital report costs USD 6.99 for a one-, three- or six-card reading. Check the final amount on Stripe before confirming. You can leave checkout without paying. The free preview and public samples are separate from the AI-assisted report prepared after payment. Results can be inaccurate and are for adult reflection and entertainment only.
 
 Keep your order number. Open [My Reports](/my-reports) or use the private link emailed to you. Access lasts 30 days after generation. You can print or save a PDF during this period. Deleting the report ends access. If generation fails, I will initiate a full refund to the original payment method. For a missing delivery, incorrect charge, cancellation or refund request, [contact me](/contact) with your order number. Please omit card details and personal questions. Your applicable consumer rights remain unaffected.
 

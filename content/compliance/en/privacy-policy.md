@@ -6,15 +6,15 @@ I’m **mileschen**, an individual operating Random Tarot Card from mainland Chi
 
 ## What happens when you draw a card?
 
-Your browser shuffles the cards and selects written interpretations. The optional question stays in the open page. The tool does not send it to me, to an AI service or to an analytics provider. It clears the question when you reveal your reading, reset the selection or leave the page. Your browser may remember form entries or restore tabs independently.
+Your browser shuffles the cards and selects written interpretations. An optional question stays on this page unless you choose to include it when you submit a report order. It is cleared when you start over or leave the page. It is excluded from saved and shared free readings and analytics. Your browser may remember form entries or restore tabs independently.
 
 Please keep names, medical details, financial information and other sensitive details out of your question. You can leave the box blank.
 
 ## Personal reports and checkout
 
-The free preview displays cards in your browser. The link from your reading can include the card IDs and orientations after the # symbol. Keep that link private. It carries no typed question.
+The free preview displays cards in your browser. A direct preview link can include the card IDs and orientations after the # symbol. Keep that link private. It carries no typed question.
 
-When orders are available, submitting the separate order form sends your cards, question, context, focus and optional constraints to this site's Cloudflare service. I use these details to prepare your order. Only after confirmed payment does Cloudflare Workers AI process them to write your report. Leave out identifying details. The report pages do not load optional analytics or session recordings.
+When orders are available, submitting a report order sends your cards, theme and any optional question, background, focus or constraints to this site's Cloudflare service. I use these details to prepare your order. Only after confirmed payment does Cloudflare Workers AI process them to write your report. Leave out identifying details. The report pages do not load optional analytics or session recordings.
 
 [Stripe](https://stripe.com/privacy) processes payment details on its own checkout page. It receives the delivery email, order and checkout references, product and price. I do not send Stripe your question, cards or report. Stripe returns payment and refund status and transaction references. Cloudflare handles access emails, which include a private single-use link rather than the report text.
 

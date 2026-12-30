@@ -1260,3 +1260,11 @@
     background: linear-gradient(#dacec1, #dacec1) center/100% 1px no-repeat;
   }
 }
+.rpReader[data-size="1"] .rpCoverArt img { width: min(36%,155px); height: auto; }
+.rpReader[data-size="3"] .rpCoverArt img { width: min(28%,122px); height: auto; }
+.rpReader:is([data-size="1"],[data-size="3"]) .rpCoverArt { justify-content: center; gap: 5%; }
+.rpReader:is([data-size="1"],[data-size="3"]) .rpNotes { grid-template-columns: 1fr; }
+@media print {
+  .rpReader[data-size="1"] .rpCoverArt img { max-width: 29mm; }
+  .rpReader[data-size="3"] .rpCoverArt img { max-width: 24mm; }
+}

@@ -84,7 +84,7 @@ Yes. You can keep your question to yourself. The same deck and the same written 
 
 ### What happens to my question?
 
-It stays on this page and clears when you reveal the card, start over or leave. Avoid names and sensitive details. See the [Privacy Policy](/privacy-policy).
+Your question stays on this page unless you choose to include it in a report order. Starting over or leaving clears it. Avoid names and sensitive details. See the [Privacy Policy](/privacy-policy).
 
 ### Can I use upright cards only?
 

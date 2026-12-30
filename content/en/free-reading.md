@@ -78,7 +78,7 @@ Direction matters too. The Two of Pentacles upright can suggest room to adjust. 
 
 ## Your Question, Saved Readings and Shared Links
 
-Your optional question stays on this page and clears when you reveal the cards, reset the selection or leave. It doesn’t affect the draw or the written meanings. Please leave out names and sensitive details.
+Your question stays on this page unless you choose to include it in a report order. Starting over or leaving clears it. It doesn’t affect the draw or the written meanings. Please leave out names and sensitive details.
 
 **Save in This Browser** keeps the cards on this browser profile. **Share Reading** creates a link anyone with it can open or forward. Both leave out your question. Read the [Privacy Policy](/privacy-policy) for details.
 

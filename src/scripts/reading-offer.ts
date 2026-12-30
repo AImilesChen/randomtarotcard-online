@@ -1,72 +1,86 @@
-import type { Spread } from '../lib/model';
+import { bindCheckout } from "./report-checkout";
+import type { Spread, Reading } from '../lib/model';
 import { reportPrice } from '../lib/report-price';
 
+import { spreads } from '../lib/model';
+
 const focus: Record<Spread, string> = {
-  love3:
-    'Speak up or give it time? Compare both paths and find words for a conversation about what you need.',
-  career3:
-    'Would a new role change your workday? Compare two paths and find the right questions to ask before deciding.',
-  money3:
-    'Explore the feelings and habits behind a choice with six cards. For personal reflection only. No financial advice or predictions.',
-  three:
-    'You’ve traced a pattern over time. See how a six-card report compares two possible next steps and turns each into a small experiment.',
-  six: 'What happens when hope and hesitation point in different directions? See how a report connects six positions to compare two options.',
-  yes: 'What would a yes involve? What would a no leave open? See how six cards can help you explore both possibilities.',
-  daily:
-    'Take one thought from today into the week ahead. See how six cards can turn a question into a seven-day plan.',
-  one: 'Have a choice in mind? See how a six-card report compares two paths and gives you a concrete first step for each.',
+  love3: 'Connect your needs with the pattern in your reading and find words for a conversation.',
+  career3: 'See how your strength could help with the challenge you drew. Try a small change at work.',
+  money3: 'Reflect on a habit, a trade-off and one small change. No financial advice or predictions.',
+  three: 'Trace a thread from the past to the present and explore two ways the next chapter could unfold.',
+  six: 'Compare two options through your hopes, fears, support and obstacles. Try a first step for each.',
+  yes: 'Explore what a yes would involve and what a no would leave open.',
+  daily: 'Take one thought from today into a week of small experiments.',
+  one: 'Explore what this card could mean for you. Get two practical ways to act on it.',
 };
 
-export function readingOffer(spread: Spread, canExtend: boolean, checkout: string | undefined, firstCard: string) {
-  const love = spread === 'love3',
-    career = spread === 'career3';
-  const topic = love ? 'love' : career ? 'career' : 'personal';
-  const title = love
-    ? 'Personal Love Report'
-    : career
-      ? 'Personal Career Report'
-      : spread === 'one' || spread === 'daily'
-        ? 'Personal Tarot Report'
-        : 'Personal Decision Report';
-  const product = '/six-card-report#report-' + topic;
+export function readingOffer(spread: Spread, firstCard: string) {
+  const count = spreads[spread].slots.length;
+  const label = ['','One-card','','Three-card','','','Six-card'][count];
+  const topic = spread === 'love3' ? 'love' : spread === 'career3' ? 'career' : 'personal';
+  const title = count === 1 ? 'Go deeper with ' + firstCard : 'Your ' +
+    (spread === 'six' ? 'Decision' : spread === 'three' ? 'Three-Card' : spreads[spread].title) + ' Report';
   const sample = '/six-card-report#' + topic + '/read';
   const attrs = 'target="_blank" rel="noopener noreferrer"';
-  const href = checkout ?? product;
-  const note = import.meta.env.PUBLIC_REPORT_COMMERCE === '1' ? 'Local demo only · No charge' :
-    spread === 'six' ? 'Keep all six cards. Pay securely with Stripe.' :
-    canExtend ? 'Keep your three cards. We’ll add three more.' :
-    'Keep ' + firstCard + ' as your first card. We’ll add five more.';
-  const compact = `<div class="readingReminder"><a href="${href}">
-    <span aria-hidden="true">✦</span> Get My Six-Card Report · ${reportPrice} →
+  const compact = `<div class="readingReminder"><a href="#reportCheckout">
+    <span aria-hidden="true">✦</span> Get My ${label} Report · ${reportPrice} →
   </a></div>`;
   const panel = `<aside class="readingOffer" aria-labelledby="offerTitle">
     <div class="offerBody">
       <div class="offerIntro">
-        <div class="offerLabel"><span aria-hidden="true">✦</span> Six-card report</div>
+        <div class="offerLabel"><span aria-hidden="true">✦</span> ${label} report</div>
         <h2 id="offerTitle">${title}</h2>
         <p>${focus[spread]}</p>
         <ul><li>8 chapters</li><li>7-day plan</li><li>Print or save as PDF</li></ul>
       </div>
-      <div class="offerPurchase">
-        <div class="offerPrice"><strong>${reportPrice}</strong> USD · One-time fee</div>
-        <small>${note}</small>
-        <a class="btn primary" href="${href}">Get My Report →</a>
-      </div>
+      <form id="reportCheckout" class="offerPurchase" autocomplete="off" method="post" data-clarity-mask="true">
+        <div class="offerPrice"><strong>${reportPrice}</strong> USD · One-time payment</div>
+        <label for="reportEmail">Delivery email</label>
+        <input id="reportEmail" type="email" placeholder="you@example.com" autocomplete="email" maxlength="120" required>
+        <button type="button" class="offerQuestion" aria-pressed="false" hidden>+ Include my question in the report</button>
+        <small id="reportNotice">By continuing, I confirm I’m 18+, accept the <a href="/terms" ${attrs}>Terms</a> and request my AI report immediately after payment. <a href="/privacy-policy" ${attrs}>Privacy</a></small>
+        <button type="submit" value="request-report" aria-describedby="reportNotice" class="btn primary">Continue to Stripe · ${reportPrice} →</button>
+        <small class="inline-foot">Email delivery · 30-day access</small>
+        <div role="alert" hidden></div>
+      </form>
       <a class="offerSample" href="${sample}" ${attrs}>
         <span class="offerPages" aria-hidden="true">
           ${[2, 1].map((n) => `<img loading="lazy" src="/report-samples/pages/${topic}-${n}-sm.webp" width="510" height="721" alt="">`).join('')}
         </span>
-        <span>Read free sample&nbsp;↗</span>
+        <span>See a sample report&nbsp;↗</span>
       </a>
     </div>
-    ${
-      canExtend
-        ? `<div class="offerExtra">
-      <span>Keep your three cards. Explore hope, fear and support.</span>
-      <button type="button" class="btn" data-action="extra-cards" aria-controls="extraCards" aria-expanded="false">Draw 3 More Cards Free</button>
-    </div><section id="extraCards" tabindex="-1" aria-label="Three additional cards" hidden></section>`
-        : ''
-    }
   </aside>`;
   return { panel, compact };
+}
+
+export function bindOffer(stage: HTMLElement, reading: Reading, question: string) {
+  const form = stage.querySelector<HTMLFormElement>('#reportCheckout')!;
+  const email = form.querySelector<HTMLInputElement>('#reportEmail')!;
+  const toggle = form.querySelector<HTMLButtonElement>('.offerQuestion')!;
+  const message = form.querySelector<HTMLElement>('[role=alert]')!;
+  const reminder = stage.querySelector<HTMLAnchorElement>('.readingReminder a');
+  if (reminder) reminder.onclick = event => {
+    event.preventDefault();
+    form.scrollIntoView({ block: 'center' });
+    email.focus({ preventScroll: true });
+  };
+  let include = false;
+  if (question && question.length <= 300) {
+    toggle.hidden = false;
+    toggle.onclick = () => {
+      include = !include;
+      toggle.setAttribute('aria-pressed', String(include));
+      toggle.textContent = include ? '✓ Question included · Remove' : '+ Include my question in the report';
+      message.hidden = true;
+    };
+  }
+  bindCheckout(form, reading.spread, reading.cards, message, () => include ? question : '', true);
+  return () => {
+    question = '';
+    include = false;
+    toggle.hidden = true;
+    email.value = '';
+  };
 }

@@ -26,10 +26,10 @@ const excerpts = [
   { sample: garden, line: garden.week[4] },
 ];
 const features = [
-  'Full meanings for all six positions',
+  'Full meanings for your cards',
   'Upright and reversed interpretations',
-  'Connections between your cards',
-  'Your question, context and constraints',
+  'Reflection prompts',
+  'Your theme and optional details',
   'Two options with benefits and trade-offs',
   'Two messages or small experiments',
   'Seven days of reflection and a printable report',
@@ -48,8 +48,7 @@ const features = [
         <em>Written for You</em>
       </h1>
       <p>
-        Bring one question. Your six cards help you compare two paths, plan a conversation and choose a first
-        step.
+        Keep the one, three or six cards you drew. Explore two ways forward with a practical plan for the week.
       </p>
       <div class="sfBenefits">
         <span>8 chapters</span>
@@ -67,7 +66,7 @@ const features = [
           </a>
         ) : (
           <a class="btn primary" href="/six-card-report/create">
-            Preview My Report →
+            Start with six cards →
           </a>
         )}
         <a class="btn" href={demo ? "#inside":"#samples"}>
@@ -81,7 +80,7 @@ const features = [
           </>
         ) : (
           <>
-            <span data-order-note>Preview for free before you pay.</span> <a href="/my-reports">My Reports →</a>
+            <a href="/">Draw one card</a> · <a href="/three-card-tarot">Draw three cards</a> · <span data-order-note>Preview for free before you pay.</span> <a href="/my-reports">My Reports →</a>
           </>
         )}
       </small>
@@ -331,7 +330,7 @@ const features = [
         </p>
       </div>
       <table>
-        <caption>What you get with the same six cards</caption>
+        <caption>What you get with your reading</caption>
         <thead>
           <tr>
             <th scope="col">Included</th>
@@ -383,7 +382,7 @@ const features = [
           <span class="sfOver">✦ &nbsp; {demo ? 'One-time purchase' : 'One-time price'}</span>
           <h2>Personalized Tarot Reading Report</h2>
           <p>
-            One question, six cards and eight chapters. Compare two paths, keep words you can adapt and follow
+            One reading, eight chapters and your original cards. Compare two paths, keep words you can adapt and follow
             a seven-day plan.{' '}
             {demo
               ? 'Read online for 30 days or save a PDF to keep.'
@@ -400,7 +399,7 @@ const features = [
             </a>
           ) : (
             <a class="btn primary" href="/six-card-report/create">
-              Preview My Report →
+              Start with six cards →
             </a>
           )}
           <small>
@@ -412,8 +411,7 @@ const features = [
         <div class="sfNote">
           <h3>Keep your question private</h3>
           <p>
-            The report link under your free reading carries only the six cards, their order and orientation.
-            You choose what to write in the new form. Your earlier questions and saved readings stay separate.
+            Ordering from a reading keeps your original cards and orientations. Your free question is left out unless you choose to include it.
             Use invented situations in this local demo.
           </p>
           <p>
@@ -428,7 +426,7 @@ const features = [
           <h3>Keep your question private</h3>
           <p>
             Read the examples without sharing a question, a name or an email address. All three stories are
-            fictional. The preview uses your six cards in this browser. A question entered in a free reading never carries over.
+            fictional. The preview uses your cards in this browser. Your free question is left out unless you choose to include it in a report order.
           </p>
           <p>
             If you want to try the exercise, write your question on paper. Mark the parts of a sample that

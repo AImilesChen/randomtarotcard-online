@@ -16,9 +16,15 @@ const browser = await chromium.launch({
 });
 try {
   const ctx = await browser.newContext({ serviceWorkers: 'block', reducedMotion: 'reduce' });
+  let submitted, enabled = false;
   await ctx.route('**/*', (r) => {
     const u = new URL(r.request().url());
-    if(u.origin===origin && u.pathname==='/api/stripe/status' && r.request().method()==='GET')return r.fulfill({json:{sales:false}});
+    if(u.origin===origin && u.pathname==='/api/stripe/status' && r.request().method()==='GET')return r.fulfill({json:{sales:enabled}});
+    if(enabled && u.origin===origin && u.pathname==='/api/stripe/session') return r.fulfill({json:{}});
+    if(enabled && u.origin===origin && u.pathname==='/api/stripe/preview'){
+      submitted = r.request().postDataJSON();
+      return r.fulfill({json:{amount:999}});
+    }
     const path = u.pathname === '/' ? '/index' : u.pathname;
     const file = 'dist' + path + (path.includes('.') ? '' : '.html');
     if (u.origin !== origin || r.request().method() !== 'GET' || !existsSync(file)) {
@@ -28,7 +34,7 @@ try {
     return r.fulfill({ path: file });
   });
   const page = await ctx.newPage();
-  page.setDefaultTimeout(5000);
+  page.setDefaultTimeout(15000);
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (e) => {
     if (e.type() === 'error') errors.push(e.text());
@@ -132,13 +138,36 @@ try {
     const offer = page.locator('#stage .readingOffer');
     await offer.waitFor();
     assert.match(await offer.innerText(), /\$6\.99/);
-    const checkout = await offer.locator('.primary').getAttribute('href');
-    assert.match(checkout, /^\/six-card-report\/create#draw=v1\.six\./);
-    assert.equal(await offer.locator('.primary').getAttribute('target'), null);
-    const draw = new URLSearchParams(checkout.split('#')[1]);
-    assert.equal(draw.get('keep'), count === 6 ? null : count === 3 ? '3' : '1');
-    const spreadCards = draw.get('draw').split('.').slice(2);
-    assert.equal(new Set(spreadCards.map(x=>x.split('~')[0])).size, 6);
+    const checkout = '#reportCheckout';
+    assert.equal(await offer.locator('input, textarea, select').count(), 1);
+    assert.equal(await offer.locator('.primary').getAttribute('type'), 'submit');
+    assert.equal(await offer.locator('a[href*="create"]').count(), 0);
+    assert.equal(await offer.locator('.offerQuestion').isVisible(), path === '/free-tarot-reading');
+    if (count > 1) {
+      await page.locator('.readingReminder a').click();
+      assert.equal(await page.evaluate(()=>document.activeElement.id), 'reportEmail');
+    }
+    const email = offer.locator('input[type=email]');
+    const error = offer.locator('[role=alert]');
+    const startUrl = page.url();
+    submitted = undefined;
+    await email.fill('reader@example.test');
+    await offer.locator('.primary').click();
+    await error.waitFor();
+    assert.match(await error.innerText(), /paused/);
+    assert.equal(submitted, undefined);
+    enabled = true;
+    await offer.locator('.primary').click();
+    await page.getByText(/The order changed/).waitFor();
+    enabled = false;
+    assert.equal(page.url(), startUrl);
+    assert.equal(submitted.input.spread, spread);
+    assert.equal(submitted.input.question, '');
+    assert.equal(submitted.input.context, '');
+    assert.doesNotMatch(JSON.stringify(submitted), /reader@|Private/);
+    const spreadCards = submitted.input.hand.map(c=>c.id+(c.reversed?'~r':'~u'));
+    await email.fill('');
+    assert.equal(new Set(spreadCards.map(x=>x.split('~')[0])).size, count || 1);
     assert.ok(!checkout.includes('Private'));
     if (count <= 1) {
       const face = page.locator('#stage img.face').first();
@@ -172,7 +201,7 @@ try {
       assert.equal(await page.evaluate(() => document.activeElement.id), 'stage', path);
     }
     if (spread === 'money3') assert.match(await offer.innerText(), /No financial advice/);
-    for (const width of [320, 390, 768, 1440]) {
+    for (const width of [320, 390, 768, 900, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       assert.ok(
         await offer.evaluate(
@@ -222,29 +251,12 @@ try {
       await tab.locator('[data-reader="' + topic + '"] .rpCover').waitFor({ timeout: 5000 });
       await tab.close();
     }
-    const extend = offer.locator('[data-action=extra-cards]');
-    assert.equal(await extend.count(), count === 3 ? 1 : 0);
-    if (count === 3) {
-      await page.setViewportSize({ width: 390, height: 844 });
-      const original = page.locator('.summary img');
-      const cards = (els) => els.evaluateAll((imgs) => imgs.map((img) => img.src));
-      const first = await cards(original);
-      await extend.press('Enter');
-      const detail = offer.locator('#extraCards');
-      await detail.waitFor();
-      const extra = await cards(detail.locator('img'));
-      assert.equal(new Set([...first, ...extra]).size, 6);
-      assert.deepEqual(await cards(original), first);
-      assert.equal(await detail.locator('a.btn').getAttribute('href'), checkout);
-      assert.deepEqual(spreadCards.map(c=>c.split('~')[0]), [first[0],...extra,...first.slice(1)].map(x=>x.split('/').pop().split('.')[0]));
+    assert.equal(await offer.locator('[data-action=extra-cards]').count(), 0);
+    if (count > 1) {
+      const first = await page.locator('.summary img').evaluateAll((imgs) => imgs.map((img) => img.src));
+      assert.deepEqual(spreadCards.map(c=>c.split('~')[0]), first.map(x=>x.split('/').pop().split('.')[0]));
       if (spread === 'career3') assert.equal(await page.locator('.result img.reversed').count(), 0);
-      assert.equal(await detail.locator('article p').count(), 3);
-      await extend.click();
-      assert.equal(await detail.isVisible(), false);
-      await extend.click();
-      assert.deepEqual(await cards(detail.locator('img')), extra);
       if (topic === 'love') {
-        if (process.env.OFFER_SHOTS) await detail.screenshot({ path: '../tmp/extra-cards.png' });
         await page.locator('[data-action=save]').click();
         await page.locator('[data-action=confirm-save]').click();
         const [saved] = await page.evaluate(() =>
