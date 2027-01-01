@@ -1,6 +1,6 @@
 // Run after npm run build. Verify the generated HTML before any client scripts load.
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { spreads } from '../src/lib/model.ts';
 
 const read = (file) => readFileSync(file, 'utf8');
@@ -227,7 +227,16 @@ assert.ok(daily.includes('href="/my-account#journal"'));
 assert.equal(pages.size, 101);
 const refund = mainContent(pages.get('/refund-policy'));
 for (const value of ['US$6.99', '/my-reports#withdraw','contact@randomtarotcard.online','5–10 business days','Chen Studio','TAROT','full refund']) assert.ok(refund.includes(value),value);
-for(const path of ['/terms','/contact','/privacy-policy','/six-card-report']) assert.match(mainContent(pages.get(path)),/href="\/refund-policy"/);
+for(const path of ['/terms','/contact','/privacy-policy']) assert.match(mainContent(pages.get(path)),/href="\/refund-policy"/);
+for (const html of [pages.get('/six-card-report'), read('dist/six-card-report/create.html')]) {
+  assert.doesNotMatch(mainContent(html), /\brefunds?\b/i);
+  assert.match(html, /href="\/refund-policy"/);
+}
+// The draw result and resumed checkout are rendered by client scripts.
+const offer = readdirSync('dist/_astro').filter(file => file.endsWith('.js'))
+  .map(file => read('dist/_astro/' + file)).join('\n');
+assert.match(offer, /Email delivery · 30-day access/);
+assert.doesNotMatch(offer, /Full refund if generation fails/i);
 assert.match(mainContent(pages.get('/contact')), /id="paid-help"/);
 for(const path of ['/terms','/refund-policy','/cookie-policy','/privacy-policy','/disclaimer']){
   assert.ok(!pages.get(path).includes('id="feedbackFloat"'));

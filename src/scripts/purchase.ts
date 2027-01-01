@@ -266,7 +266,6 @@ function review(o: Row) {
     ),
     terms,
     pay,
-    link("Full refund if generation fails", "/refund-policy","orderLink"),
   );
   d.append(form, link("Back to My Reports", "/my-reports"));
   form.onsubmit = activate(pay, async () => {
