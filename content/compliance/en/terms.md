@@ -1,6 +1,6 @@
 # Terms of Use
 
-Effective date **30 December 2026**
+Effective date **31 December 2026**
 
 These terms govern your use of [randomtarotcard.online](https://randomtarotcard.online/), a free tarot reading and learning site operated by **mileschen**, an individual based in mainland China. See [Contact](/contact) for support options.
 
@@ -17,6 +17,12 @@ Signing in with email or Google is optional. Keep sign-in codes private. Only li
 If orders are open, one digital report costs USD 6.99 for a one-, three- or six-card reading. Check the final amount on Stripe before confirming. You can leave checkout without paying. The free preview and public samples are separate from the AI-assisted report prepared after payment. Results can be inaccurate and are for adult reflection and entertainment only.
 
 Keep your order number. Open [My Reports](/my-reports) or use the private link emailed to you. Access lasts 30 days after generation. You can print or save a PDF during this period. Deleting the report ends access. If generation fails, I will initiate a full refund to the original payment method. For a missing delivery, incorrect charge, cancellation or refund request, [contact me](/contact) with your order number. Please omit card details and personal questions. Your applicable consumer rights remain unaffected.
+
+## Refunds and cancellations
+
+Random Tarot Card is operated by mileschen. The Stripe merchant name for these purchases is Chen Studio. Your statement may include TAROT. You request immediate preparation after payment. This alone does not waive applicable withdrawal rights.
+
+See our [Refund Policy](/refund-policy) for duplicate payments, missing or incomplete reports, cancellation, withdrawal and bank processing times. You can [withdraw from contract here](/my-reports#withdraw) or [email support](/contact#paid-help). You do not need to sign in.
 
 ## How to read a result
 

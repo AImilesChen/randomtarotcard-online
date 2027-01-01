@@ -104,7 +104,7 @@ function historyRow(o:Order){
   row.append(label,el('strong','',amount+' '+o.currency.toUpperCase()),badge(o));
   if(o.status==='ready')row.append(link('View details →','/my-reports#details/'+o.id));
   else if(['queued','working','retry'].includes(o.status))row.append(link('My Reports →','/my-account'));
-  else row.append(link('Get help →','/contact'));
+  else row.append(link('Refund help →','/contact#paid-help'));
   return row;
 }
 async function orders(tab:string,v:number,offset:number){
@@ -127,7 +127,9 @@ async function orders(tab:string,v:number,offset:number){
     if(rows.some(o=>['queued','working','retry'].includes(o.status)) && !document.hidden)
       timer=window.setTimeout(()=>{if(!document.hidden&&v===version)void render(true);},30000);
   }
-  body.append(link('Missing a report?','#missing','mhText mhMissing'));
+  const help=el('div','mhTools');
+  help.append(link('Missing a report?','#missing','mhText mhMissing'),link('Refunds & cancellations','/refund-policy','mhText mhMissing'),link('Withdraw from contract','/my-reports#withdraw','mhText mhMissing'));
+  body.append(help);
 }
 function confirmAction(container:HTMLElement,question:string,action:string,task:()=>Promise<void>){
   const old=Array.from(container.childNodes);

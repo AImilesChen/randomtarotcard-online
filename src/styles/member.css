@@ -40,6 +40,7 @@
 .mhDanger {color:#ffbdaf}
 .mhText:hover,.mhQuiet:hover,.mhDanger:hover {text-decoration:underline;color:var(--ivory)}
 .mhMissing {display:flex;width:fit-content;margin:15px auto;font-size:15px;min-height:44px}
+.mhTools .mhMissing {margin:0;}
 .mhOrder {display:grid;grid-template-columns:1.5fr 1fr 1fr auto;align-items:center;gap:12px;padding:22px;margin-bottom:14px;font-size:15px}
 .mhOrder strong {font-weight:600;color:var(--ivory)}
 .mhEmpty,.mhPanel {padding:clamp(24px,4vw,48px);margin-bottom:20px}

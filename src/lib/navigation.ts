@@ -20,6 +20,7 @@ export const destinations = {
   contact: ['/contact', 'Contact'],
   privacy: ['/privacy-policy', 'Privacy Policy'],
   terms: ['/terms', 'Terms of Use'],
+  refunds: ['/refund-policy', 'Refund Policy'],
   disclaimer: ['/disclaimer', 'Tarot Disclaimer'],
   cookies: ['/cookie-policy', 'Cookie Policy'],
 } as const;
@@ -34,7 +35,7 @@ export const footerGroups: Group[] = [
   ['Tarot Readings', readings],
   ['Explore Tarot', [...spreads, ...tools]],
   ['Learn & About', ['library', 'combinations', 'about', 'sources', 'contact']],
-  ['Legal', ['privacy', 'terms', 'disclaimer', 'cookies']],
+  ['Legal', ['privacy', 'terms', 'refunds', 'disclaimer', 'cookies']],
 ];
 
 export const mainLinks = ['free', 'love', 'career', 'yes', 'daily'] as const;

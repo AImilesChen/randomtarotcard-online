@@ -1,12 +1,14 @@
 # Tarot Disclaimer
 
-Effective date **27 December 2026**
+Effective date **31 December 2026**
 
 [randomtarotcard.online](https://randomtarotcard.online/) offers tarot readings for entertainment, learning and personal reflection.
 
 ## What a reading can tell you
 
-A card offers a way to think about a situation. Its meaning comes from written interpretations, the direction of the card and its place in a spread. A question you type is for your own focus. The tool cannot read your thoughts, assess your circumstances or tell you what another person thinks.
+Free draws use prepared interpretations. A paid report uses AI to consider the cards and any question or background you choose to submit for that order. The report can be wrong. See the [Privacy Policy](/privacy-policy) and [Refund Policy](/refund-policy).
+
+A card offers a way to think about a situation. Its meaning comes from written interpretations, the direction of the card and its place in a spread. A question in a free draw is for your own focus. The tool cannot read your thoughts, verify your circumstances or tell you what another person thinks.
 
 A “Yes”, “No” or “Maybe” describes one interpretation of a card. A position labeled “Future” or “Likely Outcome” invites you to consider a possibility. Neither gives a measured probability, a prediction you can rely on or an instruction to act.
 

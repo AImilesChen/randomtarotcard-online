@@ -53,6 +53,8 @@ type Entry = {
   paid: number;
   amount: number;
   status: string;
+  withdrawal?: number;
+  partial?: number;
   entry: string;
   delivery: string;
   opened: number;
@@ -570,7 +572,7 @@ export function directory(
           (areas as Record<string, string>)[r.entry] || r.entry,
           time(r.stamp),
           money(r.amount),
-          stagesZh[r.status] || r.status,
+          [stagesZh[r.status] || r.status, r.withdrawal ? "撤回申请 " + time(r.withdrawal) : "", r.partial ? "部分退款待核对" : ""].filter(Boolean).join(" · "),
           r.delivery === "failed"
             ? "发送失败"
             : r.opened

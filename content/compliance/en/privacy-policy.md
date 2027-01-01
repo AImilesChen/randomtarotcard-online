@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Effective date **30 December 2026**
+Effective date **31 December 2026**
 
 I’m **mileschen**, an individual operating Random Tarot Card from mainland China. This English-language service is intended for adults around the world. [Contact](/contact) explains available support channels.
 
@@ -31,6 +31,12 @@ When you reopen a saved reading, the site can check its random bookmark referenc
 [Stripe](https://stripe.com/privacy) processes payment details on its own checkout page. It receives the delivery email, order and checkout references, product and price. I do not send Stripe your question, cards or report. Stripe returns payment and refund status and transaction references. Cloudflare handles access emails, which include a private single-use link rather than the report text.
 
 An unpaid draft lasts 20 minutes, extended to one hour when checkout begins. A completed report and its delivery email address are kept for 30 days after generation or until earlier deletion. The order service keeps limited transaction records, including order and payment references, amount, dates and status, for support, fraud prevention and reconciliation. Deleting a report does not remove those records or copies you downloaded. [Contact me](/contact) with your order number for help.
+
+## Refunds and order support
+
+The merchant name for our Stripe payments is Chen Studio. The [Refund Policy](/refund-policy) explains how to request assistance. When you submit a withdrawal notice we match the order number with the checkout email. For matched purchases we record the order reference, submission time and acknowledgement status. We use the existing delivery address for the receipt. We do not add you to a mailing list.
+
+When a full refund is issued, the service removes report content and schedules the delivery address for removal after one day to allow for the refund notice. An unresolved refund may require us to keep the address during review. We retain limited transaction and withdrawal records as needed for reconciliation, handling disputes and meeting accounting or legal obligations. Their retention depends on the applicable recordkeeping periods and any unresolved claims. Stripe manages its own records under its privacy policy.
 
 ## How does the birth card calculator use my date?
 

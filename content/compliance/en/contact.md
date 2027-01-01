@@ -2,9 +2,9 @@
 
 **mileschen** runs Random Tarot Card from mainland China for adults around the world. The site is in English.
 
-Use Share feedback for suggestions, site issues or corrections. Sign in to follow up in [My Feedback](/my-account#feedback), or add a reply email as a guest. Leave out private readings and payment information.
+<h2 id="paid-help">Help with a paid report</h2>
 
-## Help with a paid report
+Stripe processes our payments under Chen Studio. Your statement may show TAROT. See the [Refund Policy](/refund-policy) or [withdraw from contract here](/my-reports#withdraw).
 
 [Open My Reports](/my-reports) to check the status of a payment or [request a new private link](/my-reports#recover). You do not need to buy the report again.
 
@@ -17,6 +17,10 @@ For site questions, corrections, privacy requests or copyright concerns, email [
 Tell me which page or card you're writing about and what you'd like me to check. Please leave out your personal tarot question, full reading, sensitive information and links to saved or shared readings.
 
 ## Report a site issue or suggest a correction
+
+Use Share feedback for suggestions, site issues or corrections. Sign in to follow up in [My Feedback](/my-account#feedback). For payment or privacy issues, use private email instead.
+
+<button type="button" class="btn primary" data-feedback="" aria-haspopup="dialog">Share feedback</button>
 
 You can [open a public issue on GitHub](https://github.com/AImilesChen/randomtarotcard-online/issues). Include just the page name, the card and its direction if relevant, and what needs attention. If a link is necessary, remove the # sign and everything after it.
 

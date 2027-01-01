@@ -150,6 +150,9 @@ https://randomtarotcard-online.chenminjian08.workers.dev/*
 /terms
   Cache-Control: public, no-transform, no-cache
 
+/refund-policy
+  Cache-Control: public, no-transform, no-cache
+
 /disclaimer
   Cache-Control: public, no-transform, no-cache
 

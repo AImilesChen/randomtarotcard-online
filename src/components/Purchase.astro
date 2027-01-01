@@ -51,8 +51,8 @@ const data=Object.entries(deck.sides).map(([key,side])=>[key,side.name,side.mean
           <small id="orderNotice" class="orderNotice">
             By continuing, I confirm I’m 18+, accept the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms</a> and request my AI report immediately after payment. <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy</a>
           </small>
-          <button type="submit" class="btn primary" id={portal ? undefined : "payNow"} aria-describedby="orderNotice" value="request-report">Get My Report · {reportPrice} →</button>
-          {!portal && <small class="paymentNote">Email delivery · 30-day access · No subscription</small>}
+          <button type="submit" class="btn primary" id={portal ? undefined : "payNow"} aria-describedby="orderNotice" value="request-report">Continue to Stripe · {reportPrice} →</button>
+          {!portal && <small class="paymentNote">Email delivery · 30-day access · No subscription<br/><a href="/refund-policy" target="_blank" rel="noopener noreferrer">Full refund if generation fails ↗</a></small>}
           </form>
         </div>
       </div>
@@ -72,8 +72,9 @@ const data=Object.entries(deck.sides).map(([key,side])=>[key,side.name,side.mean
         <div class="reportFaq"><span class="rpLabel">03 &nbsp; / &nbsp; Before you order</span>
           <h2>Common questions</h2>
           <details><summary>When will my report be ready?</summary><p>We start writing with AI only after Stripe confirms your payment. Follow progress in <a href="/my-reports" target="_blank" rel="noopener noreferrer">My Reports</a>. We’ll email you as soon as it’s ready. If generation fails, we’ll initiate a full refund.</p></details>
-          <details><summary>What will I pay?</summary><p>{reportPrice} USD once, for the cards shown above. No subscription. Review the amount on Stripe before paying. The seller is Chen Studio and your statement may show TAROT.</p></details>
-          <details><summary>How do I open my report again?</summary><p>Use My Reports in this browser. On another device, use the one-time link in your email within 15 minutes. If it expires, request a new link with your order number and email for 30 days after delivery. No account needed.</p></details>
+          <details><summary>What will I pay?</summary><p>{reportPrice} USD once, for the cards shown above. No subscription. Review the amount on Stripe before paying. The Stripe merchant name is Chen Studio and your statement may show TAROT.</p></details>
+          <details><summary>How do I request a refund?</summary><p>If generation fails we initiate a full refund. For a duplicate charge or a problem with your report, see the <a href="/refund-policy">Refund Policy</a> or <a href="/contact#paid-help">contact support</a>.</p></details>
+          <details><summary>How do I open my report again?</summary><p>Use My Reports in this browser. On another device, use the one-time link in your email within 15 minutes. If it expires, request a new link with your order number and email for 30 days after generation. No account needed.</p></details>
           <details><summary>Do I need a question?</summary><p>No. Your cards and reading type are enough. You can add your question and background together. Avoid medical, legal or financial questions. Questions from free draws stay separate. This report is for adult reflection and entertainment only.</p></details>
         </div>
       </section>}

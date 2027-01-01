@@ -152,6 +152,14 @@
     "primary_action": "Contact"
   },
   {
+    "route": "/refund-policy",
+    "file": "compliance/en/refund-policy.md",
+    "title": "Refund Policy and Cancellations – Random Tarot Card",
+    "meta_description": "Check a personal tarot report order, recover a missing email, request a refund or withdraw from a purchase. Learn how refunds reach your bank.",
+    "h1": "Refund Policy",
+    "primary_action": "My Reports"
+  },
+  {
     "route": "/disclaimer",
     "file": "compliance/en/disclaimer.md",
     "title": "Tarot Disclaimer – randomtarotcard.online",

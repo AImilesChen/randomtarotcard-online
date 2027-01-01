@@ -266,6 +266,7 @@ function review(o: Row) {
     ),
     terms,
     pay,
+    link("Full refund if generation fails", "/refund-policy","orderLink"),
   );
   d.append(form, link("Back to My Reports", "/my-reports"));
   form.onsubmit = activate(pay, async () => {
@@ -289,13 +290,46 @@ function review(o: Row) {
     }
   });
 }
+function withdrawal(id = "") {
+  const d = panel("Withdraw from contract", "Personal report");
+  const f=node("form");
+  f.method="post";
+  const ref=input(f,"Order number","text");
+  ref.value=id;
+  ref.placeholder="R-…";
+  ref.pattern="[Rr]-[a-fA-F0-9]{16}";
+  const email=input(f,"Checkout email","email");
+  const submit=node("button","Confirm withdrawal","btn primary");
+  submit.type="submit";
+  f.append(node("p","I withdraw from the purchase of my personal tarot report for this order."),submit);
+  d.append(node("p","Use the email you paid with. We’ll acknowledge a matching order by email and review any refund separately. You don’t need to give a reason."),
+    f,link("Refund Policy","/refund-policy","orderLink"),
+    link("Lost your order number? Email support","/contact#paid-help","orderLink"),
+    link("Back to My Reports","/my-reports"));
+  f.onsubmit=activate(submit,async()=>{
+    const v=version;
+    try {
+      await api("withdraw",{id:ref.value.toUpperCase(),email:email.value.trim(),confirm:true});
+      if(v!==version)return;
+      const receipt=node("p","If the order and email match a paid purchase, we’ll email you a receipt for your notice. If it doesn’t arrive, check spam or email contact@randomtarotcard.online directly. Do not pay again.");
+      receipt.tabIndex=-1;receipt.setAttribute("role","status");
+      f.replaceWith(receipt);
+      receipt.focus();
+    } catch {
+      if(v!==version)return;
+      msg.hidden=false;
+      msg.textContent="We couldn’t confirm submission. Email contact@randomtarotcard.online with your withdrawal notice and order number.";
+      msg.scrollIntoView({block:"nearest"});
+    }
+  });
+}
 function recovery(id = "") {
   const d = panel("Email me a report link", "Report recovery"),
     f = node("form");
   d.append(
     node(
       "p",
-      "Enter your order number and checkout email. A link works once within 15 minutes. Each new link gives you 30 minutes of access once opened. You can request another link during the 30 days after delivery at no extra charge.",
+      "Enter your order number and checkout email. A link works once within 15 minutes. Each new link gives you 30 minutes of access once opened. You can request another link during the 30 days after generation at no extra charge.",
     ),
   );
   const ref = input(f, "Order number", "text"),
@@ -307,7 +341,7 @@ function recovery(id = "") {
   f.append(b);
   d.append(
     f,
-    link("Lost your order number? Get help", "/contact", "orderLink"),
+    link("Lost your order number? Get help", "/contact#paid-help", "orderLink"),
     link("Back to My Reports", "/my-reports"),
   );
   f.onsubmit = activate(b, async () => {
@@ -349,7 +383,7 @@ async function list(offset = 0) {
         "p",
         "No orders saved or active on this browser. Already paid? Use your order number and email to reopen a report without paying again.",
       ),
-      link("Get help with a purchase", "/contact", "orderLink"),
+      link("Get help with a purchase", "/contact#paid-help", "orderLink"),
       link("Start a six-card report →", "/six-card-report/create", "btn"),
     );
   for (const o of rows) {
@@ -368,6 +402,7 @@ async function list(offset = 0) {
   if (offset + 25 < count)
     d.append(link("Older orders →", "#page/" + (offset + 25)));
   if (rows.length) d.append(recoveryLinks);
+  d.append(link("Refunds & cancellations","/refund-policy","orderLink"),link("Withdraw from contract","#withdraw","orderLink"));
 }
 function deliveryWarning(id: string) {
   const box = node("aside", "", "deliveryIssue rpScreen");
@@ -379,7 +414,7 @@ function deliveryWarning(id: string) {
       "Save a PDF now. Keep order " + id + " so you can reopen it later.",
     ),
     link("Request another email", "#recover/" + id),
-    link("Contact support", "/contact"),
+    link("Contact support", "/contact#paid-help"),
     copyNumber(id),
   );
   return box;
@@ -398,7 +433,7 @@ function orderProblem(id: string) {
     ),
     action("Check this order again", async () => order(id), true),
     copyNumber(id),
-    link("Contact support", "/contact", "orderLink"),
+    link("Contact support", "/contact#paid-help", "orderLink"),
   );
   msg.hidden = false;
   msg.scrollIntoView({ block: "nearest" });
@@ -566,7 +601,7 @@ function showReport(o: Row) {
       "p",
       "Order " +
         o.id +
-        (signedIn() ? " · Available for 30 days after delivery. You can print or save a copy." : " · Access lasts 30 minutes after delivery or opening the link in your email. Request a fresh link with your order number and checkout email during the 30-day period."),
+        (signedIn() ? " · Available for 30 days after generation. You can print or save a copy." : " · Access lasts 30 minutes after delivery or opening the link in your email. Request a fresh link with your order number and checkout email during the 30-day period."),
     ),
     copyNumber(o.id),
     link("Email me a report link", "#recover/" + o.id),
@@ -625,7 +660,7 @@ async function order(id: string, details = false, n = 0) {
         ),
         link("Get a new link", "#recover/" + id, "btn primary"),
         copyNumber(id),
-        link("Contact support", "/contact", "orderLink"),
+        link("Contact support", "/contact#paid-help", "orderLink"),
       );
       return;
     }
@@ -719,12 +754,14 @@ async function order(id: string, details = false, n = 0) {
     );
   else if (o.status === "refunded")
     d.append(
-      node("p", "A full refund has been issued. Report access has ended."),
+      node("p", "A full refund has been issued to your original payment method. Your bank may take 5–10 business days to show it, or the original charge may disappear. Report access has ended."),
     );
   d.append(
     copyNumber(id),
+    link("Refunds & cancellations","/refund-policy","orderLink"),
+    ...(["ready","working","queued","retry"].includes(o.status) ? [link("Withdraw from contract","#withdraw/"+id,"orderLink")] : []),
     link("Back to My Reports", "/my-reports", "orderLink"),
-    link("Contact support", "/contact"),
+    link("Contact support", "/contact#paid-help"),
   );
 }
 async function route() {
@@ -756,6 +793,7 @@ async function route() {
     return;
   }
   if (key === "order" || key === "details") view.append(link("Find with order number and email →", "#recover"));
+  if (key === "withdraw") return withdrawal(/^R-[0-9A-F]{16}$/.test(id) ? id : "");
   if (key === "recover") return recovery(/^R-[0-9A-F]{16}$/.test(id) ? id : "");
   if ((key === "order" || key === "details" || key === "pdf" || key === "plan") && /^R-[0-9A-F]{16}$/.test(id))
     return order(id, key === "details");

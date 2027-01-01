@@ -1363,6 +1363,23 @@ legend {
   min-width: 0;
   margin: 0;
 }
+.information #paid-help {scroll-margin-top: 28px;}
+.information .prose [data-feedback] {margin: 4px 0 24px;}
+.information .prose {overflow-wrap:anywhere;}
+@media(max-width: 760px) {
+  .information .prose table, .information .prose tbody {display:block;}
+  .information .prose thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .information .prose tbody tr {
+    display:block; padding:18px; background:var(--panel);
+    border:1px solid var(--line);border-radius:16px;margin:16px 0;
+  }
+  .information .prose tbody td {display:block; padding:0; border:none; line-height:1.55;}
+  .information .prose tbody td:first-child {font-size:18px;font-weight:700;color:var(--ivory);}
+  .information .prose tbody td+td::before {display:block;margin-top:12px;color:var(--gold);font-size:14px;font-weight:600;}
+  .information .prose tbody td:nth-child(2)::before {content:"Purpose";}
+  .information .prose tbody td:nth-child(3)::before {content:"Duration";}
+  .information .prose tbody td:nth-child(4)::before {content:"Your control";}
+}
 .information:before {
   height: 450px;
   opacity: 0.32;

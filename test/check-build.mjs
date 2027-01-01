@@ -45,7 +45,7 @@ for (const id of categories) {
   if (id !== 'minor-arcana') assert.ok(mainContent(pages.get('/')).includes('href="/tarot-card-meanings#' + id + '"'));
 }
 const mobileTools = [...tools, '/about', '/contact'];
-const footerPages = ['/my-reports#recover','/my-reports', '/', ...mobileTools, '/about#sources-and-credits', '/privacy-policy', '/terms', '/disclaimer', '/cookie-policy'];
+const footerPages = ['/my-reports#recover','/my-reports', '/', ...mobileTools, '/about#sources-and-credits', '/privacy-policy', '/terms', '/refund-policy', '/disclaimer', '/cookie-policy'];
 const hrefs = text => [...text.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]);
 for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
   const header = doc.match(/<header>(.*?)<\/header>/s)[1];
@@ -224,7 +224,15 @@ assert.ok(daily.includes('src="/cards/ten-of-swords.webp"') && daily.includes('d
 assert.ok(daily.includes('href="/three-card-tarot"') && daily.includes('href="/tarot-card-generator"'));
 assert.ok(!daily.includes('id="reverse"'));
 assert.ok(daily.includes('href="/my-account#journal"'));
-assert.equal(pages.size, 100);
+assert.equal(pages.size, 101);
+const refund = mainContent(pages.get('/refund-policy'));
+for (const value of ['US$6.99', '/my-reports#withdraw','contact@randomtarotcard.online','5–10 business days','Chen Studio','TAROT','full refund']) assert.ok(refund.includes(value),value);
+for(const path of ['/terms','/contact','/privacy-policy','/six-card-report']) assert.match(mainContent(pages.get(path)),/href="\/refund-policy"/);
+assert.match(mainContent(pages.get('/contact')), /id="paid-help"/);
+for(const path of ['/terms','/refund-policy','/cookie-policy','/privacy-policy','/disclaimer']){
+  assert.ok(!pages.get(path).includes('id="feedbackFloat"'));
+  assert.match(pages.get(path),/<footer>.*?data-feedback/s);
+}
 const pairMain=pages.get('/tarot-card-combinations').match(/<main\b.*?<\/main>/s)[0];
 assert.equal(pairMain.match(/data-choice=/g).length,78);
 assert.equal(pairMain.match(/class="pairExample"/g).length,3);

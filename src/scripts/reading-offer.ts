@@ -57,7 +57,7 @@ export function readingOffer(spread: Spread, firstCard: string) {
         <input id="reportEmail" type="email" placeholder="you@example.com" autocomplete="email" maxlength="120" required>
         <small id="reportNotice">By continuing, I confirm I’m 18+, accept the <a href="/terms" ${attrs}>Terms</a> and request my AI report immediately after payment. <a href="/privacy-policy" ${attrs}>Privacy</a></small>
         <button type="submit" value="request-report" aria-describedby="reportNotice" class="btn primary">Continue to Stripe · ${reportPrice} →</button>
-        <small class="inline-foot">Email delivery · 30-day access</small>
+        <small class="inline-foot">Email delivery · 30-day access<br><a href="/refund-policy" ${attrs}>Full refund if generation fails ↗</a></small>
         <div role="alert" hidden></div>
       </form>
       <a class="offerSample" href="${sample}" ${attrs}>

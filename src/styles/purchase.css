@@ -230,10 +230,10 @@
   #buyer { grid-template-columns: minmax(0,1fr); gap: 14px; max-width: 610px; margin: auto; }
   .orderSummary { padding: 4px 0; }
   #purchase #orderDetails { padding: clamp(18px, 5vw, 28px); }
-  #purchase #orderDetails .orderNotice { font-size: 13px; }
+  #purchase #orderDetails .orderNotice { font-size: 14px; }
   #reports #purchase #orderDetails h2 { margin-bottom: 14px; }
   #purchase #orderDetails #questionHint { font-size: 13px; margin-bottom: 14px; }
-  #purchase #orderDetails .paymentNote { font-size: 13px; }
+  #purchase #orderDetails .paymentNote { font-size: 14px; }
   #purchase #orderDetails textarea { min-height: 88px; padding-block: 8px; }
   #purchase #payNow { margin-block: 12px 10px; }
   #reports #buyer h1 { font-size: clamp(30px,7vw,40px); margin: 5px auto; }
