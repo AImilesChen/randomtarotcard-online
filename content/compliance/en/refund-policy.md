@@ -18,7 +18,9 @@ One personal report costs **US$6.99** for one, three or six cards. There is no s
 
 **I was charged twice or the amount is wrong.** Contact us with the order numbers you have. We’ll check the payments and refund any confirmed duplicate or excess charge.
 
-**The report is incomplete or doesn’t match my order.** Tell us what’s missing without sending your reading. We’ll investigate and arrange a correction or another appropriate remedy, including a refund where applicable. A tarot interpretation is for reflection. Disagreeing with an interpretation alone doesn’t indicate a delivery failure.
+**The report is incomplete or doesn’t match my order.** Tell us what’s missing without sending your reading. We’ll investigate and arrange a correction or another appropriate remedy, including a refund where applicable.
+
+**I received my report but didn’t like the interpretation.** If you received the report as described, we don’t offer refunds solely because you disagree with the interpretation or it didn’t resonate with you. Your statutory withdrawal, refund and other consumer rights still apply.
 
 ## Cancellations and withdrawal
 
