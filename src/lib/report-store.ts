@@ -196,7 +196,7 @@ export const sampleFaq = [
   ],
   [
     'What is included in the free samples?',
-    'All eleven examples have eight chapters. Print any example or save it as a PDF in your browser. The three six-card examples also have seven-page PDFs. The chapters on hopes and fears and on support and obstacles share a page. You can read the complete story online, use the chapter links to jump ahead or open the PDF for a printable copy.',
+    'All eleven examples have eight chapters. Print any example or save it as a PDF in your browser. The three six-card examples also have eight-page PDFs with a page for each chapter. You can read the complete story online, use the chapter links to jump ahead or open the PDF for a printable copy.',
   ],
   [
     'Can I change a sample question?',

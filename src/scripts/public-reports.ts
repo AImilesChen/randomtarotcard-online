@@ -1,4 +1,4 @@
-import { bindReader } from './reader-controls';
+import { bindReader, trackChapter } from './reader-controls';
 import { setupGallery } from './report-gallery';
 const root = document.getElementById('reports')!;
 const front = document.getElementById('storeFront')!;
@@ -27,17 +27,12 @@ function route() {
 function highlight() {
   const reader = root.querySelector<HTMLElement>('[data-reader]:not([hidden])');
   if (!reader) return;
-  let current = '1';
-  for (const target of reader.querySelectorAll<HTMLElement>('[data-chapter]')) {
-    if (target.getBoundingClientRect().top <= innerHeight * 0.35) current = target.dataset.chapter!;
-  }
-  reader.querySelectorAll<HTMLElement>('[data-jump]').forEach((button) => {
-    button.setAttribute('aria-current', button.dataset.jump === current ? 'location' : 'false');
-  });
+  trackChapter(reader);
 }
 root.querySelectorAll<HTMLButtonElement>('[data-print]').forEach(b => b.onclick = () => window.print());
 bindReader(root);
 window.addEventListener('scroll', highlight, { passive: true });
+window.addEventListener('resize', highlight);
 window.addEventListener('hashchange', route);
 route();
 

@@ -26,7 +26,8 @@ export function setupGallery(root: HTMLElement) {
   const titles = [
     'Opening insight',
     'Your six cards',
-    'Hopes, fears, support and obstacles',
+    'Hopes and fears',
+    'Support and obstacles',
     'The pattern',
     'Two ways forward',
     'Words to use',
@@ -35,16 +36,16 @@ export function setupGallery(root: HTMLElement) {
   let topic = 0,
     page = 1;
   function number(n: number) {
-    return ((n + 6) % 7) + 1;
+    return ((n + titles.length - 1) % titles.length) + 1;
   }
   function name(n: number) {
-    return covers[topic].dataset.cover + ' sample, page ' + n + ' of 7. ' + titles[n - 1];
+    return covers[topic].dataset.cover + ' sample, page ' + n + ' of ' + titles.length + '. ' + titles[n - 1];
   }
   function path(n: number, small = true) {
     return '/report-samples/pages/' + covers[topic].dataset.cover + '-' + n + (small ? '-sm' : '') + '.webp';
   }
   function render() {
-    all('[data-count]').forEach((e) => (e.textContent = page + ' / 7'));
+    all('[data-count]').forEach((e) => (e.textContent = page + ' / ' + titles.length));
     for (const b of all('[data-sheet]')) {
       const n = number(page + Number(b.dataset.sheet));
       b.querySelector('img')!.src = path(n);

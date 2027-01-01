@@ -175,7 +175,7 @@ export function render(
     if (solo) set(m, "button", "Copy experiment");
   });
   fill(scripts, ".rpChecks li", r.check);
-  if (!earlier) {
+  if (!earlier && (!r.spread || r.week.length === 3)) {
     one(scripts, ":scope > h3").textContent = "What to notice next";
     set(chapter(8), ".rpLabel", "08 / Your next steps");
     set(
@@ -240,7 +240,8 @@ export function render(
       );
       actions.append(jump("Compare benefits and costs", 6));
     }
-    one(cover, ".rpCoverArt").before(actions);
+    actions.classList.add("rpScreen");
+    one(cover, ".folioHero").after(actions);
     one(chapter(6), "h2").textContent = "What each choice asks of you";
   }
   fill(chapter(8), ".rpWeek li span", r.week);

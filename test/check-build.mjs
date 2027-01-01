@@ -91,12 +91,21 @@ for (const [route, html] of pages) {
     assert.match(html,/Preview for free before you pay/i);
     assert.equal((html.match(/data-reader="/g)||[]).length,11);
     assert.equal((html.match(/data-chapter="/g)||[]).length,88);
+    const hermit = html.split('data-reader="one"')[1].split('</article>')[0];
+    assert.match(hermit,/the-hermit\.webp/);
+    assert.deepEqual([...hermit.matchAll(/data-chapter="(\d+)"/g)].map(m=>Number(m[1])),[1,2,3,4,5,6,7,8]);
+    assert.equal((hermit.match(/class="hermitChoice"/g)||[]).length,2);
+    assert.equal((hermit.match(/<strong>Day [1-7]<\/strong>/g)||[]).length,7);
+    const prose = [...hermit.matchAll(/class="hermitText">([\s\S]*?)<div class="hermitJournal"/g)]
+      .flatMap(section=>[...section[1].matchAll(/<(p|blockquote|li)\b[^>]*>([^<]+)<\/\1>/g)].map(m=>m[2]));
+    const words = prose.join(' ').trim().split(/\s+/).length;
+    assert.ok(words >= 1200 && words <= 1500, 'Hermit sample word count '+words);
     for (const spread of ['one','daily','yes','three','love3','career3','next3','money3','love','career','personal']) {
       assert.ok(html.includes('data-reader="'+spread+'"') && html.includes('href="#'+spread+'/read"'), spread);
     }
     assert.doesNotMatch(html,/Simulate payment|sk_live_|whsec_|<script type="module">|ahrefs-tag|@example\.test|Local demo|\$4\.99|id="shop"/i);
     for(const id of ['love','career','personal']){
-      for(let n=1;n<=7;n++)for(const size of ['','-sm'])assert.ok(existsSync('dist/report-samples/pages/'+id+'-'+n+size+'.webp'));
+      for(let n=1;n<=8;n++)for(const size of ['','-sm'])assert.ok(existsSync('dist/report-samples/pages/'+id+'-'+n+size+'.webp'));
     }
     for (const path of privateReports){
       const page=read('dist'+path+'.html');

@@ -2,7 +2,7 @@ import { signedIn } from "./account";
 import { decode, encode, shuffle, spreads, type Spread, type Picked } from "../lib/model";
 import { api, bindCheckout, deliveryField, errors, openCheckout, goToOrder, readingTheme, type CheckoutResult } from "./report-checkout";
 import { render } from "./report-reader";
-import { bindReader } from "./reader-controls";
+import { bindReader, trackChapter } from "./reader-controls";
 
 type Draft = {
   spread?: Spread;
@@ -552,6 +552,14 @@ function bindPlan(reader:HTMLElement,o:Row) {
   paint();
   note.textContent='Choose any step. Progress saves with this report.';
 }
+function highlightReport() {
+  const reader = doc.querySelector<HTMLElement>('[data-reader="private"]');
+  if (reader) trackChapter(reader);
+}
+if (portal) {
+  window.addEventListener("scroll", highlightReport, {passive:true});
+  window.addEventListener("resize", highlightReport);
+}
 function showReport(o: Row) {
   const reader = render(
     o.report!,
@@ -578,6 +586,7 @@ function showReport(o: Row) {
   root.hidden = true;
   doc.replaceChildren(reader);
   bindPlan(reader,o);
+  trackChapter(reader);
   reportFeedback(reader, o.id);
   const bar = doc.querySelector<HTMLElement>(".rpBar")!;
   const print = bar.querySelector("button");

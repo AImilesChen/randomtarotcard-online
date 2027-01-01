@@ -5,6 +5,8 @@ import { spreads, type Spread, type Picked } from '../lib/model';
 import { chapters as base } from '../lib/reports';
 import { cards } from '../lib/content';
 import ReportSpread from './ReportSpread.astro';
+import '../styles/folio.css';
+import HermitChapters from './HermitChapters.astro';
 interface Props {
   publicSample?: boolean;
   spread?: Spread;
@@ -13,9 +15,11 @@ interface Props {
 }
 const { sample: s, hand, publicSample = false, spread = 'six' } = Astro.props;
 const short = spread !== 'six';
+const hermit = publicSample && spread === 'one' && s.cards[0] === 'the-hermit';
 const chapters = [...base];
 if (short) chapters.splice(1, 3, ...(hand.length === 1 ?
   ['Your card', 'A closer look', 'Limits & choices'] : ['Your three cards', 'The connection', 'A closer look']));
+if (hermit) chapters.splice(0, 8, 'Personal insight', 'Your card', 'A deeper reading', 'Blind spots', 'The pattern', 'Two ways forward', 'Practical guidance', 'Seven-day plan');
 const draw = short ? 'Try ' + spreads[spread].label.toLowerCase() + ' free →' : 'Draw six cards free →';
 const file = '/report-samples/' + s.id + '-decision-report.pdf';
 const demo = import.meta.env.PUBLIC_REPORT_COMMERCE === '1';
@@ -27,7 +31,7 @@ const positions = short ? (hand.length === 1 ? [[0],[0]] : [[0,1],[1,2]]) : [
 ];
 ---
 
-<div class="rpReader" data-reader={s.id} data-size={hand.length} hidden>
+<div class:list={['rpReader', { hermit, folio: !hermit }]} data-reader={s.id} data-size={hand.length} hidden>
   <div class="rpBar rpScreen">
     <a href={ref}>← All samples</a>
     {short ? <button data-print>Print / Save PDF ↓</button> : <a class="rpDownload" download href={file}>
@@ -36,7 +40,8 @@ const positions = short ? (hand.length === 1 ? [[0],[0]] : [[0,1],[1,2]]) : [
   </div>
   <div class="rpColumns">
     <nav class="rpIndex rpScreen" aria-label="Report chapters">
-      <span class="rpLabel">{s.topic} &nbsp; / &nbsp; Sample</span>
+      <span class="rpLabel">{hermit ? 'In this reading' : s.topic + '  /  Sample'}</span>
+      <progress aria-label="Chapter" value="1" max="8"></progress>
       {chapters.map((name, i) => (
         <button data-jump={i + 1}>
           <small>0{i + 1}</small> {name}
@@ -52,7 +57,7 @@ const positions = short ? (hand.length === 1 ? [[0],[0]] : [[0,1],[1,2]]) : [
     </nav>
     <div class="rpMobileIndex rpScreen">
       <label>
-        Jump to chapter
+        <span data-progress>Chapter 1 of 8</span>
         <select aria-label="Jump to chapter">
           <option value="">Choose a section</option>
           {chapters.map((name, i) => (
@@ -64,10 +69,12 @@ const positions = short ? (hand.length === 1 ? [[0],[0]] : [[0,1],[1,2]]) : [
       </label>
     </div>
     <article class="rpBook">
+      {hermit ? <HermitChapters sample={s} chapters={chapters} /> : <>
       <section class="rpPaper rpCover" data-chapter="1">
+        <div class="folioHero"><div class="folioIntro">
         <div class="rpLabel">Personal Tarot Report &nbsp; / &nbsp; {s.topic} sample</div>
         {publicSample ? <h2 tabindex="-1">{s.title}</h2> : <h1 tabindex="-1">{s.title}</h1>}
-        <p class="rpSituation">{s.context}</p>
+        <p class="rpSituation">{s.context}</p></div>
         <div class="rpCoverArt" aria-hidden="true">
           {hand.map((c) => (
             <img
@@ -78,6 +85,7 @@ const positions = short ? (hand.length === 1 ? [[0],[0]] : [[0,1],[1,2]]) : [
               height="137" {...thumbnail(c.id, 78)} />
           ))}
         </div>
+        </div>
         <div class="rpLabel">{chapter(1)}</div>
         <p>{s.insight}</p>
         <blockquote>{s.ask}</blockquote>
@@ -85,16 +93,15 @@ const positions = short ? (hand.length === 1 ? [[0],[0]] : [[0,1],[1,2]]) : [
       </section>
       <section class="rpPaper" data-chapter="2">
         <span class="rpLabel">{chapter(2)}</span>
-        <h2>The spread at a glance</h2>
+        <h2>{hand.length === 1 ? 'Your card in focus' : hand.length === 3 ? 'Your three positions' : 'The spread at a glance'}</h2>
         <ReportSpread spread={spread} hand={hand} notes={s.notes} />
         <small class="rpCredit">
           Art by Pamela Colman Smith · Scans credited to Holly Voley via Taro’s Tarot ·
           randomtarotcard.online/about
         </small>
       </section>
-      <section class="rpPaper">
         {[s.want, s.support].map(([title, first, second], i) => (
-          <div data-chapter={3 + i}>
+          <section class="rpPaper" data-chapter={3 + i}>
             <span class="rpLabel">{chapter(3 + i)}</span>
             <h2>{title}</h2>
             <div class="rpPair">
@@ -116,9 +123,9 @@ const positions = short ? (hand.length === 1 ? [[0],[0]] : [[0,1],[1,2]]) : [
             </div>
             <p>{first}</p>
             <p>{second}</p>
-          </div>
+            <div class="rpWrite">{i ? "A limit I want to respect" : "What I want to make room for"}</div>
+          </section>
         ))}
-      </section>
       <section class="rpPaper" data-chapter="5">
         <span class="rpLabel">{chapter(5)}</span>
         <h2>{s.pattern[0]}</h2>
@@ -131,7 +138,7 @@ const positions = short ? (hand.length === 1 ? [[0],[0]] : [[0,1],[1,2]]) : [
       <section class="rpPaper" data-chapter="6">
         <span class="rpLabel">{chapter(6)}</span>
         <h2>Two ways forward</h2>
-        {s.paths.map(([title, detail, cost, check], i) => (
+        <div class="folioPaths">{s.paths.map(([title, detail, cost, check], i) => (
           <div class="rpPath">
             <h3>
               <span>{i ? 'B' : 'A'}</span>
@@ -144,7 +151,7 @@ const positions = short ? (hand.length === 1 ? [[0],[0]] : [[0,1],[1,2]]) : [
             <p class="rpTest">{check}</p>
           </div>
         ))}
-        <div class="rpWrite">The option I want to explore first, and why</div>
+        </div><div class="rpWrite">The option I want to explore first, and why</div>
       </section>
       <section class="rpPaper" data-chapter="7">
         <span class="rpLabel">{chapter(7)}</span>
@@ -184,6 +191,7 @@ const positions = short ? (hand.length === 1 ? [[0],[0]] : [[0,1],[1,2]]) : [
         </small>
         <div class="rpWrite">One thing I learned this week</div>
       </section>
+      </>}
       <div class="rpEnd rpScreen">
         {short ? <button class="btn primary" data-print>Print / Save PDF ↓</button> : <a class="btn primary" download href={file}>
           Download sample PDF ↓

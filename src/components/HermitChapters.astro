@@ -1,0 +1,102 @@
+---
+import type { Sample } from '../lib/reports';
+import '../styles/hermit.css';
+interface Props { sample: Sample; chapters: string[] }
+const {sample: s, chapters} = Astro.props;
+const [opening, ...insight] = s.insight.split('\n\n');
+const words = s.title.split(' ');
+const details = ['The lantern', 'The staff', 'The summit'];
+const days = ['Begin in your own voice', 'Choose a question', 'Listen for a gap', 'Pick a path', 'Read on your terms', 'Try one change', 'Keep what fits'];
+const notes = ['What I want to learn', 'One thing I want to keep', 'My first ten minutes tomorrow', 'What the reader needs to know', 'The next sentence I want to write', 'My choice and the reason for it', 'The question I’ll ask', 'One thing I learned this week'];
+const cuts = ['The lantern and the light inside it', 'A hand holding the gold staff', 'The Hermit’s feet on the snow'];
+---
+{chapters.map((name, i) => (
+  <section class:list={['hermitPage', {rpCover: i === 0}]} data-chapter={i+1}>
+    {i===0 && <div class="hermitHero">
+      <div class="hermitIntro">
+        <div class="rpLabel"><span aria-hidden="true">✦</span> One-card reading &nbsp; / &nbsp; Sample</div>
+        <h2 tabindex="-1">{words.slice(0,-3).join(' ')} <em>{words.slice(-3).join(' ')}</em></h2>
+        <p>{s.context}</p>
+        <small>Fictional reading &nbsp; · &nbsp; 8 chapters</small>
+      </div>
+      <figure class="hermitArt">
+        <div class="hermitOrbit">
+          <img loading="lazy" src="/cards/the-hermit.webp" width="300" height="527" alt="The Hermit standing on a snowy summit with a lantern and a staff" />
+        </div>
+        <figcaption>IX &nbsp; · &nbsp; The Hermit &nbsp; · &nbsp; Upright</figcaption>
+      </figure>
+    </div>}
+    <div class="hermitText">
+      <div class="hermitChapter rpLabel"><span>0{i+1}</span> {name}</div>
+      {i===0 && <>
+        <p class="hermitLead">{opening}</p>
+        {insight.map(line=><p>{line}</p>)}
+        <blockquote>{s.ask}</blockquote>
+      </>}
+      {i===1 && <>
+        <h2>The Hermit, upright</h2>
+        {s.notes[0].split('\n\n').map((text,j)=>
+          <div class="hermitDetail" data-detail={j}>
+            <div class="hermitCut"><img width="300" height="527" loading="lazy" src="/cards/the-hermit.webp" alt={cuts[j]} /></div>
+            <div><h3>{details[j]}</h3><p>{text}</p></div>
+          </div>)}
+        <small>Art by Pamela Colman Smith · Scans by Holly Voley via Taro’s Tarot</small>
+      </>}
+      {i===2 && <>
+        <h2>{s.want[0]}</h2>
+        <p>The Hermit draws his cloak around himself while holding the lantern out beyond its folds. You could do both, too. You might let someone see a page while keeping the place where you write it entirely private.</p>
+        <p>{s.want[1]}</p>
+        <blockquote>Which part of the morning would you miss most if it became a meeting with a reader?</blockquote>
+        <p>{s.want[2]}</p>
+      </>}
+      {i===3 && <>
+        <h2>{s.support[0]}</h2>
+        <p>{s.support[1]}</p>
+        <div class="hermitAside">
+          <div class="rpLabel">A question for your reader</div>
+          <p>“When she puts the second cup away, who do you think she was expecting? What gave you that impression?”</p>
+        </div>
+        <p>{s.support[2]}</p>
+      </>}
+      {i===4 && <>
+        <h2>{s.pattern[0]}</h2>
+        <p>Look at the tilt of the Hermit’s head. His gaze falls toward the ground in front of him. In your morning hour, the first thing you look at can quietly set the direction.</p>
+        <p>{s.pattern[1]}</p><p>{s.pattern[2]}</p>
+        <blockquote>{s.pattern[3]}</blockquote>
+        <p>{s.pattern[4]}</p>
+      </>}
+      {i===5 && <>
+        <h2>What would help the story now?</h2>
+        <div class="hermitPaths">
+          {s.paths.map(([title,detail,cost,signal],j)=>
+            <div class="hermitChoice">
+              <div class="rpLabel">Path {j?'B':'A'}</div><h3>{title}</h3>
+              <p>{detail}</p>
+              <div><b>The trade-off</b><p>{cost}</p></div>
+              <div><b>What to watch for</b><p>{signal}</p></div>
+            </div>)}
+        </div>
+        <p>If you’re still torn, write the question on a separate page. Leave it overnight. If you still want the answer after tomorrow’s writing hour, send it with the scene.</p>
+      </>}
+      {i===6 && <>
+        <h2>{s.scriptsTitle}</h2>
+        {s.scripts.map(([label,body])=><div class="hermitTry"><h3>{label}</h3><p>{body}</p></div>)}
+        <div class="hermitAside">
+          <p>Could you read these two pages and tell me the first thing you wondered about? I’m still finding the ending, so I’d love to save line edits for later.</p>
+          <button class="rpScreen" data-copy aria-live="polite">Copy invitation</button>
+        </div>
+        <h3>Before you send it</h3>
+        <ul>{s.check.map(q=><li>{q}</li>)}</ul>
+      </>}
+      {i===7 && <>
+        <h2>Seven mornings with your draft</h2>
+        <ol class="hermitDays">
+          {s.week.map((day,j)=><li><strong>Day {j+1}</strong><div><h3>{days[j]}</h3><p>{day}</p></div></li>)}
+        </ol>
+        <blockquote>{s.closing}</blockquote>
+        <small>Fictional sample for adults · For reflection and entertainment. This reading can’t predict how someone will respond.</small>
+      </>}
+    </div>
+    <div class="hermitJournal">{notes[i]}</div>
+  </section>
+))}

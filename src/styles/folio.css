@@ -1,0 +1,440 @@
+/* Eight-chapter reader shared by sample and private reports. */
+.folio .rpBook {
+  min-width: 0;
+}
+.folio .rpPaper p {
+  white-space: pre-line;
+}
+.folio .rpPair {
+  flex-wrap: wrap;
+}
+.folio .rpIndex progress {
+  margin: 0 12px 14px;
+  width: calc(100% - 24px);
+  height: 3px;
+  border: 0;
+  accent-color: var(--gold);
+}
+.folio progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.folio progress::-webkit-progress-value {
+  background: var(--gold);
+}
+.folio .rpIndex [aria-current="location"] {
+  box-shadow: inset 2px 0 var(--gold);
+}
+.folio .rpIndex {
+  max-height: calc(100svh - 36px);
+  overflow: auto;
+  top: 18px;
+}
+.folio .rpCoverArt {
+  align-items: center;
+  margin: 0;
+}
+.folio .rpPaper .rpLabel {
+  display: block;
+}
+.folio .rpPaper .rpSpread li {
+  height: auto;
+}
+.folio .rpCoverArt img,
+.folio .rpNotes img {
+  height: auto;
+}
+.folio .rpPaper .rpNotes {
+  grid-template-columns: 1fr;
+}
+.folio .rpPaper .rpNotes li {
+  gap: 24px;
+}
+.folio .rpNotes li img {
+  flex-shrink: 0;
+}
+.folio .rpNotes li > div {
+  min-width: 0;
+}
+.folio .folioPaths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.folio .rpPath {
+  margin: 0;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+}
+.folio .rpPath p {
+  margin: 0;
+}
+.folio .rpPath p + p {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.folio .rpPath b {
+  color: var(--gold);
+}
+.folio .rpPaper :is(.rpPath, .rpMessage) {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.folio .rpCover .rpSituation:empty {
+  display: none;
+}
+.folio .rpWeek li {
+  break-inside: avoid;
+}
+
+@media screen {
+  #reports .folio {
+    width: min(1180px, 100% - 72px);
+  }
+  .folio .rpBar {
+    min-height: 72px;
+    margin: 0 auto 28px;
+  }
+  .folio .rpPaper {
+    margin: auto;
+    max-width: 684px;
+    padding: 44px 0;
+  }
+  .folio .rpColumns {
+    grid-template-columns: 224px minmax(0, 836px);
+    gap: 5%;
+  }
+  .folio .rpPaper:is(.rpCover, [data-chapter="6"]) {
+    max-width: none;
+  }
+  .folio .rpCover {
+    padding-top: 0;
+  }
+  .folioHero {
+    padding: clamp(26px, 3vw, 46px);
+    margin-bottom: 40px;
+    background:
+      radial-gradient(ellipse at 80% 40%, #69447877, transparent 52%),
+      linear-gradient(145deg, #17152ff7, #1c1735df 54%, #15142b99),
+      var(--lake-art) center bottom / cover;
+    border: 1px solid #95784d;
+    outline: 1px solid #e7c18438;
+    outline-offset: -8px;
+    border-radius: 18px;
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    align-items: center;
+    gap: 26px;
+  }
+  #reports .folio .folioHero :is(h1, h2) {
+    font-size: clamp(38px, 3.6vw, 54px);
+    line-height: 1.1;
+    margin: 16px 0;
+  }
+  #reports .folio .folioHero .rpSituation {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    color: var(--pale);
+  }
+  .folio .rpCoverArt {
+    justify-content: center;
+  }
+  .folio .rpCoverArt img {
+    outline: 1px solid var(--gold);
+    box-shadow: 0 8px 24px #08051ba8;
+  }
+  .folio[data-size="1"] .folioHero img {
+    width: min(80%, 172px);
+  }
+  .folio[data-size="3"] .folioHero img {
+    width: 43%;
+    max-width: 122px;
+  }
+  .folio[data-size="3"] .folioHero img + img {
+    margin-left: -20%;
+  }
+  .folio[data-size="3"] .folioHero img:first-child {
+    translate: 0 12px;
+    rotate: -9deg;
+  }
+  .folio[data-size="3"] .folioHero img:last-child {
+    translate: 0 12px;
+    rotate: 9deg;
+  }
+  .folio[data-size="3"] .folioHero img:nth-child(2) {
+    z-index: 1;
+  }
+  .folio[data-size="6"] .folioHero .rpCoverArt {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 275px;
+    margin: auto;
+  }
+  .folio[data-size="6"] .folioHero img {
+    width: 100%;
+  }
+  .folio .rpCover > :is(p, small, blockquote, .rpLabel) {
+    max-width: 684px;
+    margin-inline: auto;
+  }
+  .folio .rpNotes li {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .folio .rpPaper .rpNotes {
+    gap: 0;
+  }
+  .folio .rpPaper .rpNotes img {
+    width: 106px;
+    margin: 0;
+  }
+  .folio[data-size="1"] .rpNotes li img {
+    width: 156px;
+  }
+  .folio .rpPaper .rpNotes p {
+    font-size: 17px;
+    line-height: 1.68;
+  }
+  .folio .rpNotes li b {
+    font-size: 26px;
+  }
+  .folio .rpPath p {
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .folio .rpPath .rpTest {
+    font: italic 550 23px/1.3 var(--serif);
+  }
+  .folio .rpMessage,
+  .folio .rpPath {
+    background: linear-gradient(135deg, #261e3d, #18172e);
+  }
+  .folio .rpWeek li:not(.planStep) {
+    position: relative;
+    padding: 0 0 24px;
+    border: none;
+    gap: 32px;
+  }
+  .folio .rpWeek li:not(.planStep) b {
+    width: 46px;
+    font-size: 15px;
+  }
+  .folio .rpWeek li:not(.planStep):before {
+    position: absolute;
+    content: "";
+    top: 9px;
+    left: 55px;
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+  .folio .rpWeek li:not(.planStep):not(:last-child):after {
+    position: absolute;
+    content: "";
+    top: 22px;
+    bottom: -4px;
+    left: 58.5px;
+    width: 1px;
+    background: #806945;
+  }
+}
+@media screen and (max-width: 1000px) {
+  .folio .rpColumns {
+    display: block;
+    max-width: 780px;
+  }
+  .folio .rpBar {
+    margin-bottom: 0;
+    min-height: 60px;
+  }
+  .folio .rpMobileIndex {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    padding: 8px 0;
+    margin-bottom: 16px;
+    background: var(--night);
+  }
+  .folio .rpMobileIndex select {
+    max-width: 62%;
+  }
+  .folio .rpPaper {
+    scroll-margin-top: 64px;
+  }
+}
+@media screen and (max-width: 760px) {
+  #reports .folio {
+    width: min(100% - 36px, 640px);
+  }
+  .folio .folioHero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 28px 20px;
+    gap: 22px;
+    margin-bottom: 30px;
+  }
+  #reports .folio .folioHero :is(h1, h2) {
+    font-size: clamp(32px, 9vw, 44px);
+  }
+  .folio .rpPaper:not(.rpCover) {
+    padding: 32px 0;
+  }
+  .folio[data-size="1"] .folioHero img {
+    width: 116px;
+  }
+  .folio[data-size="3"] .folioHero .rpCoverArt {
+    width: 222px;
+    max-width: 100%;
+    margin: 0 auto 18px;
+  }
+  .folio[data-size="6"] .folioHero .rpCoverArt {
+    max-width: 210px;
+  }
+  .folio .rpPaper .rpNotes li {
+    display: block;
+  }
+  .folio .rpPaper .rpNotes li img {
+    float: left;
+    width: 68px;
+    margin: 0 16px 8px 0;
+  }
+  .folio .rpPaper .rpNotes p {
+    clear: both;
+    padding-top: 12px;
+  }
+  .folio .folioPaths {
+    display: block;
+  }
+  .folio .rpPath {
+    display: block;
+    margin-top: 16px;
+    padding: 20px;
+  }
+  .folio .rpPath p {
+    margin-top: 12px;
+  }
+  .folio .rpEnd {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .folio .rpPair {
+    gap: 12px;
+  }
+  .folio .rpPair span {
+    flex: 1 1 124px;
+  }
+}
+@media print {
+  #reports .folio .rpPaper {
+    min-height: 295mm;
+    height: auto;
+    padding: 29mm 19mm 25mm;
+  }
+  .folio .rpPaper:after {
+    content: "PERSONAL TAROT REPORT    /    SAMPLE                     "
+      counter(rp-page, decimal-leading-zero) "    /    08";
+  }
+  .folio[data-reader="private"] .rpPaper:after {
+    content: "PRIVATE REPORT     /     " counter(rp-page, decimal-leading-zero);
+  }
+  .folio .rpPaper.rpCover:before {
+    background: none;
+    top: 12mm;
+    left: 19mm;
+    right: 19mm;
+    padding: 0 0 4mm;
+    color: #75511e;
+  }
+  .folio .rpPaper:before {
+    left: 19mm;
+    right: 19mm;
+  }
+  .folio .rpCoverArt {
+    gap: 3mm;
+    margin: 5mm 0;
+  }
+  .folio .rpCoverArt img {
+    max-width: 23mm;
+  }
+  .folio[data-size="1"] .rpCoverArt img {
+    max-width: 32mm;
+  }
+  #reports .folio .rpCover :is(h1, h2) {
+    font-size: 25pt;
+    margin: 3mm 0;
+  }
+  .folio .rpCover > .rpLabel {
+    margin-top: 6mm;
+  }
+  .folio .rpPaper :is(.rpNotes, .rpPath, .rpMessage) p {
+    font-size: 11pt;
+    line-height: 1.41;
+  }
+  .folio .rpPaper .rpNotes li {
+    align-items: start;
+    gap: 5mm;
+    height: auto;
+    padding: 3mm 0;
+    border-top: 1px solid var(--border);
+    break-inside: avoid;
+  }
+  .folio .rpPaper .rpNotes li img {
+    width: 21mm;
+    margin: 0;
+  }
+  .folio[data-size="6"] .rpPaper .rpNotes {
+    gap: 0;
+    margin: 2mm 0;
+  }
+  .folio[data-size="6"] .rpPaper .rpNotes li {
+    padding: 1.7mm 0;
+    gap: 4mm;
+  }
+  .folio[data-size="6"] .rpPaper .rpNotes .rpLabel {
+    display: inline;
+    margin-right: 3mm;
+  }
+  .folio[data-size="6"] .rpPaper .rpNotes p {
+    font-size: 10pt;
+    line-height: 1.25;
+  }
+  .folio[data-size="6"] .rpNotes li img {
+    width: 15mm;
+  }
+  #reports .folio .rpPaper .rpNotes li b {
+    font-size: 14pt;
+  }
+  .folio .rpPath p + p {
+    padding-top: 3mm;
+  }
+  .folio .rpPath .rpTest {
+    font: italic 560 14pt/1.28 var(--serif);
+  }
+  .folio .folioPaths {
+    gap: 4mm;
+  }
+  .folio .rpPaper :is(p, li) {
+    orphans: 2;
+    widows: 2;
+  }
+  .folio .rpPaper .rpWrite {
+    break-inside: avoid;
+  }
+  .folio .rpPaper:is([data-chapter="3"], [data-chapter="4"]) .rpWrite:after {
+    height: 30mm;
+    background: repeating-linear-gradient(
+      transparent 0 calc(10mm - 1px),
+      #dacec1 calc(10mm - 1px) 10mm
+    );
+  }
+  .folio .rpPaper li.planStep label {
+    display: block;
+    padding: 0;
+  }
+  #reports .folio .rpPaper [data-copy] {
+    display: none;
+  }
+}
