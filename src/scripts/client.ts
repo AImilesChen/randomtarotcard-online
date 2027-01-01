@@ -114,7 +114,7 @@ if(import.meta.env.PUBLIC_REPORT_PILOT!=='1'){
   const floating=document.querySelector<HTMLButtonElement>('#feedbackFloat');
   if(floating){
     const visible=new Set<Element>();
-    const update=()=>{floating.hidden=!!visible.size|| (location.pathname==='/'&&!document.querySelector('#stage .result'))};
+    const update=()=>{floating.hidden=visible.size > 0};
     const observer=new IntersectionObserver(entries=>{
       for(const e of entries)e.isIntersecting?visible.add(e.target):visible.delete(e.target);
       update();

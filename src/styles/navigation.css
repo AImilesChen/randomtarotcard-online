@@ -20,7 +20,16 @@ header a, footer a { color: inherit; text-decoration: none; }
 .fbLink:hover,#fbAdmin:hover{text-decoration:underline}
 #fbAdmin:not([hidden]){display:flex;align-items:center;padding:6px 14px}
 body:has(dialog[open],#stage .selecting,#picker:not([hidden]),#mobile-links:popover-open,form:focus-within) #feedbackFloat{display:none}
-@media(max-width:890px),print{#feedbackFloat{display:none}}
+@media (max-width: 890px) {
+  #feedbackFloat:not(.homeFeedback) { display: none; }
+  #feedbackFloat.homeFeedback {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    gap: 6px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
 @media print{[data-feedback]{display:none!important}}
 header :is(a,button,summary):focus-visible, footer :is(a,button):focus-visible {
   outline: 2px solid var(--gold);

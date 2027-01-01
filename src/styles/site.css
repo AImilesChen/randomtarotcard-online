@@ -2519,3 +2519,16 @@ footer #analytics {
     font-size: 19px;
   }
 }
+/* Reserve room below the draw control for the fixed Feedback button on narrow screens. */
+@media (max-width: 600px) and (orientation: portrait) {
+  body:has(.homeFeedback) #setup.oneDraw {
+    --card-width: min(62vw, 30svh, max(76px, calc((100svh - 268px) / 1.78)));
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 520px) and (max-height: 500px) and (orientation: landscape) {
+  body:has(.homeFeedback) #setup.oneDraw {
+    --card-width: min(34svh, max(50px, calc((100svh - 186px) / 1.78)));
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+}
