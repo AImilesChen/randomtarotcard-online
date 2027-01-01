@@ -495,9 +495,6 @@ function reportFeedback(reader:HTMLElement, id:string) {
   choice(reasons,"question","Missed my question");
   choice(reasons,"free","Too close to the free reading");
   choice(reasons,"action","Unclear next steps");
-  const more=node("button","Tell us more");
-  more.type="button";more.dataset.feedback="report";
-  reasons.append(more);
   box.append(prompt,votes,reasons,note);
   reader.querySelector(".rpEnd")!.before(box);
   void api<ResponseState>("opened",{id}).then(data => {

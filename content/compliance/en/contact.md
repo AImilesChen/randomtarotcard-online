@@ -18,13 +18,7 @@ Tell me which page or card you're writing about and what you'd like me to check.
 
 ## Report a site issue or suggest a correction
 
-Use Share feedback for suggestions, site issues or corrections. Sign in to follow up in [My Feedback](/my-account#feedback). For payment or privacy issues, use private email instead.
-
-<button type="button" class="btn primary" data-feedback="" aria-haspopup="dialog">Share feedback</button>
-
-You can [open a public issue on GitHub](https://github.com/AImilesChen/randomtarotcard-online/issues). Include just the page name, the card and its direction if relevant, and what needs attention. If a link is necessary, remove the # sign and everything after it.
-
-**GitHub issues are public.** Do not post your question, reading, personal details, sensitive information or private rights requests. GitHub handles your account and posts under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+Use the Feedback button in the bottom-right corner for suggestions, site issues or corrections. Sign in to follow up in [My Feedback](/my-account#feedback). For payment or privacy issues, use private email instead.
 
 ## Your saved readings
 

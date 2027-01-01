@@ -111,29 +111,62 @@ const mobile = matchMedia('(max-width: 760px)');
 setupNavigation();
 setupAccount();
 if(import.meta.env.PUBLIC_REPORT_PILOT!=='1'){
-  const floating=document.querySelector<HTMLButtonElement>('#feedbackFloat');
-  if(floating){
-    const visible=new Set<Element>();
-    const update=()=>{floating.hidden=visible.size > 0};
-    const observer=new IntersectionObserver(entries=>{
-      for(const e of entries)e.isIntersecting?visible.add(e.target):visible.delete(e.target);
-      update();
+  const floating = document.querySelector<HTMLButtonElement>('#feedbackFloat');
+  if (floating) {
+    floating.addEventListener('click', async () => {
+      endReplay();
+      try {
+        const { compose } = await import('./feedback');
+        compose(floating);
+      } catch {
+        notice('Feedback is offline. Try Contact.');
+      }
     });
-    for(const e of document.querySelectorAll('footer,.guideEnd'))observer.observe(e);
-    const result=document.querySelector('#stage');
-    if(result)new MutationObserver(()=>{
-      for(const e of visible)if(!e.isConnected)visible.delete(e);
-      result.querySelectorAll('.fbLink,#reportCheckout').forEach(e=>observer.observe(e));update();
-    }).observe(result,{childList:true});
-    update();
+
+    // Only yield the corner when a control would actually be covered.
+    const controls = 'a[href],button,input,textarea,select,summary,[role="button"]';
+    let observer: IntersectionObserver | undefined;
+    const overlaps = new Set<Element>();
+    const place = () => {
+      observer?.disconnect();
+      overlaps.clear();
+      floating.removeAttribute('data-obscured');
+      const { top, left, bottom, right, width } = floating.getBoundingClientRect();
+      if (!width) return;
+      const { clientWidth, clientHeight } = document.documentElement;
+      observer = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting && e.target.isConnected) overlaps.add(e.target);
+          else overlaps.delete(e.target);
+        }
+        floating.toggleAttribute('data-obscured', overlaps.size > 0);
+      }, { rootMargin: [-top, right-clientWidth, bottom-clientHeight, -left].map(n => Math.ceil(n + 3) + 'px').join(' ') });
+      document.querySelectorAll('main :is(' + controls + '),footer :is(' + controls + ')')
+        .forEach(el => observer!.observe(el));
+    };
+    new ResizeObserver(place).observe(floating);
+    window.addEventListener('resize', place);
+    const main = document.querySelector('main');
+    if (main) new MutationObserver(records => {
+      const watch = (node: Node, added: boolean) => {
+        if (!(node instanceof Element)) return;
+        const update = (el: Element) => {
+          if (added) observer?.observe(el);
+          else {
+            observer?.unobserve(el);
+            overlaps.delete(el);
+          }
+        };
+        if (node.matches(controls)) update(node);
+        node.querySelectorAll(controls).forEach(update);
+      };
+      for (const record of records) {
+        record.removedNodes.forEach(node => watch(node, false));
+        record.addedNodes.forEach(node => watch(node, true));
+      }
+      floating.toggleAttribute('data-obscured', overlaps.size > 0);
+    }).observe(main, {childList:true, subtree:true});
   }
-  document.addEventListener('click',async e=>{
-    const trigger=(e.target as Element)?.closest<HTMLElement>('[data-feedback]');
-    if(!trigger)return;
-    endReplay();
-    try{const {compose}=await import('./feedback');compose(trigger)}
-    catch{notice('Feedback is offline. Try Contact.')}
-  });
 }
 if (tool || pairTool || el('#library'))
   enableMeaningReturn(
@@ -913,7 +946,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   const isGuided = guidedSpread(r.spread) || r.spread === 'three';
   show(`<section class="scene result${isGuided ? ' guidedResult' : ''}${r.spread === 'three' ? ' timelineResult' : ''}">${lead}${body}${r.cards.length > 1 ? compact : panel}
     <div class="actions">${guide ? '' : isGuided ? controls + next + '<a href="/tarot-spreads">Try Another Spread →</a>' : (dayNote && from === 'own') ? controls + next : next + controls}
-    <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div>${privateOffer}<button type="button" class="fbLink" data-feedback="">Give feedback</button></section>`);
+    <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div>${privateOffer}</section>`);
   if (panel) clearOffer = bindOffer(stage, r, optionalText, tool, from === 'saved' ? savedEntry?.ref : undefined);
   if (daily && from==='own' && journalDay) {
     try {

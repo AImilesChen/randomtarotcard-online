@@ -1364,7 +1364,6 @@ legend {
   margin: 0;
 }
 .information #paid-help {scroll-margin-top: 28px;}
-.information .prose [data-feedback] {margin: 4px 0 24px;}
 .information .prose {overflow-wrap:anywhere;}
 @media(max-width: 760px) {
   .information .prose table, .information .prose tbody {display:block;}

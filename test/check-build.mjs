@@ -249,8 +249,16 @@ assert.doesNotMatch(offer, /Full refund if generation fails/i);
 assert.match(mainContent(pages.get('/contact')), /id="paid-help"/);
 for(const path of ['/terms','/refund-policy','/cookie-policy','/privacy-policy','/disclaimer']){
   assert.ok(!pages.get(path).includes('id="feedbackFloat"'));
-  assert.match(pages.get(path),/<footer>.*?data-feedback/s);
+  assert.doesNotMatch(pages.get(path),/data-feedback/);
 }
+for (const [path,html] of pages) {
+  const triggers=html.match(/<button[^>]*\bdata-feedback(?:=|\s|>)/g) ?? [];
+  assert.ok(triggers.length <= 1, path);
+  if (triggers.length) assert.match(triggers[0], /id="feedbackFloat"/,path);
+  if (['/','/contact','/love-tarot','/six-card-report','/tarot-card-meanings/the-hermit'].includes(path))
+    assert.equal(triggers.length,1,path);
+}
+assert.ok(!offer.includes("Give feedback</button>"));
 const pairMain=pages.get('/tarot-card-combinations').match(/<main\b.*?<\/main>/s)[0];
 assert.equal(pairMain.match(/data-choice=/g).length,78);
 assert.equal(pairMain.match(/class="pairExample"/g).length,3);

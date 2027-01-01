@@ -142,7 +142,7 @@ const active = route === '/six-card-report/create' ? '/six-card-report' : detail
       </section>}
       <slot />
     </main>
-    {!pilot && !report && !['/contact','/404','/refund-policy','/terms','/cookie-policy','/privacy-policy','/disclaimer'].includes(route) && <button type="button" id="feedbackFloat" class:list={{ homeFeedback: route==='/' }} data-feedback="" aria-haspopup="dialog" hidden={route!=='/'}>
+    {!pilot && !['/404','/refund-policy','/terms','/cookie-policy','/privacy-policy','/disclaimer'].includes(route) && <button type="button" id="feedbackFloat" class:list={{ homeFeedback: route==='/' }} data-feedback={detail ? "meaning" : ""} aria-haspopup="dialog">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-6 4z"/><path d="M7 9h10M7 13h6"/></svg>
       Feedback</button>}
     <footer>
@@ -160,7 +160,6 @@ const active = route === '/six-card-report/create' ? '/six-card-report' : detail
             <div class="navTitle">{title}</div>
             {items.map(key => <a href={destinations[key][0]}>{destinations[key][1]}</a>)}
             {title==='Tarot Readings' && <><a href="/six-card-report">Personal Report</a>{import.meta.env.PUBLIC_REPORT_PILOT!=='1' && <><a href="/my-reports">My Reports</a><button type="button" data-action="history">Saved Readings</button><a href="/my-reports#recover">Find My Order</a></>}</>}
-            {title==='Learn & About' && !pilot && <button data-feedback="" type="button" aria-haspopup="dialog">Feedback</button>}
             {title === 'Legal' && !privatePage && <button id="privacy-settings" aria-controls="analytics" hidden>Analytics settings</button>}
           </nav>
         ))}

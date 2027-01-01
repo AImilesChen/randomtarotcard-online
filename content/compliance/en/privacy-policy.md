@@ -105,7 +105,7 @@ To make a privacy request or ask about your information, email [contact@randomta
 
 Cloudflare routes incoming email to my mailbox. I can access your sender address, message, any attachments and delivery details from mainland China. I use this information to handle your request. Sending an email does not give me access to the readings stored in your browser.
 
-[Contact](/contact) also links to GitHub for public site feedback. GitHub handles its own accounts and issue history. Do not use public issues for private requests.
+If you previously posted a public issue on GitHub, GitHub handles its own accounts and issue history. Do not use public issues for private requests.
 
 ## Changes
 

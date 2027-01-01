@@ -18,18 +18,6 @@ export async function myFeedback(root: HTMLElement) {
   const load = <T>(path: string, data: Data = {}) =>
     call<T>("feedback/" + path, { stamp: auth.stamp, ...data });
   let page = 1;
-  const newButton = (t?: Ticket) => {
-    const b = tag(
-      "button",
-      "btn primary",
-      t ? "Start a related conversation" : "Share feedback",
-    );
-    b.type = "button";
-    b.dataset.feedback = t?.category || "";
-    b.dataset.area = t?.area || "other";
-    if (t) b.dataset.previous = t.id;
-    return b;
-  };
   async function show(fetcher: () => Promise<void>) {
     root.replaceChildren(tag("p", "", "Loading…"));
     try {
@@ -47,7 +35,6 @@ export async function myFeedback(root: HTMLElement) {
     const intro = tag("div", "fbIntro");
     intro.append(
       tag("p", "", "Your conversations with Random Tarot Card"),
-      newButton(),
     );
     root.replaceChildren(intro);
     if (!data.count)
@@ -125,7 +112,9 @@ export async function myFeedback(root: HTMLElement) {
     }
     root.replaceChildren(panel);
     if (t.stage === "archived") {
-      panel.append(newButton(t));
+      panel.dataset.previous = t.id;
+      panel.dataset.category = t.category;
+      panel.dataset.area = t.area;
       return;
     }
     const form = tag("form"),

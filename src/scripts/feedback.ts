@@ -47,11 +47,12 @@ export function compose(trigger: HTMLElement) {
   const mail = field.querySelector<HTMLElement>(".fbMail")!,
     channel = field.querySelector<HTMLElement>(".fbChannel")!;
   const help = field.querySelector<HTMLElement>(".fbHelp")!;
-  const feature = trigger.dataset.area || areaFor(location.pathname);
+  const thread = document.querySelector<HTMLElement>(".fbThread[data-previous]");
+  const feature = thread?.dataset.area || areaFor(location.pathname);
   options(
     type,
     categories,
-    trigger.dataset.feedback ||
+    thread?.dataset.category || trigger.dataset.feedback ||
       (feature === "reports" ? "report" : "suggestion"),
   );
   options(area, areas, feature);
@@ -98,9 +99,7 @@ export function compose(trigger: HTMLElement) {
   box.onclose = () => {
     box.remove();
     if (live === box) live = undefined;
-    if (trigger.closest("[popover]"))
-      document.getElementById("menu")?.focus({ preventScroll: true });
-    else if (trigger.isConnected) trigger.focus({ preventScroll: true });
+    if (trigger.isConnected) trigger.focus({ preventScroll: true });
   };
   document.body.append(box);
   box.showModal();
@@ -133,7 +132,7 @@ export function compose(trigger: HTMLElement) {
           email: auth.member ? "" : email.value.trim(),
           website:
             field.querySelector<HTMLInputElement>("[name=website]")!.value,
-          previous: trigger.dataset.previous,
+          previous: thread?.dataset.previous,
         },
       );
       form.remove();
