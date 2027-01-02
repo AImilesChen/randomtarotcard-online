@@ -14,3 +14,13 @@
 .sixGuide h4 { margin:4px 0 8px; font:560 24px/1.15 var(--serif); }
 .sixGuide .conclusion { padding:2px 20px; border-left:2px solid var(--gold); background:var(--panel); }
 @media(max-width:620px) { .sixGuide .positions {grid-template-columns:1fr} }
+.sixGuide .sixPrompts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
+.sixPrompts button {color:var(--ivory);display:block;text-align:left;width:100%;padding:12px 4px;line-height:1.45;border-bottom:1px solid var(--line);min-height:44px;font-size:16px}
+.sixPrompts button:hover:enabled,.sixPrompts h3 {color:var(--gold)}
+.sixPrompts button:disabled {color:var(--mist);opacity:1;cursor:default}
+#workspace[data-tool=six-card]:has(#setup[hidden]) ~ .more #six-questions > div:first-child p {display:none}
+@media(max-width:620px) {
+  .sixGuide .sixPrompts {grid-template-columns:1fr;gap:8px}
+  .sixGuide nav {gap:4px 12px}
+  .sixGuide nav a {font-size:14px}
+}

@@ -8,7 +8,7 @@ Use Node.js 24. Run **npm ci** and **npm run dev**. Run **npm test**, **npm run 
 
 ## Six-card reading
 
-The six-card decision spread and Free Reading use the same pick history, pair prompts and direction labels. Two illustrated examples live in content/en/six-card.md and src/components/SixGuide.astro. With the local preview running, run **node test/six-browser.mjs**. Set BASE_URL for a different localhost port, CHROME_PATH for a local Chromium executable and optionally QA_DIR for screenshots.
+The six-card decision spread and Free Reading share the same positions, order and three paired interpretations. On the six-card page the selected focus changes the examples. The optional question stays in memory unless the reader explicitly adds it to checkout. Four illustrated examples live in content/en/six-card.md and src/components/SixGuide.astro. After **npm run build**, run **node test/six-browser.mjs** for offline coverage of the readings and simulated checkout. Set CHROME_PATH for a local Chromium executable and optionally SIX_SHOTS for screenshots.
 
 The HTML cache rules opt out of automatic Cloudflare beacon injection while leaving CSP intact. Keep the rules aligned with content/routes.json. Verify the no-transform response directive and the absence of the injected script again at the production edge. Font CSS uses Latin WOFF2 subsets of the original variable fonts in public/fonts. Keep the OFL notices with the originals and subsets.
 

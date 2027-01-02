@@ -98,10 +98,10 @@
   {
     "route": "/six-card-tarot",
     "file": "en/six-card.md",
-    "title": "Six-Card Tarot Reading – A Spread for a Decision",
-    "meta_description": "Try a free six-card tarot spread for a decision. Pick six cards, read each position and compare desire, fear and support with two worked examples.",
+    "title": "Free Six-Card Tarot Reading – A Spread for Decisions",
+    "meta_description": "Pick six tarot cards for a free reading. Explore your hopes, fears, strengths and challenges, see how your cards connect and discover a practical next step.",
     "h1": "Six-Card Tarot Reading",
-    "primary_action": "Shuffle for Six Cards"
+    "primary_action": "Shuffle & Pick 6 Cards"
   },
   {
     "route": "/yes-or-no-tarot",

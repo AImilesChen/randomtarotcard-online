@@ -1,176 +1,205 @@
-// npm run preview in another terminal. Use an isolated, local origin only.
+// Built files only. Intercept every request, including the simulated checkout failure.
 import { chromium } from 'playwright';
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import { mkdir } from 'node:fs/promises';
+import { interpretDecision } from '../src/lib/decision.ts';
 
-const base = process.env.BASE_URL || 'http://127.0.0.1:4321';
-assert.ok(['localhost', '127.0.0.1'].includes(new URL(base).hostname));
-const dir = process.env.QA_DIR;
-if (dir) await mkdir(dir, { recursive: true });
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
-const errors = [];
-try {
-  const p = await browser.newPage({ reducedMotion: 'reduce', hasTouch: true });
-  p.setDefaultTimeout(4000);
-  p.on('pageerror', (e) => errors.push(e.message));
-  p.on('console', (m) => {
-    if (m.type() === 'error') errors.push(m.text());
-  });
-  await p.route('**/*', (route) => {
-    const url = new URL(route.request().url());
-    if (url.origin === new URL(base).origin) return route.continue();
-    errors.push(url.hostname);
-    return route.abort();
-  });
-  const el = (selector) => p.locator(selector);
-  const act = (name) => el('[data-action="' + name + '"]');
-  const snap = async (name) => {
-    if (dir) await p.screenshot({ path: dir + '/' + name + '.png', animations: 'disabled' });
-  };
-  const open = async (path) => {
-    await p.goto(base + path);
-    await p.evaluate(() => document.fonts.ready);
-    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + ' overflow');
-  };
-  const six = '/six-card-tarot';
-  for (const [width, height] of [
-    [320, 568],
-    [375, 667],
-    [390, 844],
-    [430, 932],
-    [768, 1024],
-    [1280, 720],
-    [1440, 900],
-  ]) {
-    await p.setViewportSize({ width, height });
-    await open(six);
-    await el('#decline').waitFor();
-    await snap('six-' + width);
-    const cta = el('#setup .primary');
-    const box = await cta.boundingBox();
-    console.log(width, height, 'Shuffle bottom', Math.ceil(box.y + box.height));
-    if ([320, 375, 390, 430].includes(width)) assert.ok(box.y + box.height <= height);
-    assert.ok((await el('footer #analytics').boundingBox()).y >= box.y + box.height);
-    await cta.click({ trial: true });
-    await el('#reverse').focus();
-    if (width === 390) {
-      await el('#six-examples').evaluate((n) => n.scrollIntoView());
-      await el('.examples img').evaluateAll((images) =>
-        Promise.all(
-          images.map((image) => {
-            image.loading = 'eager';
-            return image.decode();
-          }),
-        ),
-      );
-      await snap('guide');
-      await act('reading-top').click();
-      assert.equal(await el('.sixDeck').evaluate((n) => document.activeElement === n), true);
-    }
+const dist=process.env.RELEASE_DIST || 'dist';
+const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
+const deck=read(dist+'/deck.json'), guides=read(dist+'/single-readings.json');
+const ids=read('content/cards.json').map(c=>c.id), sizes=[], seen=new Set();
+for(let j=0;j<78*64;j++) {
+  const stride=[1,5,7,11,17,19,23,25][Math.floor(j/78)%8];
+  const cards=Array.from({length:6},(_,i)=>({id:ids[(j+stride*i)%78],reversed:Boolean((Math.floor(j/78)>>i)&1)}));
+  const cases=new Set();
+  for (const focus of ['general','love','career','money']) {
+    const {notes,depth:d,check}=interpretDecision(cards,deck,guides,focus);
+    const parts=[d.headline,d.tension,...d.overview,...notes.flatMap(n=>Object.values(n)),...d.connection,...(d.pattern?[d.pattern]:[]),d.step,check];
+    assert.ok(parts.every(x=>x && !/undefined|[<>]/.test(x)));
+    const words=parts.join(' ').trim().split(/\s+/).length;
+    assert.ok(words>=1050 && words<=1360,words);
+    sizes.push(words);
+    cases.add(d.overview[0]);
+    assert.equal(d.connection.length,3);
+    cards.forEach(({id,reversed},i)=>{
+      const key=id+':'+(reversed?'reversed':'upright');
+      const pos=['self','want','fear','support','obstacle','outcome'][i];
+      assert.ok(notes[i].lead.includes(deck.interpretations[key+':six:'+pos]));
+      assert.ok(notes[i].scene.includes(focus==='general'?guides[key].story:guides[key][focus].reading));
+      seen.add([key,pos,focus].join('/'));
+    });
   }
-  await p.setViewportSize({ width: 390, height: 844 });
-  for (const path of [
-    '/',
-    '/tarot-card-generator',
-    '/daily-tarot',
-    '/love-tarot',
-    '/career-tarot',
-    '/money-tarot',
-    '/three-card-tarot',
-    '/tarot-spreads',
-    '/tarot-card-meanings',
-    '/tarot-card-meanings/the-hermit',
-    '/contact',
-  ]) {
-    await open(path);
-    await el('#analytics').waitFor();
-    assert.equal(await el('#analytics').evaluate((n) => getComputedStyle(n).position), 'static');
-    if (path === '/tarot-spreads') await el('[data-spread="money3"]').click({ trial: true });
-    if (path === '/tarot-card-meanings') {
-      await el('#find').fill('the hermit');
-      await el('.libSingle').waitFor();
-      await el('#privacy-settings').click();
-      await el('#decline').waitFor();
-      await el('#decline').press('Escape');
-      await p.reload();
-      await p.evaluate(() => scrollTo(0, 0));
-    }
-    await snap(path.slice(1).replaceAll('/', '-') || 'home');
-  }
-  for (const path of ['/yes-or-no-tarot', '/free-tarot-reading', '/birth-tarot-card']) {
-    await open(path);
-    assert.equal(await el('#analytics').count(), 0);
-  }
-  await open(six);
-  await el('.sixDeck').press('Enter');
-  const pick = el('[data-index="1"]');
-  for (let i = 1; i <= 6; i++) {
-    await pick.tap();
-    assert.equal(await el('.slots .filled').count(), i);
-    if (i === 1) {
-      assert.match(await el('.pager span').innerText(), /2 of 6 · Want/);
-      await snap('one');
-    }
-    if ([1, 5, 6].includes(i)) {
-      await act('undo-pick').click();
-      assert.equal(await el('.slots .filled').count(), i - 1);
-      assert.equal(await pick.evaluate((n) => document.activeElement === n), true);
-      assert.equal(await el('.slots [aria-current]').count(), 1);
-      await pick.press('Enter');
-    }
-  }
-  await snap('ready');
-  await act('reveal').click();
-  const result = async () => {
-    await el('.summary.six').waitFor();
-    assert.equal(await el('.summary .orientation:visible').count(), 6);
-    assert.equal(await el('.freeConnections strong').count(), 3);
-    return [
-      await el('.summary a').allInnerTexts(),
-      await el('.summary img').evaluateAll((ns) => ns.map((n) => n.src)),
-      await el('.freeConnections').innerText(),
-    ];
-  };
-  const original = await result();
-  await el('.summary img').evaluateAll((images) => Promise.all(images.map((image) => image.decode())));
-  await snap('result');
-  await el('.rows .moreLink').first().click();
-  await el('.returnToReading').waitFor();
-  assert.equal(await el('#analytics').count(), 1);
-  await el('.returnToReading').click();
-  assert.deepEqual(await result(), original);
-  assert.equal(await el('#analytics').count(), 1);
-  await act('save').click();
-  await act('confirm-save').click();
-  await act('history').click();
-  await el('.record').waitFor();
-  await snap('saved');
-  assert.equal(await el('.thumbnails small').innerText(), '+3');
-  await act('open').click();
-  await p.waitForURL((u) => u.hash.startsWith('#saved='));
-  assert.deepEqual(await result(), original);
-  await snap('reopened');
-  await p.getByRole('link', { name: 'Start My Own Reading' }).click();
-  await p.waitForURL(base + six);
-  await el('#decline').click();
-  await p.reload();
-  await p.evaluate(() => scrollTo(0, 0));
-  await el('#privacy-settings').waitFor();
-  assert.equal(await el('#analytics').isVisible(), false);
-  await snap('declined');
-  await el('#privacy-settings').click();
-  assert.equal(await el('#analytics').evaluate((n) => getComputedStyle(n).position), 'static');
-  await el('#allow').click();
-  await el('#privacy-settings').click();
-  await el('#decline').click();
-  await open('/free-tarot-reading');
-  await el('label:has(input[value="six"])').click();
-  await el('#setup .primary').click();
-  for (let i = 0; i < 6; i++) await pick.click();
-  await act('reveal').click();
-  await result();
-  assert.deepEqual(errors, []);
-  console.log('PASS: responsive layout, consent, picks, undo, results, save/restore and Free Reading');
-} finally {
-  await browser.close();
+  assert.equal(cases.size,4);
 }
+assert.equal(seen.size,78*2*6*4);
+console.log(sizes.length,'readings, words',Math.min(...sizes),Math.max(...sizes),seen.size,'position variants');
+
+const patternFor=(hand,reverse=0)=>interpretDecision(hand.map((id,i)=>({id,reversed:i<reverse})),deck,guides,'general').depth.pattern;
+const mixed=['the-fool','the-empress','ten-of-wands','two-of-swords','six-of-cups','four-of-pentacles'];
+assert.equal(patternFor(mixed),undefined);
+assert.match(patternFor(ids.slice(0,6)),/6 Major Arcana/);
+assert.match(patternFor(mixed,3),/3 reversed/);
+assert.match(patternFor([...mixed.slice(0,5),'six-of-wands']),/positions 5 and 6/);
+assert.match(patternFor(['ace-of-cups','king-of-cups',...mixed.slice(2)]),/3 cards in Cups/);
+
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--disable-background-networking']});
+const origin='https://randomtarotcard.online',errors=[],secret='What can I learn from my last role?';
+const csp=fs.readFileSync(dist+'/_headers','utf8').match(/Content-Security-Policy: (.*)/)[1].trim();
+const shots=process.env.SIX_SHOTS;
+if (shots) fs.mkdirSync(shots,{recursive:true});
+try {
+ for(const [width,height] of [[320,568],[375,667],[360,740],[390,844],[412,780],[768,1024],[1280,720],[1366,768]]) {
+  const p=await browser.newPage({viewport:{width,height},serviceWorkers:'block',reducedMotion:'reduce'});
+  p.setDefaultTimeout(5000);
+  const snap=async name=>{if(shots)await p.screenshot({path:shots+'/'+name+width+'.png'})};
+  p.on('pageerror',e=>errors.push(e.message));
+  let fail=width===768, preview, checkout=0;
+  await p.route('**/*',async r=>{
+    const req=r.request(),u=new URL(req.url());
+    try {
+      assert.equal(u.origin,origin);
+      if (u.pathname==='/api/stripe/preview') {
+        preview=req.postDataJSON();
+        return r.fulfill({json:{id:'R-0000000000000001',version:preview.requestId,status:'preview',currency:'USD',amount:699}});
+      }
+      assert.ok(!JSON.stringify([req.url(),req.postData(),req.headers()]).includes(secret));
+      if(u.pathname==='/api/stripe/checkout') {
+        checkout++;
+        return r.fulfill({status:503,json:{error:'closed'}});
+      }
+      if(u.pathname==='/api/stripe/auth/me')return r.fulfill({json:{email:null}});
+      if(u.pathname==='/api/stripe/status')return r.fulfill({json:{sales:true}});
+      if(u.pathname==='/api/stripe/session')return r.fulfill({json:{ok:true}});
+      if(u.pathname==='/api/stripe/saved-order')return r.fulfill({json:{existing:null}});
+      if(u.pathname==='/api/feedback/access')return r.fulfill({json:{member:false,admin:false,stamp:'offline',intake:true}});
+      assert.ok(!u.pathname.startsWith('/api/'),u.pathname);
+      if(fail && u.pathname.endsWith('/single-readings.json'))return r.fulfill({status:503});
+      const path=dist+(u.pathname==='/'?'/index':u.pathname)+(u.pathname.includes('.')?'':'.html');
+      assert.ok(fs.existsSync(path),path);
+      return r.fulfill({path,headers:path.endsWith('.html')?{'content-security-policy':csp}:{}});
+    }catch(e){errors.push(e.message);await r.abort()}
+  });
+  const get=s=>p.locator(s),click=s=>get(s).first().click();
+  const fits=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),String(width));
+  await p.goto(origin+'/six-card-tarot');
+  await p.evaluate(()=>document.fonts.ready);
+  await fits();
+  await snap('start');
+  const btn=await get('#setup .primary').boundingBox();
+  assert.ok(btn.y+btn.height<=height,JSON.stringify({width,btn}));
+  assert.equal(await get('[data-action=six-prompt]').count(),24);
+  assert.equal(await get('#analytics').count(),0);
+  if(width===390){
+    await get('#six-examples').scrollIntoViewIfNeeded();
+    await click('[data-action=reading-top]');
+    assert.ok(await get('.sixDeck').evaluate(n=>document.activeElement===n));
+  }
+  await click('[data-action=six-prompt]');
+  assert.equal(await get('#question').inputValue(),await get('[data-action=six-prompt]').first().innerText());
+  await click('[data-lens=career]');
+  await get('#question').fill('<b>Private & personal</b>');
+  p.once('dialog',d=>d.dismiss());
+  await click('[data-action=six-prompt]');
+  await click('label.switch');
+  await click('#setup .primary');
+  await get('[data-index]').first().waitFor();
+  assert.equal(await get('.timeQuery').innerText(),'<b>Private & personal</b>');
+  assert.equal(await get('.timeQuery b,.undoPick,[data-action=reveal]').count(),0);
+  assert.equal(await get('.sixGuide nav').isVisible(),false);
+  await click('[data-index]');
+  await click('[data-action=edit-time]');
+  await get('#question').fill(secret);
+  await click('#setup .primary');
+  assert.equal(await get('.slots .back').count(),1);
+  await click('[data-action=undo-pick]');
+  await fits();
+  await snap('pick');
+  for(let i=0;i<6;i++)await click('[data-index]');
+  await fits();
+  await snap('ready');
+  await click('[data-action=reveal]');
+  if(fail) {
+    await get('[data-action=reload]').waitFor();
+    const hand=await get('.summary img').evaluateAll(imgs=>imgs.map(i=>i.src));
+    fail=false;
+    await click('[data-action=reload]');
+    await get('.readingConnect').waitFor();
+    assert.deepEqual(await get('.summary img').evaluateAll(imgs=>imgs.map(i=>i.src)),hand);
+  }
+  await get('.readingConnect').waitFor();
+  await fits();
+  await snap('result');
+  assert.equal(await get('.timeQuery').innerText(),secret);
+  assert.equal(await get('.readingCards .readingCase').count(),6);
+  assert.equal(await get('.pairHeading').count(),3);
+  assert.ok(await p.evaluate(()=>{
+    const y=s=>document.querySelector(s).getBoundingClientRect().top;
+    return y('.readingCards')<y('.readingConnect') && y('.readingConnect')<y('.readingOffer');
+  }));
+  assert.deepEqual(await get('.summary .orientation').allTextContents(),Array(6).fill('Upright'));
+  assert.equal(await get('.readingOffer').count(),1);
+  assert.equal(await get('.readingReminder').count(),0);
+  assert.match(await get('.readingOffer').innerText(),/\$6.99/);
+  assert.equal(await get('#reportPrompt').inputValue(),'');
+  await click('#stage [data-action=share]');
+  assert.ok(!(await get('dialog[open]').innerHTML()).includes(secret));
+  await p.keyboard.press('Escape');
+  await click('#stage [data-action=save]');
+  await p.keyboard.press('Escape');
+  assert.ok(!(await p.evaluate(()=>JSON.stringify([sessionStorage,localStorage,location.href]))).includes(secret));
+  await get('.readingOffer').evaluate(e=>e.scrollIntoView({block:'center'}));
+  await snap('offer');
+  assert.equal(preview,undefined);
+  if(width!==320){
+    await click('.useQuestion');
+    assert.equal(await get('#reportPrompt').inputValue(),secret);
+  }
+  await get('#reportEmail').fill('reader@example.test');
+  await click('#reportCheckout [type=submit]');
+  await p.waitForFunction(()=>document.querySelector('#reportCheckout [role=alert]')?.innerText.includes('paused'));
+  assert.equal(preview.input.question,width===320?'':secret);
+  assert.equal(preview.input.spread,'six');
+  assert.equal(preview.input.hand.length,6);
+  assert.equal(checkout,1);
+  await click('[data-action=again]');
+  assert.equal(await get('#question').inputValue(),'');
+  assert.equal(await get('[data-lens=general]').getAttribute('aria-pressed'),'true');
+  await click('.guidedDeck');
+  for(let i=0;i<6;i++)await click('[data-index]');
+  await click('[data-action=reveal]');
+  await get('.readingConnect').waitFor();
+  assert.equal(await get('.useQuestion').isVisible(),false);
+  await p.goto(origin+'/#reading=v1.six.the-empress~u.knight-of-pentacles~r.the-fool~r.justice~u.eight-of-wands~u.temperance~u');
+  await get('.decisionResult .readingConnect').waitFor();
+  assert.deepEqual(await get('.summary .orientation').allTextContents(),['Upright','Reversed','Reversed','Upright','Upright','Upright']);
+  assert.equal(await get('.timeQuery').count(),0);
+  assert.equal(await get('.decisionResult h1').innerText(),'Shared six-card reading');
+  if(width===1366){
+    await p.goto(origin+'/free-tarot-reading');
+    await click('label:has(input[value="six"])');
+    await click('#setup .primary');
+    for(let i=0;i<6;i++)await click('[data-index]');
+    await click('[data-action=reveal]');
+    await get('.readingConnect').waitFor();
+    assert.equal(await get('.pairHeading').count(),3);
+    const hand=()=>get('.summary img').evaluateAll(imgs=>imgs.map(i=>i.src));
+    const original=await hand();
+    await click('.rows .moreLink');
+    await click('.returnToReading');
+    await get('.readingConnect').waitFor();
+    assert.deepEqual(await hand(),original);
+    await click('#stage [data-action=save]');
+    await click('[data-action=confirm-save]');
+    await click('[data-action=history]');
+    await get('.record').first().waitFor();
+    assert.equal(await get('.thumbnails small').first().innerText(),'+3');
+    await click('[data-action=open]');
+    await p.waitForURL(u=>u.hash.startsWith('#saved='));
+    await get('.readingConnect').waitFor();
+    assert.deepEqual(await hand(),original);
+  }
+  console.log('Passed',width,height);
+  await p.close();
+ }
+} finally {await browser.close();if(errors.length)console.error(errors.slice(0,5))}
+assert.deepEqual(errors,[]);

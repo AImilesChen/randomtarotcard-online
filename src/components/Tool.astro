@@ -21,7 +21,8 @@ const text = blocks(copy);
 const theme = themeFor(name);
 const layout = theme ?? (name === 'six-card' ? 'six' : 'three');
 const timeline = name === 'three-card';
-const guided = !!theme || timeline;
+const decision = name === 'six-card';
+const guided = !!theme || timeline || decision;
 const positions = pickLabels(layout);
 const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' ? 3 : 4];
 ---
@@ -35,18 +36,18 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
         <span class="drawPrompt">{page.primary_action}</span>
       </button>
     </div>
-  ) : timeline ? (
-    <div id="setup" class="scene three-card guided themed" data-clarity-mask="true">
-      <h1>Three-Card <em>Tarot</em> Reading</h1>
+  ) : timeline || decision ? (
+    <div id="setup" class:list={['scene guided themed', name]} data-clarity-mask="true">
+      <h1>{decision ? 'Six-Card' : 'Three-Card'} <em>Tarot</em> Reading</h1>
       <p class="lead">{text[1]}</p>
       <div class="timeLayout">
-        <button class="guidedDeck" type="button" data-action="start" aria-label="Shuffle the deck to pick three cards">
+        <button class:list={['guidedDeck',decision && 'sixDeck']} type="button" data-action="start" aria-label={decision ? 'Shuffle the deck to pick six cards' : 'Shuffle the deck to pick three cards'}>
           {positions.map(s => <span><span class="back"></span><em>{s}</em></span>)}
         </button>
         <div class="timeTools">
-          <label for="question">What’s on your mind? <span>(optional)</span></label>
+          <label for="question">{decision ? 'What are you deciding?' : 'What’s on your mind?'} <span>(optional)</span></label>
           <textarea id="question" rows="3" maxlength="300" autocomplete="off" spellcheck="false"
-            placeholder="What pattern am I ready to change?" aria-describedby="timeHint"></textarea>
+            placeholder={decision ? 'What should I consider before making this decision?' : 'What pattern am I ready to change?'} aria-describedby="timeHint"></textarea>
           <div role="group" aria-label="Reading focus">
             {['General','Love','Career','Money'].map((label,i) =>
               <button type="button" data-lens={label.toLowerCase()} aria-pressed={i===0?'true':'false'}>{label}</button>)}
@@ -177,19 +178,10 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
         </details>
       </>
     )}
-    {guided ? (
+    {guided && (
       <button class="guidedDeck" type="button" data-action="start" aria-label="Shuffle the deck to pick three cards">
         {positions.map((s, i) => (
           <span><span class="back"></span><b>0{i + 1}</b><em>{s}</em></span>
-        ))}
-      </button>
-    ) : layout === 'six' && (
-      <button class="slots six sixDeck" type="button" data-action="start" aria-label="Shuffle the deck to pick six cards">
-        {positions.map((s) => (
-          <span class="sixPosition">
-            <span class="back"></span>
-            <em>{s}</em>
-          </span>
         ))}
       </button>
     )}

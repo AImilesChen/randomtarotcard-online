@@ -19,6 +19,8 @@ try {
   let submitted, enabled = false;
   await ctx.route('**/*', (r) => {
     const u = new URL(r.request().url());
+    if(u.origin===origin && u.pathname==='/api/stripe/auth/me') return r.fulfill({json:{email:null}});
+    if(u.origin===origin && u.pathname==='/api/feedback/access')return r.fulfill({json:{member:false,admin:false,stamp:'offline',intake:true}});
     if(u.origin===origin && u.pathname==='/api/stripe/status' && r.request().method()==='GET')return r.fulfill({json:{sales:enabled}});
     if(u.origin===origin && u.pathname==='/api/stripe/saved-order'){
       assert.deepEqual(Object.keys(r.request().postDataJSON()),['ref']);
@@ -87,9 +89,9 @@ try {
       await page.locator('#sample-'+id).click();
       const reader=page.locator('[data-reader="'+id+'"]');
       await reader.waitFor();
-      assert.equal(await reader.locator('.rpNotes li').count(),n);
+      assert.equal(await reader.locator(id==='one'?'.hermitArt':'.rpNotes li').count(),n);
       assert.equal(await reader.locator('[data-chapter]').count(),8);
-      assert.equal(await reader.locator('.rpWeek li').count(),7);
+      assert.equal(await reader.locator(id==='one'?'.hermitDays li':'.rpWeek li').count(),7);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       await reader.locator('.rpBar a').click();
       await visible('#storeFront');
@@ -147,9 +149,13 @@ try {
       await page.locator('#readingQuestion summary').click();
       await page.locator('#question').fill(spread === 'six' ? 'Private test question'.repeat(15) : 'Private test question');
     }
-    if (spread === 'career3') await page.locator('#setup .switch').click();
-    await page.locator('#setup [data-action=start]').first().press('Enter');
-    for (let i = 0; i < count; i++) await page.locator('[data-index="1"]').press('Enter');
+    if (spread === 'career3') {
+      await page.locator('.loveChoices button').first().click();
+      await page.locator('#setup .switch').click();
+    }
+    if (spread==='love3'||spread==='money3') await page.locator('.loveSkip').click();
+    else await page.locator('#setup [data-action=start]:visible').first().press('Enter');
+    for (let i = 0; i < count; i++) await page.locator('[data-index]').first().press('Enter');
     if (count) await page.locator('[data-action=reveal]').click();
     const offer = page.locator('#stage .readingOffer');
     await offer.waitFor();
@@ -190,7 +196,8 @@ try {
     assert.equal(await prompt.inputValue(), '');
     await toggle.click();
     assert.ok(await offer.locator('.focusTitle').isVisible());
-    if (count > 1) {
+    const fullReading = await page.locator('.readingConnect').count() > 0;
+    if (count > 1 && !fullReading) {
       await page.locator('.readingReminder a').click();
       assert.equal(await page.evaluate(()=>document.activeElement.id), 'reportEmail');
     }
@@ -227,14 +234,13 @@ try {
     );
     assert.equal(await page.locator('.result .actions a[href*="six-card-report"]').count(), 0);
     if (count > 1) {
-      assert.equal(
-        await page.locator('.result .readingReminder a').getAttribute('href'),
-        checkout,
-      );
-      assert.equal(
-        await page.locator(':is(.guidedTogether,.freeConnections) + .readingOffer + .rows').count(),
-        1,
-      );
+      if (fullReading) {
+        assert.equal(await page.locator('.result .readingReminder').count(), 0);
+        assert.equal(await page.locator('.rows ~ .readingConnect ~ .readingOffer').count(), 1);
+      } else {
+        assert.equal(await page.locator('.result .readingReminder a').getAttribute('href'), checkout);
+        assert.equal(await page.locator(':is(.guidedTogether,.freeConnections) + .readingOffer + .rows').count(), 1);
+      }
       assert.equal(await page.locator('.rows article').count(), count);
       assert.equal(await page.locator('.freeDetailLink, :is(.guidedTogether,.freeConnections) a[href^="#pos-"]').count(), 0);
       for (let position = 1; position <= count; position++) {
@@ -247,7 +253,10 @@ try {
       await page.locator('.faq [data-action=reading-top]').click();
       assert.equal(await page.evaluate(() => document.activeElement.id), 'stage', path);
     }
-    if (spread === 'money3') assert.match(await offer.innerText(), /No financial advice/);
+    if (spread === 'money3') {
+      assert.match(await page.locator('#stage').innerText(), /can’t predict gains or losses or tell you how to manage your money/);
+      assert.match(await offer.locator('#focusHint').textContent(), /Omit amounts and account details/);
+    }
     for (const width of [320, 390, 768, 900, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       assert.ok(
@@ -260,16 +269,8 @@ try {
       assert.ok(await offer.evaluate(el => el.scrollWidth <= el.clientWidth + 1), path + width);
       await toggle.click();
       if (topic === 'love') {
-        const consent = page.locator('footer #analytics');
-        await consent.waitFor();
-        assert.equal(await page.locator('main #analytics').count(), 0);
-        assert.ok(await consent.evaluate(e => getComputedStyle(e).position === 'static'
-          && e.getBoundingClientRect().top >= document.querySelector('main').getBoundingClientRect().bottom
-          && e.scrollWidth <= e.clientWidth + 1));
+        assert.equal(await page.locator('#analytics').count(),0);
         if (!process.env.OFFER_SHOTS) continue;
-        if (width === 390 || width === 1440) {
-          await consent.screenshot({ path: '../tmp/consent-footer-' + width + '.png' });
-        }
         await offer.scrollIntoViewIfNeeded();
         await offer.locator('img').evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));
         await page.mouse.move(0, 0);

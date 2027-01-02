@@ -3,19 +3,37 @@ import { preview } from '../lib/previews';
 import { blocks, html } from '../lib/content';
 import { spreads } from '../lib/model';
 interface Props { sections: string[] }
-const [positions, pairs, garden, writers, ...notes] = Astro.props.sections;
+const [overview, method, questions, positions, pairs, garden, writers, relationship, career, ...notes] = Astro.props.sections;
+const [questionIntro,...groups] = questions.split(/^### /m);
+const modes = ['general','love','career','money'];
+if (groups.length!==4 || groups.some(group=>blocks(group.trim()).length!==7)) throw Error('Expected four groups of six prompts');
 const cases = [
+  { text:relationship, cards:['two-of-cups','ten-of-cups','three-of-swords','queen-of-swords','six-of-cups','temperance'], reversed:[4] },
+  { text:career, cards:['eight-of-wands','justice','wheel-of-fortune','strength','two-of-swords','eight-of-swords'], reversed:[3] },
   { text: garden, cards: ['the-hermit', 'three-of-cups', 'five-of-wands', 'three-of-pentacles', 'ten-of-wands', 'temperance'], reversed: [] as number[] },
   { text: writers, cards: ['ace-of-swords', 'wheel-of-fortune', 'five-of-cups', 'six-of-cups', 'eight-of-wands', 'queen-of-pentacles'], reversed: [2, 5] },
 ];
 const [title, ...parts] = blocks(positions);
 ---
-<div class="sixGuide prose">
+<div class="sixGuide prose topicGuide">
   <nav aria-label="Six-card reading guide">
+    <a class="jumpTopics" href="#six-questions">Questions</a>
     <a class="jumpTopics" href="#six-positions">Positions</a>
     <a class="jumpTopics" href="#six-examples">Examples</a>
     <a class="jumpTopics" href="#six-faq">FAQ</a>
   </nav>
+  <div set:html={html('## '+overview+'\n\n## '+method)} />
+  <section id="six-questions" data-clarity-mask="true">
+    <div set:html={html('## '+questionIntro)} />
+    <div class="sixPrompts">
+      {groups.map((group,i)=>{
+        const [title,...items] = blocks(group.trim());
+        return <div><h3>{title}</h3>{items.map(item=>
+          <button type="button" data-action="six-prompt" data-focus={modes[i]}>{item}</button>
+        )}</div>;
+      })}
+    </div>
+  </section>
   <h2 id="six-positions">{title}</h2>
   <ol class="positions">
     {spreads.six.slots.map((label, i) => (
@@ -23,13 +41,13 @@ const [title, ...parts] = blocks(positions);
     ))}
   </ol>
   <div set:html={html('## ' + pairs)} />
-  <h2 id="six-examples">Two six-card tarot reading examples</h2>
+  <h2 id="six-examples">Four six-card tarot reading examples</h2>
   {cases.map(({text, cards, reversed}, index) => {
     const [question, intro, ...body] = blocks(text.trim());
     if (body.length !== cards.length * 2 + 1) throw Error('Check the six example positions');
-    return <section>
+    return <section id={'six-example-'+(index+1)}>
       <h3>{index + 1}. {question}</h3>
-      <p>{intro}</p>
+      <div set:html={html(intro)} />
       <ol class="examples">
         {cards.map((slug, i) => (
           <li>

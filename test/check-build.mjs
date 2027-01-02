@@ -29,9 +29,16 @@ for (const [path, page] of pages) {
 const mainContent = html => html.match(/<main\b.*?<\/main>/s)[0];
 const sixGuide = pages.get('/six-card-tarot');
 assert.ok(sixGuide.includes('id="six-examples"'));
-assert.equal((mainContent(sixGuide).match(/<summary[ >]/g)||[]).length,9);
-assert.equal((sixGuide.match(/<img src="\/cards\//g)||[]).length,12);
-assert.equal((sixGuide.match(/class="inverted"/g)||[]).length,2);
+assert.equal((mainContent(sixGuide).match(/<summary[ >]/g)||[]).length,14);
+assert.equal((sixGuide.match(/data-action="six-prompt"/g)||[]).length,24);
+assert.equal((sixGuide.match(/data-lens=/g)||[]).length,4);
+assert.match(sixGuide,/<textarea[^>]+id="question"[^>]+maxlength="300"/);
+const guideSix = mainContent(sixGuide).split('<div class="more">')[1];
+const wordsSix = guideSix.replace(/<[^>]*>|&[a-z]+;/g,' ').match(/[a-z]+(?:[’'-][a-z]+)*/gi).length;
+console.log('Six-card guide words', wordsSix);
+assert.ok(wordsSix >= 4200 && wordsSix <= 5000);
+assert.equal((sixGuide.match(/<img src="\/cards\//g)||[]).length,24);
+assert.equal((sixGuide.match(/class="inverted"/g)||[]).length,4);
 const titles = new Set();
 const tools = [
   '/tarot-card-generator', '/free-tarot-reading', '/tarot-spreads', '/three-card-tarot',
@@ -72,7 +79,7 @@ for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
   assert.deepEqual(new Set(hrefs(footer)), new Set(footerPages), route);
   assert.equal(footer.match(/<nav /g)?.length, 4);
   assert.equal(footer.includes('id="analytics"'), footer.includes('id="privacy-settings"'), route);
-  assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card','/six-card-report','/love-tarot','/career-tarot','/daily-tarot','/three-card-tarot'].includes(route), route);
+  assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card','/six-card-report','/love-tarot','/career-tarot','/daily-tarot','/three-card-tarot','/six-card-tarot'].includes(route), route);
   assert.equal(footer.match(/data-action="history"/g)?.length, 1);
   for (const id of ['nav-tools','mobile-links']) {
     assert.ok(header.includes('popovertarget="' + id + '"'), route);
@@ -192,7 +199,7 @@ for (const [route, html] of pages) {
     assert.equal(html.split('class="faq"')[1].match(/<summary[ >]/g)?.length, 8);
     assert.match(html, /id="compare-spreads"/);
     assert.match(html, /data-action="reading-top"/);
-  } else if (route === '/love-tarot' || route === '/career-tarot' || route === '/daily-tarot' || route === '/three-card-tarot') {
+  } else if (route === '/love-tarot' || route === '/career-tarot' || route === '/daily-tarot' || route === '/three-card-tarot' || route === '/six-card-tarot') {
     assert.ok(html.includes('data-private-tool="' + route.slice(1,-6) + '"'));
     assert.doesNotMatch(html, /ahrefs-tag|id="analytics"|id="privacy-settings"|analytics\.ahrefs|clarity\.ms|googletagmanager/);
   } else {

@@ -10,6 +10,7 @@ export const spreads = {
   next3: { label: 'Next Step Tarot', title: 'Next Step', slots: ['Situation', 'Action', 'Possible Outcome'], url: '/next-step-tarot', readings: '/next-readings.json' },
   money3: { label: 'Money Tarot', title: 'Money', slots: ['Your Current Habit', 'The Trade-off', 'One Small Change'], url: '/money-tarot', readings: '/money-readings.json' },
 } as const;
+export const decisionLabels = ['Your Situation','What You Want','What You Fear','Your Support','Your Challenge','Possible Outcome'] as const;
 export const careerLabels = ['Your Strength', 'The Challenge', 'What to Try'] as const;
 export const moneyLabels = ['Your Habit', 'The Trade-off', 'One Small Step'] as const;
 export function pickLabels(kind: Spread) {
