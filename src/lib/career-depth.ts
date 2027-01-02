@@ -1,3 +1,4 @@
+import illustrations from '../../content/card-illustrations.json' with {type:'json'};
 import images from '../../content/career-images.json' with {type:'json'};
 import topics from '../../content/career-topics.json' with {type:'json'};
 import type { validateCareer } from './career';
@@ -302,7 +303,7 @@ export function careerDepth(cards:Card[], context:Context, theme:ThemeReadings, 
       'In the context of '+focus+', consider the cost of '+row[2]+'. Look back at the first moment that pattern was visible, while a small adjustment was still possible.',
       'For '+focus+', try '+row[3]+'. Keep the attempt small enough to finish in one sitting. Notice which part you would change on a second attempt.'
     ][i];
-    return {...note, lead:isInterview && i===2 ? rehearsal[last][1] : theme[cards[i].key][i], picture:image.image+' '+(side==='reversed'?image.reversed:image.upright),
+    return {...note, lead:isInterview && i===2 ? rehearsal[last][1] : theme[cards[i].key][i], picture:illustrations[id as keyof typeof illustrations]+' '+(side==='reversed'?image.reversed:image.upright),
       scene, application:application+' '+practice[area][i], prompt: isInterview ? [
         'Which part of that story could only you tell?',
         'Which detail would you keep if you had only thirty seconds?',

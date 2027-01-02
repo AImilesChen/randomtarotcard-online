@@ -370,27 +370,27 @@
 }
 
 /* Career reading — use the existing result colors and keep the body column readable. */
-#stage .careerInsight {max-width:860px;margin-block:30px 0}
-.careerKicker {display:block;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:10px}
-#stage .careerInsight h2,.careerConnect h2 {font-size:clamp(30px,3.3vw,42px);line-height:1.12;text-wrap:balance}
-#stage .careerInsight p,.careerConnect p {font:400 clamp(16px,1.5vw,18px)/1.68 DM,sans-serif;color:var(--mist);margin:14px 0 0}
-#stage .careerInsight .careerLead {font-size:clamp(18px,1.65vw,21px);line-height:1.48;color:var(--ivory);margin-bottom:18px}
-#stage .careerCards {max-width:900px;margin:clamp(28px,4vw,46px) auto 0}
-.careerCards article {padding-block:clamp(26px,3vw,42px);scroll-margin-top:90px}
-#stage .careerCards .explanation p:first-child {font-weight:600;color:var(--ivory)}
-#stage .careerCards .explanation .careerCase {margin:18px 0;padding-left:18px;border-left:2px solid #c69d65;color:#e3dbea}
-.careerCards .explanation em,.careerStep em {display:block;color:var(--ivory);font:italic 550 clamp(22px,2vw,27px)/1.28 var(--serif);margin-top:16px}
-.careerConnect {text-align:left;margin:0 auto 32px;max-width:820px;border-top:1px solid var(--line);padding-top:34px}
-.careerStep {margin-top:24px;padding:clamp(18px,2.5vw,30px);border-radius:16px;border:1px solid #61506e;background:linear-gradient(120deg,#2d223f,#18162e)}
-.careerStep h3 {color:var(--gold);font-size:27px}
-.careerStep p {margin-top:6px;color:var(--ivory)}
+#stage .readingInsight {max-width:860px;margin-block:30px 0}
+.readingKicker {display:block;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:10px}
+#stage .readingInsight h2,.readingConnect h2 {font-size:clamp(30px,3.3vw,42px);line-height:1.12;text-wrap:balance}
+#stage .readingInsight p,.readingConnect p {font:400 clamp(16px,1.5vw,18px)/1.68 DM,sans-serif;color:var(--mist);margin:14px 0 0}
+#stage .readingInsight .readingLead {font-size:clamp(18px,1.65vw,21px);line-height:1.48;color:var(--ivory);margin-bottom:18px}
+#stage .readingCards {max-width:900px;margin:clamp(28px,4vw,46px) auto 0}
+.readingCards article {padding-block:clamp(26px,3vw,42px);scroll-margin-top:90px}
+#stage .readingCards .explanation p:first-child {font-weight:600;color:var(--ivory)}
+#stage .readingCards .explanation .readingCase {margin:18px 0;padding-left:18px;border-left:2px solid #c69d65;color:#e3dbea}
+.readingCards .explanation em,.readingStep em {display:block;color:var(--ivory);font:italic 550 clamp(22px,2vw,27px)/1.28 var(--serif);margin-top:16px}
+.readingConnect {text-align:left;margin:0 auto 32px;max-width:820px;border-top:1px solid var(--line);padding-top:34px}
+.readingStep {margin-top:24px;padding:clamp(18px,2.5vw,30px);border-radius:16px;border:1px solid #61506e;background:linear-gradient(120deg,#2d223f,#18162e)}
+.readingStep h3 {color:var(--gold);font-size:27px}
+.readingStep p {margin-top:6px;color:var(--ivory)}
 @media(min-width:901px) {
- .careerCards article {grid-template-columns:156px minmax(0,1fr);grid-template-rows:auto 1fr}
- .careerCards article > img {width:100%;position:sticky;top:100px}
+ .readingCards article {grid-template-columns:156px minmax(0,1fr);grid-template-rows:auto 1fr}
+ .readingCards article > img {width:100%;position:sticky;top:100px}
 }
 @media(max-width:760px) {
- #stage .careerCards .explanation p {font-size:16px}
- #stage .careerCards .explanation .careerCase {padding-left:13px}
- #stage .careerInsight {margin-top:22px}
- .careerConnect {padding-top:26px}
+ #stage .readingCards .explanation p {font-size:16px}
+ #stage .readingCards .explanation .readingCase {padding-left:13px}
+ #stage .readingInsight {margin-top:22px}
+ .readingConnect {padding-top:26px}
 }

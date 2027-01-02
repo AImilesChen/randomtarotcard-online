@@ -136,7 +136,7 @@ if(import.meta.env.PUBLIC_REPORT_PILOT!=='1'){
 
     // Only yield the corner when a control would actually be covered.
     const controls = 'a[href],button,input,textarea,select,summary,[role="button"]' +
-      (guidedTopic ? ',.guidedTogether,.careerConnect,.explanation,.loveFocus,#loveHelp,.readingOffer,.loveBoard,.loveReply,.loveVerdict,.loveReportDemo,.lovePickActions' : '');
+      (guidedTopic ? ',.guidedTogether,.readingConnect,.explanation,.loveFocus,#loveHelp,.readingOffer,.loveBoard,.loveReply,.loveVerdict,.loveReportDemo,.lovePickActions' : '');
     let observer: IntersectionObserver | undefined;
     const overlaps = new Set<Element>();
     const place = () => {
@@ -213,7 +213,7 @@ let pendingDelete = '',
   messageTimer = 0;
 const themeRequests = new Map<string, Promise<ThemeReadings>>();
 type Combined = {
-  depth?: import('../lib/career-depth').CareerResult['depth'];
+  depth?: import('../lib/reading-depth').Depth;
   opening?: string;
   followUps?: string[][];
   together: string;
@@ -240,10 +240,15 @@ async function loadContext(kind: keyof typeof contextUrls) {
     return (cards: {key: string, name: string}[], theme: ThemeReadings) => nextReading(cards,theme,data.sides,pictures);
   }
   if (kind === 'money3') {
-    const { validateMoney, moneyReading, focusedMoney } = await import('../lib/money');
+    const [{ validateMoney, moneyReading, focusedMoney }, enrich] = await Promise.all([
+      import('../lib/money'), moneyGuide ? import('../lib/money-depth') : undefined,
+    ]);
     const context = validateMoney(value, ids);
-    return (cards: {key: string, name: string}[], theme: ThemeReadings) =>
-      source === 'own' && moneyGuide?.focus ? focusedMoney(cards, context, moneyGuide.focus, moneyGuide.promptIndex) : moneyReading(cards, context, theme);
+    return (cards: {key: string, name: string}[], theme: ThemeReadings) => {
+      const area = source === 'own' ? moneyGuide?.focus : undefined;
+      const base = area ? focusedMoney(cards, context, area, moneyGuide?.promptIndex) : moneyReading(cards, context, theme);
+      return enrich ? enrich.moneyDepth(cards, context, base, area) : base;
+    };
   }
   if (kind === 'career3') {
     const { validateCareer, careerReading } = await import('../lib/career');
@@ -260,10 +265,14 @@ async function loadContext(kind: keyof typeof contextUrls) {
     };
   }
   const context = validateLove(value, ids);
-  const focused = love && (await import('../lib/love-situations')).focusedLove;
-  return (cards: {key: string, name: string}[]) => focused && love?.focus
-    ? focused(cards, context, love.focus, love.promptIndex)
-    : loveReading(cards, context);
+  const [focused, enrich] = await Promise.all([
+    love ? import('../lib/love-situations') : undefined, love ? import('../lib/love-depth') : undefined,
+  ]);
+  return (cards: {key: string, name: string}[], theme: ThemeReadings) => {
+    const area = source === 'own' ? love?.focus : undefined;
+    const base = focused && area ? focused.focusedLove(cards, context, area, love?.promptIndex) : loveReading(cards, context);
+    return enrich ? enrich.loveDepth(cards, context, theme, base, area) : base;
+  };
 }
 function loadTheme(kind: Spread) {
   const layout = spreads[kind];
@@ -835,9 +844,9 @@ function multi(r: Reading, panel: string, theme?: ThemeReadings, combined?: Comb
         const note = combined?.notes[i];
         const text = note?.lead ?? theme![c.id + ':' + direction(c)][i];
         const extra = note?.picture ? `<p>${note.picture}</p>
-          <p class="careerCase">${note.scene}</p><p>${note.application}</p><em>${note.prompt}</em>`
+          <p class="readingCase">${note.scene}</p><p>${note.application}</p><em>${note.prompt}</em>`
           : note ? (note.scene ? '<p>' + note.scene + '</p>' : '') + `<em>${note.prompt}</em>` : '';
-        const back = note && r.spread !== 'career3' ? '<a class="jumpTopics" href="#cards-together">Back to the three cards ↑</a>' : '';
+        const back = note && !combined?.depth && r.spread !== 'career3' ? '<a class="jumpTopics" href="#cards-together">Back to the three cards ↑</a>' : '';
         return `<article id="pos-${i + 1}">${face(c)}
           <div class="cardHeading"><b>${i + 1} / ${r.spread === 'love3' || ((r.spread === 'career3' || r.spread === 'money3') && guidedTopic?.focus && source === 'own') ? readingPosition(r.spread,i) : layout.slots[i]}</b><h2>${side(c).name}</h2>${display(c)}</div>
           <div class="explanation"><p>${text}</p>${extra}${detail(c)}${back}</div></article>`;
@@ -859,16 +868,16 @@ function multi(r: Reading, panel: string, theme?: ThemeReadings, combined?: Comb
     const {headline,tension,overview,connection,step} = combined.depth;
     const paragraphs = (lines:string[]) => lines.map(line=>'<p>'+line+'</p>').join('');
     return `<h1>${heading}</h1>${source === 'own' ? guidedTopic?.summary() ?? '' : ''}${sharedNote}
-      <div class="summary career3">${slots}</div>
-      <section class="guidedTogether careerInsight" id="cards-together">
-        <span class="careerKicker">Key insight</span>
-        <h2>${headline}</h2><p class="careerLead">${tension}</p>
+      <div class="summary ${r.spread}">${slots}</div>
+      <section class="guidedTogether readingInsight" id="cards-together">
+        <span class="readingKicker">Key insight</span>
+        <h2>${headline}</h2><p class="readingLead">${tension}</p>
         ${paragraphs(overview)}
       </section>
-      <div class="rows careerCards">${rows}</div>
-      <section class="careerConnect"><h2>How your cards connect</h2>
+      <div class="rows readingCards">${rows}</div>
+      <section class="readingConnect"><h2>How your cards connect</h2>
         ${paragraphs(connection)}
-        <div class="careerStep"><h3>Your next step</h3><p>${step}</p>${combined.check ? '<em>'+combined.check+'</em>' : ''}</div>
+        <div class="readingStep"><h3>${r.spread === 'money3' ? 'Try this without spending' : 'Your next step'}</h3><p>${step}</p>${combined.check ? '<em>'+combined.check+'</em>' : ''}</div>
       </section>${panel}`;
   }
   const connection = combined ? `<section class="guidedTogether" id="cards-together">
@@ -935,7 +944,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
     }
     theme = themed;
     if (getTimeline) combined = getTimeline(r.cards, data);
-    if ((moneyGuide?.focus || (career?.focus && r.spread === 'career3' && source === 'own')) && !context) throw Error('Missing scene context');
+    if (guidedTopic && source === 'own' && guidedSpread(r.spread) && !context) throw Error('Missing scene context');
     if (context && theme) combined = context(r.cards.map(c => ({
       key: c.id + ':' + direction(c), name: side(c).name,
     })), theme);

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const career=process.argv.includes('--career');
 const area=career?'career':'love';
 const config=career?JSON.parse(fs.readFileSync('content/career-topics.json')):null;
-const out = '../docs/qa-'+area+'-143/';
+const out = '../docs/qa-'+area+'-1432/';
 fs.mkdirSync(out, {recursive:true});
 const site = 'https://randomtarotcard.online';
 const errors = [];
@@ -202,14 +202,15 @@ for (const [width,height,focus] of career?[[1440,900,'interview'],[390,844,'sear
     assert.deepEqual(await loc('.summary b').evaluateAll(els=>els.map(e=>e.lastChild.textContent)),config[focus].slots);
     assert.match(await loc('.offerPrice').textContent(),/\$6\.99/);
   }
-  if(career){
-    assert.equal(await loc('.careerCards .careerCase').count(),3);
-    assert.equal(await loc('.careerCards .jumpTopics,.readingReminder').count(),0);
-    assert.equal(await loc('.careerCards article a').count(),3);
-    assert.equal(await loc('.careerConnect + .loveFollow + .readingOffer').count(),1);
-    assert.ok(await loc('.careerCards article').evaluateAll(rows=>rows.every(row=>row.querySelector('.explanation').innerText.split(/\s+/).length>=90)));
-    if(interview||width===390){
-      for(const [name,sel] of [['detail','#pos-1'],['connections','.careerConnect'],['cards','.careerCards']])
+  {
+    assert.match(await loc('.offerPrice').textContent(),/\$6\.99/);
+    assert.equal(await loc('.readingCards .readingCase').count(),3);
+    assert.equal(await loc('.readingCards .jumpTopics,.readingReminder').count(),0);
+    assert.equal(await loc('.readingCards article a').count(),3);
+    assert.equal(await loc('.readingConnect + .loveFollow + .readingOffer').count(),1);
+    assert.ok(await loc('.readingCards article').evaluateAll(rows=>rows.every(row=>row.querySelector('.explanation').innerText.split(/\s+/).length>=90)));
+    if(width===1440||width===390){
+      for(const [name,sel] of [['detail','#pos-1'],['connections','.readingConnect'],['cards','.readingCards']])
         await loc(sel).screenshot({path:out+name+'-'+width+'.png'});
     }
   }

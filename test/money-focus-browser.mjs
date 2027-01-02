@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const area='money',config=JSON.parse(fs.readFileSync('content/money-topics.json'));
-const out='../docs/qa-money-142/';
+const out='../docs/qa-money-1432/';
 fs.mkdirSync(out, {recursive:true});
 const site = 'https://randomtarotcard.online';
 const errors = [];
@@ -84,6 +84,16 @@ for (const [width,height,focus] of [[1440,900,'subscriptions'],[390,844,'gifts']
   await loc('.guidedTogether').waitFor();
   await page.evaluate(()=>scrollTo(0,0));
   await snap('result');
+  assert.equal(await loc('.readingCards .readingCase').count(),3);
+  assert.equal(await loc('.readingCards .jumpTopics,.readingReminder').count(),0);
+  assert.equal(await loc('.readingCards article a').count(),3);
+  assert.equal(await loc('.readingConnect + .loveFollow + .readingOffer').count(),1);
+  assert.equal(await loc('.readingStep h3').innerText(),'Try this without spending');
+  assert.ok(await loc('.readingCards article').evaluateAll(rows=>rows.every(row=>row.querySelector('.explanation').innerText.split(/\s+/).length>=90)));
+  if(width===1440||width===390){
+    for(const [name,sel] of [['detail','#pos-1'],['connections','.readingConnect'],['cards','.readingCards']])
+      await loc(sel).screenshot({path:out+name+'-'+width+'.png'});
+  }
   if(focus){
     assert.equal(await loc('.loveFocus').innerText(),question);
     assert.deepEqual(await loc('.summary b').evaluateAll(bs=>bs.map(b=>b.lastChild.textContent)),config[focus].slots);

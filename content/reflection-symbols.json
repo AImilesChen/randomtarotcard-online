@@ -1,0 +1,314 @@
+{
+  "the-fool": {
+    "upright": "The little dog gives curiosity a useful companion, a moment of attention at the edge of something new.",
+    "reversed": "The reversed edge invites a second look at the landing. A smaller first move could tell you just as much."
+  },
+  "the-magician": {
+    "upright": "Having four tools within reach makes the choice of which one to use especially revealing.",
+    "reversed": "With the table overturned, the easiest tool to overlook may be one you use so naturally you forget it counts."
+  },
+  "the-high-priestess": {
+    "upright": "The covered lines leave space to notice a hunch before trying to give it an explanation.",
+    "reversed": "The hidden words can become a screen for guesses. Try separating the detail you saw from the meaning you supplied."
+  },
+  "the-empress": {
+    "upright": "The wheat makes care visible through what has had time and room to grow.",
+    "reversed": "Reversed, the abundance raises a quiet question about the person who keeps the whole garden growing."
+  },
+  "the-emperor": {
+    "upright": "The stone offers a reliable place to return to when the day takes an unexpected turn.",
+    "reversed": "The armor can feel heavy once the need for protection has passed. Consider which rule still earns its place."
+  },
+  "the-hierophant": {
+    "upright": "The shared lesson invites you to trace a familiar custom back to the person who taught it.",
+    "reversed": "Reversed, the two keys suggest there could be another way in, even if everyone learned the same rule."
+  },
+  "the-lovers": {
+    "upright": "Those different lines of sight invite you to name what you want to honor in a choice.",
+    "reversed": "Reversed, the gap between the two gazes can echo the distance between a stated value and an everyday decision."
+  },
+  "the-chariot": {
+    "upright": "Moving forward takes some agreement between competing pulls. Give each one a name before choosing a direction.",
+    "reversed": "When the pulls feel uneven, more effort may only make the tug more obvious. Check where each side wants to go."
+  },
+  "strength": {
+    "upright": "The closeness of those faces suggests how much patience it can take to stay with a strong feeling.",
+    "reversed": "A gentle grip can still grow tiring. Look for the point where staying composed starts to cost you your voice."
+  },
+  "the-hermit": {
+    "upright": "The lamp gives just enough light for one honest observation away from other people’s expectations.",
+    "reversed": "A circle of light can become very small. Consider what a trusted outside perspective might add to the view."
+  },
+  "wheel-of-fortune": {
+    "upright": "The books give the eye a steady place to land. Look for something familiar across two very different days.",
+    "reversed": "A turn of the wheel can feel like a return to the beginning. Notice one thing you know this time around."
+  },
+  "justice": {
+    "upright": "The scale invites you to give a quiet piece of evidence as much attention as a dramatic one.",
+    "reversed": "A tilted scale invites a check of the standard itself. Would you apply it just as strictly to a friend?"
+  },
+  "the-hanged-man": {
+    "upright": "The unusual viewpoint makes a pause useful. One detail can look very different when you stop trying to move it.",
+    "reversed": "Suspension can outlast its purpose. Name the one new detail you still hope waiting will bring."
+  },
+  "death": {
+    "upright": "The rose offers a way to think about what can remain meaningful even as a familiar chapter ends.",
+    "reversed": "Reversed, the distant sunrise puts the emphasis on the awkward interval between an old habit and its replacement."
+  },
+  "temperance": {
+    "upright": "The stream between the cups makes adjustment visible. A workable balance may take several small corrections.",
+    "reversed": "Reversed, the stream draws attention to the effort of keeping two things in proportion when their rhythms differ."
+  },
+  "the-devil": {
+    "upright": "The loose loops invite you to notice when a familiar pull starts to feel like an obligation.",
+    "reversed": "Reversed, the space inside the chains suggests a moment of choice between noticing an urge and following it."
+  },
+  "the-tower": {
+    "upright": "The fallen crown draws the eye to a once convincing assumption that a single surprise can call into question.",
+    "reversed": "Reversed, the focus shifts to the first small sign that an arrangement needs attention, even on an uneventful day."
+  },
+  "the-star": {
+    "upright": "The two streams give hope an everyday shape. Some care replenishes you and some reaches the world around you.",
+    "reversed": "The smaller streams can be hard to see. A modest sign of renewal may feel more believable than a sweeping promise."
+  },
+  "the-moon": {
+    "upright": "The half-lit road leaves room for several explanations. Notice how quickly imagination completes the parts you cannot see.",
+    "reversed": "As the shadows shift, a detail you can check may carry more weight than an impression that keeps changing."
+  },
+  "the-sun": {
+    "upright": "Daylight brings simple pleasures into sharp focus. Look for the part you can enjoy without having to explain it.",
+    "reversed": "The wall can draw attention away from the child. A quiet pleasure still counts even if it falls short of your picture."
+  },
+  "judgement": {
+    "upright": "A single sound reaches several people. Think of the same event as you understood it then and as you hear it today.",
+    "reversed": "When the call feels like criticism, try hearing the specific request for change underneath it."
+  },
+  "the-world": {
+    "upright": "The surrounding circle gives a moment of completion its own shape. Notice what you can finally put down.",
+    "reversed": "Reversed, the circle invites you to identify the small loose end that keeps a chapter feeling unfinished."
+  },
+  "ace-of-wands": {
+    "upright": "Fresh growth on a cut branch makes a spark of interest worth noticing before it has a plan.",
+    "reversed": "With the leaves pointing down, look for an interest that returns quietly after the first rush has faded."
+  },
+  "two-of-wands": {
+    "upright": "The globe brings a faraway possibility close enough to compare with the familiar ground under your feet.",
+    "reversed": "The shelter of the wall makes it easy to picture a possibility without noticing what a first step involves."
+  },
+  "three-of-wands": {
+    "upright": "Watching the ships gives waiting a purpose. You can look for a response to something you have already set in motion.",
+    "reversed": "From this distance a delay is hard to interpret. Separate what has actually arrived from what you expected by now."
+  },
+  "four-of-wands": {
+    "upright": "The space between the posts offers a small threshold where ordinary effort can turn into a shared celebration.",
+    "reversed": "Reversed, the scene raises the question of what helps you feel at home when the expected celebration feels awkward."
+  },
+  "five-of-wands": {
+    "upright": "The crossing staffs make competing interests visible. Follow one staff at a time to see what each person brings.",
+    "reversed": "A quieter scene can conceal a point of friction. Listen for the preference that disappeared first when things got busy."
+  },
+  "six-of-wands": {
+    "upright": "The wreath makes recognition public. Notice the difference between enjoying the moment and wanting it to be witnessed.",
+    "reversed": "Reversed, the crowd recedes in importance. What part would still feel worthwhile if nobody else noticed?"
+  },
+  "seven-of-wands": {
+    "upright": "The high ground gives perspective on which demands actually deserve your energy and which can pass.",
+    "reversed": "Holding the same position against every challenge can drain you. Choose one boundary that still feels worth the effort."
+  },
+  "eight-of-wands": {
+    "upright": "The open sky suggests a brief stretch when one development follows another with very little friction.",
+    "reversed": "Reversed, the parallel lines suggest several things arriving out of order. Check the sequence before drawing a conclusion."
+  },
+  "nine-of-wands": {
+    "upright": "The bandage offers a reason for caution. Something learned the hard way may still deserve a place in today’s choice.",
+    "reversed": "Reversed, the watchful stance invites a check on whether an old difficulty still needs this much vigilance."
+  },
+  "ten-of-wands": {
+    "upright": "That blocked view makes it easy to lose sight of the reason you took on the load in the first place.",
+    "reversed": "The bundle invites an inventory. Which pieces are yours to carry and which came along by force of habit?"
+  },
+  "page-of-wands": {
+    "upright": "One green shoot holds the page’s attention. An unanswered question might be the most interesting part of a new experience.",
+    "reversed": "Reversed, the contrast between sprout and dry earth invites you to consider the conditions a new interest would need."
+  },
+  "knight-of-wands": {
+    "upright": "The lift of the horse captures the pleasure of acting while an idea still feels bright and immediate.",
+    "reversed": "The raised hooves highlight the instant before landing. Consider what happens to your enthusiasm when the pace slows."
+  },
+  "queen-of-wands": {
+    "upright": "The sunflower brings warmth into a position of authority. An open expression of enjoyment can make a preference easier to share.",
+    "reversed": "Reversed, the flower asks how much of your energy goes into seeming enthusiastic when you need time to yourself."
+  },
+  "king-of-wands": {
+    "upright": "The king looks beyond the staff. A clear intention can give several smaller choices a common direction.",
+    "reversed": "Reversed, a strong sense of direction may leave little room for a detail that deserves to change the plan."
+  },
+  "ace-of-cups": {
+    "upright": "The overflow gives a new feeling room to move. Try noticing where it first shows up in an ordinary day.",
+    "reversed": "Reversed, the cup turns attention inward. A feeling may need a little privacy before you know what to do with it."
+  },
+  "two-of-cups": {
+    "upright": "The gap leaves each person free to offer and receive. Notice what comes back without prompting.",
+    "reversed": "A difference in the height of the cups might be subtle. Look for a mismatch in timing or willingness."
+  },
+  "three-of-cups": {
+    "upright": "Each raised cup adds something to the moment. Consider how much of the pleasure comes from sharing it.",
+    "reversed": "The closed circle invites you to notice when the wish to belong starts to shape a personal preference."
+  },
+  "four-of-cups": {
+    "upright": "The fourth cup sits outside the familiar line of sight. A pause can help you tell tiredness from a lack of interest.",
+    "reversed": "Reversed, the side offering asks which small detail has begun to catch your attention again after a quiet stretch."
+  },
+  "five-of-cups": {
+    "upright": "The eye goes to the spill first. There is room to acknowledge a disappointment before turning toward what remains.",
+    "reversed": "Reversed, the bridge becomes easier to notice. Consider what you could carry forward without pretending the loss felt small."
+  },
+  "six-of-cups": {
+    "upright": "The flower cup evokes the pleasure of a familiar gesture whose meaning has grown through repetition.",
+    "reversed": "Reversed, the familiar courtyard invites a comparison between the moment you remember and the circumstances you live in now."
+  },
+  "seven-of-cups": {
+    "upright": "The cloud holds every possibility at once. An ordinary afternoon usually has room for far fewer of them.",
+    "reversed": "Reversed, the visions begin to separate. A single practical detail can help you recognize which image still holds your interest."
+  },
+  "eight-of-cups": {
+    "upright": "Leaving the cups standing gives value to what came before, even when your attention has moved elsewhere.",
+    "reversed": "Reversed, the gap between traveler and cups captures the pull of returning to something familiar on a difficult day."
+  },
+  "nine-of-cups": {
+    "upright": "The seated pause gives satisfaction a moment of its own. Notice when the experience first feels like enough.",
+    "reversed": "The display is easy to count. The quieter question is how much pleasure you take in what it represents."
+  },
+  "ten-of-cups": {
+    "upright": "The rainbow draws separate people into one picture. Which everyday detail gives that sense of belonging its warmth?",
+    "reversed": "Reversed, the picture of togetherness invites you to check whether everyone in it would describe a good day the same way."
+  },
+  "page-of-cups": {
+    "upright": "The unexpected fish rewards a second look. A playful surprise can reveal a preference you never thought to name.",
+    "reversed": "Reversed, the surprise asks for time to settle. An appealing first impression can change once the novelty wears off."
+  },
+  "knight-of-cups": {
+    "upright": "The steady hand suggests the care involved in turning a lovely idea into a gesture someone could actually receive.",
+    "reversed": "Reversed, the cup can draw attention away from the crossing. Consider the gap between a beautiful offer and its follow-through."
+  },
+  "queen-of-cups": {
+    "upright": "The closed lid suggests a feeling worth spending time with before deciding how much of it to share.",
+    "reversed": "Reversed, the ornate surface can occupy all your attention. Check whether your own feelings still have room alongside other people’s."
+  },
+  "king-of-cups": {
+    "upright": "The moving water makes the king’s stillness striking. A steady response can leave plenty of room for a strong feeling.",
+    "reversed": "Reversed, the waves invite a look beneath a composed response. What would you acknowledge if you had nothing to manage?"
+  },
+  "ace-of-swords": {
+    "upright": "The blade brings a single distinction into focus. A precise word can make a complicated experience easier to describe.",
+    "reversed": "Reversed, the blade invites a second pass at a sentence that sounds decisive but still leaves something unclear."
+  },
+  "two-of-swords": {
+    "upright": "The balanced swords suggest the work involved in keeping two competing explanations alive at the same time.",
+    "reversed": "Reversed, the blindfold raises a useful question about the information that would actually help you distinguish between two possibilities."
+  },
+  "three-of-swords": {
+    "upright": "The heart makes the point of pain unmistakable. A specific disappointment can be easier to attend to than a sweeping conclusion.",
+    "reversed": "Reversed, the image invites you to consider what feels a little less sharp today without asking you to forget it."
+  },
+  "four-of-swords": {
+    "upright": "The space between the resting figure and the blades gives a busy mind somewhere to set its questions down.",
+    "reversed": "Reversed, the nearby blade suggests how easily an unfinished thought can interrupt a pause that looked restful from outside."
+  },
+  "five-of-swords": {
+    "upright": "The distance between the figures asks what remains of a victory once the exchange is over.",
+    "reversed": "Reversed, the departing figures draw attention to the part of a disagreement you might be ready to leave behind."
+  },
+  "six-of-swords": {
+    "upright": "The swords travel too. A change of setting can give you breathing room while a question stays open.",
+    "reversed": "Reversed, the boat invites a closer look at what keeps returning to mind even after the surroundings change."
+  },
+  "seven-of-swords": {
+    "upright": "The backward glance brings the missing pieces into view. Consider which detail you tend to leave out of your account.",
+    "reversed": "Reversed, the two standing blades offer a place to begin filling in the part you have been reluctant to name."
+  },
+  "eight-of-swords": {
+    "upright": "The open patches invite a small test of which limits are visible and which you have had to imagine.",
+    "reversed": "Reversed, the first opening may be modest. Notice where you have more room to move than you once thought."
+  },
+  "nine-of-swords": {
+    "upright": "The repeated blades echo the way a thought can feel more convincing each time it returns at night.",
+    "reversed": "Reversed, the figure invites you to put one worry into daylight words that another person could understand."
+  },
+  "ten-of-swords": {
+    "upright": "That thin line of light gives an ending a boundary. Consider which part of the story has actually run its course.",
+    "reversed": "The small band of light is easy to miss. A little relief can arrive well before you feel ready to begin again."
+  },
+  "page-of-swords": {
+    "upright": "The page watches the changing conditions. A well-placed question might tell you more than another round of speculation.",
+    "reversed": "Reversed, the shifting wind suggests the difference between gathering a useful detail and checking the same thing repeatedly."
+  },
+  "knight-of-swords": {
+    "upright": "The forward charge captures the energy of a clear idea. Notice what becomes possible when you can say it simply.",
+    "reversed": "Reversed, the wind puts the rider’s speed in perspective. An urgent thought may have outrun the information behind it."
+  },
+  "queen-of-swords": {
+    "upright": "The open palm makes room for an answer while the upright blade keeps a clear boundary in view.",
+    "reversed": "Reversed, the sharp edge invites you to try a kinder phrasing of the same honest observation."
+  },
+  "king-of-swords": {
+    "upright": "That level gaze invites a consistent standard. Choose a test you could apply just as fairly on a different day.",
+    "reversed": "Reversed, the rigid pose invites you to notice where a tidy explanation leaves out a messy but important detail."
+  },
+  "ace-of-pentacles": {
+    "upright": "The path gives a promising idea a physical setting. Imagine the first ordinary moment when it could become real.",
+    "reversed": "Reversed, the arch draws attention to what would need to be in place before an attractive possibility fits your day."
+  },
+  "two-of-pentacles": {
+    "upright": "The moving ships show why a rhythm that works today may need a little adjustment tomorrow.",
+    "reversed": "Reversed, the loop brings the effort of switching into focus. Notice what tends to slip between two familiar routines."
+  },
+  "three-of-pentacles": {
+    "upright": "The arch shows where a shared idea meets skilled hands. Look for the contribution each person can actually see.",
+    "reversed": "Reversed, the separate viewpoints suggest a plan that sounds clear until two people try to describe their parts."
+  },
+  "four-of-pentacles": {
+    "upright": "The figure has a firm grip and very little freedom to move. Consider what feels worth holding steady.",
+    "reversed": "Reversed, the tight arrangement invites a thought experiment about what might change if one expectation loosened a little."
+  },
+  "five-of-pentacles": {
+    "upright": "The contrast between snow and warm light puts the feeling of being outside a shared experience into sharp relief.",
+    "reversed": "Reversed, the window draws attention to a source of comfort that may have been hard to notice on a difficult day."
+  },
+  "six-of-pentacles": {
+    "upright": "The scales make the terms of an exchange visible. Consider what each person understands the gesture to mean.",
+    "reversed": "Reversed, the scales ask whether an unspoken expectation has made a freely offered gesture feel like a debt."
+  },
+  "seven-of-pentacles": {
+    "upright": "The leaning posture gives effort and results separate places in the picture. A pause lets you compare them.",
+    "reversed": "Reversed, the waiting figure suggests the frustration of looking for change too soon or using the wrong sign of progress."
+  },
+  "eight-of-pentacles": {
+    "upright": "The row behind the craftsperson makes a quiet point about consistency. One small act becomes recognizable when it happens again.",
+    "reversed": "Reversed, the row of near-identical pieces raises a question about the difference between attentive practice and going through the motions."
+  },
+  "nine-of-pentacles": {
+    "upright": "The falcon rests on a gloved hand. Even a moment of ease can reflect patient care that nobody else sees.",
+    "reversed": "Reversed, the garden invites you to notice which pleasures feel like yours even when nobody else is there to admire them."
+  },
+  "ten-of-pentacles": {
+    "upright": "The shared doorway connects several generations. A familiar ritual may carry expectations you learned before you could name them.",
+    "reversed": "Reversed, the arch frames a question about which inherited customs still fit the life you are making for yourself."
+  },
+  "page-of-pentacles": {
+    "upright": "The page studies one object closely. A single concrete detail can teach you something that a broad comparison misses.",
+    "reversed": "Reversed, the open field puts the coin in perspective. An absorbing detail may be crowding out the bigger question."
+  },
+  "knight-of-pentacles": {
+    "upright": "The still horse draws attention to the patient work of returning to the same place day after day.",
+    "reversed": "Reversed, the furrows suggest how easily a dependable routine can become a track you follow without looking around."
+  },
+  "queen-of-pentacles": {
+    "upright": "The rabbit and the plants give comfort a living setting. Notice which practical detail helps you feel cared for.",
+    "reversed": "Reversed, the busy foreground invites you to ask where your own comfort fits among all the things you tend."
+  },
+  "king-of-pentacles": {
+    "upright": "The vines suggest the care that sustains a stable arrangement long after the first signs of success.",
+    "reversed": "Reversed, the solid throne asks how much flexibility you would like inside an arrangement that feels familiar and dependable."
+  }
+}

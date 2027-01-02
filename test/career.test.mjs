@@ -137,6 +137,7 @@ test('Eight topics preserve every career cue and vary the reading, exercise and 
 });
 
 test('Every orientation has its own picture reading and all eight career topics use the actual spread',()=>{
+  const illustrations = JSON.parse(readFileSync('content/card-illustrations.json'));
   const images = JSON.parse(readFileSync('content/career-images.json'));
   const areas = Object.keys(JSON.parse(readFileSync('content/career-topics.json')));
   assert.deepEqual(new Set(Object.keys(images)),ids);
@@ -158,7 +159,7 @@ test('Every orientation has its own picture reading and all eight career topics 
         const n=r.notes[j];
         const [id,orientation]=key.split(':');
         assert.ok(n.picture.includes(images[id][orientation]));
-        assert.ok(n.picture.startsWith(images[id].image));
+        assert.ok(n.picture.startsWith(illustrations[id]));
         pictures.add(n.picture);
         assert.doesNotMatch(JSON.stringify(n).replace('An undefined word',''),/undefined|<|>/i);
         assert.ok(words(Object.values(n).join(' '))>=115,area+' '+key+' '+j);
