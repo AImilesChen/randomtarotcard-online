@@ -34,8 +34,9 @@ const yes = route === '/yes-or-no-tarot';
 const report = route === '/my-account' || route === '/six-card-report' || route === '/my-reports' || route === '/six-card-report/create';
 const pilot = import.meta.env.PUBLIC_REPORT_PILOT === '1';
 const love = route === '/love-tarot';
+const daily = route === '/daily-tarot';
 const career = route === '/career-tarot';
-const privatePage = import.meta.env.PUBLIC_REPORT_COMMERCE === '1' || birth || free || yes || love || career || report || pilot;
+const privatePage = import.meta.env.PUBLIC_REPORT_COMMERCE === '1' || birth || free || yes || love || career || daily || report || pilot;
 const detail = route.startsWith('/tarot-card-meanings/');
 const crumbs = [['/', 'Home'], ...(detail ? [destinations.library] : []), ...(route === '/' ? [] : [[route, page.h1]])];
 const structured = {
@@ -132,7 +133,7 @@ const active = route === '/six-card-report/create' ? '/six-card-report' : detail
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structured)}></script>
   </head>
-  <body data-readings={dataVersion} data-ids={ids.join(',')} data-private-tool={import.meta.env.PUBLIC_REPORT_COMMERCE === '1' ? 'local' : pilot ? 'pilot' : report ? 'report' : birth ? 'birth' : free ? 'free-reading' : yes ? 'yes-no' : love ? 'love' : career ? 'career' : undefined}>
+  <body data-readings={dataVersion} data-ids={ids.join(',')} data-private-tool={import.meta.env.PUBLIC_REPORT_COMMERCE === '1' ? 'local' : pilot ? 'pilot' : report ? 'report' : birth ? 'birth' : free ? 'free-reading' : yes ? 'yes-no' : love ? 'love' : career ? 'career' : daily ? 'daily' : undefined}>
     <a href="#main" class="skip">
       {ui['nav.skip']}
     </a>

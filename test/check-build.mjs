@@ -72,7 +72,7 @@ for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
   assert.deepEqual(new Set(hrefs(footer)), new Set(footerPages), route);
   assert.equal(footer.match(/<nav /g)?.length, 4);
   assert.equal(footer.includes('id="analytics"'), footer.includes('id="privacy-settings"'), route);
-  assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card','/six-card-report','/love-tarot','/career-tarot'].includes(route), route);
+  assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card','/six-card-report','/love-tarot','/career-tarot','/daily-tarot'].includes(route), route);
   assert.equal(footer.match(/data-action="history"/g)?.length, 1);
   for (const id of ['nav-tools','mobile-links']) {
     assert.ok(header.includes('popovertarget="' + id + '"'), route);
@@ -192,7 +192,7 @@ for (const [route, html] of pages) {
     assert.equal(html.split('class="faq"')[1].match(/<summary[ >]/g)?.length, 8);
     assert.match(html, /id="compare-spreads"/);
     assert.match(html, /data-action="reading-top"/);
-  } else if (route === '/love-tarot' || route === '/career-tarot') {
+  } else if (route === '/love-tarot' || route === '/career-tarot' || route === '/daily-tarot') {
     assert.ok(html.includes('data-private-tool="' + route.slice(1,-6) + '"'));
     assert.doesNotMatch(html, /ahrefs-tag|id="analytics"|id="privacy-settings"|analytics\.ahrefs|clarity\.ms|googletagmanager/);
   } else {
@@ -235,6 +235,8 @@ assert.equal(daily.match(/src="\/cards\/temperance.webp"/g)?.length, 3);
 assert.ok(daily.includes('src="/cards/ten-of-swords.webp"') && daily.includes('data-action="reading-top"'));
 assert.ok(daily.includes('href="/three-card-tarot"') && daily.includes('href="/tarot-card-generator"'));
 assert.ok(!daily.includes('id="reverse"'));
+assert.equal(daily.match(/data-lens="/g)?.length,4);
+assert.match(daily, /<textarea id="question"[^>]+autocomplete="off"/);
 assert.ok(daily.includes('href="/my-account#journal"'));
 assert.equal(pages.size, 101);
 const refund = mainContent(pages.get('/refund-policy'));

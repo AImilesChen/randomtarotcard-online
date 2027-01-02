@@ -118,6 +118,17 @@ const home = tool === 'home',
   generator = tool === 'generator',
   singleDraw = home || generator,
   daily = tool === 'daily';
+if (daily) {
+  const placeholders:Record<string,string> = {
+    general:'What should I focus on today?', love:'What might help us feel closer today?',
+    work:'What deserves my attention at work?', money:'What shapes my spending today?'
+  };
+  const buttons = setup.querySelectorAll<HTMLButtonElement>('[data-lens]');
+  buttons.forEach(b => b.onclick = () => {
+    buttons.forEach(other => other.setAttribute('aria-pressed', String(b===other)));
+    question.placeholder = placeholders[b.dataset.lens!];
+  });
+}
 const mobile = matchMedia('(max-width: 760px)');
 setupNavigation();
 setupAccount();
@@ -135,7 +146,7 @@ if(import.meta.env.PUBLIC_REPORT_PILOT!=='1'){
     });
 
     // Only yield the corner when a control would actually be covered.
-    const controls = 'a[href],button,input,textarea,select,summary,[role="button"]' +
+    const controls = (daily ? '.dayText,.dayInsight,#tonight,.readingOffer,' : '') + 'a[href],button,input,textarea,select,summary,[role="button"]' +
       (guidedTopic ? ',.guidedTogether,.readingConnect,.explanation,.loveFocus,#loveHelp,.readingOffer,.loveBoard,.loveReply,.loveVerdict,.loveReportDemo,.lovePickActions' : '');
     let observer: IntersectionObserver | undefined;
     const overlaps = new Set<Element>();
@@ -350,6 +361,7 @@ function observeReading() {
   depth = observer;
   stage.querySelectorAll('.topicStart,.practiceStart').forEach(el => observer.observe(el));
 }
+let clearDaily: (() => void) | undefined;
 let clearOffer: (() => void) | undefined;
 function show(markup: string, focus = true) {
   depth?.disconnect();
@@ -363,6 +375,8 @@ function show(markup: string, focus = true) {
   }
   setup.hidden = true;
   stage.hidden = false;
+  clearDaily?.();
+  clearDaily = undefined;
   clearOffer?.();
   clearOffer = undefined;
   stage.innerHTML = markup;
@@ -395,6 +409,8 @@ function reset() {
   if (sixTool) labelReadingTop('Back to the Cards ↑');
   if (daily) labelReadingTop('Back to the Card ↑');
   stage.hidden = true;
+  clearDaily?.();
+  clearDaily = undefined;
   clearOffer?.();
   clearOffer = undefined;
   stage.replaceChildren();
@@ -726,7 +742,7 @@ function timelineForDraw() {
 }
 function warmReading(kind: Spread) {
   void load(sizes[kind] === 1).catch(() => {});
-  if (kind === 'one') void loadSingles().catch(() => {});
+  if (kind === 'one' || kind === 'daily') void loadSingles().catch(() => {});
   if (kind === 'three') void timelineForDraw().catch(() => {});
   if (guidedSpread(kind)) {
     void loadTheme(kind)?.catch(() => {});
@@ -804,7 +820,6 @@ function dailyResult(c: Picked, note: DailyGuide) {
   return `<div class="dailyStamp">
     <span>${heading}</span>
     ${source === 'shared' ? '<p>This is someone else’s draw. Your daily card stays the same.</p>' : ''}
-    ${pendingReturn === 'daily_restored' ? '<a class="jumpTopics" href="#tonight">Jump to tonight’s reflection ↓</a>' : ''}
   </div>
   <div class="dayReading">
     <button class="dayZoom" type="button" data-action="answer-zoom" aria-label="Enlarge ${a.name}, ${direction(c)}">${face(c)}<span>Enlarge card</span></button>
@@ -814,7 +829,6 @@ function dailyResult(c: Picked, note: DailyGuide) {
       <section class="dayAction"><h2>Try this today</h2><p>${data.daily[c.id + ':' + direction(c)]}</p></section>
       <section><h2>What it means today</h2><p>${a.meaning} ${note.context}</p></section>
       <section id="tonight"><h2>Tonight’s reflection</h2><p>${note.evening}</p></section>
-      ${source==='own' ? '<div class="dayJournal"><a href="/my-account#journal/today">Add a private note →</a><a href="/my-account#journal">My Tarot Journal</a></div>' : ''}
       ${detail(c)}
     </div>
   </div>`;
@@ -895,7 +909,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   selecting = false;
   if (guidedTool) el('#guidedStatus').textContent = '';
   const optionalText = from === 'own' ? moneyGuide?.prompt || question?.value.trim() || '' : '';
-  if (question && !guidedTopic) question.value = '';
+  if (question && !guidedTopic && !daily) question.value = '';
   // The home route can also restore a saved reading from another tool.
   if (home && r.spread !== 'one') {
     const style = r.spread === 'daily' || r.spread === 'yes' ? r.spread : 'topic';
@@ -922,16 +936,21 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   let combined: Combined | undefined;
   let guide: SingleGuide | undefined;
   let answer: AnswerNote | undefined;
+  const ownDay = daily && from==='own' && r.spread==='daily';
+  let view:typeof import('./daily-view') | undefined;
+  let dayGuide:SingleGuide | undefined;
   let dayNote: DailyGuide | undefined;
   try {
     const card = r.cards[0];
-    const [, themed, singles, answers, dailyNotes, context, getTimeline] = await Promise.all([
-      load(sizes[r.spread] === 1), loadTheme(r.spread), r.spread === 'one' ? loadSingles() : undefined,
+    const [, themed, singles, answers, dailyNotes, context, getTimeline, dailyUI] = await Promise.all([
+      load(sizes[r.spread] === 1), loadTheme(r.spread), r.spread === 'one' || ownDay ? loadSingles() : undefined,
       r.spread === 'yes' ? import('../../content/yes-next.json') : undefined,
       r.spread === 'daily' ? import('../../content/daily-guide.json') : undefined,
       guidedSpread(r.spread) ? contextFor(r.spread).catch(() => undefined) : undefined,
       r.spread === 'three' ? timelineForDraw().catch(() => undefined) : undefined,
+      ownDay ? import('./daily-view') : undefined,
     ]);
+    view=dailyUI;
     if (dailyNotes) {
       const notes: Record<string, DailyGuide> = dailyNotes.default;
       dayNote = notes[card.id + ':' + direction(card)];
@@ -948,7 +967,11 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
     if (context && theme) combined = context(r.cards.map(c => ({
       key: c.id + ':' + direction(c), name: side(c).name,
     })), theme);
-    if (singles) guide = singles[card.id + ':' + direction(card)];
+    if (singles) {
+      const content=singles[card.id + ':' + direction(card)];
+      if (ownDay) dayGuide=content;
+      else guide=content;
+    }
   } catch {
     if (reading === r)
       show(
@@ -964,7 +987,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
       : from === 'saved' ? '<h2>Saved Readings</h2>' : '';
   const next = dayNote
     ? from === 'own'
-      ? '<p>' + (temporaryDaily ? 'This card couldn’t be kept in this browser. Reloading may change it.' : 'Your next card is available after local midnight.') + '</p><a class="separateDraw" href="/">Draw a separate random card →</a>'
+      ? (temporaryDaily ? '<p>This card couldn’t be kept in this browser. Reloading may change it.</p>' : '')
       : '<a class="btn primary" href="/daily-tarot">Go to My Daily Card</a>'
     : from !== 'own'
       ? `<a class="btn primary" href="${r.spread !== 'one' ? spreads[r.spread].url : '/free-tarot-reading'}">Start My Own Reading</a>`
@@ -1010,7 +1033,8 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   const { panel, compact } = from !== 'shared' && !privateOffer && import.meta.env.PUBLIC_REPORT_PILOT !== '1'
     ? readingOffer(r.spread, side(r.cards[0]).name, from === 'own' ? career?.focus ?? moneyGuide?.focus : undefined, combined?.depth?.offer)
     : { panel: '', compact: '' };
-  const body = dayNote ? dailyResult(r.cards[0], dayNote) : guide
+  const first=r.cards[0];
+  const body = view ? view.layout(face(first),side(first).name,display(first),dayLabel(),detail(first),temporaryDaily) : dayNote ? dailyResult(r.cards[0], dayNote) : guide
     ? extended(r.cards[0], guide, controls + next + (generator && from === 'own'
         ? '<button class="changeSettings" data-action="settings">Change Draw Settings</button>' : ''), compact)
     : answer
@@ -1028,6 +1052,9 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
       [(moneyGuide ? ['What caught my eye?', 'What am I weighing?', 'What could I notice?'] : career ? ['Where can I use this skill?', 'What might slow me down?', 'How can I test this?'] : ['What do I need?', 'What should I notice?', 'What could I try?'])[i], note.scene + ' ' + note.prompt]));
   }
   if (panel) clearOffer = bindOffer(stage, r, optionalText, tool, from === 'saved' ? savedEntry?.ref : undefined, from === 'own' ? career?.focus ?? moneyGuide?.focus : undefined);
+  if (view && dayGuide && journalDay) {
+    clearDaily=view.bind(stage,setup,data,dayGuide,first.id+':'+direction(first),optionalText,journalDay,day,encode(r),ids,pendingReturn==='daily_restored');
+  }
   if (daily && from==='own' && journalDay) {
     try {
       const saved=journalDay.item ?? record(journalDay.scope,day,ids);
@@ -1552,9 +1579,10 @@ async function drawToday(card: Picked) {
   void reveal(result.reading);
 }
 if (daily) {
+  setup.addEventListener('focusin',()=>warmReading('daily'),{once:true});
   refreshDay();
   window.addEventListener('pageshow', (e) => {
-    if (e.persisted) refreshDay();
+    if (e.persisted) location.reload();
   });
   window.addEventListener('focus', refreshDay);
   window.addEventListener('storage', (e) => {
@@ -1573,6 +1601,8 @@ if (daily) {
 }
 window.addEventListener('pagehide', () => {
   if (guidedTopic) reset();
+  clearDaily?.();
+  clearDaily = undefined;
   clearOffer?.();
   if (question) question.value = '';
 });

@@ -2,11 +2,6 @@
 .dayJournal a,.journalLink {display:inline-flex;align-items:center;color:var(--gold);font:600 15px/1.35 DM,sans-serif;min-height:44px}
 .newDay {margin:0 auto 20px}
 /* The first draw */
-#workspace #setup.daily {
-  --card: clamp(160px, 26svh, 232px);
-  min-height: 0;
-  padding-block: clamp(16px, calc(12svh - 74px), 50px) 46px;
-}
 #workspace #setup.daily::before {
   height: 100%;
   background: linear-gradient(transparent 78%, var(--night)),
@@ -14,8 +9,6 @@
     var(--lake-art) center / 100% 100% no-repeat;
 }
 #workspace #setup.daily h1::before { display: none; }
-#workspace #setup.daily h1 { font-size: clamp(44px, 6.7svh, 62px); margin: 9px 0 0; }
-#workspace #setup.daily .lead { margin: 10px auto 0; text-wrap: balance; }
 #workspace #setup.daily .dailyBack {
   position: relative;
   isolation: isolate;
@@ -60,47 +53,9 @@
   .dailyBack .back { transition: transform .25s; }
   .dailyBack:hover .back { transform: translateY(-4px); }
 }
-#workspace #setup.daily .btn { margin-block: 0; width: min(332px,100%); }
-#workspace #setup.daily .trust { margin: 10px auto 0; text-wrap: balance; }
-@media (max-width: 960px) {
-  #workspace #setup.daily { --card: min(46vw, 21svh, 190px); padding-block: 24px 38px; }
-  #workspace #setup.daily h1 { font-size: clamp(28px, 8.7vw, 46px); }
-  #workspace #setup.daily .lead { font-size: 16px; line-height: 1.4; max-width: 330px; }
-  #workspace #setup.daily .trust { font-size: 14px; }
-}
-@media (max-height: 720px) {
-  #workspace #setup.daily .dailyBack { margin-block: calc(var(--card) * .17); }
-  #workspace #setup.daily { padding-top: 12px; }
-  #workspace #setup.daily .lead { margin-top: 6px; }
-}
-@media (max-width: 960px) and (max-height: 740px) {
-  #workspace #setup.daily h1 { margin-top: 5px; }
-  #workspace #setup.daily .lead { font-size: 15px; }
-}
-@media (min-width: 961px) and (max-height: 740px) {
-  #workspace #setup.daily { --card: min(25svh,184px); }
-}
-@media (max-height: 480px) and (orientation: landscape) {
-  #workspace #setup.daily {
-    --card: min(30svh, 120px);
-    display: grid;
-    grid-template-columns: 36% 60%;
-    justify-content: space-between;
-    align-items: center;
-    padding-block: 14px 90px;
-  }
-  #workspace #setup.daily > * { grid-column: 2; }
-  #workspace #setup.daily h1 { font-size: clamp(25px,4.4vw,38px); }
-  #workspace #setup.daily .dailyBack { grid-column: 1; grid-row: 1/span 5; margin-block: 16px; }
-  #workspace #setup.daily .lead { display: none; }
-  #workspace #setup.daily .btn { margin: 12px auto 0; min-width: 0; }
-}
-
-/* Today, saved copies and shared snapshots */
 #stage .result:has(.dayReading) { min-height: 0; padding-block: clamp(20px,4svh,46px) 48px; }
 .dailyStamp { color: var(--gold); font-size: 16px; margin: 0 auto 26px; }
 .dailyStamp p { margin: 6px auto; font-size: 15px; }
-.dailyStamp .jumpTopics { display: block; width: fit-content; padding-block: 10px; margin: auto; }
 .dayReading {
   display: grid;
   grid-template-columns: minmax(175px,260px) minmax(0,535px);
@@ -164,6 +119,93 @@ dialog:has(.dailyLarge) h2 { font-size: 26px; margin: 12px auto; }
   .dayName p { font-size: 13px; }
 }
 
+#workspace #setup.daily:not([hidden]) {
+  display:grid;grid-template-columns: minmax(300px,470px) minmax(400px,535px);
+  grid-template-rows:1fr auto auto 1fr;gap:0 clamp(36px,6vw,92px);justify-content:center;
+  min-height:min(78svh,780px);padding-block:62px;
+  --card:clamp(178px,min(19vw,28svh),238px);
+}
+#workspace #setup.daily .dailyBack {grid-row:1/5;grid-column:1;align-self:center}
+.dayTitle,.dayTools {grid-column:2;width:100%;align-self:end}
+.dayTitle {grid-row:2}
+.dayTools {grid-row:3;text-align:left;margin-top:25px}
+#workspace #setup.daily h1 {margin:9px 0 0;font-size:clamp(42px,4.3vw,61px);line-height:1.05;text-wrap:balance}
+#workspace #setup.daily h1 em {font-size:1.1em}
+#local-day,.todayHero time {color:var(--gold);font-size:15px;display:block;margin-bottom:9px}
+.dayTools label,.dayInsight label {display:block;font-size:16px;font-weight:600;margin:0 0 8px;color:var(--ivory)}
+.dayTools label span {font-weight:400;color:#c5bed7}
+.dayTools textarea,.dayInsight textarea {
+  display:block;resize:vertical;width:100%;border-radius:12px;background:#0d0c20df;border:1px solid #887895;
+  font:400 17px/1.55 DM,sans-serif;padding:14px 16px;color:var(--ivory);min-height:78px;
+}
+.dayTools textarea::placeholder,.dayInsight textarea::placeholder {color:#b8b2cb}
+.dayModes {display:flex;background:#141227ee;padding:4px;border:1px solid #645477;border-radius:14px;margin:13px 0 20px}
+.dayModes button {flex:1 1 0;min-width:0;min-height:44px;font:600 16px DM,sans-serif;border-radius:10px;color:#e8e0fa}
+.dayModes button:hover {background:#372b48}
+.dayModes [aria-pressed="true"],.dayModes [aria-pressed="true"]:hover {background:var(--gold);color:#23142b}
+#workspace #setup.daily .btn {width:100%;max-width:none;margin:0}
+#workspace #setup.daily .trust {text-align:center;font-size:14px;margin:10px 0 0;text-wrap:balance}
+#stage .todayHero {grid-template-columns:minmax(190px,272px) minmax(0,575px);gap:18px clamp(48px,7.5vw,110px);padding:12px 0 42px}
+.todayHero .dayText {padding:0;border:0}
+.todayHero .dayModes {margin:0 0 18px}
+.todayHero .dayText p {line-height:1.58;color:#e0dced}
+.todayHero .dayText [data-copy=headline] {font-weight:600;color:var(--ivory);font-size:21px;line-height:1.36;margin-bottom:10px}
+.todayHero .dayAction {padding-left:18px;border-left:2px solid var(--gold);margin:20px 0 12px}
+.todayHero .dayAction p {font-size:18px;color:var(--ivory)}
+.nextDraw {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;color:#c9c5dc;font-size:15px;gap:0 12px}
+.nextDraw a {display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font-weight:600}
+.dayInsight {text-align:left;max-width:760px;margin:0 auto 52px;font-size:18px;line-height:1.7;overflow-wrap:anywhere}
+#stage .dayInsight h2 {font-size:clamp(30px,3.4vw,39px);margin:38px 0 12px;line-height:1.13}
+.dayInsight p {margin:0 0 14px}
+.dayInsight details {border-block:1px solid #5f5175;padding:4px 0}
+.dayInsight summary,.dayDelete {cursor:pointer;font:600 16px/1.5 DM,sans-serif;color:var(--gold);padding:12px 0}
+.dayInsight summary {display:flex;align-items:center;justify-content:space-between;gap:14px}
+.dayInsight summary:after {content:'+';font-size:21px}
+.dayInsight details[open] summary:after {content:'−'}
+.dayInsight blockquote,.dayInsight [data-copy=evening] {font:italic 560 clamp(24px,2.4vw,30px)/1.28 var(--serif);color:var(--ivory);margin:20px 0}
+.dayInsight blockquote {border-left:2px solid var(--gold);padding-left:18px}
+.dayInsight #tonight {background:linear-gradient(130deg,#2d223f,#151529);border:1px solid #706082;border-radius:18px;margin-top:38px;padding:clamp(20px,4vw,38px)}
+#stage .dayInsight #tonight h2 {margin-top:0}
+.dayInsight small {display:block;font-size:14px;margin:8px 0;color:#c6c0db}
+.dayInsight .dayJournal {border:0;align-items:center;padding:0;gap:4px 20px}
+.dayInsight .dayJournal .btn {width:auto;min-width:180px;margin:0}
+.dayJournal a {margin-left:auto}
+.dayDelete {color:#efc2c4;font-size:14px}
+@media(max-width:820px){
+  #workspace #setup.daily:not([hidden]) {display:flex;flex-direction:column;align-items:center;padding:24px var(--gutter) 42px;--card:clamp(90px,15svh,144px);min-height:0}
+  #workspace #setup.daily::before {background-size:cover}
+  .dayTitle,.dayTools {align-self:center;max-width:530px}
+  .dayTools {margin-top:12px}
+  #workspace #setup.daily .dailyBack {margin:calc(var(--card)*.18 + 10px) auto}
+  #workspace #setup.daily h1 {font-size:clamp(30px,8.9vw,48px)}
+  .dayTools textarea {height:84px;padding:11px 14px;font-size:16px}
+  .dayModes {margin:10px 0 14px}
+  .dayModes button {font-size:clamp(13px,3.7vw,16px)}
+  #stage .todayHero {max-width:570px;grid-template-columns:minmax(84px,29%) 1fr;align-items:center;gap:18px;padding:4px 0 24px}
+  .todayHero .dayZoom {grid-row:1;max-width:128px}
+  .todayHero .dayText {grid-column:1/-1}
+  #stage .todayHero .dayName h1 {font-size:clamp(28px,8.2vw,43px)}
+  .todayHero time {font-size:14px}
+  .todayHero .dayText [data-copy=headline] {font-size:19px}
+  .todayHero .dayText p,.dayInsight {font-size:16px}
+  .nextDraw {font-size:14px}
+  .dayInsight {max-width:570px}
+  .dayInsight .dayJournal .btn {width:100%}
+  .dayJournal a:only-of-type {margin:auto}
+}
+@media(max-width:400px){
+  .dayTools label {font-size:15px}
+  .dayJournal a,.dayDelete {font-size:13px}
+  .dayInsight .dayJournal {gap:4px 12px}
+  .nextDraw {justify-content:center}
+}
+
+@media(max-height:720px) and (max-width:820px) {
+  #workspace #setup.daily:not([hidden]) {--card:88px;padding-top:16px}
+  #workspace #setup.daily .dailyBack {margin:19px auto}
+  .dayTools {margin-top:7px}
+  .dayTools textarea {height:78px}
+}
 /* The illustrated guide */
 .more.dailyGuide { max-width: 1056px; margin: auto; width: calc(100% - var(--gutter) * 2); }
 .more.dailyGuide > section { padding-block: clamp(38px,5vw,72px); border-top: 1px solid var(--line); }

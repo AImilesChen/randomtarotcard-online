@@ -18,9 +18,9 @@
   {
     "route": "/daily-tarot",
     "file": "en/daily.md",
-    "title": "Daily Tarot Card – Free Tarot Card of the Day",
-    "meta_description": "Draw a free daily tarot card, try one small action, and return tonight for a reflection on the same card. No account needed.",
-    "h1": "Your Daily Tarot Card",
+    "title": "Daily Tarot Reading – Free Tarot Card of the Day",
+    "meta_description": "Draw one free daily tarot card. Explore love, work or money with the same card, try a small action and return tonight to write in your journal.",
+    "h1": "Daily Tarot Reading",
     "primary_action": "Draw Today’s Card"
   },
   {

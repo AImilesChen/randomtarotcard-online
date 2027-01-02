@@ -15,7 +15,7 @@ const focus: Record<Spread, string> = {
   three: 'Trace a thread from the past to the present and explore two ways the next chapter could unfold.',
   six: 'Compare two options through your hopes, fears, support and obstacles. Try a first step for each.',
   yes: 'Explore what a yes would involve and what a no would leave open.',
-  daily: 'Take one thought from today into a week of small experiments.',
+  daily: 'Explore two ways to approach your question with today’s card. Get a personal seven-day plan you can revisit or save as a PDF.',
   one: 'Explore what this card could mean for you. Get two practical ways to act on it.',
 };
 
@@ -25,7 +25,7 @@ export function readingOffer(spread: Spread, firstCard: string, area?:keyof type
   const count = spreads[spread].slots.length;
   const label = ['','One-card','','Three-card','','','Six-card'][count];
   const topic = spread === 'six' ? 'personal' : spread;
-  const title = angle ? `Your ${angle.report} Report` : count === 1 ? 'Go deeper with ' + firstCard : 'Your ' +
+  const title = spread === 'daily' ? 'Your Personal 7-Day Tarot Report' : angle ? `Your ${angle.report} Report` : count === 1 ? 'Go deeper with ' + firstCard : 'Your ' +
     (spread === 'six' ? 'Decision' : spread === 'three' ? 'Three-Card' : spreads[spread].title) + ' Report';
   const sample = '/six-card-report#' + topic + '/read';
   const attrs = 'target="_blank" rel="noopener noreferrer"';
@@ -155,7 +155,8 @@ function bindPersonalization(form: HTMLFormElement, question: string) {
   const clear = form.querySelector<HTMLButtonElement>('.clearQuestion')!;
   const count = form.querySelector<HTMLElement>('.focusCount')!;
   const added = form.querySelector<HTMLElement>('.focusAdded')!;
-  if (question && form.closest('[data-tool="love"],[data-tool="career"]')) {
+  const dailyPrompt=form.closest('[data-tool="daily"]')?.querySelector<HTMLTextAreaElement>('#dailyPrompt');
+  if (dailyPrompt || (question && form.closest('[data-tool="love"],[data-tool="career"]'))) {
     toggle.after(reuse);
     reuse.classList.add('loveReuse');
   }
@@ -180,6 +181,8 @@ function bindPersonalization(form: HTMLFormElement, question: string) {
     expand(editor.hidden);
     if (!editor.hidden && reuse.hidden) prompt.focus();
   };
+  const revise=()=>{question=dailyPrompt?.value.trim()||'';sync();};
+  dailyPrompt?.addEventListener('input',revise);
   prompt.oninput = sync;
   const replace = (value: string) => {
     prompt.value = value;
@@ -191,6 +194,7 @@ function bindPersonalization(form: HTMLFormElement, question: string) {
   clear.onclick = () => replace('');
   sync();
   return () => {
+    dailyPrompt?.removeEventListener('input',revise);
     question = '';
     prompt.value = '';
     expand(false);

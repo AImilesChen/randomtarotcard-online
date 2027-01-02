@@ -3,9 +3,9 @@ import { preview } from '../lib/previews';
 import { blocks, html } from '../lib/content';
 interface Props { sections: string[] }
 const { sections } = Astro.props;
-const [rhythm, day, direction, tools, difficult] = sections.map(s => s.trim().split(/^### /m).map(p => blocks(p.trim())));
+const [rhythm, day, direction, tools, difficult, ...topics] = sections.map(s => s.trim().split(/^### /m).map(p => blocks(p.trim())));
 const [sample, ...timeline] = day;
-const comparisons = [direction, tools];
+const comparisons = [direction, tools, ...topics];
 if (rhythm.length !== 4 || timeline.length !== 3 || comparisons.some(group=>group.length !== 3) || difficult.length !== 1)
   throw Error('Check Daily Tarot guide headings');
 ---
@@ -37,9 +37,9 @@ if (rhythm.length !== 4 || timeline.length !== 3 || comparisons.some(group=>grou
   <section class="dayCompare">
     <h2>{intro[0]}</h2><p>{intro[1]}</p>
     <div class="daySteps">
-      {columns.map(([title, copy], n) => <div>
+      {columns.map(([title, ...copy], n) => <div>
         {i === 0 && <img class:list={{reversed:n===1}} loading="lazy" src="/cards/temperance.webp" width="100" height="176" alt={title} {...preview('temperance', 100)} />}
-        <h3>{title}</h3><div set:html={html(copy)}/>
+        <h3>{title}</h3><div set:html={html(copy.join('\n\n'))}/>
       </div>)}
     </div>
   </section>

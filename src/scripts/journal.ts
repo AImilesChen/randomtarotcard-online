@@ -3,7 +3,7 @@ import type {Deck} from '../lib/content';
 import {readingFile} from './reading-files';
 import {readingOffer,bindOffer} from './reading-offer';
 import {readChoice} from './analytics';
-import {active,add,drawKey,enable,guestScope,identity,keys,record,rpc,valid,type CalendarData,type DayCard} from './journal-data';
+import {active,add,drawKey,enable,guestScope,identity,noteSlot,keys,record,rpc,valid,type CalendarData,type DayCard} from './journal-data';
 import {request} from './account';
 import '../styles/journal.css';
 
@@ -48,7 +48,7 @@ export async function journal(root:HTMLElement,member:boolean,names:Map<string,s
   if(!root.isConnected)return;
   const {scope}=account;
   const prefix=identity(scope);
-  const noteKey=(item:DayCard)=>prefix+'note:'+item.day+':'+item.key;
+  const noteKey=(item:DayCard)=>noteSlot(scope,item.day,item.key);
   const noteOf=(item:DayCard)=>localStorage.getItem(noteKey(item))||'';
   const first=new Date();first.setDate(1);first.setHours(12,0,0,0);
   const month=new Date(first);
@@ -236,6 +236,8 @@ export async function journal(root:HTMLElement,member:boolean,names:Map<string,s
     const field=el('textarea');field.id='jText';field.rows=4;field.maxLength=1000;
     field.placeholder='What stood out today?';field.autocomplete='off';field.spellcheck=false;
     const label=el('label','My private note');label.htmlFor=field.id;
+    const lens=localStorage.getItem(key+':focus');
+    if(lens && ['general','work','love','money'].includes(lens)) label.textContent+=' · '+lens[0].toUpperCase()+lens.slice(1);
     const status=el('small','This browser only · Leave out sensitive details.');
     status.setAttribute('role','status');
     const count=el('small');
@@ -253,7 +255,7 @@ export async function journal(root:HTMLElement,member:boolean,names:Map<string,s
     const remove=button('Delete note',()=>{
       if(!confirm('Delete this note from this browser?'))return;
       if(noteOf(item)!==saved){status.textContent='This note changed in another tab. Reopen it before deleting.';return;}
-      localStorage.removeItem(key);field.value=saved='';sync();status.textContent='Note deleted.';
+      localStorage.removeItem(key+':focus');localStorage.removeItem(key);field.value=saved='';sync();status.textContent='Note deleted.';
     },'mhDanger');
     function sync(){
       dirty=field.value!==saved;count.textContent=field.value.length+' / 1000';
@@ -296,7 +298,7 @@ export async function journal(root:HTMLElement,member:boolean,names:Map<string,s
     },'mhDanger'));
     if(local?.key===item.key)controls.append(button('Remove local entry',()=>{
       if(!discard()||!confirm('Delete this journal entry and its local note? Today’s draw and synced copies stay.'))return;
-      localStorage.removeItem(noteKey(item));localStorage.removeItem(prefix+'day:'+item.day);calendar();
+      localStorage.removeItem(noteKey(item)+':focus');localStorage.removeItem(noteKey(item));localStorage.removeItem(prefix+'day:'+item.day);calendar();
     },'mhDanger'));
     box.append(controls);
     const purchase=el('div','','jOffer');purchase.id='stage';

@@ -35,11 +35,30 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
         <span class="drawPrompt">{page.primary_action}</span>
       </button>
     </div>
+  ) : daily ? (
+    <div id="setup" class="scene daily" data-clarity-mask="true">
+      <div class="dayTitle">
+        <div id="local-day">One card per local day</div>
+        <h1>Daily <em>Tarot</em> Reading</h1>
+      </div>
+      <button class="dailyBack" type="button" data-action="start" aria-label="Reveal today’s card">
+        <span class="dayOrbit" aria-hidden="true"></span><span class="back"></span>
+      </button>
+      <div class="dayTools">
+        <label for="question">What’s on your mind today? <span>(optional)</span></label>
+        <textarea id="question" rows="3" maxlength="300" autocomplete="off" spellcheck="false" placeholder="What should I focus on today?" aria-describedby="dayHint"></textarea>
+        <div class="dayModes" role="group" aria-label="Reading focus">
+          {['General','Love','Work','Money'].map((label,i)=>
+            <button type="button" data-lens={label.toLowerCase()} aria-pressed={i===0?'true':'false'}>{label}</button>)}
+        </div>
+        <button class="btn primary" data-action="start" type="button"><i class="icon sparkles"></i>{page.primary_action}</button>
+        <p id="dayHint" class="trust">One card a day. Your question stays on this page.</p>
+      </div>
+    </div>
   ) : name === 'love' || name === 'career' || name === 'money' ? (
     <LoveSetup name={name} action={page.primary_action} />
   ) : (
   <div id="setup" class:list={['scene', generator ? 'home' : name, guided && 'themed guided']}>
-    {daily && <div class="eyebrow" id="local-day">One card per local day</div>}
     {theme ? (
       <h1>Free <em>{spreads[theme].label}</em> Reading</h1>
     ) : generator ? (
@@ -78,7 +97,6 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
         </div>
       </>
     )}
-    {daily && <button class="dailyBack" type="button" data-action="start" aria-label="Reveal today’s card"><span class="dayOrbit" aria-hidden="true"></span><span class="back"></span></button>}
     {yn && (
       <>
         <div class="answerOptions" role="group" aria-label="Possible answers">
@@ -156,7 +174,7 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
     {guided && <div id="guidedFocus" data-clarity-mask="true" role="status" hidden>
       <span></span><button type="button" data-action="clear-prompt" aria-label="Clear example question">×</button>
     </div>}
-    {!daily && !generator && (
+    {!generator && (
       <label class="switch">
         <input type="checkbox" role="switch" id="reverse" checked />
         <span></span>
@@ -164,11 +182,10 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
       </label>
     )}
     <button class="btn primary" data-action="start" type="button">
-      <i class:list={['icon', generator || yn || daily ? 'sparkles' : 'shuffle']}></i>
+      <i class:list={['icon', generator || yn ? 'sparkles' : 'shuffle']}></i>
       {page.primary_action}
     </button>
     {!free && !timeline && <p class="trust">{generator ? text[5] : hint}</p>}
-    {daily && <a href="/my-account#journal" class="journalLink">My Tarot Journal →</a>}
     {timeline && <a href="#three-questions" class="jumpTopics">Need a question? ↓</a>}
     {theme && <a href={'#' + name + '-questions'} class="jumpTopics">See {name === 'next' ? 'example' : name} questions ↓</a>}
     {free && <p class="compareSpreads"><a href="#compare-spreads" class="jumpTopics">Compare spreads ↓</a></p>}

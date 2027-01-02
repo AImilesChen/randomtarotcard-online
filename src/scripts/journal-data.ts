@@ -10,6 +10,9 @@ export function identity(scope:string){
   if(scope!==guestScope && !/^[a-f0-9]{32}$/.test(scope))throw Error('access');
   return 'rtc:journal:v1:'+scope+':';
 }
+export function noteSlot(scope:string,day:string,key:string){
+  return identity(scope)+'note:'+day+':'+key;
+}
 export function drawKey(scope:string){
   return scope===guestScope?dailyKey:identity(scope)+'today';
 }
