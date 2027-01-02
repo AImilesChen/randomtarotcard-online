@@ -72,7 +72,7 @@ for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
   assert.deepEqual(new Set(hrefs(footer)), new Set(footerPages), route);
   assert.equal(footer.match(/<nav /g)?.length, 4);
   assert.equal(footer.includes('id="analytics"'), footer.includes('id="privacy-settings"'), route);
-  assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card','/six-card-report'].includes(route), route);
+  assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card','/six-card-report','/love-tarot'].includes(route), route);
   assert.equal(footer.match(/data-action="history"/g)?.length, 1);
   for (const id of ['nav-tools','mobile-links']) {
     assert.ok(header.includes('popovertarget="' + id + '"'), route);
@@ -192,6 +192,9 @@ for (const [route, html] of pages) {
     assert.equal(html.split('class="faq"')[1].match(/<summary[ >]/g)?.length, 8);
     assert.match(html, /id="compare-spreads"/);
     assert.match(html, /data-action="reading-top"/);
+  } else if (route === '/love-tarot') {
+    assert.match(html, /data-private-tool="love"/);
+    assert.doesNotMatch(html, /ahrefs-tag|id="analytics"|id="privacy-settings"|analytics\.ahrefs|clarity\.ms|googletagmanager/);
   } else {
     assert.ok(html.includes('id="privacy-settings"') && html.includes('id="analytics"'), route);
     assert.match(html, /<template id="ahrefs-tag">\s*<script src="https:\/\/analytics\.ahrefs\.com\/analytics\.js" data-key="83v\/GrqPc2zPzXZkAZPA\+Q" async/);
@@ -392,15 +395,20 @@ const loveDefault = defaultCopy(loveMain);
 console.log('Love reading words (static / default)', copyWords(loveMain), copyWords(loveDefault));
 assert.ok(copyWords(loveMain) >= 2100 && copyWords(loveMain) <= 2600 && copyWords(loveDefault) >= 1800);
 assert.equal(loveMain.match(/data-action="love-prompt"/g)?.length, 12);
-assert.equal(loveMain.match(/data-action="start"/g)?.length, 2);
+assert.equal(loveMain.match(/data-action="start"/g)?.length, 1);
 assert.equal(loveMain.match(/<details\b/g)?.length, 10);
 assert.equal(loveMain.match(/<img [^>]*class="reversed"/g)?.length, 2);
 assert.equal(loveMain.match(/src="\/cards\//g)?.length, 14);
+assert.equal(new Set(loveMain.match(/src="\/love\/[a-z]+\.webp"/g)).size, 8);
+assert.doesNotMatch(loveMain, /class="loveExamples"|class="loveContext"|data-person=/);
+assert.match(loveMain, /class="loveAsk" hidden/);
 for (const link of hrefs(loveMain).filter(x=>x.startsWith('#'))) assert.ok(loveMain.includes('id="'+link.slice(1)+'"'),link);
 assert.equal(read('dist/love-context.json'), read('public/love-context.json'));
 assert.match(read('dist/_headers'), /\/love-context.json\s+Cache-Control: no-cache\s+X-Robots-Tag: noindex/);
-assert.equal(love.match(/class="back"/g)?.length, 3);
-assert.doesNotMatch(love, /textarea|id="question"/);
+assert.doesNotMatch(loveMain,/class="guidedDeck"/);
+assert.match(loveMain,/class="loveToolbar"/);
+assert.match(love, /<textarea id="question"[^>]*maxlength="180"[^>]*autocomplete="off"/);
+assert.equal(loveMain.match(/data-situation="/g)?.length, 8);
 assert.equal([...pages.values()].filter(h => h.includes('class="startLove"')).length, 78);
 assert.equal(Object.values(JSON.parse(read('dist/love-readings.json'))).flat().length, 468);
 assert.ok(!read('dist/deck.json').includes('love3'));

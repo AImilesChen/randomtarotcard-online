@@ -10,7 +10,7 @@ For reflection only. Cards can’t reveal someone else’s thoughts.
 
 ### Find a starting point
 
-Think of a moment you want to understand better. It could be a good date that ended awkwardly, or a Sunday morning when you missed having someone around. You can keep the question in your head. No account or personal details are required.
+Choose one of eight love topics or go straight to the cards. Your topic shapes the three positions, follow-up questions and a practical step. The free reading doesn’t analyze what you type or change the draw. Keep names and private details out. You don’t need an account.
 
 ### Pick three cards
 
@@ -18,7 +18,7 @@ Choose whether to include reversals, then shuffle the full 78-card deck. Use the
 
 ### Read them together
 
-Start with the short reading that connects all three cards. Tap a card to visit its position, read the example and try the question against a real memory. Keep what fits. You can leave the rest.
+Start with the short reading that connects all three cards. Choose a follow-up to explore a practical example using the same cards. Tap a card to visit its position and try the question against a real memory. The six-card example below uses a separate, fixed spread.
 
 ## What Each Position Means
 
@@ -54,11 +54,11 @@ You find an old ticket stub and suddenly want to get back in touch. Give yoursel
 
 ## Questions to Ask Your Love Tarot Cards
 
-Choose a question before shuffling to see it beside the deck, or simply keep one in mind. It helps you focus and has no effect on which cards appear. The example clears when you start.
+Choose a question to bring it back to the cards. You can edit it before you shuffle and revisit it while you pick. If you already wrote something, clear it first to replace it with an example.
 
 ### Single
 
-What do I miss about having a partner, and what do I enjoy about being on my own?
+What kind of connection would fit my life?
 
 Where do I feel comfortable meeting someone new?
 
@@ -66,7 +66,7 @@ Which part of my weekly routine would I like to keep for myself?
 
 ### Early dating
 
-What would help me ask where this is going without rushing the answer?
+How can I tell if the effort is mutual?
 
 Which signs of interest have I actually noticed?
 
@@ -74,7 +74,7 @@ What would make a second date feel comfortable for me?
 
 ### In a relationship
 
-Which small routine used to bring us closer?
+How can I bring this up without starting a fight?
 
 What have I been quietly hoping my partner will notice?
 
@@ -82,7 +82,7 @@ How could we make a recurring decision feel fairer to both of us?
 
 ### After a breakup
 
-What would I need to feel comfortable reconnecting?
+What do I need before I consider reconnecting?
 
 Which memory am I leaving out when I think about getting back together?
 
@@ -190,7 +190,7 @@ Yes. You could ask what you would need before considering contact again. A readi
 
 ### Do I need to type a question?
 
-No. You can choose an [example question](#love-questions) or keep yours private. There is no field for names, birth dates or the details of your relationship.
+No. You can choose an [example question](#love-questions), write your own or keep it in mind. Your words stay on this page unless you choose to include them when you submit a personal report order. Starting over or leaving clears them.
 
 ### Do I have to use reversed cards?
 
@@ -210,4 +210,4 @@ A copy saved in [this browser](/cookie-policy) is visible to others using this p
 
 ### What does a shared link include?
 
-The link records the spread, cards, order and directions. It leaves out your example question. Anyone with the link can view the reading and forward it, so share it with care.
+The link records the spread, cards, order and directions. Saved and shared readings show the general interpretation without your situation or question. Anyone with the link can view the cards and forward it, so share it with care.

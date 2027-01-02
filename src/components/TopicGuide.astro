@@ -3,6 +3,7 @@ import CardBack from './CardBack.astro';
 import { preview } from '../lib/previews';
 import { blocks, cards, html } from '../lib/content';
 import { spreads, themeFor } from '../lib/model';
+import { situationKeys, situations as loveSituations } from '../lib/love-focus';
 interface Props { sections: string[]; name: 'love' | 'career' | 'money' | 'next' }
 const { name } = Astro.props;
 const layout = spreads[themeFor(name)!];
@@ -38,6 +39,9 @@ const illustrations = examplesByTopic[name].map(example => example.ids.map((id,j
 })));
 const slots = layout.slots;
 const rewrites = questions.items.pop()!;
+if (name === 'love' && (questions.items.length !== situationKeys.length ||
+    questions.items.some(([heading, ...items], i) => heading !== loveSituations[situationKeys[i]].label || items.length !== 3)))
+  throw new Error('Match each love situation to three example questions');
 ---
 <div class="topicGuide">
   <nav aria-label={layout.title + ' reading guide'}>
@@ -51,6 +55,9 @@ const rewrites = questions.items.pop()!;
     <div class="guidedSteps">{steps.items.map(([heading, body], i) => (
       <div><b>0{i+1}</b><h3>{heading}</h3><p>{body}</p></div>
     ))}</div>
+    {name === 'love' && <button type="button" class="loveSampleLink" data-action="love-sample">
+      <span aria-hidden="true"><i></i><i></i><i></i></span> Explore a six-card example →
+    </button>}
   </section>
   <section class="guidedPositions">
     <h2>{positions.title}</h2>
@@ -69,9 +76,9 @@ const rewrites = questions.items.pop()!;
   <section id={name + '-questions'} data-clarity-mask="true">
     <h2>{questions.title}</h2>
     <p class="guidedIntro">{questions.text[0]}</p>
-    <div class="guidedGrid">{questions.items.map(([heading, ...list]) => (
+    <div class="guidedGrid">{questions.items.map(([heading, ...list], index) => (
       <div><h3>{heading}</h3>
-        {list.map(prompt => <button type="button" data-action={name + '-prompt'}>{prompt}</button>)}
+        {list.map((prompt, i) => <button type="button" data-focus={name === 'love' ? situationKeys[index] : undefined} data-prompt={name === 'love' ? i : undefined} data-action={name + '-prompt'}>{prompt}</button>)}
       </div>
     ))}</div>
     <div class="guidedRewrites">

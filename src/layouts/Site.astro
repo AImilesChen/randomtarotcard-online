@@ -21,6 +21,7 @@ import spreadStyles from '../styles/spreads.css?url';
 import yesStyles from '../styles/yes.css?url';
 import freeStyles from '../styles/free-reading.css?url';
 import topicStyles from '../styles/topic.css?url';
+import loveStyles from '../styles/love.css?url';
 interface Props {
   page: Record<string, string>;
 }
@@ -32,7 +33,8 @@ const free = route === '/free-tarot-reading';
 const yes = route === '/yes-or-no-tarot';
 const report = route === '/my-account' || route === '/six-card-report' || route === '/my-reports' || route === '/six-card-report/create';
 const pilot = import.meta.env.PUBLIC_REPORT_PILOT === '1';
-const privatePage = import.meta.env.PUBLIC_REPORT_COMMERCE === '1' || birth || free || yes || report || pilot;
+const love = route === '/love-tarot';
+const privatePage = import.meta.env.PUBLIC_REPORT_COMMERCE === '1' || birth || free || yes || love || report || pilot;
 const detail = route.startsWith('/tarot-card-meanings/');
 const crumbs = [['/', 'Home'], ...(detail ? [destinations.library] : []), ...(route === '/' ? [] : [[route, page.h1]])];
 const structured = {
@@ -88,6 +90,7 @@ const active = route === '/six-card-report/create' ? '/six-card-report' : detail
     {yes && <link rel="stylesheet" href={yesStyles} />}
     {(free || route === '/three-card-tarot' || route === '/love-tarot' || route === '/career-tarot' || route === '/next-step-tarot' || route === '/money-tarot') && <link rel="stylesheet" href={topicStyles} />}
     {(free || route === '/six-card-tarot') && <link rel="stylesheet" href={freeStyles} />}
+    {love && <link rel="stylesheet" href={loveStyles} />}
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0C0D21" />
     <meta name="referrer" content="strict-origin" />
@@ -128,7 +131,7 @@ const active = route === '/six-card-report/create' ? '/six-card-report' : detail
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structured)}></script>
   </head>
-  <body data-readings={dataVersion} data-ids={ids.join(',')} data-private-tool={import.meta.env.PUBLIC_REPORT_COMMERCE === '1' ? 'local' : pilot ? 'pilot' : report ? 'report' : birth ? 'birth' : free ? 'free-reading' : yes ? 'yes-no' : undefined}>
+  <body data-readings={dataVersion} data-ids={ids.join(',')} data-private-tool={import.meta.env.PUBLIC_REPORT_COMMERCE === '1' ? 'local' : pilot ? 'pilot' : report ? 'report' : birth ? 'birth' : free ? 'free-reading' : yes ? 'yes-no' : love ? 'love' : undefined}>
     <a href="#main" class="skip">
       {ui['nav.skip']}
     </a>

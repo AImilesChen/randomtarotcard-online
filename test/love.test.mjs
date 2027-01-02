@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loveReading, validateLove } from '../src/lib/love.ts';
+import { angles, focusedLove } from '../src/lib/love-situations.ts';
+import { situations, situationKeys, topics } from '../src/lib/love-focus.ts';
 import { validateTheme, encode, decode, entries, save, forget, spreads } from '../src/lib/model.ts';
 
 const ids = new Set(JSON.parse(readFileSync('content/cards.json')).map(c => c.id));
@@ -10,6 +12,60 @@ const example = 'v1.love3.the-lovers~u.two-of-swords~r.page-of-cups~u';
 const context = JSON.parse(readFileSync('public/love-context.json'));
 const sides = JSON.parse(readFileSync('content/deck.json')).sides;
 const face = key => ({key, name: sides[key].name});
+
+test('Eight topics keep distinct prompts, readings and follow-ups for the same hand', () => {
+  assert.equal(topics.length, 8);
+  const keys = Object.keys(context);
+  for (const key of topics) {
+    assert.equal(new Set(situations[key].slots).size, 3);
+    assert.equal(new Set(situations[key].picks).size, 3);
+  }
+  for (let i=0; i<keys.length; i++) {
+    const hand=[i,(i+18)%keys.length,(i+62)%keys.length].map(n=>face(keys[n]));
+    const readings = topics.map(key => focusedLove(hand,context,key));
+    for(const field of ['opening','together','action','notes','followUps'])
+      assert.equal(new Set(readings.map(r=>JSON.stringify(r[field]))).size,8,field);
+    for (const reading of readings) {
+      assert.equal(reading.followUps.length,3);
+      assert.doesNotMatch(JSON.stringify(reading),/undefined|<|>/);
+      for (const card of hand) assert.ok(reading.together.includes(card.name));
+    }
+  }
+});
+
+test('Every situation covers all 14 themes and all 156 faces in each position', () => {
+  const keys = Object.keys(context);
+  const themes = new Set(Object.values(context).map(row => row[0]));
+  assert.equal(themes.size, 14);
+  assert.equal(situationKeys.length, 4);
+  assert.equal(new Set(Object.values(angles).flatMap(table => Object.values(table).flat())).size, 112);
+  for (const situation of situationKeys) {
+    const table = angles[situation];
+    assert.deepEqual(new Set(Object.keys(table)), themes);
+    for (const [i,k] of keys.entries()) {
+      const cards = [k, keys[(i+24)%keys.length], keys[(i+62)%keys.length]].map(face);
+      const result = focusedLove(cards, context, situation);
+      assert.equal(result.action, table[context[cards[2].key][0]][1]);
+      assert.ok(result.together.includes(table[context[cards[1].key][0]][0]));
+      for (const {name} of cards) assert.ok(result.together.includes(name));
+      assert.equal(new Set(result.notes.map(n=>n.prompt)).size, 3);
+      assert.doesNotMatch(JSON.stringify(result), /undefined|<|>/);
+      if (situation === 'breakup') {
+        assert.ok(result.notes.every(n=>n.lead));
+        assert.doesNotMatch(result.action, /invite them|contact your ex|ask them|send a message/i);
+      }
+    }
+  }
+});
+
+test('Choosing a different situation changes the synthesis and action without changing the cards', () => {
+  const cards = ['ace-of-wands:reversed','ten-of-swords:reversed','eight-of-pentacles:upright'].map(face);
+  const baseline = loveReading(cards,context);
+  const results = situationKeys.map(key=>focusedLove(cards,context,key));
+  for (const field of ['together','action']) assert.equal(new Set(results.map(r=>r[field])).size, 4);
+  assert.match(results[3].action,/boundary/);
+  assert.deepEqual(loveReading(cards,context),baseline);
+});
 const words = text => text.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g).length;
 
 test('Every love face has a scene, a practical action and three distinct position cues', () => {

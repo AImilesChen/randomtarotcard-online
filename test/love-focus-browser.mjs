@@ -1,0 +1,211 @@
+// Local files only. Block all external requests, including when testing consent.
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const out = '../docs/qa-love-eight/';
+fs.mkdirSync(out, {recursive:true});
+const site = 'https://randomtarotcard.online';
+const errors = [];
+const privateText = 'What would help me enjoy my quiet weekend?';
+const browser = await chromium.launch({executablePath:process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--disable-background-networking']});
+try {
+for (const [width,height,focus] of [[1440,900,'thoughts'],[390,844,'repair'],[360,800,'partners'],[1366,768,'single'],[320,640,''],[768,1024,'dating'],[414,896,'feelings'],[1280,800,'contact'],[375,812,'breakup']]) {
+  const ctx=await browser.newContext({viewport:{width,height},serviceWorkers:'block',reducedMotion:'reduce',hasTouch:width<800});
+  let fail=width===360;
+  const requests=[],drafts=[];
+  await ctx.route('**/*',route=>{
+    const req=route.request(),url=new URL(req.url()), path=url.pathname;
+    requests.push(req.url()+' '+(req.postData()||''));
+    if (url.origin!==site) {errors.push(url.origin);return route.abort()}
+    if (path==='/api/stripe/auth/me') return route.fulfill({json:{email:null}});
+    if (path==='/api/stripe/status') return route.fulfill({json:{sales:true}});
+    if (path==='/api/stripe/session') return route.fulfill({json:{}});
+    if (path==='/api/stripe/preview') {
+      const {input,requestId}=req.postDataJSON();
+      drafts.push(input);
+      return route.fulfill({json:{amount:699,currency:'USD',id:'R-1111111111111111',version:requestId,status:'preview'}});
+    }
+    if (path==='/api/stripe/checkout') return route.fulfill({status:403,json:{error:'closed'}});
+    if (fail && path.endsWith('/love-readings.json')) return route.fulfill({status:503,body:''});
+    const file='dist'+(path==='/'?'/index':path)+(path.includes('.')?'':'.html');
+    if (req.method()!=='GET'||!fs.existsSync(file)){errors.push(path);return route.abort()}
+    return route.fulfill({path:file});
+  });
+  const page=await ctx.newPage();
+  page.setDefaultTimeout(4000);
+  page.on('pageerror',e=>errors.push(e.message));
+  const loc=s=>page.locator(s);
+  const click=s=>loc(s).click();
+  async function snap(name){
+    await page.evaluate(()=>document.fonts.ready);
+    await page.screenshot({path:out+name+'-'+width+'.png',animations:'disabled'});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' overflow '+width);
+  }
+  await page.addInitScript(()=>localStorage.setItem('rtc:analytics:v1',JSON.stringify({allow:true,until:Date.now()+86400000})));
+  await page.goto(site+'/love-tarot');
+  await snap('start');
+  const primary=focus?'#setup .primary':'.loveSkip';
+  const bottom=async()=>await loc(primary).evaluate(e=>Math.ceil(e.getBoundingClientRect().bottom));
+  assert.equal(await loc('#setup button:visible').count(),9);
+  assert.equal(await loc('.loveChoices img').evaluateAll(imgs=>imgs.filter(i=>i.naturalWidth===640).length),8);
+  assert.equal(await loc('.loveChoices').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>900?4:2);
+  if(width===390) await loc('.loveLayout').screenshot({path:out+'all-mobile.png'});
+  assert.ok(await loc('#question').isHidden());
+  if(width>900) assert.ok(await loc('.loveSkip').evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight));
+  const mutual = '[data-situation="dating"]';
+  await click(mutual);
+  assert.ok(await loc('.loveChoices').isHidden());
+  assert.equal(await loc('.loveAsk button:visible').count(),2);
+  await page.evaluate(()=>scrollTo(0,0));
+  await snap('mutual');
+  await loc('#question').fill(privateText);
+  await click('.loveSampleLink');
+  await loc('.loveBoard').waitFor();
+  await snap('pairs');
+  assert.equal(await loc('.loveSlot').count(),6);
+  await click('[data-flip="1"]');
+  await click('.loveUndo');
+  assert.equal(await loc('.loveSlot img').count(),0);
+  if(width===1440) {
+    for(let i=0;i<6;i++) await loc('[data-flip="'+i+'"]').press('Enter');
+  } else await click('[data-all]');
+  assert.equal(await loc('.loveSlot img').count(),6);
+  assert.equal(await loc('.loveSlot img.inverted').count(),2);
+  await click('[data-all]');
+  await loc('.loveVerdict').waitFor();
+  const answers=new Set();
+  for (let i=0;i<3;i++) {
+    await loc('.lenses button').nth(i).click();
+    answers.add(await loc('.loveVerdict').textContent());
+    await loc('.loveFollow button').nth(1).click();
+    assert.match(await loc('.loveReply').textContent(),i===2?/new here/:/Saturday/);
+    await click('.loveReportDemo summary');
+    assert.equal(await loc('.loveReportDemo li').count(),7);
+    assert.equal(await loc('.loveSix form, #reportCheckout').count(),0);
+  }
+  assert.equal(answers.size,3);
+  await loc('.lenses button').first().click();
+  await loc('.loveFollow button').nth(1).click();
+  await page.evaluate(()=>scrollTo(0,0));
+  await snap('compare');
+  if ([390,1440].includes(width)) await loc('.loveSix').screenshot({path:out+'full-'+width+'.png'});
+  await click('.loveReturn');
+  assert.equal(await loc('#question').inputValue(),privateText);
+  await click('#loveClear');
+  await click('.loveChange');
+  await page.evaluate(()=>scrollTo(0,0));
+  if (width===1440) {
+    await loc('[data-action=love-prompt][data-focus=single]').first().click();
+    assert.match(await loc('#question').inputValue(),/connection/);
+    await click('#loveClear');
+    await click('.loveChange');
+  }
+  if (focus) {
+    const choice='[data-situation="'+focus+'"]';
+    await click(choice);
+    assert.equal(await loc('.loveSubject img').getAttribute('src'),'/love/'+focus+'.webp');
+    await page.evaluate(()=>scrollTo(0,0));
+    await snap('selected');
+    console.log('selected CTA',await bottom());
+    assert.ok(await bottom()<=height);
+    assert.equal(await loc('#question').inputValue(),'');
+    await loc('#question').fill(privateText);
+    await click('.loveChange');
+    await click(choice);
+    assert.equal(await loc('#question').inputValue(),privateText);
+  } else {
+    await click(mutual);
+    await loc('#reverse').uncheck({force:true});
+    await click('.loveChange');
+  }
+  // Deterministic fixture for visual comparisons. Keep all other randomness native.
+  await page.evaluate(()=>{
+    const ids=document.body.dataset.ids.split(',');
+    const original=crypto.getRandomValues.bind(crypto);
+    const target=['ace-of-wands','ten-of-swords','eight-of-pentacles'];
+    const hand=[...target,...ids.filter(x=>!target.includes(x))];
+    const values=ids.map(x=>Number(target.slice(0,2).includes(x)));
+    for(let i=ids.length-1;i>0;i--){
+      const j=ids.indexOf(hand[i]);values.push(j);
+      [ids[i],ids[j]]=[ids[j],ids[i]];
+    }
+    if(document.querySelector('#reverse').checked) crypto.getRandomValues=arr=>{
+      if(arr instanceof Uint32Array && arr.length===1 && values.length){arr[0]=values.shift();return arr}
+      return original(arr);
+    };
+  });
+  await click(primary);
+  const pick=()=>loc('[data-index="0"]').press('Enter');
+  await pick();
+  if (focus){
+    await snap('pick');
+    await click('.loveFocus summary');
+    assert.equal(await loc('.loveFocus p').textContent(),privateText);
+    await click('.loveEdit');
+    assert.equal(await loc('#question').inputValue(),privateText);
+    await click(primary);
+    assert.match(await loc('.progress').textContent(),/1 of 3/);
+  }
+  await pick();
+  await click('[data-action=undo-pick]');
+  await pick();await pick();
+  await click('[data-action=reveal]');
+  if(fail){await loc('[data-action=reload]').waitFor(); fail=false; await click('[data-action=reload]')}
+  await loc('.guidedTogether').waitFor();
+  await page.evaluate(()=>scrollTo(0,0));
+  await snap('result');
+  assert.equal(await loc('.summary.love3 a').count(),3);
+  assert.equal(await loc('.readingOffer').count(),1);
+  assert.equal(await loc('.loveFollow button').count(),3);
+  const followUps=new Set();
+  for(let i=0;i<3;i++) {
+    await loc('.loveFollow button').nth(i).click();
+    followUps.add(await loc('.loveReply').textContent());
+  }
+  assert.equal(followUps.size,3);
+  await loc('.loveFollow').screenshot({path:out+'follow-'+width+'.png'});
+  if(focus){
+    assert.match(await loc('.guidedTogether').textContent(),/Ace of Wands reversed.*Ten of Swords reversed.*Eight of Pentacles/);
+    assert.equal(await loc('.loveFocus p').textContent(),privateText);
+    assert.equal(await loc('#reportPrompt').inputValue(),'');
+    assert.ok(await loc('.useQuestion').isVisible());
+    await loc('.guidedTogether').screenshot({path:out+'reading-'+focus+'-'+width+'.png'});
+    await loc('.readingOffer').screenshot({path:out+'offer-'+width+'.png'});
+    await click('.useQuestion');
+    assert.equal(await loc('#reportPrompt').inputValue(),privateText);
+    await click('.clearQuestion');
+  } else {
+    assert.ok(await loc('.loveFocus').count()===0);
+    assert.ok(await loc('.useQuestion').isHidden());
+    assert.equal(await loc('.summary .reversed').count(),0);
+  }
+  await click('[data-action=save]');await click('[data-action=confirm-save]');
+  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('random-tarot:history:v1'))[0]);
+  assert.match(saved.key,/^v1\.love3(\.[a-z-]+~[ru]){3}$/);
+  assert.doesNotMatch(JSON.stringify(saved),/dating|partners|single|breakup|quiet weekend/);
+  assert.ok(!requests.some(x=>x.includes('quiet weekend')));
+  assert.ok(!await page.evaluate(()=>JSON.stringify([localStorage,sessionStorage,location.href]).includes('quiet weekend')));
+  const checkout=async()=>{
+    await loc('#reportEmail').fill('guest@example.com');
+    await click('#reportCheckout .primary');
+    await loc('#reportCheckout [role=alert]').waitFor();
+    const input=drafts.at(-1);
+    assert.equal(input.spread,'love3');assert.equal(input.hand.length,3);
+    assert.ok(!Object.hasOwn(input,'situation'));
+    return input.question;
+  };
+  assert.equal(await checkout(),'');
+  if (focus){
+    await click('.useQuestion');
+    assert.equal(await checkout(),privateText);
+  }
+  await click('[data-action=again]');
+  assert.equal(await loc('#question').inputValue(),'');
+  assert.ok(await loc('.loveStart').isVisible());
+  await page.goto(site+'/#reading='+saved.key);
+  await loc('.guidedTogether').waitFor();
+  assert.equal(await loc('.loveFocus,.readingOffer').count(),0);
+  await ctx.close();
+}
+assert.deepEqual(errors,[]);
+} finally { console.log('Unexpected requests / errors',errors.slice(0,6)); await browser.close(); }

@@ -6,7 +6,7 @@ import { reportPrice } from '../lib/report-price';
 import { spreads } from '../lib/model';
 
 const focus: Record<Spread, string> = {
-  love3: 'Connect your needs with the pattern in your reading and find words for a conversation.',
+  love3: 'Explore two ways forward with these three cards, words to try and a seven-day plan.',
   career3: 'See how your strength could help with the challenge you drew. Try a small change at work.',
   next3: 'Explore two ways to take your next step, with words to try and a seven-day plan for your situation.',
   money3: 'Reflect on a habit, a trade-off and one small change. No financial advice or predictions.',
@@ -151,6 +151,10 @@ function bindPersonalization(form: HTMLFormElement, question: string) {
   const clear = form.querySelector<HTMLButtonElement>('.clearQuestion')!;
   const count = form.querySelector<HTMLElement>('.focusCount')!;
   const added = form.querySelector<HTMLElement>('.focusAdded')!;
+  if (question && form.closest('[data-tool="love"]')) {
+    toggle.after(reuse);
+    reuse.classList.add('loveReuse');
+  }
   const sync = () => {
     const hasText = !!prompt.value.trim();
     reuse.hidden = !!prompt.value || !question;
@@ -179,7 +183,7 @@ function bindPersonalization(form: HTMLFormElement, question: string) {
     prompt.focus();
   };
   // Only an explicit action copies a free-reading question into the paid order.
-  reuse.onclick = () => replace(question);
+  reuse.onclick = () => { expand(true); replace(question); };
   clear.onclick = () => replace('');
   sync();
   return () => {

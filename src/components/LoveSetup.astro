@@ -1,0 +1,35 @@
+---
+import { language as ui } from '../lib/content';
+import { situations, topics } from '../lib/love-focus';
+interface Props { action: string }
+---
+<div id="setup" class="scene love themed guided" data-clarity-mask="true">
+  <div class="loveLayout">
+    <h1>Free <em>Love Tarot</em> Reading</h1>
+    <div class="loveStart">
+      <p class="loveIntro">What’s on your mind?</p>
+      <div role="group" aria-label="Choose a topic" class="loveChoices">
+        {topics.map(key => <button type="button" data-situation={key}>
+          <img src={'/love/' + key + '.webp'} width="640" height="360" alt="" />
+          <span><strong>{situations[key].title}</strong>{situations[key].topic}</span>
+        </button>)}
+      </div>
+      <button type="button" class="loveSkip">Skip &amp; draw 3 cards →</button>
+    </div>
+    <div class="loveAsk" hidden>
+      <button type="button" class="loveChange">← Change topic</button>
+      <div class="loveSubject"><img width="128" height="72" alt="" hidden /><h2 tabindex="-1"></h2></div>
+      <div class="loveComposer">
+        <textarea id="question" rows="3" maxlength="180" autocomplete="off" spellcheck="false"
+          aria-label="Your question (optional)" placeholder="Your question (optional)" aria-describedby="loveHelp"></textarea>
+        <div class="loveToolbar">
+          <span id="loveCount">0 / 180</span>
+          <button type="button" id="loveClear" hidden>Clear</button>
+          <label class="switch"><input type="checkbox" role="switch" id="reverse" checked /><span></span>{ui['draw.reversals']}</label>
+        </div>
+      </div>
+      <p id="loveHelp">Your topic guides the reading. Your note is for you only.</p>
+      <button class="btn primary" data-action="start" type="button"><i class="icon shuffle"></i>{Astro.props.action}</button>
+    </div>
+  </div>
+</div>

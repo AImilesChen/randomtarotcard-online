@@ -22,6 +22,7 @@ import type { Entry, Picked, Reading, Spread, ThemeReadings } from '../lib/model
 import type { Deck } from '../lib/content';
 import { validateGuides, type SingleGuide } from '../lib/one-card';
 import { loveReading, validateLove } from '../lib/love';
+import { loveSetup } from './love-setup';
 import { undoLastPick, readTogether } from '../lib/free-reading';
 import { pageOffset, browseDeck, selectedCard } from '../lib/generator';
 import { enableMeaningReturn, setupMeaningGuide } from './meaning';
@@ -86,6 +87,7 @@ setupAnalytics(() => {
   else if (tool || el('#library')) metric('tool_view', tool || 'library');
 });
 const question = el<HTMLInputElement | HTMLTextAreaElement>('#question');
+const love = tool === 'love' ? loveSetup(setup, el<HTMLTextAreaElement>('#question')) : undefined;
 const pickPositions: number[] = [];
 const yesTool = tool === 'yes-no';
 const freeReading = tool === 'free-reading';
@@ -124,7 +126,8 @@ if(import.meta.env.PUBLIC_REPORT_PILOT!=='1'){
     });
 
     // Only yield the corner when a control would actually be covered.
-    const controls = 'a[href],button,input,textarea,select,summary,[role="button"]';
+    const controls = 'a[href],button,input,textarea,select,summary,[role="button"]' +
+      (love ? ',.guidedTogether,.explanation,.loveFocus,#loveHelp,.readingOffer,.loveBoard,.loveReply,.loveVerdict,.loveReportDemo,.lovePickActions' : '');
     let observer: IntersectionObserver | undefined;
     const overlaps = new Set<Element>();
     const place = () => {
@@ -201,6 +204,8 @@ let pendingDelete = '',
   messageTimer = 0;
 const themeRequests = new Map<string, Promise<ThemeReadings>>();
 type Combined = {
+  opening?: string;
+  followUps?: string[][];
   together: string;
   action: string;
   check?: string;
@@ -236,7 +241,10 @@ async function loadContext(kind: keyof typeof contextUrls) {
       careerReading(cards, context, theme[cards[2].key][2]);
   }
   const context = validateLove(value, ids);
-  return (cards: {key: string, name: string}[]) => loveReading(cards, context);
+  const focused = love && (await import('../lib/love-situations')).focusedLove;
+  return (cards: {key: string, name: string}[]) => focused && love?.focus
+    ? focused(cards, context, love.focus, love.promptIndex)
+    : loveReading(cards, context);
 }
 function loadTheme(kind: Spread) {
   const layout = spreads[kind];
@@ -319,8 +327,10 @@ function show(markup: string, focus = true) {
   depth?.disconnect();
   endReplay();
   if (guidedTool) {
-    el('#guidedFocus').hidden = true;
-    el('#guidedFocus span').textContent = '';
+    if (!love) {
+      el('#guidedFocus').hidden = true;
+      el('#guidedFocus span').textContent = '';
+    }
     document.querySelectorAll<HTMLButtonElement>('.topicGuide [data-action$="-prompt"]').forEach(b => b.disabled = true);
   }
   setup.hidden = true;
@@ -341,6 +351,7 @@ function reset() {
   dialog.close();
   clearHash();
   if (question) question.value = '';
+  love?.reset();
   chosen = [];
   pickPositions.length = 0;
   pile = [];
@@ -374,7 +385,7 @@ function reset() {
     setMode(false);
     if (resumePick) setMode(true);
     if (!dialog.open) focusMode();
-  } else setup.querySelector<HTMLElement>('[data-action="start"]')?.focus({ preventScroll: true });
+  } else setup.querySelector<HTMLElement>(love ? '.loveChoices button' : '[data-action="start"]')?.focus({ preventScroll: true });
   scrollTo(0, 0);
 }
 function fresh(retry = 'retry-shuffle') {
@@ -476,7 +487,7 @@ function renderPicker() {
   const prompt = timeline ? 'Pick ' + (chosen.length + 1) + ' of 3 · ' + pickLabels(spread)[chosen.length] : generator || spread === 'one'
     ? 'Pick one card'
     : guidedPicks
-      ? `Pick card ${chosen.length + 1} of ${sizes[spread]} · ${pickLabels(spread)[chosen.length]}`
+      ? `Pick card ${chosen.length + 1} of ${sizes[spread]} · ${readingPosition(spread, chosen.length)}`
       : remaining === 1
         ? 'Choose one more card.'
         : `Choose ${remaining} more cards.`;
@@ -513,8 +524,11 @@ window.addEventListener('resize', () => {
 el('#reverse')?.addEventListener('change', () => {
   if (generator) metric('reversal_toggled', tool, 'one', pickMode ? 'pick' : 'random');
 });
+function readingPosition(kind: Spread, i: number) {
+  return kind === 'love3' && love?.current ? love.current.slots[i] : pickLabels(kind)[i];
+}
 function positionLabel(kind: Spread, i: number) {
-  const label = pickLabels(kind)[i];
+  const label = readingPosition(kind,i);
   if (kind !== 'money3' || i === 0) return label;
   return '<i class="fullPosition">' + label + '</i><i class="shortPosition">' + (i === 1 ? 'Trade-off' : 'One Step') + '</i>';
 }
@@ -529,10 +543,11 @@ function selectScreen(restoredIndex?: number) {
     .join('');
   const title = spreads[spread].title;
   const progress = timeline ? (ready ? 'Your three cards are ready.' : '') : `${chosen.length} of ${total} cards selected.`;
-  const reflection = guidedTool && !ready ? ' ' + prompts[guidedTool][chosen.length] : '';
+  const reflection = guidedTool && !ready ? ' ' + (love?.current?.picks ?? prompts[guidedTool])[chosen.length] : '';
   const undo = guidedPicks ? `<button class="undoPick" data-action="undo-pick" ${chosen.length ? '' : 'disabled'}>Undo Last Pick</button>` : '';
   show(
     `<section class="scene selecting"><h1>${title} Tarot Reading</h1>
+ ${love?.summary(true) ?? ''}
  ${total === 1 ? '' : '<p class="progress"' + (guidedTool ? '' : ' role="status"') + '>' + progress + reflection + '</p>'}
  <div class="slots ${spread}${timeline || 'readings' in spreads[spread] ? ' themed' : ''}">${slots}</div>
  ${ready && timeline ? '' : ready ? '<p class="ready"' + (guidedTool ? '' : ' role="status"') + '>' + (total === 1 ? 'Your card is in place.' : 'All your cards are in place.') + '</p>' : '<div id="choice"></div>'}
@@ -541,9 +556,10 @@ function selectScreen(restoredIndex?: number) {
  <button class="text" data-action="restart">Choose a Different Spread</button></section>`,
     !chosen.length && restoredIndex === undefined,
   );
+  love?.renderText(stage);
   if (!ready) renderPicker();
   if (guidedTool) el('#guidedStatus').textContent = timeline ? (ready ? progress : `Pick ${chosen.length + 1} of 3 · ${pickLabels(spread)[chosen.length]}.` + reflection) : ready ? progress + ' Ready to reveal.' :
-    progress + ' ' + pickLabels(spread)[chosen.length] + '.' + reflection;
+    progress + ' ' + readingPosition(spread, chosen.length) + '.' + reflection;
   if (restoredIndex !== undefined || chosen.length) {
     const next = el(ready ? '[data-action="reveal"]' : restoredIndex !== undefined ? `[data-index="${restoredIndex}"]` : '[data-index]');
     next.focus({ preventScroll: true });
@@ -788,10 +804,10 @@ function multi(r: Reading, panel: string, theme?: ThemeReadings, combined?: Comb
         const note = combined?.notes[i];
         // The third career sentence already appears in the exercise above.
         const text = note?.lead ?? theme![c.id + ':' + direction(c)][i];
-        const extra = note ? `<p>${note.scene}</p><em>${note.prompt}</em>` : '';
+        const extra = note ? (note.scene ? '<p>' + note.scene + '</p>' : '') + `<em>${note.prompt}</em>` : '';
         const back = note ? '<a class="jumpTopics" href="#cards-together">Back to the three cards ↑</a>' : '';
         return `<article id="pos-${i + 1}">${face(c)}
-          <div class="cardHeading"><b>${i + 1} / ${layout.slots[i]}</b><h2>${side(c).name}</h2>${display(c)}</div>
+          <div class="cardHeading"><b>${i + 1} / ${r.spread === 'love3' ? readingPosition(r.spread,i) : layout.slots[i]}</b><h2>${side(c).name}</h2>${display(c)}</div>
           <div class="explanation"><p>${text}</p>${extra}${detail(c)}${back}</div></article>`;
       }
       const p = data.positions.filter((pos) => pos.spread === r.spread)[i],
@@ -808,13 +824,13 @@ function multi(r: Reading, panel: string, theme?: ThemeReadings, combined?: Comb
   const sharedNote = r.spread === 'three' && source === 'shared' ? '<p class="timelineShared">Someone shared these cards with you. Their question is private.</p>' : '';
   const pairs = !combined && !theme && (r.spread === 'three' || r.spread === 'six') ? readTogether(r.cards.map(c => side(c))) : [];
   const connection = combined ? `<section class="guidedTogether" id="cards-together">
-    <h2>Your three cards together</h2><p>${combined.together}</p>
+    <h2>Your three cards together</h2>${combined.opening ? '<p class="loveOpening">' + combined.opening + '</p>' : ''}<p>${combined.together}</p>
     <h3>${r.spread === 'money3' ? 'Try this without spending' : r.spread === 'next3' ? 'One step you can take' : 'One thing to try'}</h3><p>${combined.action}</p>
     ${combined.check ? '<h3>' + (r.spread === 'money3' ? 'What to notice' : r.spread === 'next3' ? 'What to watch for' : 'What to look for') + '</h3><p>' + combined.check + '</p>' : ''}</section>`
     : guidedSpread(r.spread) ? '<p>Only the individual meanings loaded.</p>' + button('reload', 'Retry Combined Reading')
     : pairs.length ? `<section class="freeConnections"><h2>Reading your cards together</h2>
     ${pairs.map(([label, prompt]) => `<p><strong>${label}</strong> ${prompt}</p>`).join('')}${r.spread === 'three' ? '<p>The full timeline didn’t load. Your cards are still here.</p>' + button('reload', 'Retry Combined Reading') : ''}</section>` : '';
-  return `<h1>${heading}</h1>${sharedNote}<div class="summary ${r.spread}">${slots}</div>${connection}${panel}<div class="rows">${rows}</div>`;
+  return `<h1>${heading}</h1>${love?.summary(false) ?? ''}${sharedNote}<div class="summary ${r.spread}">${slots}</div>${connection}${panel}<div class="rows">${rows}</div>`;
 }
 async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLElement | null) {
   reading = r;
@@ -822,7 +838,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   selecting = false;
   if (guidedTool) el('#guidedStatus').textContent = '';
   const optionalText = from === 'own' ? question?.value.trim() ?? '' : '';
-  if (question) question.value = '';
+  if (question && !love) question.value = '';
   // The home route can also restore a saved reading from another tool.
   if (home && r.spread !== 'one') {
     const style = r.spread === 'daily' || r.spread === 'yes' ? r.spread : 'topic';
@@ -909,7 +925,8 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   const money = r.spread === 'money3';
   const keep = dayNote && from === 'saved' ? '' :
     button('save', signedIn() || dayNote ? 'Save to Readings' : u('history.save'), dayNote && from === 'own' ? 'primary' : '', 'bookmark');
-  const controls = `<div>${keep}${button('share', u('share.open'), '', 'share')}</div>`;
+  const privacyNote = love && (love.focus || optionalText) ? '<p class="lovePrivate">Saving and sharing include the cards and general reading only.</p>' : '';
+  const controls = privacyNote + `<div>${keep}${button('share', u('share.open'), '', 'share')}</div>`;
   const limit = money
     ? 'This reading is for reflection and entertainment. It can’t predict gains or losses or tell you how to manage your money.'
     : u('result.limit');
@@ -947,6 +964,11 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   show(`<section class="scene result${isGuided ? ' guidedResult' : ''}${r.spread === 'three' ? ' timelineResult' : ''}">${lead}${body}${r.cards.length > 1 ? compact : panel}
     <div class="actions">${guide ? '' : isGuided ? controls + next + '<a href="/tarot-spreads">Try Another Spread →</a>' : (dayNote && from === 'own') ? controls + next : next + controls}
     <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div>${privateOffer}</section>`);
+  love?.renderText(stage);
+  if (love && combined && r.spread === 'love3' && from === 'own') {
+    love.followUp(stage, combined.followUps ?? combined.notes.map((note, i) =>
+      [['What do I need?', 'What should I notice?', 'What could I try?'][i], note.scene + ' ' + note.prompt]));
+  }
   if (panel) clearOffer = bindOffer(stage, r, optionalText, tool, from === 'saved' ? savedEntry?.ref : undefined);
   if (daily && from==='own' && journalDay) {
     try {
@@ -1158,6 +1180,10 @@ document.addEventListener('click', (event) => {
     case 'love-prompt':
     case 'clear-prompt':
       if (!guidedTool || setup.hidden) break;
+      if (love) {
+        love.example(target);
+        break;
+      }
       endReplay();
       el('#guidedFocus span').textContent = target.dataset.action === 'clear-prompt' ? '' : target.textContent.trim();
       el('#guidedFocus').hidden = target.dataset.action === 'clear-prompt';
@@ -1167,7 +1193,7 @@ document.addEventListener('click', (event) => {
     case 'reading-top':
       if (setup.hidden) focusStage();
       else {
-        el(sixTool ? '.sixDeck' : guidedTool ? '.guidedDeck' : daily ? '.dailyBack' : yesTool ? '.answerCard' : '[name="spread"]:checked').focus({ preventScroll: true });
+        el(love ? '.loveStart:not([hidden]) button,.loveAsk:not([hidden]) .primary' : sixTool ? '.sixDeck' : guidedTool ? '.guidedDeck' : daily ? '.dailyBack' : yesTool ? '.answerCard' : '[name="spread"]:checked').focus({ preventScroll: true });
         scrollTo(0, 0);
       }
       break;
@@ -1180,7 +1206,41 @@ document.addEventListener('click', (event) => {
       }
       break;
     }
+    case 'love-sample': {
+      if (!love || selecting || setup.hidden) break;
+      show('<section class="scene" role="status">Opening the six-card example…</section>');
+      const pending = stage.firstElementChild;
+      void import('./love-sample').then(({ mountLoveSample }) => {
+        if (stage.firstElementChild !== pending) return;
+        mountLoveSample(stage, () => {
+          stage.replaceChildren();
+          stage.hidden = true;
+          setup.hidden = false;
+          document.querySelectorAll<HTMLButtonElement>('.topicGuide [data-action$="-prompt"]').forEach(b => b.disabled = false);
+          labelReadingTop('Back to the Cards ↑');
+          el('.loveStart:not([hidden]) button,.loveAsk:not([hidden]) .primary').focus({preventScroll:true});
+          scrollTo(0, 0);
+        });
+      }).catch(() => {
+        if (stage.firstElementChild === pending) show('<section class="scene">Couldn’t open the example. <button class="text" data-action="again">Start over</button></section>');
+      });
+      break;
+    }
+    case 'edit-love':
+      if (!love || !selecting || reading) break;
+      stage.hidden = true;
+      setup.hidden = false;
+      love.editing(true);
+      question.focus({ preventScroll: true });
+      scrollTo(0, 0);
+      break;
     case 'start':
+      if (love && selecting && !setup.hidden) {
+        love.editing(false);
+        selectScreen();
+        focusStage();
+        break;
+      }
       draw();
       break;
     case 'random':
@@ -1445,6 +1505,7 @@ if (daily) {
   tick();
 }
 window.addEventListener('pagehide', () => {
+  if (love) reset();
   clearOffer?.();
   if (question) question.value = '';
 });
@@ -1475,6 +1536,7 @@ if (singleDraw) {
   else window.addEventListener('load', idle, {once:true});
 }
 window.addEventListener('rtc-account-change',()=>{
+  if (love && (love.focus || question.value || selecting || reading || setup.hidden)) reset();
   if(daily || location.hash.startsWith('#saved=cloud-'))return location.reload();
   const saveLabel=document.querySelector('#stage [data-action="save"]')?.lastChild;
   if(saveLabel?.nodeType===Node.TEXT_NODE && signedIn())saveLabel.textContent='Save to Readings';
