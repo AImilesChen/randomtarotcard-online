@@ -535,25 +535,34 @@ function positionLabel(kind: Spread, i: number) {
 function selectScreen(restoredIndex?: number) {
   const total = sizes[spread],
     ready = chosen.length === total;
+  const loveReady = love && ready;
+  const pickedBack = loveReady ? '<span class="back"></span>' : '<span class="back filled">' + icon('check') + '</span>';
   const slots = pickLabels(spread)
     .map(
       (_, i) => `<div${guidedPicks && i === chosen.length ? ' aria-current="step"' : ''}>
- ${i < chosen.length ? '<span class="back filled">' + icon('check') + '</span>' : '<span class="slot">' + (i + 1) + '</span>'}<em>${positionLabel(spread, i)}</em></div>`,
+ ${i < chosen.length ? pickedBack : '<span class="slot">' + (i + 1) + '</span>'}<em>${positionLabel(spread, i)}</em></div>`,
     )
     .join('');
   const title = spreads[spread].title;
   const progress = timeline ? (ready ? 'Your three cards are ready.' : '') : `${chosen.length} of ${total} cards selected.`;
   const reflection = guidedTool && !ready ? ' ' + (love?.current?.picks ?? prompts[guidedTool])[chosen.length] : '';
   const undo = guidedPicks ? `<button class="undoPick" data-action="undo-pick" ${chosen.length ? '' : 'disabled'}>Undo Last Pick</button>` : '';
+  const revealButton = `<button class="btn primary" data-action="reveal" ${ready ? '' : 'disabled'}>${icon('sparkles')}Reveal My ${total === 1 ? 'Card' : 'Reading'}</button>`;
+  const topic = love?.current?.topic;
   show(
+    loveReady ? `<section class="scene selecting loveReady">
+ <h1>${title} Tarot Reading</h1>
+ ${topic ? '<p class="loveTopic">' + topic + '</p>' : ''}
+ <div class="slots love3 themed">${slots}</div>
+ ${revealButton}
+ ${undo}</section>` :
     `<section class="scene selecting"><h1>${title} Tarot Reading</h1>
  ${love?.summary(true) ?? ''}
  ${total === 1 ? '' : '<p class="progress"' + (guidedTool ? '' : ' role="status"') + '>' + progress + reflection + '</p>'}
  <div class="slots ${spread}${timeline || 'readings' in spreads[spread] ? ' themed' : ''}">${slots}</div>
  ${ready && timeline ? '' : ready ? '<p class="ready"' + (guidedTool ? '' : ' role="status"') + '>' + (total === 1 ? 'Your card is in place.' : 'All your cards are in place.') + '</p>' : '<div id="choice"></div>'}
  ${undo}
- <button class="btn primary" data-action="reveal" ${ready ? '' : 'disabled'}>${icon('sparkles')}Reveal My ${total === 1 ? 'Card' : 'Reading'}</button>
- <button class="text" data-action="restart">Choose a Different Spread</button></section>`,
+ ${love ? '' : revealButton + '<button class="text" data-action="restart">Choose a Different Spread</button>'}</section>`,
     !chosen.length && restoredIndex === undefined,
   );
   love?.renderText(stage);
@@ -562,6 +571,7 @@ function selectScreen(restoredIndex?: number) {
     progress + ' ' + readingPosition(spread, chosen.length) + '.' + reflection;
   if (restoredIndex !== undefined || chosen.length) {
     const next = el(ready ? '[data-action="reveal"]' : restoredIndex !== undefined ? `[data-index="${restoredIndex}"]` : '[data-index]');
+    if (loveReady) scrollTo({ top: 0, behavior: 'instant' });
     next.focus({ preventScroll: true });
     if (guidedPicks) next.scrollIntoView({ block: 'nearest' });
   }

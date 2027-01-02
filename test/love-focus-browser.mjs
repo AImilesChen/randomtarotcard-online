@@ -137,6 +137,7 @@ for (const [width,height,focus] of [[1440,900,'thoughts'],[390,844,'repair'],[36
   await click(primary);
   const pick=()=>loc('[data-index="0"]').press('Enter');
   await pick();
+  assert.equal(await loc('.topicGuide nav:visible, [data-action=reveal], [data-action=restart]').count(),0);
   if (focus){
     await snap('pick');
     await click('.loveFocus summary');
@@ -148,10 +149,31 @@ for (const [width,height,focus] of [[1440,900,'thoughts'],[390,844,'repair'],[36
   }
   await pick();
   await click('[data-action=undo-pick]');
-  await pick();await pick();
+  await pick();
+  if (width === 1280 || width === 390) await click('[data-index="0"]');
+  else await pick();
+  const ready=loc('.loveReady');
+  await snap('ready');
+  assert.equal(await ready.locator('.slots .back').count(),3);
+  assert.equal(await ready.locator('.slots em').count(),3);
+  assert.equal(await ready.locator('.filled,.progress,.ready,.loveEdit,.check').count(),0);
+  assert.equal(await ready.locator('.loveTopic').count(),focus ? 1 : 0);
+  assert.ok(!(await ready.innerText()).includes(privateText));
+  assert.equal(await loc('.topicGuide nav:visible').count(),0);
+  assert.deepEqual(await ready.locator('button').evaluateAll(bs=>bs.map(b=>b.dataset.action)),['reveal','undo-pick']);
+  assert.ok(await loc('[data-action=reveal]').evaluate(b=>b===document.activeElement));
+  assert.ok(await ready.evaluate(e=>e.querySelector('.primary').getBoundingClientRect().top -
+    e.querySelector('.slots').getBoundingClientRect().bottom >= 23));
+  assert.ok(await loc('.undoPick').evaluate(b=>b.getBoundingClientRect().bottom<=innerHeight));
+  assert.match(await loc('#guidedStatus').textContent(),/Ready to reveal/);
+  await click('[data-action=undo-pick]');
+  assert.match(await loc('.progress').textContent(),/2 of 3/);
+  assert.ok(await loc('[data-index="0"]').evaluate(b=>b===document.activeElement));
+  await pick();
   await click('[data-action=reveal]');
   if(fail){await loc('[data-action=reload]').waitFor(); fail=false; await click('[data-action=reload]')}
   await loc('.guidedTogether').waitFor();
+  assert.ok(await loc('.topicGuide nav').isVisible());
   await page.evaluate(()=>scrollTo(0,0));
   await snap('result');
   assert.equal(await loc('.summary.love3 a').count(),3);
