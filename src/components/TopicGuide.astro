@@ -28,6 +28,8 @@ const examplesByTopic = {
   next: [
     { ids: ['two-of-swords','page-of-cups','temperance'], reversed: -1 },
     { ids: ['seven-of-cups','eight-of-pentacles','three-of-pentacles'], reversed: 0 },
+    { ids: ['ace-of-pentacles','nine-of-wands','five-of-cups'], reversed: -1 },
+    { ids: ['six-of-pentacles','four-of-pentacles','three-of-cups'], reversed: 1 },
   ],
   money: [
     { ids: ['seven-of-cups', 'four-of-pentacles', 'temperance'], reversed: 1 },
@@ -46,6 +48,10 @@ const moneyKeys = ['impulse','subscriptions','everyday','friends','purchase','mo
 const moneyExamples = ['subscriptions','friends','purchase','gifts','saving'] as const;
 const careerKeys = ['search','interview','promotion','direction','stress','team','change','business'] as const;
 const rewrites = questions.items.pop()!;
+const nextKeys = ['general','love','career','money'];
+if (name === 'next' && (questions.items.length !== nextKeys.length || questions.items.some(items => items.length !== 7) ||
+  examples.items.length !== illustrations.length || examples.items.some(items => items.length !== 7)))
+  throw new Error('Check next step questions and illustrated spreads');
 if (name === 'money' && (questions.items.length !== moneyKeys.length || questions.items.some(items => items.length !== 4) || examples.items.length !== illustrations.length))
   throw new Error('Check money topics and examples');
 if (name === 'career' && (questions.items.length !== careerKeys.length || questions.items.some(items => items.length !== 4) || examples.items.length !== illustrations.length))
@@ -54,7 +60,7 @@ if (name === 'love' && (questions.items.length !== situationKeys.length ||
     questions.items.some(([heading, ...items], i) => heading !== loveSituations[situationKeys[i]].label || items.length !== 3)))
   throw new Error('Match each love situation to three example questions');
 ---
-<div class="topicGuide">
+<div class:list={['topicGuide', name === 'next' && 'nextGuide']}>
   <nav aria-label={layout.title + ' reading guide'}>
     <a class="jumpTopics" href={'#' + name + '-questions'}>Questions</a>
     <a class="jumpTopics" href={'#' + name + '-examples'}>Examples</a>
@@ -89,7 +95,7 @@ if (name === 'love' && (questions.items.length !== situationKeys.length ||
     <p class="guidedIntro">{questions.text[0]}</p>
     <div class="guidedGrid">{questions.items.map(([heading, ...list], index) => (
       <div><h3>{heading}</h3>
-        {list.map((prompt, i) => <button type="button" data-focus={name === 'love' ? situationKeys[index] : name === "career" ? careerKeys[index] : name === "money" ? moneyKeys[index] : undefined} data-prompt={name === 'love' || name === 'career' || name === 'money' ? i : undefined} data-action={name + '-prompt'}>{prompt}</button>)}
+        {list.map((prompt, i) => <button type="button" data-focus={name === 'love' ? situationKeys[index] : name === "career" ? careerKeys[index] : name === "money" ? moneyKeys[index] : nextKeys[index]} data-prompt={name === 'love' || name === 'career' || name === 'money' ? i : undefined} data-action={name + '-prompt'}>{prompt}</button>)}
       </div>
     ))}</div>
     <div class="guidedRewrites">

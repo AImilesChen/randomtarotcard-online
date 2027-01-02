@@ -25,7 +25,7 @@ export function readingOffer(spread: Spread, firstCard: string, area?:keyof type
   const count = spreads[spread].slots.length;
   const label = ['','One-card','','Three-card','','','Six-card'][count];
   const topic = spread === 'six' ? 'personal' : spread;
-  const title = spread === 'six' ? 'Explore Both Paths Before You Decide' : spread === 'three' ? 'Explore Two Possible Futures' : spread === 'daily' ? 'Your Personal 7-Day Tarot Report' : angle ? `Your ${angle.report} Report` : count === 1 ? 'Go deeper with ' + firstCard : 'Your ' +
+  const title = spread === 'next3' ? 'Turn Your Reading Into a 7-Day Action Plan' : spread === 'six' ? 'Explore Both Paths Before You Decide' : spread === 'three' ? 'Explore Two Possible Futures' : spread === 'daily' ? 'Your Personal 7-Day Tarot Report' : angle ? `Your ${angle.report} Report` : count === 1 ? 'Go deeper with ' + firstCard : 'Your ' +
     spreads[spread].title + ' Report';
   const sample = '/six-card-report#' + topic + '/read';
   const attrs = 'target="_blank" rel="noopener noreferrer"';
@@ -156,7 +156,7 @@ function bindPersonalization(form: HTMLFormElement, question: string) {
   const count = form.querySelector<HTMLElement>('.focusCount')!;
   const added = form.querySelector<HTMLElement>('.focusAdded')!;
   const dailyPrompt=form.closest('[data-tool="daily"]')?.querySelector<HTMLTextAreaElement>('#dailyPrompt');
-  if (dailyPrompt || (question && form.closest('[data-tool="love"],[data-tool="career"],[data-tool="three-card"],[data-tool="six-card"]'))) {
+  if (dailyPrompt || (question && form.closest('[data-tool="love"],[data-tool="career"],[data-tool="three-card"],[data-tool="six-card"],[data-tool="next"]'))) {
     toggle.after(reuse);
     reuse.classList.add('loveReuse');
   }

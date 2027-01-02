@@ -21,6 +21,7 @@ const text = blocks(copy);
 const theme = themeFor(name);
 const layout = theme ?? (name === 'six-card' ? 'six' : 'three');
 const timeline = name === 'three-card';
+const next = name === 'next';
 const decision = name === 'six-card';
 const guided = !!theme || timeline || decision;
 const positions = pickLabels(layout);
@@ -36,18 +37,18 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
         <span class="drawPrompt">{page.primary_action}</span>
       </button>
     </div>
-  ) : timeline || decision ? (
+  ) : timeline || decision || next ? (
     <div id="setup" class:list={['scene guided themed', name]} data-clarity-mask="true">
-      <h1>{decision ? 'Six-Card' : 'Three-Card'} <em>Tarot</em> Reading</h1>
+      {next ? <h1>Free <em>Next Step Tarot</em> Reading</h1> : <h1>{decision ? 'Six-Card' : 'Three-Card'} <em>Tarot</em> Reading</h1>}
       <p class="lead">{text[1]}</p>
       <div class="timeLayout">
         <button class:list={['guidedDeck',decision && 'sixDeck']} type="button" data-action="start" aria-label={decision ? 'Shuffle the deck to pick six cards' : 'Shuffle the deck to pick three cards'}>
           {positions.map(s => <span><span class="back"></span><em>{s}</em></span>)}
         </button>
         <div class="timeTools">
-          <label for="question">{decision ? 'What are you deciding?' : 'What’s on your mind?'} <span>(optional)</span></label>
+          <label for="question">{next ? 'What should I do next?' : decision ? 'What are you deciding?' : 'What’s on your mind?'} <span>(optional)</span></label>
           <textarea id="question" rows="3" maxlength="300" autocomplete="off" spellcheck="false"
-            placeholder={decision ? 'What should I consider before making this decision?' : 'What pattern am I ready to change?'} aria-describedby="timeHint"></textarea>
+            placeholder={next ? 'I feel stuck. What could I try today?' : decision ? 'What should I consider before making this decision?' : 'What pattern am I ready to change?'} aria-describedby="timeHint"></textarea>
           <div role="group" aria-label="Reading focus">
             {['General','Love','Career','Money'].map((label,i) =>
               <button type="button" data-lens={label.toLowerCase()} aria-pressed={i===0?'true':'false'}>{label}</button>)}

@@ -79,7 +79,7 @@ for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
   assert.deepEqual(new Set(hrefs(footer)), new Set(footerPages), route);
   assert.equal(footer.match(/<nav /g)?.length, 4);
   assert.equal(footer.includes('id="analytics"'), footer.includes('id="privacy-settings"'), route);
-  assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card','/six-card-report','/love-tarot','/career-tarot','/daily-tarot','/three-card-tarot','/six-card-tarot'].includes(route), route);
+  assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card','/six-card-report','/love-tarot','/career-tarot','/daily-tarot','/three-card-tarot','/six-card-tarot','/next-step-tarot'].includes(route), route);
   assert.equal(footer.match(/data-action="history"/g)?.length, 1);
   for (const id of ['nav-tools','mobile-links']) {
     assert.ok(header.includes('popovertarget="' + id + '"'), route);
@@ -199,7 +199,7 @@ for (const [route, html] of pages) {
     assert.equal(html.split('class="faq"')[1].match(/<summary[ >]/g)?.length, 8);
     assert.match(html, /id="compare-spreads"/);
     assert.match(html, /data-action="reading-top"/);
-  } else if (route === '/love-tarot' || route === '/career-tarot' || route === '/daily-tarot' || route === '/three-card-tarot' || route === '/six-card-tarot') {
+  } else if (route === '/love-tarot' || route === '/career-tarot' || route === '/daily-tarot' || route === '/three-card-tarot' || route === '/six-card-tarot' || route === '/next-step-tarot') {
     assert.ok(html.includes('data-private-tool="' + route.slice(1,-6) + '"'));
     assert.doesNotMatch(html, /ahrefs-tag|id="analytics"|id="privacy-settings"|analytics\.ahrefs|clarity\.ms|googletagmanager/);
   } else {
@@ -333,9 +333,17 @@ assert.equal([...pages.values()].filter(html => html.includes('/spreads.')).leng
 const next = mainContent(pages.get('/next-step-tarot'));
 assert.match(next, /data-tool="next"/);
 assert.equal(next.match(/class="back"/g)?.length, 3);
-assert.equal(next.match(/data-action="next-prompt"/g)?.length,9);
-assert.equal(next.match(/id="next-example-\d+"/g)?.length,2);
-assert.equal(next.match(/<summary[ >]/g)?.length,8);
+assert.equal(next.match(/data-action="next-prompt"/g)?.length,24);
+assert.equal(next.match(/id="next-example-\d+"/g)?.length,4);
+assert.equal(next.match(/<summary[ >]/g)?.length,14);
+assert.equal(next.match(/data-lens=/g)?.length,4);
+assert.match(next, /id="question"[^>]*maxlength="300"/);
+assert.doesNotMatch(next,/See example questions/);
+const nextGuide = next.split('<div class="more">')[1];
+const wordsNext = nextGuide.replace(/<[^>]*>|&[a-z]+;/g,' ').match(/[a-z]+(?:[’'-][a-z]+)*/gi).length;
+console.log('Next Step guide words',wordsNext);
+assert.ok(wordsNext>=4000 && wordsNext<=4800);
+assert.equal(nextGuide.split('id="next-meanings"')[1].split('</section>')[0].match(/<img /g)?.length,12);
 assert.ok(mainContent(home).includes('href="/next-step-tarot"'));
 assert.ok(mainContent(pages.get('/three-card-tarot')).includes('href="/next-step-tarot"'));
 assert.equal(read('dist/next-readings.json'),read('public/next-readings.json'));

@@ -1,6 +1,6 @@
 # Free Next Step Tarot Reading
 
-Pick three cards for your situation, an action and a possible outcome.
+Find one practical step you can take today.
 
 **Shuffle & Pick 3 Cards**
 
@@ -54,17 +54,9 @@ Keep your question on your side of the exchange. You can offer a time, make room
 
 ## What Should I Do Next? Questions to Try
 
-Choose a question to bring it back to the deck. It stays on this page while you get ready. Example questions help you focus and do not change the draw or the free meanings.
+Pick a question to put it in the box above. You can edit it before you shuffle. The topic shapes the examples in your reading. The words you type are a private reminder for you.
 
-### Starting a conversation
-
-How could I reopen a conversation after a disagreement?
-
-What would help me ask for a little more time?
-
-How could I say what I need without speaking for someone else?
-
-### Getting unstuck
+### General
 
 What is the smallest version of this idea I could try?
 
@@ -72,13 +64,53 @@ What could I do while I wait for an answer?
 
 Which part of my routine deserves a fresh look?
 
-### Learning from an attempt
-
 What could I change before trying again?
+
+What might help me recognize when I have done enough?
+
+How could I make tomorrow morning easier?
+
+### Love
+
+How could I reopen a conversation after a disagreement?
+
+How could I say what I need without speaking for someone else?
+
+What would help me ask for a little more time?
+
+What could I learn from our last exchange?
+
+How can I respect the space we agreed to take?
+
+What would make a first meeting feel comfortable for me?
+
+### Career
 
 How could I ask for feedback I can use?
 
-What might help me recognize when I have done enough?
+What could I show someone before the project is finished?
+
+How can I prepare for a difficult meeting?
+
+Which skill could I demonstrate in an interview?
+
+What would help me clarify a new responsibility?
+
+How can I explain why a deadline feels tight?
+
+### Money
+
+What feeling tends to come just before an impulse purchase?
+
+How could I suggest a simpler plan with friends?
+
+What does giving a generous gift mean to me?
+
+Which part of a shared routine feels unfair?
+
+What makes it hard to talk about everyday costs?
+
+How can I notice the difference between wanting something and wanting a break?
 
 ### Make a question easier to use
 
@@ -88,7 +120,7 @@ Will my idea succeed? → How could I test the part I know least about?
 
 When will this get easier? → What could I simplify the next time I do it?
 
-## Two Worked Examples of a Next Step Reading
+## Four Worked Examples of a Next Step Reading
 
 ### The message sitting in drafts
 
@@ -118,6 +150,34 @@ A single test cannot tell you whether a whole booklet will be popular. It can te
 
 “Would you point to the place where you would turn left?”
 
+### A new opportunity in an already full week
+
+Your manager offers you the chance to train a new colleague. You like teaching and would love to do more of it. The last time you helped someone get started, you spent your evenings catching up with your own work. What could you ask before you answer?
+
+A hand holds a single coin above a garden. You can describe the opportunity in concrete terms. Think about the part you would most enjoy demonstrating. A first session on handling a real customer question might be a better fit than writing an entire training manual.
+
+The bandaged figure has good reason to remember the last encounter. Bring your old calendar to the conversation. Find one task that took longer than expected and ask who would cover it on a training day.
+
+Three cups lie on the ground and two stand behind the figure. You might be disappointed to discover there is no time for a full program. Once you have heard the limits, listen for the part of the invitation that is still open.
+
+A useful result could be a much smaller role, or a clear reason to decline. Either way, you now have a question the two of you can answer together. You can leave the larger question of where your career is going for another day.
+
+“Could I lead the first session on Thursday if someone else takes the morning calls?”
+
+### An invitation that has become hard to accept
+
+Dinner with friends used to be the best part of your month. Lately the group has been choosing places where you feel uncomfortable about the cost. You want to see everyone, but you keep putting off your reply. How could you bring up a different plan?
+
+One person holds the scales while others wait to receive something. Who gets to suggest where the group meets? If the same friend always makes the reservation, they may have no idea that anyone wants a change.
+
+Turn the picture upside down and notice how much effort it would take to keep hold of every coin. You might be holding tightly to the idea that you need a perfect excuse. Try saying what you would enjoy without sharing any private figures.
+
+The three people lift their cups together. The moment you most want to keep might be the half hour after dinner when everyone lingers to talk. What other setting would leave room for that?
+
+Test the idea with a friend who likes planning things. Notice whether the conversation gives you a way to join in comfortably. If the group keeps the reservation, you still have the option of inviting someone for a walk on a different day.
+
+“I’d love a long catch-up. Would anyone like to bring lunch to the park this Sunday?”
+
 ## How a Card Changes with Its Position
 
 ### The Fool
@@ -144,6 +204,30 @@ Two demands may need to share a limited stretch of time. In the middle position,
 
 Time alone can be a description, an experiment or an effect. Have you been thinking about this on your own for a while? Would ten quiet minutes help? After trying a change, do you need a little distance to understand what happened?
 
+### Ace of Pentacles
+
+In the first position, look for something tangible that has just become available. It could be a spare key, an hour in a workshop or a first invitation. In the middle, make one small use of it. At the end, notice what you can now hold in your hands. A rough sketch might be the first evidence that the idea fits the space you have.
+
+### Nine of Wands
+
+An old difficulty may explain why you are on guard at the start. As an action, the figure leaning on a staff invites you to find some support before another long shift. As an outcome, ask what your caution cost you. Did preparing for the familiar problem leave enough attention for what was different this time?
+
+### Five of Cups
+
+The spilled cups give you a place to name a disappointment. If this is the action card, let yourself describe the loss before looking for anything useful in it. If it closes the spread, take a second look at what remains possible. A canceled class might leave you with the phone number of someone who also wants to practice.
+
+### Six of Pentacles
+
+Look at who holds the scales. In the first position, consider who decides how help is given. In the second, ask the person doing the task what kind of help they would welcome. In the third, notice whether the arrangement felt fair to both people. You may learn that a quiet hour was more useful than an extra pair of hands.
+
+### Four of Pentacles
+
+A protective habit may have a history worth remembering. In the action position, decide what needs to stay private during a conversation. If the card is reversed, try loosening one rule you set for yourself. At the end, check whether keeping that boundary made it easier to participate or left you feeling cut off from something you wanted.
+
+### Three of Cups
+
+A group of friends can be part of the situation, a source of ideas or a sign that a change is working. In the middle position, invite one person to share a small success. In the last, pay attention to who had a chance to join in. Did someone who usually does the organizing get to enjoy the occasion too?
+
 ## What If the Action and Outcome Seem to Disagree?
 
 Imagine drawing the Knight of Wands for action and the Four of Swords for the possible outcome. One figure looks ready to charge. The other is lying still. It is easy to read the pair as competing instructions and reach for another card.
@@ -159,6 +243,36 @@ In a [past, present and future spread](/three-card-tarot), the middle card descr
 If you are weighing two substantial commitments, the [six-card decision spread](/six-card-tarot) gives hope, fear, support and obstacles separate places. To compare all the layouts, visit [Tarot Spreads](/tarot-spreads).
 
 When you finish, save the reading if you want to revisit it. Before opening it again, try to recall what happened in your own words. You might remember a small change that has very little to do with the cards. Keep that observation. It came from your experience.
+
+## How to Read the Three Cards Together
+
+Start with the first two pictures. Imagine the person in the first card walking into the scene on the second. What would they need to put down, pick up or ask for? If you are new to tarot, this little exercise gives you a way to connect the cards before you look up any meanings.
+
+Take the Ten of Wands followed by the Magician. One person has both arms full. The other has a table with several tools laid out in reach. Imagine carrying all those branches to the table. Where would you put them? The contrast might bring to mind the way you try to answer every message while preparing a presentation. You could close the inbox for the ten minutes it takes to rehearse the opening.
+
+Now swap the cards. The Magician starts with a choice of tools. The Ten of Wands in the action position could invite you to gather the loose ends of a job and carry them the last few feet. You might put the slides, notes and meeting link in one place so someone else can open the session. The same pair has given you a different task.
+
+Bring in the last card. Suppose it is the Page of Swords. The figure looks over one shoulder, alert to something outside the picture. In the first version, listen for a question from the audience that your rehearsal helped you answer. In the second, ask the person opening the meeting which detail they still had to look for. The answer gives you a way to judge the usefulness of your step.
+
+## When the Best Next Step Is to Wait
+
+Waiting can mean several things. You might be giving someone the time they asked for, taking a break after a difficult conversation or postponing a task because you do not know where to start. Try finishing the sentence “I’m waiting for…” with something you would recognize if it happened.
+
+Suppose you sent a draft on Monday and your colleague promised comments by Friday. The Hanged Man in the middle could suggest seeing the work through their eyes. Put the draft aside and read the instructions you sent with it. Could they tell whether you wanted a careful edit or a quick opinion on the opening?
+
+If the request was clear, you may have finished your part for now. Set a point to check back after the agreed time. If you discover an unclear instruction, make a note for your next request. A second message today might just give the other person more to read.
+
+When someone has asked for no contact, the decision about sending a message is already settled. Choose something you can do independently. You might write an unsent letter or make a plan with a friend. For more ways to frame a relationship question, explore [Love Tarot](/love-tarot).
+
+## A One-Day Experiment for Your Reading
+
+Give the action a place in your day. “I’ll be more confident” is hard to put on a calendar. “I’ll ask one question before our team meeting ends” gives you a moment to recognize. If you want to explore the wider situation first, [Career Tarot](/career-tarot) offers readings about interviews, team dynamics and changes at work.
+
+Before you begin, write down what you expect to happen. For example, you might expect that asking about a deadline will slow the meeting down. Make room for a surprise by deciding what evidence would change your mind. Someone else might have the same question.
+
+Afterward, describe the exchange in plain language. “I asked which draft was due on Friday. Two people had different dates in their calendars. We agreed to check the invitation.” That short account gives you more to work with than a score out of ten for confidence.
+
+Come back tomorrow and pick one detail to carry forward. Maybe asking early would have saved the group some time. Maybe writing the question down helped you ask it at all. Keep the part you could use again and let the rest of the experiment end.
 
 ## Next Step Tarot FAQ
 
@@ -176,7 +290,7 @@ A reversal can change the scale or direction of an experiment. The upright Eight
 
 ### Do I have to type my question?
 
-No. Keep it in mind or select an example. Free readings use the cards, their order and orientation. If you choose a personal report, you can add an optional question in the purchase form. Leave out names and private details.
+No. You can keep it in mind or edit an example. The free reading uses your chosen topic, cards, order and orientations. It does not interpret your typed question. You can choose to copy it into the optional personal report form. Leave out names and private details.
 
 ### Can I use this spread with my own deck?
 
@@ -193,3 +307,27 @@ You can set it aside. Try describing the part that does not fit. A suggestion to
 ### How soon should I draw again?
 
 Give the first step enough time to produce something you can observe. A ten-minute practice session might tell you something today. A change to a weekly routine could take longer. You can return to a saved reading without drawing new cards.
+
+### Which card matters most if I only have a few minutes?
+
+Start with the action in the middle. Read it as a suggestion you can adjust. Then glance at the first card to see whether the suggestion fits the situation. Before you leave, pick one detail from the third card that you could recognize later today.
+
+### Can I ask a yes or no question?
+
+You can, although this spread works best when you leave room for an action. Try changing “Should I apply?” to “What could I find out about the role before applying?” For a short answer with a reason, try [Yes or No Tarot](/yes-or-no-tarot).
+
+### What if all three cards are reversed?
+
+Read each in its own position. A reversed situation might bring up something you have overlooked. A reversed action could suggest practicing in private. A reversed outcome might point to a change in how you feel about the task. Three reversals do not add up to a verdict.
+
+### Can I ask about spending habits?
+
+Yes. Focus on a moment you remember, such as putting something in your basket after a difficult day. Ask how you might notice the feeling a little earlier. For questions about everyday habits and shared expectations, try [Money Tarot](/money-tarot). Keep account details private.
+
+### What if two actions both sound useful?
+
+Try the one that will teach you something about the other. If you are torn between rehearsing a talk and rewriting it, read the opening aloud once. You might hear exactly which sentence needs work. Stop there and decide whether the longer rewrite is still worth doing.
+
+### How is this different from a daily card?
+
+A [daily tarot card](/daily-tarot) gives you one idea to revisit during the day. A next step reading starts with a situation you want to move forward. It gives you three separate places to look at what is happening, what you might try and how to review it.

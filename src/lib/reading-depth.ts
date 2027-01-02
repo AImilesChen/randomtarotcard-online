@@ -9,7 +9,7 @@ export type BaseReading = {
 };
 
 export type Depth = {
-  headline:string; tension:string; overview:string[]; connection:string[]; pairTitles?:string[]; pattern?:string; step:string; offer:string;
+  headline:string; tension:string; overview:string[]; connection:string[]; pairTitles?:string[]; pattern?:string; avoid?:string; step:string; offer:string;
 };
 
 // Only bundled editorial text and validated card keys enter the HTML renderer.

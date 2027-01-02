@@ -103,7 +103,8 @@ const freeReading = tool === 'free-reading';
 const timeline = tool === 'three-card';
 const guidedTool = timeline ? 'three' : themeFor(tool);
 const sixTool = tool === 'six-card';
-const focusedSpread = timeline || sixTool;
+const nextTool = tool === 'next';
+const focusedSpread = timeline || sixTool || nextTool;
 const guidedPicks = freeReading || sixTool || !!guidedTool;
 const prompts = {
   three: ['What shaped this situation?', 'What can you notice or influence now?', 'Where might this pattern lead?'],
@@ -122,7 +123,10 @@ const home = tool === 'home',
 type TimelineFocus = import('../lib/timeline').TimelineFocus;
 let timeFocus: TimelineFocus = 'general';
 if (daily || focusedSpread) {
-  const placeholders:Record<string,string> = sixTool ? {
+  const placeholders:Record<string,string> = nextTool ? {
+    general:'I feel stuck. What could I try today?', love:'How could I reopen a difficult conversation?',
+    career:'What could I do while I wait for feedback?', money:'How could I handle the pressure to spend?'
+  } : sixTool ? {
     general:'What should I consider before making this decision?', love:'Should I give this relationship another chance?',
     career:'Should I accept this new opportunity?', money:'What is influencing my spending decisions?'
   } : timeline ? {
@@ -157,7 +161,7 @@ if(import.meta.env.PUBLIC_REPORT_PILOT!=='1'){
 
     // Only yield the corner when a control would actually be covered.
     const controls = (daily ? '.dayText,.dayInsight,#tonight,.readingOffer,' : '') + 'a[href],button,input,textarea,select,summary,[role="button"]' +
-      (guidedTopic || focusedSpread ? ',.guidedTogether,.timeQuery,#timeHint,.sixGuide p,.timePick .slots,.freeConnections,.readingConnect,.explanation,.loveFocus,#loveHelp,.readingOffer,.loveBoard,.loveReply,.loveVerdict,.loveReportDemo,.lovePickActions' : '');
+      (guidedTopic || focusedSpread ? ',.nextGuide p,.nextResult .summary,.guidedTogether,.timeQuery,#timeHint,.sixGuide p,.timePick .slots,.freeConnections,.readingConnect,.explanation,.loveFocus,#loveHelp,.readingOffer,.loveBoard,.loveReply,.loveVerdict,.loveReportDemo,.lovePickActions' : '');
     let observer: IntersectionObserver | undefined;
     const overlaps = new Set<Element>();
     const place = () => {
@@ -251,17 +255,17 @@ async function loadTimeline() {
   return (cards: Picked[], deck: Deck) => deepenTimeline(cards, deck, context, guides,
     timeline && source === 'own' ? timeFocus : 'general');
 }
-const contextUrls = { next3: '/next-context.json', career3: '/career-context.json', money3: '/money-context.json', love3: '/love-context.json' };
+const contextUrls = { next3: '/single-readings.json', career3: '/career-context.json', money3: '/money-context.json', love3: '/love-context.json' };
 const guidedSpread = (kind: Spread): kind is keyof typeof contextUrls => Object.hasOwn(contextUrls, kind);
 async function loadContext(kind: keyof typeof contextUrls) {
+  if (kind === 'next3') {
+    const [{ nextReading }, guides] = await Promise.all([import('../lib/next'), loadSingles()]);
+    return (cards: {key:string, name:string}[], theme:ThemeReadings) =>
+      nextReading(cards, theme, data.sides, guides, nextTool && source === 'own' ? timeFocus : 'general');
+  }
   const response = await readingFile(contextUrls[kind], AbortSignal.timeout(6500));
   if (!response.ok) throw Error('Spread notes unavailable');
   const value = await response.json();
-  if (kind === 'next3') {
-    const { nextReading, validatePictures } = await import('../lib/next');
-    const pictures = validatePictures(value, ids);
-    return (cards: {key: string, name: string}[], theme: ThemeReadings) => nextReading(cards,theme,data.sides,pictures);
-  }
   if (kind === 'money3') {
     const [{ validateMoney, moneyReading, focusedMoney }, enrich] = await Promise.all([
       import('../lib/money'), moneyGuide ? import('../lib/money-depth') : undefined,
@@ -550,7 +554,7 @@ function renderPicker() {
     })
     .join('');
   const remaining = sizes[spread] - chosen.length;
-  const prompt = guidedTopic ? (remaining === 3 ? 'Pick 3 Cards' : remaining === 2 ? 'Pick 2 More Cards' : 'Pick Your Last Card') : timeline ? 'Pick ' + (chosen.length + 1) + ' of 3 · ' + pickLabels(spread)[chosen.length] : generator || spread === 'one'
+  const prompt = guidedTopic ? (remaining === 3 ? 'Pick 3 Cards' : remaining === 2 ? 'Pick 2 More Cards' : 'Pick Your Last Card') : timeline || nextTool ? 'Pick ' + (chosen.length + 1) + ' of 3 · ' + pickLabels(spread)[chosen.length] : generator || spread === 'one'
     ? 'Pick one card'
     : guidedPicks
       ? `Pick card ${chosen.length + 1} of ${sizes[spread]} · ${readingPosition(spread, chosen.length)}`
@@ -560,7 +564,7 @@ function renderPicker() {
   const end = Math.min(offset + n, pile.length);
   const range = (generator || guidedPicks) && offset + 1 === end
     ? `Card ${end} of ${pile.length}`
-    : `${generator || timeline ? 'Cards ' : ''}${offset + 1}–${end}${generator || timeline ? ' of ' : ' / '}${pile.length}`;
+    : `${generator || timeline || nextTool ? 'Cards ' : ''}${offset + 1}–${end}${generator || timeline || nextTool ? ' of ' : ' / '}${pile.length}`;
   const nav = `<div class="pager">
  <button data-action="prev" aria-label="Previous cards">${icon('left')}</button>
  <span${guidedTool ? '' : ' aria-live="polite"'}>${prompt}<small${guidedTool ? ' aria-live="polite"' : ''}>${range}</small></span>
@@ -615,7 +619,7 @@ function selectScreen(restoredIndex?: number) {
     )
     .join('');
   const title = spreads[spread].title;
-  const progress = timeline ? (ready ? 'Your three cards are ready.' : '') : `${chosen.length} of ${total} cards selected.`;
+  const progress = timeline || nextTool ? (ready ? 'Your three cards are ready.' : '') : `${chosen.length} of ${total} cards selected.`;
   const reflection = guidedTool && !guidedTopic && !ready ? ' ' + prompts[guidedTool][chosen.length] : '';
   const undo = guidedPicks && ((!guidedTopic && !focusedSpread) || chosen.length) ? `<button class="undoPick" data-action="undo-pick" ${chosen.length ? '' : 'disabled'}>Undo Last Pick</button>` : '';
   const revealButton = `<button class="btn primary" data-action="reveal" ${ready ? '' : 'disabled'}>${icon('sparkles')}Reveal My ${total === 1 ? 'Card' : 'Reading'}</button>`;
@@ -625,7 +629,7 @@ function selectScreen(restoredIndex?: number) {
     focusedSpread ? `<section class="scene selecting topicPick timePick${ready ? ' loveReady' : ''}" data-clarity-mask="true">
       <div class="topicTop">
         <button type="button" class="loveEdit" data-action="edit-time">${icon('left')}${editLabel}</button>
-        <h1>${sixTool ? 'Your Six-Card Spread' : 'Past, Present &amp; Future'}</h1><p class="timeQuery" hidden></p>
+        <h1>${nextTool ? 'Your Next Step' : sixTool ? 'Your Six-Card Spread' : 'Past, Present &amp; Future'}</h1><p class="timeQuery" hidden></p>
       </div>
       <div class="slots ${spread} themed">${slots}</div>
       ${ready ? revealButton : '<div id="choice"></div>'}
@@ -649,7 +653,7 @@ function selectScreen(restoredIndex?: number) {
   );
   if (!ready) renderPicker();
   if (sixTool) el('#guidedStatus').textContent = ready ? 'Six cards selected. Ready to reveal.' : '';
-  if (guidedTool) el('#guidedStatus').textContent = timeline ? (ready ? progress : `Pick ${chosen.length + 1} of 3 · ${pickLabels(spread)[chosen.length]}.` + reflection) : ready ? progress + ' Ready to reveal.' :
+  if (guidedTool) el('#guidedStatus').textContent = timeline || nextTool ? (ready ? progress : `Pick ${chosen.length + 1} of 3 · ${pickLabels(spread)[chosen.length]}.` + reflection) : ready ? progress + ' Ready to reveal.' :
     progress + ' ' + readingPosition(spread, chosen.length) + '.' + reflection;
   if (restoredIndex !== undefined || chosen.length) {
     const next = el(ready ? '[data-action="reveal"]' : restoredIndex !== undefined ? `[data-index="${restoredIndex}"]` : '[data-index]');
@@ -919,19 +923,19 @@ function multi(r: Reading, panel: string, theme?: ThemeReadings, combined?: Comb
     })
     .join('');
   const focusLabel = { general:'', love:'love', career:'career', money:'money' }[timeFocus];
-  const heading = focusedSpread && source === 'own' && focusLabel ? `Your ${sixTool ? 'six' : 'three'}-card ${focusLabel} reading` : r.spread === 'next3' ? (source === 'shared' ? 'Shared' : source === 'saved' ? 'Saved' : 'Your') + ' next step reading' : (r.spread === 'three' || r.spread === 'six') && source !== 'own'
+  const heading = focusedSpread && source === 'own' && focusLabel ? nextTool ? `Your next step · ${focusLabel[0].toUpperCase()+focusLabel.slice(1)}` : `Your ${sixTool ? 'six' : 'three'}-card ${focusLabel} reading` : r.spread === 'next3' ? (source === 'shared' ? 'Shared' : source === 'saved' ? 'Saved' : 'Your') + ' next step reading' : (r.spread === 'three' || r.spread === 'six') && source !== 'own'
     ? `${source === 'shared' ? 'Shared' : 'Saved'} ${r.spread}-card reading`
     : theme ? 'Your ' + layout.title.toLowerCase() + ' reading' : `Your <span class="cardCount">${r.cards.length}-card</span> reading`;
   const timeNote = focusedSpread && source === 'own' ? '<p class="timeQuery" data-clarity-mask="true" hidden></p>' : '';
-  const sharedNote = timeNote || ((r.spread === 'three' || r.spread === 'six') && source === 'shared' ? '<p class="timelineShared">Someone shared these cards with you. Their question is private.</p>' : '');
+  const sharedNote = timeNote || ((r.spread === 'three' || r.spread === 'six' || r.spread === 'next3') && source === 'shared' ? '<p class="timelineShared">Someone shared these cards with you. Their question is private.</p>' : '');
   const pairs = !combined && !theme && (r.spread === 'three' || r.spread === 'six') ? readTogether(r.cards.map(c => side(c))) : [];
   if (combined?.depth) {
-    const {headline,tension,overview,connection,step,pairTitles,pattern} = combined.depth;
+    const {headline,tension,overview,connection,step,pairTitles,pattern,avoid} = combined.depth;
     const paragraphs = (lines:string[]) => lines.map(line=>'<p>'+line+'</p>').join('');
     return `<h1>${heading}</h1>${source === 'own' ? guidedTopic?.summary() ?? '' : ''}${sharedNote}
       <div class="summary ${r.spread}">${slots}</div>
       <section class="guidedTogether readingInsight" id="cards-together">
-        <span class="readingKicker">Key insight</span>
+        <span class="readingKicker">${r.spread === 'next3' ? 'Your next step' : 'Key insight'}</span>
         <h2>${headline}</h2><p class="readingLead">${tension}</p>
         ${paragraphs(overview)}
       </section>
@@ -939,7 +943,8 @@ function multi(r: Reading, panel: string, theme?: ThemeReadings, combined?: Comb
       <section class="readingConnect"><h2>How your cards connect</h2>
         ${pairTitles ? connection.map((text,i)=>`<h3 class="pairHeading">${pairTitles[i]}</h3><p>${text}</p>`).join('') : paragraphs(connection)}
         ${pattern ? `<p class="spreadPattern">${pattern}</p>` : ''}
-        <div class="readingStep"><h3>${r.spread === 'money3' ? 'Try this without spending' : 'Your next step'}</h3><p>${step}</p>${combined.check ? '<em>'+combined.check+'</em>' : ''}</div>
+        <div class="readingStep"><h3>${r.spread === 'next3' ? 'Try today' : r.spread === 'money3' ? 'Try this without spending' : 'Your next step'}</h3><p>${step}</p>
+          ${avoid ? '<h3>Avoid for now</h3><p>'+avoid+'</p><h3>Watch for</h3>' : ''}${combined.check ? '<em>'+combined.check+'</em>' : ''}</div>
       </section>${panel}`;
   }
   const connection = combined ? `<section class="guidedTogether" id="cards-together">
@@ -949,7 +954,7 @@ function multi(r: Reading, panel: string, theme?: ThemeReadings, combined?: Comb
     : guidedSpread(r.spread) ? '<p>Only the individual meanings loaded.</p>' + button('reload', 'Retry Combined Reading')
     : pairs.length ? `<section class="freeConnections"><h2>Reading your cards together</h2>
     ${pairs.map(([label, prompt]) => `<p><strong>${label}</strong> ${prompt}</p>`).join('')}<p>${r.spread === 'three' ? 'The full timeline' : 'The full reading'} didn’t load. Your cards are still here.</p>${button('reload', 'Retry Combined Reading')}</section>` : '';
-  return `<h1>${heading}</h1>${source === 'own' ? guidedTopic?.summary() ?? '' : ''}${sharedNote}<div class="summary ${r.spread}">${slots}</div>${connection}${r.spread === 'six' ? '' : panel}<div class="rows">${rows}</div>${r.spread === 'six' ? panel : ''}`;
+  return `<h1>${heading}</h1>${source === 'own' ? guidedTopic?.summary() ?? '' : ''}${sharedNote}<div class="summary ${r.spread}">${slots}</div>${connection}${r.spread === 'six' || r.spread === 'next3' ? '' : panel}<div class="rows">${rows}</div>${r.spread === 'six' || r.spread === 'next3' ? panel : ''}`;
 }
 async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLElement | null) {
   reading = r;
@@ -1092,7 +1097,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
         ? single(r.cards[0])
         : multi(r, panel, theme, combined);
   const isGuided = guidedSpread(r.spread) || r.spread === 'three' || r.spread === 'six';
-  show(`<section class="scene result${isGuided ? ' guidedResult' : ''}${r.spread === 'three' ? ' timelineResult' : r.spread === 'six' ? ' decisionResult' : ''}">${lead}${body}${r.cards.length > 1 ? (combined?.depth || r.spread === 'six' ? '' : compact) : panel}
+  show(`<section class="scene result${isGuided ? ' guidedResult' : ''}${r.spread === 'next3' ? ' timelineResult nextResult' : r.spread === 'three' ? ' timelineResult' : r.spread === 'six' ? ' decisionResult' : ''}">${lead}${body}${r.cards.length > 1 ? (combined?.depth || r.spread === 'six' || r.spread === 'next3' ? '' : compact) : panel}
     <div class="actions">${guide ? '' : isGuided ? controls + next + '<a href="/tarot-spreads">Try Another Spread →</a>' : (dayNote && from === 'own') ? controls + next : next + controls}
     <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div>${privateOffer}</section>`);
   guidedTopic?.renderText(stage);
@@ -1319,7 +1324,7 @@ document.addEventListener('click', (event) => {
         const example = target.textContent.trim();
         if (question.value.trim() && question.value !== example && !confirm('Replace your question with this example?')) break;
         endReplay();
-        if (sixTool && target.dataset.focus) {
+        if ((nextTool || sixTool) && target.dataset.focus) {
           const lens = Array.from(setup.querySelectorAll<HTMLButtonElement>('[data-lens]')).find(b => b.dataset.lens === target.dataset.focus);
           lens?.click();
         }
