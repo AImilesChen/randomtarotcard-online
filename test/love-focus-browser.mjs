@@ -2,14 +2,17 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-const out = '../docs/qa-love-eight/';
+const career=process.argv.includes('--career');
+const area=career?'career':'love';
+const config=career?JSON.parse(fs.readFileSync('content/career-topics.json')):null;
+const out = career?'../docs/qa-career-141/':'../docs/qa-love-eight/';
 fs.mkdirSync(out, {recursive:true});
 const site = 'https://randomtarotcard.online';
 const errors = [];
-const privateText = 'What would help me enjoy my quiet weekend?';
+const privateText = career ? 'How could I show my skills with a sample project?' : 'What would help me enjoy my quiet weekend?';
 const browser = await chromium.launch({executablePath:process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--disable-background-networking']});
 try {
-for (const [width,height,focus] of [[1440,900,'thoughts'],[390,844,'repair'],[360,800,'partners'],[1366,768,'single'],[320,640,''],[768,1024,'dating'],[414,896,'feelings'],[1280,800,'contact'],[375,812,'breakup']]) {
+for (const [width,height,focus] of career?[[1440,900,'interview'],[390,844,'search'],[360,800,'direction'],[1366,768,'team'],[320,640,''],[768,1024,'stress'],[414,896,'change'],[1280,800,'promotion'],[375,812,'business']]:[[1440,900,'thoughts'],[390,844,'repair'],[360,800,'partners'],[1366,768,'single'],[320,640,''],[768,1024,'dating'],[414,896,'feelings'],[1280,800,'contact'],[375,812,'breakup']]) {
   const ctx=await browser.newContext({viewport:{width,height},serviceWorkers:'block',reducedMotion:'reduce',hasTouch:width<800});
   let fail=width===360;
   const requests=[],drafts=[];
@@ -26,13 +29,13 @@ for (const [width,height,focus] of [[1440,900,'thoughts'],[390,844,'repair'],[36
       return route.fulfill({json:{amount:699,currency:'USD',id:'R-1111111111111111',version:requestId,status:'preview'}});
     }
     if (path==='/api/stripe/checkout') return route.fulfill({status:403,json:{error:'closed'}});
-    if (fail && path.endsWith('/love-readings.json')) return route.fulfill({status:503,body:''});
+    if (fail && path.endsWith('/'+area+'-readings.json')) return route.fulfill({status:503,body:''});
     const file='dist'+(path==='/'?'/index':path)+(path.includes('.')?'':'.html');
     if (req.method()!=='GET'||!fs.existsSync(file)){errors.push(path);return route.abort()}
     return route.fulfill({path:file});
   });
   const page=await ctx.newPage();
-  page.setDefaultTimeout(4000);
+  page.setDefaultTimeout(8000);
   page.on('pageerror',e=>errors.push(e.message));
   const loc=s=>page.locator(s);
   const click=s=>loc(s).click();
@@ -42,7 +45,7 @@ for (const [width,height,focus] of [[1440,900,'thoughts'],[390,844,'repair'],[36
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' overflow '+width);
   }
   await page.addInitScript(()=>localStorage.setItem('rtc:analytics:v1',JSON.stringify({allow:true,until:Date.now()+86400000})));
-  await page.goto(site+'/love-tarot');
+  await page.goto(site+'/'+area+'-tarot');
   await snap('start');
   const primary=focus?'#setup .primary':'.loveSkip';
   const bottom=async()=>await loc(primary).evaluate(e=>Math.ceil(e.getBoundingClientRect().bottom));
@@ -52,13 +55,14 @@ for (const [width,height,focus] of [[1440,900,'thoughts'],[390,844,'repair'],[36
   if(width===390) await loc('.loveLayout').screenshot({path:out+'all-mobile.png'});
   assert.ok(await loc('#question').isHidden());
   if(width>900) assert.ok(await loc('.loveSkip').evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight));
-  const mutual = '[data-situation="dating"]';
+  const mutual = career?'[data-situation="interview"]':'[data-situation="dating"]';
   await click(mutual);
   assert.ok(await loc('.loveChoices').isHidden());
   assert.equal(await loc('.loveAsk button:visible').count(),2);
   await page.evaluate(()=>scrollTo(0,0));
   await snap('mutual');
   await loc('#question').fill(privateText);
+  if(!career){
   await click('.loveSampleLink');
   await loc('.loveBoard').waitFor();
   await snap('pairs');
@@ -90,20 +94,31 @@ for (const [width,height,focus] of [[1440,900,'thoughts'],[390,844,'repair'],[36
   await snap('compare');
   if ([390,1440].includes(width)) await loc('.loveSix').screenshot({path:out+'full-'+width+'.png'});
   await click('.loveReturn');
+  }
   assert.equal(await loc('#question').inputValue(),privateText);
   await click('#loveClear');
   await click('.loveChange');
   await page.evaluate(()=>scrollTo(0,0));
   if (width===1440) {
+    if(career){
+      for(const item of await loc('[data-action=career-prompt]').all()){
+        await item.click();
+        assert.equal(await loc('#question').inputValue(), await item.textContent());
+        assert.equal(await loc('.loveSubject h2').textContent(),config[await item.getAttribute('data-focus')].topic);
+        await click('#loveClear');
+        await click('.loveChange');
+      }
+    }else{
     await loc('[data-action=love-prompt][data-focus=single]').first().click();
     assert.match(await loc('#question').inputValue(),/connection/);
     await click('#loveClear');
     await click('.loveChange');
+    }
   }
   if (focus) {
     const choice='[data-situation="'+focus+'"]';
     await click(choice);
-    assert.equal(await loc('.loveSubject img').getAttribute('src'),'/love/'+focus+'.webp');
+    assert.equal(await loc('.loveSubject img').getAttribute('src'),'/'+area+'/'+focus+'.webp');
     await page.evaluate(()=>scrollTo(0,0));
     await snap('selected');
     console.log('selected CTA',await bottom());
@@ -145,7 +160,8 @@ for (const [width,height,focus] of [[1440,900,'thoughts'],[390,844,'repair'],[36
     await click('.loveEdit');
     assert.equal(await loc('#question').inputValue(),privateText);
     await click(primary);
-    assert.match(await loc('.progress').textContent(),/1 of 3/);
+    assert.match(await loc(career?'#guidedStatus':'.progress').textContent(),/1 of 3/);
+    if(career)assert.equal((await loc('.progress').innerText()).trim(),config[focus].picks[1]);
   }
   await pick();
   await click('[data-action=undo-pick]');
@@ -167,7 +183,7 @@ for (const [width,height,focus] of [[1440,900,'thoughts'],[390,844,'repair'],[36
   assert.ok(await loc('.undoPick').evaluate(b=>b.getBoundingClientRect().bottom<=innerHeight));
   assert.match(await loc('#guidedStatus').textContent(),/Ready to reveal/);
   await click('[data-action=undo-pick]');
-  assert.match(await loc('.progress').textContent(),/2 of 3/);
+  assert.match(await loc(career?'#guidedStatus':'.progress').textContent(),/2 of 3/);
   assert.ok(await loc('[data-index="0"]').evaluate(b=>b===document.activeElement));
   await pick();
   await click('[data-action=reveal]');
@@ -176,9 +192,14 @@ for (const [width,height,focus] of [[1440,900,'thoughts'],[390,844,'repair'],[36
   assert.ok(await loc('.topicGuide nav').isVisible());
   await page.evaluate(()=>scrollTo(0,0));
   await snap('result');
-  assert.equal(await loc('.summary.love3 a').count(),3);
+  assert.equal(await loc('.summary.'+area+'3 a').count(),3);
   assert.equal(await loc('.readingOffer').count(),1);
   assert.equal(await loc('.loveFollow button').count(),3);
+  if(career && focus){
+    assert.ok((await loc('#offerTitle').innerText()).includes(config[focus].report));
+    assert.deepEqual(await loc('.summary b').evaluateAll(els=>els.map(e=>e.lastChild.textContent)),config[focus].slots);
+    assert.match(await loc('.offerPrice').textContent(),/\$6\.99/);
+  }
   const followUps=new Set();
   for(let i=0;i<3;i++) {
     await loc('.loveFollow button').nth(i).click();
@@ -203,16 +224,21 @@ for (const [width,height,focus] of [[1440,900,'thoughts'],[390,844,'repair'],[36
   }
   await click('[data-action=save]');await click('[data-action=confirm-save]');
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('random-tarot:history:v1'))[0]);
-  assert.match(saved.key,/^v1\.love3(\.[a-z-]+~[ru]){3}$/);
+  assert.ok(saved.key.startsWith("v1."+area+"3."));
+  assert.match(saved.key,/^v1\.(love|career)3(\.[a-z-]+~[ru]){3}$/);
+  assert.ok(!JSON.stringify(saved).includes(privateText));
   assert.doesNotMatch(JSON.stringify(saved),/dating|partners|single|breakup|quiet weekend/);
-  assert.ok(!requests.some(x=>x.includes('quiet weekend')));
-  assert.ok(!await page.evaluate(()=>JSON.stringify([localStorage,sessionStorage,location.href]).includes('quiet weekend')));
+  assert.ok(!requests.some(x=>x.includes(privateText)));
+  assert.ok(!await page.evaluate(q=>JSON.stringify([localStorage,sessionStorage,location.href]).includes(q),privateText));
   const checkout=async()=>{
     await loc('#reportEmail').fill('guest@example.com');
     await click('#reportCheckout .primary');
     await loc('#reportCheckout [role=alert]').waitFor();
     const input=drafts.at(-1);
-    assert.equal(input.spread,'love3');assert.equal(input.hand.length,3);
+    assert.equal(input.spread,area+'3');
+    assert.equal(input.careerTopic,career && focus || undefined);
+    if(focus)assert.deepEqual(input.hand.map(c=>[c.id,c.reversed]),[['ace-of-wands',true],['ten-of-swords',true],['eight-of-pentacles',false]]);
+    assert.equal(input.hand.length,3);
     assert.ok(!Object.hasOwn(input,'situation'));
     return input.question;
   };

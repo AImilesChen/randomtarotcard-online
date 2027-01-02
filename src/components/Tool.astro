@@ -35,8 +35,8 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
         <span class="drawPrompt">{page.primary_action}</span>
       </button>
     </div>
-  ) : name === 'love' ? (
-    <LoveSetup action={page.primary_action} />
+  ) : name === 'love' || name === 'career' ? (
+    <LoveSetup name={name} action={page.primary_action} />
   ) : (
   <div id="setup" class:list={['scene', generator ? 'home' : name, guided && 'themed guided']}>
     {daily && <div class="eyebrow" id="local-day">One card per local day</div>}

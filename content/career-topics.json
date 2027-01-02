@@ -1,0 +1,138 @@
+{
+  "search": {
+    "title": "Finding a job",
+    "topic": "Where should I look next?",
+    "hint": "What kind of role are you looking for?",
+    "slots": [
+      "Your strengths",
+      "Missing evidence",
+      "Your next move"
+    ],
+    "picks": [
+      "What work could you show?",
+      "What might a reviewer still need to see?",
+      "What could you try on your next application?"
+    ],
+    "report": "Job Search",
+    "offer": "Choose work samples and plan a week of focused applications."
+  },
+  "interview": {
+    "title": "Job interview",
+    "topic": "How can I stand out?",
+    "hint": "Which part of the interview feels hardest to explain?",
+    "slots": [
+      "Your advantage",
+      "Your blind spot",
+      "How to prepare"
+    ],
+    "picks": [
+      "What do you want them to remember?",
+      "Which detail do you often leave out?",
+      "What answer could you rehearse?"
+    ],
+    "report": "Interview Preparation",
+    "offer": "Prepare a concise example and a question to ask the interviewer."
+  },
+  "promotion": {
+    "title": "Getting promoted",
+    "topic": "Am I ready for the next level?",
+    "hint": "What responsibility would you like to take on?",
+    "slots": [
+      "Your contribution",
+      "What holds you back",
+      "How to grow"
+    ],
+    "picks": [
+      "What has changed because of your work?",
+      "Which part goes unseen?",
+      "What could you ask at your next review?"
+    ],
+    "report": "Career Growth",
+    "offer": "Organize evidence of your work and plan a conversation about growth."
+  },
+  "change": {
+    "title": "Changing jobs",
+    "topic": "Should I stay or move on?",
+    "hint": "What would you want to keep or change in your next role?",
+    "slots": [
+      "Reasons to stay",
+      "Reasons to leave",
+      "What to explore"
+    ],
+    "picks": [
+      "What still works in this role?",
+      "Which difficulty keeps returning?",
+      "What information could change your view?"
+    ],
+    "report": "Career Change",
+    "offer": "Compare staying and exploring another role with a low-risk test for each."
+  },
+  "direction": {
+    "title": "Career direction",
+    "topic": "What kind of work suits me?",
+    "hint": "Which tasks would you like more of in a working week?",
+    "slots": [
+      "Your talents",
+      "What matters",
+      "A path to explore"
+    ],
+    "picks": [
+      "When do you feel capable?",
+      "Which working conditions matter most?",
+      "Which task could you sample?"
+    ],
+    "report": "Career Direction",
+    "offer": "Compare two working styles and try a small task before committing."
+  },
+  "team": {
+    "title": "Work relationships",
+    "topic": "How can I handle this situation?",
+    "hint": "Which exchange at work would you like to revisit?",
+    "slots": [
+      "Your role",
+      "The tension",
+      "How to respond"
+    ],
+    "picks": [
+      "What can you influence?",
+      "Where might expectations differ?",
+      "What could you clarify together?"
+    ],
+    "report": "Workplace Relationship",
+    "offer": "Prepare a neutral opening and a boundary for a difficult conversation."
+  },
+  "stress": {
+    "title": "Work stress",
+    "topic": "How can I find balance?",
+    "hint": "Which part of your working day takes more energy than expected?",
+    "slots": [
+      "What drains you",
+      "What needs attention",
+      "A healthier boundary"
+    ],
+    "picks": [
+      "Where does your energy go?",
+      "Which demand is easy to miss?",
+      "What limit would make tomorrow easier?"
+    ],
+    "report": "Work Balance",
+    "offer": "Map competing priorities and try a manageable boundary this week."
+  },
+  "business": {
+    "title": "Starting a business",
+    "topic": "How can I test my idea?",
+    "hint": "What assumption would you like to check before you build?",
+    "slots": [
+      "Your resources",
+      "Key assumption",
+      "Your first test"
+    ],
+    "picks": [
+      "What can you use today?",
+      "What have you yet to verify?",
+      "What would you learn from a small trial?"
+    ],
+    "report": "Business Idea",
+    "offer": "Explore a customer need and design a small test using what you have."
+  }
+}

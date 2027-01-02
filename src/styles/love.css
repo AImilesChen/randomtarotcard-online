@@ -1,10 +1,10 @@
 /* Topic choice and optional question are separate steps. */
-#setup.love.guided.themed {
+#setup:is(.love,.career).guided.themed {
   display:grid;align-items:center;min-height:calc(100svh - 76px);padding:clamp(24px,4svh,54px) 32px 40px;
 }
 .loveLayout {width:min(100%,clamp(1020px,132svh,1216px));margin:auto;min-width:0}
-#setup.love.guided h1 {margin:0;font-size:clamp(42px,4vw,60px);line-height:1.08}
-#setup.love.guided h1:before {width:130px;margin:0 auto 10px}
+#setup:is(.love,.career).guided h1 {margin:0;font-size:clamp(42px,4vw,60px);line-height:1.08}
+#setup:is(.love,.career).guided h1:before {width:130px;margin:0 auto 10px}
 .loveIntro {font-size:18px;margin:9px auto 24px;color:#ded7ec}
 .loveChoices {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .loveChoices button {
@@ -29,20 +29,20 @@
 .loveSubject img {width:128px;height:auto;border-radius:10px}
 .loveSubject h2 {font-size:clamp(26px,3vw,38px);margin:0;outline:none}
 .loveComposer {border-radius:18px;border:1px solid #79678c;background:linear-gradient(155deg,#1c1833f5,#100f23fa 85%);text-align:left}
-body:has(#setup.love[hidden],#setup.love .loveEditMode) .loveSampleLink {display:none}
-#setup.love #question {
+body:has(#setup:is(.love,.career)[hidden],#setup:is(.love,.career) .loveEditMode) .loveSampleLink {display:none}
+#setup:is(.love,.career) #question {
   display:block;resize:vertical;background:transparent;
   border:0;border-radius:8px;margin:5px;width:calc(100% - 10px);
   height:146px;min-height:116px;max-height:270px;padding:16px 20px;
   font:400 19px/1.55 DM,sans-serif;color:var(--ivory);scroll-margin-block:24px
 }
-#setup.love #question:focus-visible {outline:0}
+#setup:is(.love,.career) #question:focus-visible {outline:0}
 .loveComposer:has(#question:focus) {border-color:var(--gold);box-shadow:0 0 0 2px #f2cc7830}
-#setup.love #question::placeholder {color:#bdb5d2;opacity:1}
+#setup:is(.love,.career) #question::placeholder {color:#bdb5d2;opacity:1}
 .loveToolbar {display:flex;align-items:center;gap:14px;padding:0 24px 7px;min-height:53px;font-size:14px;color:#c6bed8}
 #loveClear {color:var(--gold);font-weight:600;min-height:44px}
-#setup.love.guided.themed .switch {margin:0 0 0 auto}
-#setup.love.guided .primary {width:min(100%,350px);margin:28px auto 0}
+#setup:is(.love,.career).guided.themed .switch {margin:0 0 0 auto}
+#setup:is(.love,.career).guided .primary {width:min(100%,350px);margin:28px auto 0}
 #loveHelp {font-size:14px;line-height:1.5;color:#dbd3e7;text-wrap:balance;margin:16px auto 0}
 .loveFocus summary,.loveReuse {color:var(--gold);font-size:15px;line-height:1.4;font-weight:600;min-height:44px}
 .loveReuse:hover {text-decoration:underline}
@@ -56,7 +56,7 @@ body:has(#setup.love[hidden],#setup.love .loveEditMode) .loveSampleLink {display
 .loveFocus p {font-size:17px;margin:0 auto;color:var(--ivory);overflow-wrap:anywhere;white-space:pre-wrap}
 
 /* Keep the guide available below the reading without a second row of actions. */
-body:has([data-tool="love"] #stage:not([hidden]) .selecting) .topicGuide > nav {display:none}
+body:has(:is([data-tool="love"],[data-tool="career"]) #stage:not([hidden]) .selecting) .topicGuide > nav {display:none}
 #stage .selecting.loveReady {
   min-height:calc(100svh - 76px);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -88,9 +88,9 @@ body:has([data-tool="love"] #stage:not([hidden]) .selecting) .topicGuide > nav {
 .lovePrivate {font-size:14px;color:var(--mist);margin:0 auto 10px}
 #stage .loveReuse {display:block;margin:0 auto}
 @media(min-width:901px) and (max-height:820px) {
-  #setup.love.guided.themed {padding-block:20px 24px}
-  #setup.love.guided h1 {font-size:46px}
-  #setup.love.guided h1:before {display:none}
+  #setup:is(.love,.career).guided.themed {padding-block:20px 24px}
+  #setup:is(.love,.career).guided h1 {font-size:46px}
+  #setup:is(.love,.career).guided h1:before {display:none}
   .loveIntro {margin:4px auto 18px}
   .loveChoices {gap:15px}
   .loveChoices button span {padding:10px 12px 12px;font-size:14px}
@@ -104,14 +104,14 @@ body:has([data-tool="love"] #stage:not([hidden]) .selecting) .topicGuide > nav {
 @media(max-width:900px) {
   .loveChoices {grid-template-columns:repeat(2,minmax(0,1fr))}
   .loveLayout {max-width:690px}
-  #setup.love.guided.themed {min-height:calc(100svh - 68px);padding:24px 20px 72px}
+  #setup:is(.love,.career).guided.themed {min-height:calc(100svh - 68px);padding:24px 20px 72px}
   .loveIntro {margin:8px auto 18px}
   .loveSkip {margin-top:14px}
 }
 @media(max-width:610px) {
-  #setup.love.guided.themed {padding:24px 14px 66px}
-  #setup.love.guided h1 {font-size:clamp(25px,7.7vw,42px)}
-  #setup.love.guided h1:before {width:105px;font-size:18px}
+  #setup:is(.love,.career).guided.themed {padding:24px 14px 66px}
+  #setup:is(.love,.career).guided h1 {font-size:clamp(25px,7.7vw,42px)}
+  #setup:is(.love,.career).guided h1:before {width:105px;font-size:18px}
   .loveIntro {font-size:16px;margin:7px auto 16px}
   .loveChoices {gap:11px}
   .loveChoices button {border-radius:12px}
@@ -121,15 +121,15 @@ body:has([data-tool="love"] #stage:not([hidden]) .selecting) .topicGuide > nav {
   .loveSubject img {width:28%;border-radius:8px}
   .loveSubject h2 {font-size:24px}
   .loveAsk {margin-top:12px}
-  #setup.love #question {padding:10px;height:132px;min-height:84px;font-size:16px}
+  #setup:is(.love,.career) #question {padding:10px;height:132px;min-height:84px;font-size:16px}
   .loveToolbar {padding:0 12px 3px;font-size:13px;gap:7px}
-  #setup.love.guided.themed .switch {font-size:13px;gap:7px}
-  #setup.love.guided .primary {min-width:0;margin-top:18px}
+  #setup:is(.love,.career).guided.themed .switch {font-size:13px;gap:7px}
+  #setup:is(.love,.career).guided .primary {min-width:0;margin-top:18px}
   #loveHelp {font-size:13px}
   .loveSampleLink {font-size:14px}
 }
 @media(max-width:370px) {
-  #setup.love.guided.themed {padding-inline:10px}
+  #setup:is(.love,.career).guided.themed {padding-inline:10px}
   .loveChoices {gap:9px}
   .loveChoices button span {padding:9px;font-size:12px}
 }

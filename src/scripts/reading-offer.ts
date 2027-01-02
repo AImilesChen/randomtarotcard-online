@@ -1,3 +1,4 @@
+import careerTopics from '../../content/career-topics.json' with { type: 'json' };
 import { metric } from "./analytics";
 import { bindCheckout, savedOrder, goToOrder } from "./report-checkout";
 import type { Spread, Reading } from '../lib/model';
@@ -17,11 +18,12 @@ const focus: Record<Spread, string> = {
   one: 'Explore what this card could mean for you. Get two practical ways to act on it.',
 };
 
-export function readingOffer(spread: Spread, firstCard: string) {
+export function readingOffer(spread: Spread, firstCard: string, careerTopic?:keyof typeof careerTopics) {
+  const angle = spread === "career3" && careerTopic ? careerTopics[careerTopic] : undefined;
   const count = spreads[spread].slots.length;
   const label = ['','One-card','','Three-card','','','Six-card'][count];
   const topic = spread === 'six' ? 'personal' : spread;
-  const title = count === 1 ? 'Go deeper with ' + firstCard : 'Your ' +
+  const title = angle ? `Your ${angle.report} Report` : count === 1 ? 'Go deeper with ' + firstCard : 'Your ' +
     (spread === 'six' ? 'Decision' : spread === 'three' ? 'Three-Card' : spreads[spread].title) + ' Report';
   const sample = '/six-card-report#' + topic + '/read';
   const attrs = 'target="_blank" rel="noopener noreferrer"';
@@ -33,7 +35,7 @@ export function readingOffer(spread: Spread, firstCard: string) {
       <div class="offerIntro">
         <div class="offerLabel"><span aria-hidden="true">✦</span> ${label} report</div>
         <h2 id="offerTitle">${title}</h2>
-        <p>${focus[spread]}</p>
+        <p>${angle?.offer ?? focus[spread]}</p>
         <ul><li>8 chapters</li><li>7-day plan</li><li>Print or save as PDF</li></ul>
       </div>
       <form id="reportCheckout" class="offerPurchase" autocomplete="off" method="post" data-clarity-mask="true">
@@ -71,7 +73,7 @@ export function readingOffer(spread: Spread, firstCard: string) {
   return { panel, compact };
 }
 
-export function bindOffer(stage: HTMLElement, reading: Reading, question: string, tool?:string, ref?:string) {
+export function bindOffer(stage: HTMLElement, reading: Reading, question: string, tool?:string, ref?:string, careerTopic?:keyof typeof careerTopics) {
   const form = stage.querySelector<HTMLFormElement>('#reportCheckout')!;
   const email = form.querySelector<HTMLInputElement>('#reportEmail')!;
   const message = form.querySelector<HTMLElement>('[role=alert]')!;
@@ -134,7 +136,7 @@ export function bindOffer(stage: HTMLElement, reading: Reading, question: string
   }
   const resetPrompt = bindPersonalization(form, question);
   bindCheckout(form, reading.spread, reading.cards, message,
-    () => form.querySelector<HTMLTextAreaElement>('#reportPrompt')!.value.trim(), true, entry, () => { track('report_checkout_started'); });
+    () => form.querySelector<HTMLTextAreaElement>('#reportPrompt')!.value.trim(), true, entry, () => { track('report_checkout_started'); }, careerTopic);
   return () => {
     observer?.disconnect();
     resetPrompt();
@@ -151,7 +153,7 @@ function bindPersonalization(form: HTMLFormElement, question: string) {
   const clear = form.querySelector<HTMLButtonElement>('.clearQuestion')!;
   const count = form.querySelector<HTMLElement>('.focusCount')!;
   const added = form.querySelector<HTMLElement>('.focusAdded')!;
-  if (question && form.closest('[data-tool="love"]')) {
+  if (question && form.closest('[data-tool="love"],[data-tool="career"]')) {
     toggle.after(reuse);
     reuse.classList.add('loveReuse');
   }

@@ -1,4 +1,4 @@
-import { situations, type LoveTopic } from '../lib/love-focus';
+interface Topic { topic:string; hint:string; slots:string[]; picks:string[] }
 
 export function followUp(container: HTMLElement, items: string[][]) {
   const section = document.createElement('section');
@@ -23,7 +23,7 @@ export function followUp(container: HTMLElement, items: string[][]) {
   container.querySelector('.guidedTogether')!.after(section);
 }
 
-export function loveSetup(setup: HTMLElement, question: HTMLTextAreaElement) {
+export function topicSetup<K extends string>(setup: HTMLElement, question: HTMLTextAreaElement, situations: Record<K, Topic>, area:'career'|'love') {
   const choices = [...setup.querySelectorAll<HTMLButtonElement>('[data-situation]')];
   const topics = setup.querySelector<HTMLElement>('.loveStart')!;
   const ask = setup.querySelector<HTMLElement>('.loveAsk')!;
@@ -35,7 +35,7 @@ export function loveSetup(setup: HTMLElement, question: HTMLTextAreaElement) {
   const label = start.lastChild!;
   const original = label.textContent;
   const reverse = setup.querySelector<HTMLElement>('.switch')!;
-  let focus: LoveTopic | undefined;
+  let focus: K | undefined;
   const illustration = ask.querySelector('img')!;
   let promptIndex: number | undefined;
   let editingHand = false;
@@ -49,16 +49,16 @@ export function loveSetup(setup: HTMLElement, question: HTMLTextAreaElement) {
     topics.hidden = false;
     skip.textContent = editingHand ? 'Return without a topic →' : 'Skip & draw 3 cards →';
   }
-  function choose(key?: LoveTopic) {
+  function choose(key?: K) {
     if (key !== focus && promptIndex !== undefined) {
       question.value = '';
       promptIndex = undefined;
     }
     focus = key;
-    title.textContent = key ? situations[key].topic : 'Your love reading';
+    title.textContent = key ? situations[key].topic : 'Your ' + area + ' reading';
     question.placeholder = key ? situations[key].hint + ' (optional)' : 'Your question (optional)';
     illustration.hidden = !key;
-    if (key) illustration.src = '/love/' + key + '.webp';
+    if (key) illustration.src = '/' + area + '/' + key + '.webp';
     topics.hidden = true;
     ask.hidden = false;
     update();
@@ -72,7 +72,7 @@ export function loveSetup(setup: HTMLElement, question: HTMLTextAreaElement) {
   }
   for (const choice of choices) {
     choice.onclick = () => {
-      choose(choice.dataset.situation as LoveTopic);
+      choose(choice.dataset.situation as K);
       title.focus({preventScroll:true});
       scrollTo(0, 0);
     };
@@ -103,7 +103,7 @@ export function loveSetup(setup: HTMLElement, question: HTMLTextAreaElement) {
     get focus() { return focus; },
     get current() { return focus && situations[focus]; },
     example(button: HTMLElement) {
-      choose(button.dataset.focus as LoveTopic);
+      choose(button.dataset.focus as K);
       if (!question.value.trim() || promptIndex !== undefined) {
         question.value = button.textContent.trim();
         promptIndex = Number(button.dataset.prompt);

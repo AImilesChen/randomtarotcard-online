@@ -1,3 +1,4 @@
+import {focusedCareer} from '../src/lib/career-situations.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -57,14 +58,14 @@ test('Every direction in each slot contributes to the reading, action and check 
   assert.equal(output.size,780);
 });
 
-test('All three editorial cases use real position text and restore the same combined reading', () => {
-  const sections=readFileSync('content/en/career.md','utf8').split('## Three Example Career Tarot Readings')[1].split('## Ten Tarot Cards')[0].split('### ').slice(1);
+test('All four editorial cases use real position text and restore the same combined reading', () => {
+  const sections=readFileSync('content/en/career.md','utf8').split('## Four Example Career Tarot Readings')[1].split('## Ten Tarot Cards')[0].split('### ').slice(1);
   const store = new Map();
   const storage = {getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
   const faces = reading=>reading.cards.map(c=>face(c.id+(c.reversed?':reversed':':upright')));
   const keys=[link, 'v1.career3.judgement~u.strength~u.the-world~u',
-    'v1.career3.page-of-pentacles~u.seven-of-cups~u.two-of-wands~u'];
-  assert.equal(sections.length,3);
+    'v1.career3.page-of-pentacles~u.seven-of-cups~u.two-of-wands~u','v1.career3.the-magician~u.ten-of-wands~u.temperance~u'];
+  assert.equal(sections.length,4);
   keys.forEach((key,i)=>{
     const reading=decode(key,ids);
     const cards=faces(reading);
@@ -111,5 +112,25 @@ test('Career, love and timeline retain independent history and link identities f
   for(const invalid of [link.replace('the-emperor','two-of-swords'),link.replace('~r','~x'),
     link.replace('career3','career'),link.split('.').slice(0,-1).join('.'),link+'.strength~r']) {
     assert.equal(decode(invalid,ids),null);
+  }
+});
+
+test('Eight topics preserve every career cue and vary the reading, exercise and replies',()=>{
+  const topics = JSON.parse(readFileSync('content/career-topics.json'));
+  const keys=Object.keys(career);
+  assert.equal(Object.keys(topics).length,8);
+  for (let i=0;i<keys.length;i++){
+    const hand=[0,5,11].map(j=>face(keys[(i+j)%keys.length]));
+    const variants=Object.keys(topics).map(area=>focusedCareer(hand,context,career,area));
+    for(const field of ['action','together','check','opening'])assert.equal(new Set(variants.map(r=>r[field])).size,8);
+    for(const r of variants){
+      assert.equal(new Set(r.followUps.map(([q])=>q)).size,3);
+      assert.doesNotMatch(JSON.stringify(r).replace("An undefined word",""), /undefined|<|you will get hired|you should (resign|quit)/i);
+      hand.forEach(({key},j)=>{
+        assert.equal(r.notes[j].lead,career[key][j]);
+        assert.ok(r.together.includes(context[key][j+1]));
+        assert.ok(r.followUps[j][1].includes(context[key][5]));
+      });
+    }
   }
 });

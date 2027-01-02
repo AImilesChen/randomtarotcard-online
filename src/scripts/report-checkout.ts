@@ -94,7 +94,7 @@ type DraftSummary = {id:string; amount:number; currency:string; version:string; 
 
 export function bindCheckout(
   form: HTMLFormElement, spread: Spread, hand: Picked[], msg: HTMLElement,
-  getQuestion: () => string, inline = false, entry = "store", onStart?: () => void
+  getQuestion: () => string, inline = false, entry = "store", onStart?: () => void, careerTopic?:string
 ) {
   const email = form.querySelector<HTMLInputElement>('input[type=email]')!;
   const submit = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
@@ -114,7 +114,7 @@ export function bindCheckout(
     if (text !== lastText) requestId = crypto.randomUUID();
     lastText = text;
     const address = email.value.trim();
-    const input = { ...readingDetails(text), theme: readingTheme(spread), focus: hand.length === 6 ? 0 : 2, spread, hand };
+    const input = { ...readingDetails(text), ...(spread === "career3" && careerTopic ? {careerTopic} : {}), theme: readingTheme(spread), focus: hand.length === 6 ? 0 : 2, spread, hand };
     const orderAction = submit.value;
     leaving = true;
     controls.forEach(el => el.disabled = true);

@@ -72,7 +72,7 @@ for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
   assert.deepEqual(new Set(hrefs(footer)), new Set(footerPages), route);
   assert.equal(footer.match(/<nav /g)?.length, 4);
   assert.equal(footer.includes('id="analytics"'), footer.includes('id="privacy-settings"'), route);
-  assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card','/six-card-report','/love-tarot'].includes(route), route);
+  assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card','/six-card-report','/love-tarot','/career-tarot'].includes(route), route);
   assert.equal(footer.match(/data-action="history"/g)?.length, 1);
   for (const id of ['nav-tools','mobile-links']) {
     assert.ok(header.includes('popovertarget="' + id + '"'), route);
@@ -192,8 +192,8 @@ for (const [route, html] of pages) {
     assert.equal(html.split('class="faq"')[1].match(/<summary[ >]/g)?.length, 8);
     assert.match(html, /id="compare-spreads"/);
     assert.match(html, /data-action="reading-top"/);
-  } else if (route === '/love-tarot') {
-    assert.match(html, /data-private-tool="love"/);
+  } else if (route === '/love-tarot' || route === '/career-tarot') {
+    assert.ok(html.includes('data-private-tool="' + route.slice(1,-6) + '"'));
     assert.doesNotMatch(html, /ahrefs-tag|id="analytics"|id="privacy-settings"|analytics\.ahrefs|clarity\.ms|googletagmanager/);
   } else {
     assert.ok(html.includes('id="privacy-settings"') && html.includes('id="analytics"'), route);
@@ -368,21 +368,22 @@ assert.equal(read('dist/money-context.json'),read('public/money-context.json'));
 assert.match(read('dist/_headers'),/\/money-context\.json\s+Cache-Control: no-cache\s+X-Robots-Tag: noindex/);
 const careerMain = mainCopy(career);
 console.log('Career reading words (static / default)',copyWords(careerMain),copyWords(defaultCopy(careerMain)));
-assert.ok(copyWords(careerMain)>=3000 && copyWords(careerMain)<=3600);
+assert.ok(copyWords(careerMain)>=4050 && copyWords(careerMain)<=5300);
 assert.ok(copyWords(defaultCopy(careerMain))>=2600);
-assert.equal(careerMain.match(/data-action="career-prompt"/g)?.length,18);
-assert.equal(careerMain.match(/data-action="start"/g)?.length,2);
-assert.equal(careerMain.match(/<details\b/g)?.length,12);
+assert.equal(careerMain.match(/data-action="career-prompt"/g)?.length,24);
+assert.equal(careerMain.match(/data-action="start"/g)?.length,1);
+assert.equal(careerMain.match(/<details\b/g)?.length,16);
 assert.equal(careerMain.match(/<img [^>]*class="reversed"/g)?.length,1);
-assert.equal(careerMain.match(/src="\/cards\//g)?.length,19);
-assert.equal(careerMain.match(/id="career-example-\d"/g)?.length,3);
+assert.equal(careerMain.match(/src="\/cards\//g)?.length,22);
+assert.equal(careerMain.match(/id="career-example-\d"/g)?.length,4);
 assert.doesNotMatch(careerMain,/love-prompt|love-questions|love-examples/);
 for(const link of hrefs(careerMain).filter(x=>x.startsWith('#'))) assert.ok(careerMain.includes('id="'+link.slice(1)+'"'),link);
 assert.equal(read('dist/career-context.json'),read('public/career-context.json'));
 assert.match(read('dist/_headers'),/\/career-context.json\s+Cache-Control: no-cache\s+X-Robots-Tag: noindex/);
 assert.match(career, /data-tool="career"/);
-assert.equal(career.match(/class="back"/g)?.length, 3);
-assert.doesNotMatch(career, /textarea|id="question"/);
+assert.equal(careerMain.match(/data-situation=/g)?.length,8);
+assert.equal(careerMain.match(/src="\/career\//g)?.length,8);
+assert.match(careerMain, /textarea id="question"[^>]*maxlength="180"/);
 assert.equal([...pages.values()].filter(h => h.includes('class="startCareer"')).length, 78);
 assert.equal(read('dist/career-readings.json'), read('public/career-readings.json'));
 assert.ok(!read('dist/deck.json').includes('career3'));

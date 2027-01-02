@@ -1,3 +1,4 @@
+import careerTopics from '../../content/career-topics.json' with { type: 'json' };
 import type { Picked, Spread } from "../lib/model";
 import type { ReportContent } from "../lib/reports";
 import { spreads } from "../lib/model";
@@ -5,6 +6,7 @@ type Report = ReportContent & {
   focus?: number;
   spread?: Spread;
   theme?: string;
+  careerTopic?: keyof typeof careerTopics;
   mode: "messages" | "experiments";
 };
 const one = (el: ParentNode, q: string) => el.querySelector<HTMLElement>(q)!;
@@ -41,13 +43,13 @@ function button(label: string, fn: () => void, cls = "") {
   btn.onclick = fn;
   return btn;
 }
-function faces(hand: Picked[], names: Map<string, string>, spread: Spread) {
+function faces(hand: Picked[], names: Map<string, string>, slots: readonly string[]) {
   const art = node("div", "", "rpCoverArt");
   hand.forEach((card, i) => {
     const img = new Image(78, 137);
     img.src = "/cards/" + card.id + ".webp";
     img.alt =
-      spreads[spread].slots[i] +
+      slots[i] +
       ", " +
       names.get(card.id) +
       (card.reversed ? ", reversed" : ", upright");
@@ -90,11 +92,12 @@ export function render(
   );
   one(reader, ".rpEnd").replaceWith(actions);
   const spread = r.spread ?? "six";
-  const slots = spreads[spread].slots;
+  const angle = spread === "career3" && r.careerTopic && Object.hasOwn(careerTopics,r.careerTopic) ? careerTopics[r.careerTopic] : undefined;
+  const slots = angle?.slots ?? spreads[spread].slots;
   if (hand.length !== slots.length || hand.length !== r.notes.length) throw Error("invalid");
   const single = hand.length === 1;
   const short = hand.length < 6;
-  const title = single ? names.get(hand[0].id)! : spreads[spread].label;
+  const title = angle ? angle.report : single ? names.get(hand[0].id)! : spreads[spread].label;
   const theme = ({love:"Love",career:"Career",growth:"Personal growth",money:"Money habits",general:"General"} as Record<string,string>)[r.theme ?? "general"];
   reader.dataset.size = String(hand.length);
   if (short) {
@@ -115,7 +118,7 @@ export function render(
     (r.spread ? spreads[spread].label + " · " + theme : "Six-card decision report") + " · AI-assisted · " + lengthLabel(r),
   );
   set(cover, "h1", question || title);
-  one(cover, ".rpCoverArt").replaceWith(faces(hand, names, spread));
+  one(cover, ".rpCoverArt").replaceWith(faces(hand, names, slots));
   fill(cover, "p", [context, r.insight]);
   set(cover, "blockquote", r.ask);
   set(
@@ -123,7 +126,7 @@ export function render(
     "small",
     "For reflection and entertainment · Adults only · AI can make mistakes.",
   );
-  const art = faces(hand, names, spread);
+  const art = faces(hand, names, slots);
   all(chapter(2), "li").forEach((li, i) => {
     if (!hand[i]) return li.remove();
     set(li, ".rpLabel", slots[i]);

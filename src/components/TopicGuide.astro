@@ -22,6 +22,7 @@ const examplesByTopic = {
     { ids: ['three-of-pentacles', 'two-of-swords', 'the-emperor'], reversed: 1 },
     { ids: ['judgement', 'strength', 'the-world'], reversed: -1 },
     { ids: ['page-of-pentacles', 'seven-of-cups', 'two-of-wands'], reversed: -1 },
+    { ids: ['the-magician','ten-of-wands','temperance'], reversed: -1 },
   ],
   next: [
     { ids: ['two-of-swords','page-of-cups','temperance'], reversed: -1 },
@@ -38,7 +39,10 @@ const illustrations = examplesByTopic[name].map(example => example.ids.map((id,j
   reversed: j === example.reversed,
 })));
 const slots = layout.slots;
+const careerKeys = ['search','interview','promotion','direction','stress','team','change','business'] as const;
 const rewrites = questions.items.pop()!;
+if (name === 'career' && (questions.items.length !== careerKeys.length || questions.items.some(items => items.length !== 4) || examples.items.length !== illustrations.length))
+  throw new Error('Check career topics and examples');
 if (name === 'love' && (questions.items.length !== situationKeys.length ||
     questions.items.some(([heading, ...items], i) => heading !== loveSituations[situationKeys[i]].label || items.length !== 3)))
   throw new Error('Match each love situation to three example questions');
@@ -78,7 +82,7 @@ if (name === 'love' && (questions.items.length !== situationKeys.length ||
     <p class="guidedIntro">{questions.text[0]}</p>
     <div class="guidedGrid">{questions.items.map(([heading, ...list], index) => (
       <div><h3>{heading}</h3>
-        {list.map((prompt, i) => <button type="button" data-focus={name === 'love' ? situationKeys[index] : undefined} data-prompt={name === 'love' ? i : undefined} data-action={name + '-prompt'}>{prompt}</button>)}
+        {list.map((prompt, i) => <button type="button" data-focus={name === 'love' ? situationKeys[index] : name === "career" ? careerKeys[index] : undefined} data-prompt={name === 'love' || name === 'career' ? i : undefined} data-action={name + '-prompt'}>{prompt}</button>)}
       </div>
     ))}</div>
     <div class="guidedRewrites">
