@@ -1,0 +1,130 @@
+{
+  "impulse": {
+    "title": "Impulse Buying",
+    "topic": "Why does it feel urgent?",
+    "slots": [
+      "The Trigger",
+      "The Hidden Need",
+      "The Pause"
+    ],
+    "picks": [
+      "What caught your eye first?",
+      "What do you hope will feel different?",
+      "Imagine the offer without a deadline."
+    ],
+    "report": "Impulse Buying",
+    "offer": "Trace the moment interest turns into urgency. Compare two ways to pause when the next offer appears."
+  },
+  "mood": {
+    "title": "Money & Emotions",
+    "topic": "What am I hoping to feel?",
+    "slots": [
+      "The Feeling",
+      "The Comfort",
+      "Another Way"
+    ],
+    "picks": [
+      "Recall the mood before the treat.",
+      "What part felt most comforting?",
+      "What else might offer that feeling?"
+    ],
+    "report": "Money & Emotions",
+    "offer": "Look closer at the feeling behind a treat. Explore two ways to make room for that comfort in an ordinary week."
+  },
+  "saving": {
+    "title": "Saving Goals",
+    "topic": "What keeps me motivated?",
+    "slots": [
+      "Your Motivation",
+      "The Distraction",
+      "A Small Habit"
+    ],
+    "picks": [
+      "What does the goal mean to you?",
+      "When does it slip out of view?",
+      "What could bring it back to mind?"
+    ],
+    "report": "Saving Goals",
+    "offer": "Explore what makes a goal feel real and compare two gentle reminders you could test for a week."
+  },
+  "friends": {
+    "title": "Money & Friends",
+    "topic": "Do I feel pressure to join in?",
+    "slots": [
+      "Social Pressure",
+      "Your Boundary",
+      "Your Response"
+    ],
+    "picks": [
+      "Picture the invitation.",
+      "Where does your preference differ?",
+      "What would you like to say?"
+    ],
+    "report": "Money & Friends",
+    "offer": "Explore what you want from a gathering. Try two ways to express a preference while staying connected."
+  },
+  "subscriptions": {
+    "title": "Subscriptions",
+    "topic": "What do I actually use?",
+    "slots": [
+      "Actual Use",
+      "Perceived Value",
+      "What to Review"
+    ],
+    "picks": [
+      "Which feature did you last open?",
+      "What did you imagine doing?",
+      "Picture an ordinary week."
+    ],
+    "report": "Subscription Habits",
+    "offer": "Compare the routine you imagined with the one you enjoy. Try two ways of noticing which features fit."
+  },
+  "everyday": {
+    "title": "Everyday Spending",
+    "topic": "What’s become a routine?",
+    "slots": [
+      "Your Routine",
+      "The Convenience",
+      "A Small Change"
+    ],
+    "picks": [
+      "When does this routine start?",
+      "What does it make easier?",
+      "Replay the moment at a different pace."
+    ],
+    "report": "Everyday Spending",
+    "offer": "Find the hidden work an everyday convenience does for you. Explore two versions of the same day."
+  },
+  "gifts": {
+    "title": "Gifts & Giving",
+    "topic": "Why do I offer to pay?",
+    "slots": [
+      "Your Intention",
+      "The Expectation",
+      "Your Boundary"
+    ],
+    "picks": [
+      "Who did you want to celebrate?",
+      "What do you feel expected to do?",
+      "What would you freely offer?"
+    ],
+    "report": "Gifts & Giving",
+    "offer": "Explore the line between generosity and obligation. Try two ways to talk about sharing the effort."
+  },
+  "purchase": {
+    "title": "Big Purchases",
+    "topic": "What would really change?",
+    "slots": [
+      "The Attraction",
+      "The Trade-off",
+      "What to Consider"
+    ],
+    "picks": [
+      "What first drew you in?",
+      "What else matters to you?",
+      "Imagine using it on a normal day."
+    ],
+    "report": "Big Purchase Reflection",
+    "offer": "Explore the appeal of an upgrade. Compare two everyday situations and see which details matter to you."
+  }
+}

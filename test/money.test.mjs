@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spreads, themeFor, validateTheme, encode, decode, entries, save, forget, dailyKey } from '../src/lib/model.ts';
 
-import { validateMoney, moneyReading } from '../src/lib/money.ts';
+import { validateMoney, moneyReading, focusedMoney } from '../src/lib/money.ts';
 
 const ids = new Set(JSON.parse(readFileSync('content/cards.json')).map(c => c.id));
 const money = JSON.parse(readFileSync('public/money-readings.json'));
@@ -105,10 +105,10 @@ test('A premium product, a concrete use and a personal connection do not turn in
 });
 
 test('Guide cases reproduce all nine original lines and keep the selected question out of links and storage',()=>{
-  const copy=readFileSync('content/en/money.md','utf8').split('## Three Example Money Tarot Readings')[1].split('## Ten Tarot Cards')[0].split('### ').slice(1);
+  const copy=readFileSync('content/en/money.md','utf8').split('## Five Example Money Tarot Readings')[1].split('## 15 Tarot Cards')[0].split('### ').slice(1);
   const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};
   const links=[link,'v1.money3.ten-of-wands~u.six-of-pentacles~u.justice~r','v1.money3.eight-of-pentacles~u.four-of-pentacles~u.the-hermit~u'];
-  assert.equal(copy.length,3);
+  assert.equal(copy.length,5);
   links.forEach((key,i)=>{
     const r={...decode(key,ids),question:'private question'};
     r.cards.forEach(({id,reversed},j)=>assert.ok(copy[i].includes(money[id+(reversed?':reversed':':upright')][j])));
@@ -117,4 +117,29 @@ test('Guide cases reproduce all nine original lines and keep the selected questi
     assert.doesNotMatch([...map.values()].join(''),/private question/);
     assert.deepEqual(interpret(r),interpret(decode(entries(storage,ids)[0].key,ids)));
   });
+});
+
+test('Every money topic keeps distinct positions, follow-ups and orientation cues',()=>{
+  const topics=JSON.parse(readFileSync('content/money-topics.json'));
+  const rows=validateMoney(JSON.parse(readFileSync('public/money-context.json')),ids);
+  const sides=JSON.parse(readFileSync('content/deck.json')).sides;
+  const labels=new Set(), keys=Object.keys(rows);
+  for(let i=0;i<keys.length;i++){
+    const cards=[0,2,4].map(offset=>keys[(i+offset)%keys.length]).map(key=>({key,name:sides[key].name}));
+    const messages=new Set(),actions=new Set();
+    for(const key of Object.keys(topics)){
+      const res=focusedMoney(cards,rows,key);
+      assert.equal(res.notes.length,3);
+      assert.equal(res.followUps.length,3);
+      messages.add(res.together);actions.add(res.action);assert.ok(res.check.endsWith("?"));
+      for(const [j,[q,reply]] of res.followUps.entries()){
+        labels.add(q);
+        assert.ok(reply.includes(cards[j].name) && reply.includes(topics[key].slots[j]));
+        assert.equal(focusedMoney(cards,rows,key,j).opening,res.notes[j].scene);
+      }
+      assert.doesNotMatch(JSON.stringify(res),/undefined|<|>|you must|you should invest|guaranteed/i);
+    }
+    assert.equal(messages.size,8);assert.equal(actions.size,8);
+  }
+  assert.equal(labels.size,24);
 });

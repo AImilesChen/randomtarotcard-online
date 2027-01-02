@@ -1,3 +1,4 @@
+import moneyTopics from '../../content/money-topics.json' with { type: 'json' };
 import careerTopics from '../../content/career-topics.json' with { type: 'json' };
 import { metric } from "./analytics";
 import { bindCheckout, savedOrder, goToOrder } from "./report-checkout";
@@ -10,7 +11,7 @@ const focus: Record<Spread, string> = {
   love3: 'Explore two ways forward with these three cards, words to try and a seven-day plan.',
   career3: 'See how your strength could help with the challenge you drew. Try a small change at work.',
   next3: 'Explore two ways to take your next step, with words to try and a seven-day plan for your situation.',
-  money3: 'Reflect on a habit, a trade-off and one small change. No financial advice or predictions.',
+  money3: 'Explore the patterns behind a spending choice and compare two ways to respond. For reflection only.',
   three: 'Trace a thread from the past to the present and explore two ways the next chapter could unfold.',
   six: 'Compare two options through your hopes, fears, support and obstacles. Try a first step for each.',
   yes: 'Explore what a yes would involve and what a no would leave open.',
@@ -18,8 +19,9 @@ const focus: Record<Spread, string> = {
   one: 'Explore what this card could mean for you. Get two practical ways to act on it.',
 };
 
-export function readingOffer(spread: Spread, firstCard: string, careerTopic?:keyof typeof careerTopics) {
-  const angle = spread === "career3" && careerTopic ? careerTopics[careerTopic] : undefined;
+export function readingOffer(spread: Spread, firstCard: string, area?:keyof typeof careerTopics | keyof typeof moneyTopics) {
+  const angle = spread === "career3" && area && Object.hasOwn(careerTopics,area) ? careerTopics[area as keyof typeof careerTopics] :
+    spread === "money3" && area && Object.hasOwn(moneyTopics,area) ? moneyTopics[area as keyof typeof moneyTopics] : undefined;
   const count = spreads[spread].slots.length;
   const label = ['','One-card','','Three-card','','','Six-card'][count];
   const topic = spread === 'six' ? 'personal' : spread;
@@ -53,7 +55,7 @@ export function readingOffer(spread: Spread, firstCard: string, careerTopic?:key
             <button type="button" class="clearQuestion" hidden>Clear</button>
             <span class="focusCount">0 / 300</span>
           </div>
-          <small id="focusHint">Write in English. Leave out names and sensitive details.</small>
+          <small id="focusHint">Write in English. Leave out names and sensitive details.${spread === 'money3' ? ' Omit amounts and account details.' : ''}</small>
         </div>
         <label for="reportEmail">Delivery email</label>
         <input id="reportEmail" type="email" placeholder="you@example.com" autocomplete="email" maxlength="120" required>
@@ -73,7 +75,7 @@ export function readingOffer(spread: Spread, firstCard: string, careerTopic?:key
   return { panel, compact };
 }
 
-export function bindOffer(stage: HTMLElement, reading: Reading, question: string, tool?:string, ref?:string, careerTopic?:keyof typeof careerTopics) {
+export function bindOffer(stage: HTMLElement, reading: Reading, question: string, tool?:string, ref?:string, area?:keyof typeof careerTopics | keyof typeof moneyTopics) {
   const form = stage.querySelector<HTMLFormElement>('#reportCheckout')!;
   const email = form.querySelector<HTMLInputElement>('#reportEmail')!;
   const message = form.querySelector<HTMLElement>('[role=alert]')!;
@@ -136,7 +138,7 @@ export function bindOffer(stage: HTMLElement, reading: Reading, question: string
   }
   const resetPrompt = bindPersonalization(form, question);
   bindCheckout(form, reading.spread, reading.cards, message,
-    () => form.querySelector<HTMLTextAreaElement>('#reportPrompt')!.value.trim(), true, entry, () => { track('report_checkout_started'); }, careerTopic);
+    () => form.querySelector<HTMLTextAreaElement>('#reportPrompt')!.value.trim(), true, entry, () => { track('report_checkout_started'); }, area);
   return () => {
     observer?.disconnect();
     resetPrompt();

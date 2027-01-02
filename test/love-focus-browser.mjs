@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const career=process.argv.includes('--career');
 const area=career?'career':'love';
 const config=career?JSON.parse(fs.readFileSync('content/career-topics.json')):null;
-const out = career?'../docs/qa-career-141/':'../docs/qa-love-eight/';
+const out = '../docs/qa-'+area+'-142/';
 fs.mkdirSync(out, {recursive:true});
 const site = 'https://randomtarotcard.online';
 const errors = [];
@@ -155,13 +155,13 @@ for (const [width,height,focus] of career?[[1440,900,'interview'],[390,844,'sear
   assert.equal(await loc('.topicGuide nav:visible, [data-action=reveal], [data-action=restart]').count(),0);
   if (focus){
     await snap('pick');
-    await click('.loveFocus summary');
-    assert.equal(await loc('.loveFocus p').textContent(),privateText);
+    assert.equal(await loc('.topicPick .loveFocus,.topicPick .progress').count(),0);
+    assert.ok(!(await loc('.topicPick').innerText()).includes(privateText));
     await click('.loveEdit');
     assert.equal(await loc('#question').inputValue(),privateText);
     await click(primary);
-    assert.match(await loc(career?'#guidedStatus':'.progress').textContent(),/1 of 3/);
-    if(career)assert.equal((await loc('.progress').innerText()).trim(),config[focus].picks[1]);
+    assert.match(await loc('#guidedStatus').textContent(),/1 of 3/);
+    assert.equal(await loc('.pager span').evaluate(e=>e.firstChild.textContent),'Pick 2 More Cards');
   }
   await pick();
   await click('[data-action=undo-pick]');
@@ -173,7 +173,8 @@ for (const [width,height,focus] of career?[[1440,900,'interview'],[390,844,'sear
   assert.equal(await ready.locator('.slots .back').count(),3);
   assert.equal(await ready.locator('.slots em').count(),3);
   assert.equal(await ready.locator('.filled,.progress,.ready,.loveEdit,.check').count(),0);
-  assert.equal(await ready.locator('.loveTopic').count(),focus ? 1 : 0);
+  assert.equal(await ready.locator('.topicCaption').count(),focus ? 1 : 0);
+  if(focus)assert.equal(await ready.locator('h1').innerText(),await loc('[data-situation="'+focus+'"] strong').textContent());
   assert.ok(!(await ready.innerText()).includes(privateText));
   assert.equal(await loc('.topicGuide nav:visible').count(),0);
   assert.deepEqual(await ready.locator('button').evaluateAll(bs=>bs.map(b=>b.dataset.action)),['reveal','undo-pick']);
@@ -183,7 +184,7 @@ for (const [width,height,focus] of career?[[1440,900,'interview'],[390,844,'sear
   assert.ok(await loc('.undoPick').evaluate(b=>b.getBoundingClientRect().bottom<=innerHeight));
   assert.match(await loc('#guidedStatus').textContent(),/Ready to reveal/);
   await click('[data-action=undo-pick]');
-  assert.match(await loc(career?'#guidedStatus':'.progress').textContent(),/2 of 3/);
+  assert.match(await loc('#guidedStatus').textContent(),/2 of 3/);
   assert.ok(await loc('[data-index="0"]').evaluate(b=>b===document.activeElement));
   await pick();
   await click('[data-action=reveal]');

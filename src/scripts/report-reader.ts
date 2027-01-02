@@ -1,3 +1,4 @@
+import moneyTopics from '../../content/money-topics.json' with { type: 'json' };
 import careerTopics from '../../content/career-topics.json' with { type: 'json' };
 import type { Picked, Spread } from "../lib/model";
 import type { ReportContent } from "../lib/reports";
@@ -6,6 +7,7 @@ type Report = ReportContent & {
   focus?: number;
   spread?: Spread;
   theme?: string;
+  moneyTopic?: keyof typeof moneyTopics;
   careerTopic?: keyof typeof careerTopics;
   mode: "messages" | "experiments";
 };
@@ -92,7 +94,8 @@ export function render(
   );
   one(reader, ".rpEnd").replaceWith(actions);
   const spread = r.spread ?? "six";
-  const angle = spread === "career3" && r.careerTopic && Object.hasOwn(careerTopics,r.careerTopic) ? careerTopics[r.careerTopic] : undefined;
+  const angle = spread === "career3" && r.careerTopic && Object.hasOwn(careerTopics,r.careerTopic) ? careerTopics[r.careerTopic] :
+    spread === 'money3' && r.moneyTopic && Object.hasOwn(moneyTopics,r.moneyTopic) ? moneyTopics[r.moneyTopic] : undefined;
   const slots = angle?.slots ?? spreads[spread].slots;
   if (hand.length !== slots.length || hand.length !== r.notes.length) throw Error("invalid");
   const single = hand.length === 1;

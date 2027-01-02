@@ -1,4 +1,5 @@
 ---
+import moneyTopics from '../../content/money-topics.json';
 import CardBack from './CardBack.astro';
 import { preview } from '../lib/previews';
 import { blocks, cards, html } from '../lib/content';
@@ -32,6 +33,8 @@ const examplesByTopic = {
     { ids: ['seven-of-cups', 'four-of-pentacles', 'temperance'], reversed: 1 },
     { ids: ['ten-of-wands', 'six-of-pentacles', 'justice'], reversed: 2 },
     { ids: ['eight-of-pentacles', 'four-of-pentacles', 'the-hermit'], reversed: -1 },
+    { ids: ['six-of-cups', 'ten-of-wands', 'three-of-pentacles'], reversed: -1 },
+    { ids: ['the-star', 'seven-of-cups', 'page-of-pentacles'], reversed: -1 },
   ],
 };
 const illustrations = examplesByTopic[name].map(example => example.ids.map((id,j) => ({
@@ -39,8 +42,12 @@ const illustrations = examplesByTopic[name].map(example => example.ids.map((id,j
   reversed: j === example.reversed,
 })));
 const slots = layout.slots;
+const moneyKeys = ['impulse','subscriptions','everyday','friends','purchase','mood','gifts','saving'] as const;
+const moneyExamples = ['subscriptions','friends','purchase','gifts','saving'] as const;
 const careerKeys = ['search','interview','promotion','direction','stress','team','change','business'] as const;
 const rewrites = questions.items.pop()!;
+if (name === 'money' && (questions.items.length !== moneyKeys.length || questions.items.some(items => items.length !== 4) || examples.items.length !== illustrations.length))
+  throw new Error('Check money topics and examples');
 if (name === 'career' && (questions.items.length !== careerKeys.length || questions.items.some(items => items.length !== 4) || examples.items.length !== illustrations.length))
   throw new Error('Check career topics and examples');
 if (name === 'love' && (questions.items.length !== situationKeys.length ||
@@ -82,7 +89,7 @@ if (name === 'love' && (questions.items.length !== situationKeys.length ||
     <p class="guidedIntro">{questions.text[0]}</p>
     <div class="guidedGrid">{questions.items.map(([heading, ...list], index) => (
       <div><h3>{heading}</h3>
-        {list.map((prompt, i) => <button type="button" data-focus={name === 'love' ? situationKeys[index] : name === "career" ? careerKeys[index] : undefined} data-prompt={name === 'love' || name === 'career' ? i : undefined} data-action={name + '-prompt'}>{prompt}</button>)}
+        {list.map((prompt, i) => <button type="button" data-focus={name === 'love' ? situationKeys[index] : name === "career" ? careerKeys[index] : name === "money" ? moneyKeys[index] : undefined} data-prompt={name === 'love' || name === 'career' || name === 'money' ? i : undefined} data-action={name + '-prompt'}>{prompt}</button>)}
       </div>
     ))}</div>
     <div class="guidedRewrites">
@@ -103,7 +110,7 @@ if (name === 'love' && (questions.items.length !== situationKeys.length ||
             </a>
           ))}
         </div>
-        {slots.map((label, j) => <p><strong>{label} · {illustrations[i][j].name}</strong> {body[j]}</p>)}
+        {(name === "money" ? moneyTopics[moneyExamples[i]].slots : slots).map((label, j) => <p><strong>{label} · {illustrations[i][j].name}</strong> {body[j]}</p>)}
         <p>{body[3]}</p><blockquote>{body[4]}</blockquote>
       </article>
     ))}
@@ -122,6 +129,10 @@ if (name === 'love' && (questions.items.length !== situationKeys.length ||
     <h2>{conflict.title}</h2>
     {conflict.text.map(p => <p>{p}</p>)}
   </section>
+  {Astro.props.sections.slice(8).map(section => {
+    const [title,...body] = blocks(section.trim());
+    return <section class="guidedPractice"><h2>{title}</h2>{body.map(p=><div set:html={html(p)}/>)}</section>;
+  })}
   {practice && <section class="guidedPractice">
     <h2>{practice.title}</h2>
     {practice.text.map(body => <div set:html={html(body)} />)}

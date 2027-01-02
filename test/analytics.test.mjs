@@ -207,7 +207,7 @@ test('Money has consent-gated category events without session replay, and privat
     assert.equal(scripts.length,2);
     assert.equal(window.clarity,undefined);
     assert.ok(scripts.every(s=>!s.src.includes('clarity')));
-    for (const event of ['tool_view','draw_started','reading_completed','reading_saved','reading_shared'])
+    for (const event of ['tool_view','money_topic_selected','draw_started','reading_completed','money_follow_up','report_checkout_started','reading_saved','reading_shared'])
       assert.ok(metric(event,'money','money3','pick'));
     assert.equal(metric('reading_completed','money','seven-of-cups','pick'), false);
     assert.doesNotMatch(JSON.stringify(window.dataLayer), /seven-of-cups|#reading|~u/);

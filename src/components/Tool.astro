@@ -35,7 +35,7 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
         <span class="drawPrompt">{page.primary_action}</span>
       </button>
     </div>
-  ) : name === 'love' || name === 'career' ? (
+  ) : name === 'love' || name === 'career' || name === 'money' ? (
     <LoveSetup name={name} action={page.primary_action} />
   ) : (
   <div id="setup" class:list={['scene', generator ? 'home' : name, guided && 'themed guided']}>

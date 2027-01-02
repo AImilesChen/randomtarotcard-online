@@ -1,26 +1,31 @@
 ---
 import { language as ui } from '../lib/content';
+import moneyTopics from '../../content/money-topics.json';
 import careerTopics from '../../content/career-topics.json';
 import { situations as loveTopics } from '../lib/love-focus';
-interface Props { action: string; name: 'love'|'career' }
+interface Props { action: string; name: 'love'|'career'|'money' }
 const {name}=Astro.props;
 const career=name==='career';
-const topics=Object.entries(career ? careerTopics : loveTopics);
+const money=name==='money';
+const topics=Object.entries(money ? moneyTopics : career ? careerTopics : loveTopics);
 ---
 <div id="setup" class={`scene ${name} themed guided`} data-clarity-mask="true">
   <div class="loveLayout">
-    <h1>Free <em>{career ? "Career" : "Love"} Tarot</em> Reading</h1>
+    <h1>Free <em>{money ? "Money" : career ? "Career" : "Love"} Tarot</em> Reading</h1>
     <div class="loveStart">
-      <p class="loveIntro">{career ? 'What’s on your mind at work?' : 'What’s on your mind?'}</p>
+      <p class="loveIntro">{money ? 'What’s on your mind about money?' : career ? 'What’s on your mind at work?' : 'What’s on your mind?'}</p>
       <div role="group" aria-label="Choose a topic" class="loveChoices">
         {topics.map(([key, item]) => <button type="button" data-situation={key}>
           <img src={'/' + name + '/' + key + '.webp'} width="640" height="360" alt="" />
           <span><strong>{item.title}</strong>{item.topic}</span>
         </button>)}
       </div>
-      <button type="button" class="loveSkip">Skip &amp; draw 3 cards →</button>
+      {money ? <div class="moneyTools">
+        <label class="switch"><input type="checkbox" role="switch" id="reverse" checked /><span></span>{ui['draw.reversals']}</label>
+        <button type="button" class="loveSkip">General Money Reading →</button>
+      </div> : <button type="button" class="loveSkip">Skip &amp; draw 3 cards →</button>}
     </div>
-    <div class="loveAsk" hidden>
+    {!money && <div class="loveAsk" hidden>
       <button type="button" class="loveChange">← Change topic</button>
       <div class="loveSubject"><img width="128" height="72" alt="" hidden /><h2 tabindex="-1"></h2></div>
       <div class="loveComposer">
@@ -34,6 +39,6 @@ const topics=Object.entries(career ? careerTopics : loveTopics);
       </div>
       <p id="loveHelp">{career ? 'Your topic guides the reading. Keep names and confidential details out of your private note.' : 'Your topic guides the reading. Your note is for you only.'}</p>
       <button class="btn primary" data-action="start" type="button"><i class="icon shuffle"></i>{Astro.props.action}</button>
-    </div>
+    </div>}
   </div>
 </div>

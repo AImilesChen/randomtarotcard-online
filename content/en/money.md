@@ -1,26 +1,26 @@
 # Free Money Tarot Reading
 
-Pick three cards to explore a recent spending choice.
+What’s on your mind about money?
 
-**Shuffle & Pick 3 Cards**
+**General Money Reading**
 
 For reflection only. No predictions or financial advice.
 
 ## How This Money Tarot Reading Works
 
-### Recall a small choice
+### Choose a topic or a general reading
 
 Think of something that caught your eye recently, even if you left it on the shelf. A ticket to a show, a meal with friends or a familiar subscription will do. Keep the details to yourself. You can start a free reading without an account.
 
 ### Shuffle and choose
 
-Tap the card backs or the shuffle button. Browse all 78 cards with the arrows and pick three in order. Each pick fills the next position. Use Undo Last Pick to change a selection before revealing the cards. For upright cards only, switch off reversals before you shuffle.
+For upright cards only, switch off reversals before you start. Tap a topic to shuffle. Browse all 78 cards with the arrows and pick three in order. Each pick fills the next position. Use Undo Last Pick to change a selection before revealing the cards.
 
 ### Read the cards together
 
-Read the combined interpretation first. Try the short exercise with the choice you remember. Each card below it offers another angle and a link to the full meaning. An example may describe a different situation. Take what fits and leave the rest.
+Read the combined interpretation first. Try the short exercise with the choice you remember. Each card below it offers another angle and a link to the full meaning. Choose one of three free follow-up questions to explore the same cards without drawing again.
 
-## What Each Card Means in a Money Spread
+## The Three Positions in a General Money Tarot Spread
 
 ### Your Current Habit
 
@@ -34,7 +34,7 @@ Two perfectly reasonable wishes can pull in different directions. A standing lun
 
 Use the last position to change the way you look at the moment. You might replay it without a deadline, describe a product without its brand name or find a word for a feeling. You can do the whole exercise privately without spending anything. Look for one detail you can describe more clearly afterward. “I liked knowing the table would be ready when we arrived” is already a useful observation.
 
-## Six Everyday Spending Situations
+## Eight Money Tarot Spreads for Everyday Life
 
 ### An offer with a countdown
 
@@ -60,9 +60,17 @@ A musician sees a beautifully made stand that folds flat. At home the current st
 
 You have been imagining a pastry since the last hour of work. The moment that stays with you afterward might be sitting down, putting the phone away or finding the corner table free. Trace the pleasure back through the afternoon. Sometimes the anticipation is a good part of the experience. Sometimes it only begins when you have a moment to yourself.
 
+### Giving a birthday gift
+
+Every year you pick the card, collect the messages and wrap the present. This time a friend offers to organize everything. You might feel relieved and miss a favorite part of the ritual at the same time. In the Gifts & Giving spread, the first card explores what you wanted to express. The next two look at the role you have taken on and the part of it you would choose again.
+
+### Remembering a saving goal
+
+You used to picture yourself taking the early ferry to visit a friend. Lately the idea of the trip feels like one more thing to remember. Bring back a small detail of the crossing, perhaps the salt on the rail or the first glimpse of the harbor. Which part of that picture helps you remember why the goal mattered? The Saving Goals spread explores motivation without asking you for a target amount.
+
 ## Money Tarot Questions to Ask
 
-Choose a question to bring it up beside the cards, or keep one in mind. You can clear the suggestion before shuffling. It disappears when you start and has no effect on the draw or the interpretation. During a reading you can still browse these questions without disturbing your cards.
+Select a question to start the matching three-card spread. Your question stays visible through the reading and helps frame the interpretation. It cannot change the random draw. After you start, you can browse the other questions without disturbing the cards.
 
 ### Limited-time offers
 
@@ -112,6 +120,22 @@ How much of the pleasure comes from anticipation?
 
 What part of that moment stayed with me?
 
+### Gifts and giving
+
+What do I hope my gift will say?
+
+Which part of giving feels like an obligation?
+
+How could we share the effort of organizing a gift?
+
+### Saving goals
+
+What experience makes this goal worth remembering?
+
+What keeps drawing my attention elsewhere?
+
+What reminder would fit my everyday routine?
+
 ### Six ways to ask a more useful question
 
 Should I buy it before the offer ends? → What would still appeal to me if the timer disappeared?
@@ -126,7 +150,7 @@ Which version should I get? → What difference between the two versions could I
 
 Was it wrong to want a treat? → What kind of comfort was I hoping for at the end of that day?
 
-## Three Example Money Tarot Readings
+## Five Example Money Tarot Readings
 
 ### Which features of a bundle fit my week?
 
@@ -170,7 +194,35 @@ The Eight of Pentacles suggests starting with a movement you know well. Imagine 
 
 What would your hand need to do differently at the exact moment you wanted to take a picture?
 
-## Ten Tarot Cards and Their Money Meanings
+### Why do I volunteer for every birthday gift?
+
+A colleague mentions a birthday. You have already opened the group chat and started a list of ideas when you notice how tired you feel. Picture the birthday you enjoyed organizing most. What made that one different?
+
+The child offering a flower in the Six of Cups brings a simple exchange into focus. You might remember the pleasure of finding a reference to a joke only two of you understood.
+
+The figure in the Ten of Wands carries so much that the path ahead is hard to see. Gathering signatures, keeping track of replies and arranging a surprise can crowd out the moment you wanted to share.
+
+In the Three of Pentacles, several people bring different skills to one task. Imagine writing the message while a colleague brings the card around.
+
+The first card gives your gesture a purpose. The second shows how many extra jobs might have gathered around it. The third opens a conversation about the work. One way to start is “I have an idea for the message. Who would enjoy putting the photos together?” Notice which part you would miss if someone offered to do everything.
+
+What would you choose to contribute if nobody assumed you were in charge?
+
+### How can I reconnect with a goal I keep forgetting?
+
+Imagine a friend moving to a town by the sea. You once looked forward to visiting. Now the trip sits somewhere on a long list of things to do someday.
+
+The Star shows water being poured into a pool and onto land. Think of one moment that would feel refreshing, perhaps an unhurried breakfast together.
+
+The Seven of Cups offers several vivid possibilities at once. Comparing every possible itinerary could pull your attention away from the reason you wanted to travel.
+
+The Page of Pentacles holds a single coin in view. Try giving one detail of your goal that same steady attention.
+
+Imagine a postcard pinned near your kettle. On the back is one sentence describing the breakfast. The Star gives you a picture worth returning to. The Seven of Cups helps you recognize when the many possible versions of the visit become distracting. The Page suggests a way to recall the part that still matters on a busy morning. These cards cannot tell you whether a trip is affordable.
+
+Which small detail keeps the goal meaningful when the rest of the plan is uncertain?
+
+## 15 Tarot Cards and Their Money Meanings
 
 ### Ace of Pentacles
 
@@ -212,6 +264,26 @@ What would your hand need to do differently at the exact moment you wanted to ta
 
 **Upright**, consider what belongs on each side of the scales. Equal turns choosing a venue may feel fair to everyone until one person’s journey changes. **Reversed**, look for a contribution the usual arrangement leaves out. Someone may have spent an hour finding a place with an accessible entrance. The work can be invisible once everyone is comfortably seated. What would you include in a fuller account of the day?
 
+### Three of Pentacles
+
+**Upright**, notice who brings the drawings, who knows the materials and who does the work. Think of a shared plan where each contribution mattered. **Reversed**, consider whether two people may be quietly doing the same job. How could they check?
+
+### Page of Pentacles
+
+**Upright**, the figure studies a single coin. Picture one small feature you can describe from experience. **Reversed**, ask where your attention drifts when a promising idea becomes a familiar task.
+
+### Six of Cups
+
+**Upright**, the flowers in the cup can recall a personal gesture. What detail made a gift feel thoughtful? **Reversed**, consider how a familiar tradition fits the people involved today. Their favorite part may have changed.
+
+### Ten of Wands
+
+**Upright**, the stack of wands makes an ordinary walk look difficult. Name the separate tasks inside one promise. **Reversed**, imagine putting one task down. What part of the occasion would you have time to enjoy?
+
+### The Star
+
+**Upright**, the two streams of water can suggest different ways to feel replenished. Recall a moment that restored your energy. **Reversed**, look for a quiet source of satisfaction that is easy to overlook amid more exciting possibilities.
+
 ## When the Cards Seem to Disagree
 
 Imagine the first card describes the appeal of a dependable routine. The next invites you to explore something unfamiliar. Try giving each idea a particular moment in the same day.
@@ -220,13 +292,31 @@ On the way to work, you like knowing how long the queue at your usual café take
 
 Read the last card with that detail in mind. If it suggests describing the experience in a few words, you might write “familiar before the train, curious on the way home.” If neither description feels true to your experience, leave the interpretation there. You can keep your own account of the day.
 
-## A No-Spend Exercise
+## A Seven-Day Money Reflection Exercise
 
-**Replay the scene.** Pick one recent moment and give it a place and time. “I was waiting for dinner and looking at a picture of a reading lamp.” Leave out prices and identifying details.
+**Days 1 and 2. Replay the scene.** Pick one recent moment and give it a place and time. “I was waiting for dinner and looking at a picture of a reading lamp.” Leave out prices and identifying details.
 
-**Separate the picture from the promise.** Make two short observations. “The lamp cast a warm circle of light.” “I pictured myself reading for an uninterrupted hour.” The first describes something you saw. The second describes a wish.
+**Days 3 and 4. Separate the picture from the promise.** Make two short observations. “The lamp cast a warm circle of light.” “I pictured myself reading for an uninterrupted hour.” The first describes something you saw. The second describes a wish.
 
-**Change one detail.** Picture the same quiet hour in a room you already know. Then picture the lamp in a noisy room. Notice where your interest goes. You may like the shape of the lamp, the idea of an hour to yourself, or both. The exercise ends with that observation.
+**Days 5 and 6. Change one detail.** Picture the same quiet hour in a room you already know. Then picture the lamp in a noisy room. Notice where your interest goes. You may like the shape of the lamp, the idea of an hour to yourself, or both. The exercise ends with that observation.
+
+**Day 7. Return to your first words.** Read the sentence you started with. Add one thing you understand better now. A small difference like “I want a place where I can leave a book open” can make the week worthwhile.
+
+## Understanding Pentacles in Money Tarot
+
+A pentacle appears in very different settings across the suit. In the [Two of Pentacles](/tarot-card-meanings/two-of-pentacles) a figure keeps both coins moving. In the [Four of Pentacles](/tarot-card-meanings/four-of-pentacles) a seated figure holds one close. Think of a dinner with friends. One card could highlight the juggling involved in finding a date. The other might bring up the comfort of knowing the plan well in advance.
+
+Cups can add an emotional detail, Wands can reveal how much work goes into a plan and Swords can prompt you to examine an assumption. A money reading with no Pentacles can still help you describe an everyday choice.
+
+## Upright and Reversed Money Tarot Cards
+
+Read the position first. In a gift reading, a card about sharing could describe what you want to give, what people expect or how you might divide a task. Its meaning depends on where it lands.
+
+For an upright Six of Pentacles, picture the visible exchange. For its reversed side, ask which contribution remains unseen. A friend might organize the ride home while someone else brings the birthday cake. A reversed card never indicates that a loss is coming.
+
+## Money Tarot or Career Tarot?
+
+Imagine being invited to a work dinner. If the question is how to speak to a new manager, try [Career Tarot](/career-tarot). If the question is why you feel pressure to join every celebration, choose Money & Friends. For a decision that crosses both topics, [compare tarot spreads](/tarot-spreads) and choose the one whose positions match the part you want to explore.
 
 ## Money Tarot FAQ
 
@@ -236,7 +326,7 @@ Yes. You can shuffle, pick all three cards, read the combined interpretation and
 
 ### Do I have to enter prices, income or account details?
 
-No. There’s no box for financial information or a personal question. Keep your situation in mind or choose one of the [example questions](#money-questions). You can also go straight to the cards.
+No. The free reading has no text field. Keep your situation in mind or choose one of the [example questions](#money-questions). You can also go straight to the cards.
 
 ### Can tarot predict whether I’ll gain or lose money?
 
@@ -256,7 +346,7 @@ A reversed card offers another angle on its position. The Four of Pentacles, for
 
 ### What is a good question for a three-card money tarot spread?
 
-Start with a specific moment. “What appealed to me about that offer before I saw the countdown?” gives you something you can remember and describe. The question helps you focus. It doesn’t change the cards or their meanings.
+Start with a specific moment. “What appealed to me about that offer before I saw the countdown?” gives you something you can remember and describe. Your topic shapes the positions and the interpretation. The cards are drawn at random.
 
 ### How often can I draw again?
 
@@ -270,10 +360,22 @@ No. The final position offers a private exercise you can do in your head or on p
 
 [Career Tarot](/career-tarot) explores a strength, a work challenge and something to try. This reading focuses on a spending habit and the priorities behind it. For a broader personal choice, explore the [six-card spread](/six-card-tarot).
 
+### Can I ask a follow-up without drawing again?
+
+Yes. Pick any question under the combined reading. Each opens a free reflection on one position using the same cards and directions. You can explore all three in any order.
+
+### What does a personal money tarot report include?
+
+The optional $6.99 report uses the same three cards and your chosen topic. It includes eight chapters, two ways to approach the situation and a seven-day reflection plan. The price is a one-time payment. Keep financial details out of the optional note.
+
+### Will my chosen topic be saved?
+
+Saved and shared readings reopen with general money positions. Your specific topic stays in the current reading unless you submit a report order. If you want a report about this topic, use the form on the current result.
+
 ### Where do my saved readings go?
 
 Choose Save in This Browser to keep a reading in [this browser profile](/cookie-policy). Other people using the same profile may see it. Clearing site data can remove local copies. To see the reading on another device, sign in and choose Save to account.
 
 ### What can someone see if I share a link?
 
-The link contains the spread, the cards, their order and their directions. It leaves out the example question. Anyone with the link can view and forward the reading. Deleting your saved copy won’t disable a link you’ve shared.
+The link opens the general reading. It contains the spread, the cards, their order and their directions. It leaves out the topic and example question. Anyone with the link can view and forward the reading. Deleting your saved copy won’t disable a link you’ve shared.

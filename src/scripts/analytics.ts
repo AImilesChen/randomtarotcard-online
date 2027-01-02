@@ -43,6 +43,8 @@ function startCounter(){
 }
 let onStart: (() => void) | undefined;
 type Metric =
+  | 'money_topic_selected'
+  | 'money_follow_up'
   | 'report_offer_viewed'
   | 'report_sample_opened'
   | 'report_checkout_started'

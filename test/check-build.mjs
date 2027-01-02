@@ -336,9 +336,14 @@ for(const file of ['next-readings','next-context']){
 }
 const money = pages.get('/money-tarot');
 assert.match(money, /data-tool="money"/);
-assert.equal(money.match(/class="back"/g)?.length, 3);
+assert.equal(money.match(/data-situation=/g)?.length, 8);
+for (const key of Object.keys(JSON.parse(read('content/money-topics.json')))){
+  assert.ok(money.includes('src="/money/'+key+'.webp"'));
+  assert.ok(existsSync('dist/money/'+key+'.webp'));
+  assert.equal(money.split('data-focus="'+key+'"').length,4);
+}
 assert.doesNotMatch(money, /textarea|id="question"/);
-assert.match(money, /Shuffle &amp; Pick 3 Cards/);
+assert.match(money, /General Money Reading/);
 assert.match(money, /One Small Change/);
 assert.equal([...pages.values()].filter(h => h.includes('class="startMoney"')).length, 78);
 for (const [path, page] of pages) assert.ok(page.includes('href="/money-tarot"'),path);
@@ -354,13 +359,13 @@ const copyWords = body => body.replace(/<[^>]*>/g,' ').replace(/&[a-z]+;/g,' ').
 const defaultCopy = body => body.replace(/<details>[\s\S]*?<\/details>/g, t=>t.split('</summary>')[0]);
 const moneyMain = mainCopy(money);
 console.log('Money reading words (static / default)',copyWords(moneyMain),copyWords(defaultCopy(moneyMain)));
-assert.ok(copyWords(moneyMain)>=3200 && copyWords(moneyMain)<=3800);
+assert.ok(copyWords(moneyMain)>=4200 && copyWords(moneyMain)<=4800);
 assert.ok(copyWords(defaultCopy(moneyMain))>=2950);
-assert.equal(moneyMain.match(/data-action="start"/g)?.length,2);
-assert.equal(moneyMain.match(/data-action="money-prompt"/g)?.length,18);
-assert.equal(moneyMain.match(/<details\b/g)?.length,12);
-assert.equal(moneyMain.match(/id="money-example-\d"/g)?.length,3);
-assert.equal(moneyMain.match(/src="\/cards\//g)?.length,19);
+assert.equal(moneyMain.match(/class="loveSkip"/g)?.length,1);
+assert.equal(moneyMain.match(/data-action="money-prompt"/g)?.length,24);
+assert.equal(moneyMain.match(/<details\b/g)?.length,15);
+assert.equal(moneyMain.match(/id="money-example-\d"/g)?.length,5);
+assert.equal(moneyMain.match(/src="\/cards\//g)?.length,30);
 assert.equal(moneyMain.match(/<img [^>]*class="reversed"/g)?.length,2);
 assert.doesNotMatch(moneyMain,/love-prompt|career-prompt|career-examples|love-questions/);
 for(const link of hrefs(moneyMain).filter(x=>x.startsWith('#'))) assert.ok(moneyMain.includes('id="'+link.slice(1)+'"'),link);

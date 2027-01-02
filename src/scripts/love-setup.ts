@@ -1,4 +1,4 @@
-interface Topic { topic:string; hint:string; slots:string[]; picks:string[] }
+interface Topic { title:string; topic:string; hint:string; slots:string[]; picks:string[] }
 
 export function followUp(container: HTMLElement, items: string[][]) {
   const section = document.createElement('section');
@@ -119,13 +119,12 @@ export function topicSetup<K extends string>(setup: HTMLElement, question: HTMLT
       update();
       showTopics();
     },
-    summary(picking: boolean) {
+    summary() {
       const label = focus ? situations[focus].topic : '';
-      if (!question.value.trim() && !label) return picking ? '<button type="button" class="loveEdit text" data-action="edit-love">Add a question</button>' : '';
-      const summary = question.value.trim()
-        ? '<details class="loveFocus"' + (picking ? '' : ' open') + '><summary>' + (label ? label + ' · ' : '') + 'Your question</summary><p></p></details>'
+      if (!question.value.trim() && !label) return '';
+      return question.value.trim()
+        ? '<details class="loveFocus" open><summary>' + (label ? label + ' · ' : '') + 'Your question</summary><p></p></details>'
         : '<div class="loveFocus">' + label + '</div>';
-      return summary + (picking ? '<button type="button" class="loveEdit text" data-action="edit-love">Edit focus</button>' : '');
     },
     renderText(stage: HTMLElement) {
       const target = stage.querySelector('.loveFocus p');

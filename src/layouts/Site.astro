@@ -91,7 +91,7 @@ const active = route === '/six-card-report/create' ? '/six-card-report' : detail
     {yes && <link rel="stylesheet" href={yesStyles} />}
     {(free || route === '/three-card-tarot' || route === '/love-tarot' || route === '/career-tarot' || route === '/next-step-tarot' || route === '/money-tarot') && <link rel="stylesheet" href={topicStyles} />}
     {(free || route === '/six-card-tarot') && <link rel="stylesheet" href={freeStyles} />}
-    {(love || career) && <link rel="stylesheet" href={loveStyles} />}
+    {(love || career || route === '/money-tarot') && <link rel="stylesheet" href={loveStyles} />}
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0C0D21" />
     <meta name="referrer" content="strict-origin" />
