@@ -35,6 +35,28 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
         <span class="drawPrompt">{page.primary_action}</span>
       </button>
     </div>
+  ) : timeline ? (
+    <div id="setup" class="scene three-card guided themed" data-clarity-mask="true">
+      <h1>Three-Card <em>Tarot</em> Reading</h1>
+      <p class="lead">{text[1]}</p>
+      <div class="timeLayout">
+        <button class="guidedDeck" type="button" data-action="start" aria-label="Shuffle the deck to pick three cards">
+          {positions.map(s => <span><span class="back"></span><em>{s}</em></span>)}
+        </button>
+        <div class="timeTools">
+          <label for="question">What’s on your mind? <span>(optional)</span></label>
+          <textarea id="question" rows="3" maxlength="300" autocomplete="off" spellcheck="false"
+            placeholder="What pattern am I ready to change?" aria-describedby="timeHint"></textarea>
+          <div role="group" aria-label="Reading focus">
+            {['General','Love','Career','Money'].map((label,i) =>
+              <button type="button" data-lens={label.toLowerCase()} aria-pressed={i===0?'true':'false'}>{label}</button>)}
+          </div>
+          <p id="timeHint">Your focus shapes the reading. Your question is a private note.</p>
+          <label class="switch"><input type="checkbox" role="switch" id="reverse" checked/><span></span>{ui['draw.reversals']}</label>
+          <button data-action="start" type="button" class="btn primary"><i class="icon shuffle"></i><span id="timeStart">{page.primary_action}</span></button>
+        </div>
+      </div>
+    </div>
   ) : daily ? (
     <div id="setup" class="scene daily" data-clarity-mask="true">
       <div class="dayTitle">
@@ -186,7 +208,6 @@ const hint = yn ? text[2] : daily || theme ? text[3] : text[name === 'six-card' 
       {page.primary_action}
     </button>
     {!free && !timeline && <p class="trust">{generator ? text[5] : hint}</p>}
-    {timeline && <a href="#three-questions" class="jumpTopics">Need a question? ↓</a>}
     {theme && <a href={'#' + name + '-questions'} class="jumpTopics">See {name === 'next' ? 'example' : name} questions ↓</a>}
     {free && <p class="compareSpreads"><a href="#compare-spreads" class="jumpTopics">Compare spreads ↓</a></p>}
   </div>

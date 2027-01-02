@@ -118,14 +118,20 @@ const home = tool === 'home',
   generator = tool === 'generator',
   singleDraw = home || generator,
   daily = tool === 'daily';
-if (daily) {
-  const placeholders:Record<string,string> = {
+type TimelineFocus = import('../lib/timeline').TimelineFocus;
+let timeFocus: TimelineFocus = 'general';
+if (daily || timeline) {
+  const placeholders:Record<string,string> = timeline ? {
+    general:'What pattern am I ready to change?', love:'How has our way of communicating changed?',
+    career:'What can I learn from my last role?', money:'What shapes my spending habits?'
+  } : {
     general:'What should I focus on today?', love:'What might help us feel closer today?',
     work:'What deserves my attention at work?', money:'What shapes my spending today?'
   };
   const buttons = setup.querySelectorAll<HTMLButtonElement>('[data-lens]');
   buttons.forEach(b => b.onclick = () => {
     buttons.forEach(other => other.setAttribute('aria-pressed', String(b===other)));
+    if (timeline) timeFocus = b.dataset.lens as TimelineFocus;
     question.placeholder = placeholders[b.dataset.lens!];
   });
 }
@@ -147,7 +153,7 @@ if(import.meta.env.PUBLIC_REPORT_PILOT!=='1'){
 
     // Only yield the corner when a control would actually be covered.
     const controls = (daily ? '.dayText,.dayInsight,#tonight,.readingOffer,' : '') + 'a[href],button,input,textarea,select,summary,[role="button"]' +
-      (guidedTopic ? ',.guidedTogether,.readingConnect,.explanation,.loveFocus,#loveHelp,.readingOffer,.loveBoard,.loveReply,.loveVerdict,.loveReportDemo,.lovePickActions' : '');
+      (guidedTopic || timeline ? ',.guidedTogether,.readingConnect,.explanation,.loveFocus,#loveHelp,.readingOffer,.loveBoard,.loveReply,.loveVerdict,.loveReportDemo,.lovePickActions' : '');
     let observer: IntersectionObserver | undefined;
     const overlaps = new Set<Element>();
     const place = () => {
@@ -233,11 +239,13 @@ type Combined = {
   notes: { scene: string; prompt: string; lead?: string; picture?:string; application?:string }[];
 };
 async function loadTimeline() {
-  const response = await readingFile('/three-context.json', AbortSignal.timeout(6500));
+  const [response, guides, { validateTimeline, deepenTimeline }] = await Promise.all([
+    readingFile('/three-context.json', AbortSignal.timeout(6500)), loadSingles(), import('../lib/timeline')
+  ]);
   if (!response.ok) throw Error('Three-card guide unavailable');
-  const { validateTimeline, timelineReading } = await import('../lib/timeline');
   const context = validateTimeline(await response.json(), ids);
-  return (cards: Picked[], deck: Deck) => timelineReading(cards, deck, context);
+  return (cards: Picked[], deck: Deck) => deepenTimeline(cards, deck, context, guides,
+    timeline && source === 'own' ? timeFocus : 'general');
 }
 const contextUrls = { next3: '/next-context.json', career3: '/career-context.json', money3: '/money-context.json', love3: '/love-context.json' };
 const guidedSpread = (kind: Spread): kind is keyof typeof contextUrls => Object.hasOwn(contextUrls, kind);
@@ -367,7 +375,7 @@ function show(markup: string, focus = true) {
   depth?.disconnect();
   endReplay();
   if (guidedTool) {
-    if (!guidedTopic) {
+    if (!guidedTopic && !timeline) {
       el('#guidedFocus').hidden = true;
       el('#guidedFocus span').textContent = '';
     }
@@ -380,6 +388,13 @@ function show(markup: string, focus = true) {
   clearOffer?.();
   clearOffer = undefined;
   stage.innerHTML = markup;
+  if (timeline && source === 'own') {
+    const note = stage.querySelector<HTMLElement>('.timeQuery');
+    if (note) {
+      note.textContent = question.value.trim();
+      note.hidden = !note.textContent;
+    }
+  }
   labelReadingTop(daily ? 'Back to Today’s Reading ↑' : selecting ? 'Back to My Selection ↑' : 'Back to My Reading ↑');
   if (focus) focusStage();
 }
@@ -394,6 +409,10 @@ function reset() {
   clearHash();
   if (question) question.value = '';
   guidedTopic?.reset();
+  if (timeline) {
+    setup.querySelector<HTMLButtonElement>('[data-lens="general"]')!.click();
+    editTime(false);
+  }
   chosen = [];
   pickPositions.length = 0;
   pile = [];
@@ -576,10 +595,15 @@ function positionLabel(kind: Spread, i: number) {
   if (kind !== 'money3' || i === 0 || (moneyGuide?.focus && source === 'own')) return label;
   return '<i class="fullPosition">' + label + '</i><i class="shortPosition">' + (i === 1 ? 'Trade-off' : 'One Step') + '</i>';
 }
+function editTime(open: boolean) {
+  setup.classList.toggle('editingTime', open);
+  el<HTMLInputElement>('#reverse').disabled = open;
+  el('#timeStart').textContent = open ? 'Back to My Cards' : 'Shuffle & Pick 3 Cards';
+}
 function selectScreen(restoredIndex?: number) {
   const total = sizes[spread],
     ready = chosen.length === total;
-  const loveReady = guidedTopic && ready;
+  const loveReady = (guidedTopic || timeline) && ready;
   const pickedBack = loveReady ? '<span class="back"></span>' : '<span class="back filled">' + icon('check') + '</span>';
   const slots = pickLabels(spread)
     .map(
@@ -590,11 +614,19 @@ function selectScreen(restoredIndex?: number) {
   const title = spreads[spread].title;
   const progress = timeline ? (ready ? 'Your three cards are ready.' : '') : `${chosen.length} of ${total} cards selected.`;
   const reflection = guidedTool && !guidedTopic && !ready ? ' ' + prompts[guidedTool][chosen.length] : '';
-  const undo = guidedPicks && (!guidedTopic || chosen.length) ? `<button class="undoPick" data-action="undo-pick" ${chosen.length ? '' : 'disabled'}>Undo Last Pick</button>` : '';
+  const undo = guidedPicks && ((!guidedTopic && !timeline) || chosen.length) ? `<button class="undoPick" data-action="undo-pick" ${chosen.length ? '' : 'disabled'}>Undo Last Pick</button>` : '';
   const revealButton = `<button class="btn primary" data-action="reveal" ${ready ? '' : 'disabled'}>${icon('sparkles')}Reveal My ${total === 1 ? 'Card' : 'Reading'}</button>`;
   const sceneTitle = guidedTopic?.current?.title;
   const editLabel = moneyGuide ? 'Change topic' : question?.value.trim() ? 'Edit question' : 'Edit focus';
   show(
+    timeline ? `<section class="scene selecting topicPick timePick${ready ? ' loveReady' : ''}" data-clarity-mask="true">
+      <div class="topicTop">
+        <button type="button" class="loveEdit" data-action="edit-time">${icon('left')}${editLabel}</button>
+        <h1>Past, Present &amp; Future</h1><p class="timeQuery" hidden></p>
+      </div>
+      <div class="slots three themed">${slots}</div>
+      ${ready ? revealButton : '<div id="choice"></div>'}
+      ${undo}</section>` :
     guidedTopic ? `<section class="scene selecting topicPick${ready ? ' loveReady' : ''}">
  <div class="topicTop">
  ${ready ? '' : `<button type="button" class="loveEdit" data-action="${moneyGuide ? 'money-change' : 'edit-love'}">${icon('left')}${editLabel}</button>`}
@@ -606,8 +638,8 @@ function selectScreen(restoredIndex?: number) {
  ${undo}</section>` :
     `<section class="scene selecting"><h1>${title} Tarot Reading</h1>
  ${total === 1 ? '' : '<p class="progress"' + (guidedTool ? '' : ' role="status"') + '>' + (progress + reflection) + '</p>'}
- <div class="slots ${spread}${timeline || 'readings' in spreads[spread] ? ' themed' : ''}">${slots}</div>
- ${ready && timeline ? '' : ready ? '<p class="ready"' + (guidedTool ? '' : ' role="status"') + '>' + (total === 1 ? 'Your card is in place.' : 'All your cards are in place.') + '</p>' : '<div id="choice"></div>'}
+ <div class="slots ${spread}${'readings' in spreads[spread] ? ' themed' : ''}">${slots}</div>
+ ${ready ? '<p class="ready"' + (guidedTool ? '' : ' role="status"') + '>' + (total === 1 ? 'Your card is in place.' : 'All your cards are in place.') + '</p>' : '<div id="choice"></div>'}
  ${undo}
  ${revealButton}<button class="text" data-action="restart">Choose a Different Spread</button></section>`,
     !chosen.length && restoredIndex === undefined,
@@ -873,10 +905,12 @@ function multi(r: Reading, panel: string, theme?: ThemeReadings, combined?: Comb
   ${specific ? '' : '<b>' + u('result.positionprompt') + '</b>'}<em>${specific ? a.question : p.general_prompt}</em>${detail(c)}</div></article>`;
     })
     .join('');
-  const heading = r.spread === 'next3' ? (source === 'shared' ? 'Shared' : source === 'saved' ? 'Saved' : 'Your') + ' next step reading' : r.spread === 'three' && source !== 'own'
+  const focusLabel = { general:'', love:'love', career:'career', money:'money' }[timeFocus];
+  const heading = timeline && source === 'own' && focusLabel ? `Your three-card ${focusLabel} reading` : r.spread === 'next3' ? (source === 'shared' ? 'Shared' : source === 'saved' ? 'Saved' : 'Your') + ' next step reading' : r.spread === 'three' && source !== 'own'
     ? (source === 'shared' ? 'Shared three-card reading' : 'Saved three-card reading')
     : theme ? 'Your ' + layout.title.toLowerCase() + ' reading' : `Your <span class="cardCount">${r.cards.length}-card</span> reading`;
-  const sharedNote = r.spread === 'three' && source === 'shared' ? '<p class="timelineShared">Someone shared these cards with you. Their question is private.</p>' : '';
+  const timeNote = timeline && source === 'own' ? '<p class="timeQuery" data-clarity-mask="true" hidden></p>' : '';
+  const sharedNote = timeNote || (r.spread === 'three' && source === 'shared' ? '<p class="timelineShared">Someone shared these cards with you. Their question is private.</p>' : '');
   const pairs = !combined && !theme && (r.spread === 'three' || r.spread === 'six') ? readTogether(r.cards.map(c => side(c))) : [];
   if (combined?.depth) {
     const {headline,tension,overview,connection,step} = combined.depth;
@@ -909,7 +943,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   selecting = false;
   if (guidedTool) el('#guidedStatus').textContent = '';
   const optionalText = from === 'own' ? moneyGuide?.prompt || question?.value.trim() || '' : '';
-  if (question && !guidedTopic && !daily) question.value = '';
+  if (question && !guidedTopic && !daily && !timeline) question.value = '';
   // The home route can also restore a saved reading from another tool.
   if (home && r.spread !== 'one') {
     const style = r.spread === 'daily' || r.spread === 'yes' ? r.spread : 'topic';
@@ -1006,7 +1040,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
   const money = r.spread === 'money3';
   const keep = dayNote && from === 'saved' ? '' :
     button('save', signedIn() || dayNote ? 'Save to Readings' : u('history.save'), dayNote && from === 'own' ? 'primary' : '', 'bookmark');
-  const privacyNote = source === 'own' && guidedTopic && (guidedTopic.focus || optionalText) ? '<p class="lovePrivate">Saving and sharing include the cards and general reading only.</p>' : '';
+  const privacyNote = source === 'own' && ((guidedTopic && (guidedTopic.focus || optionalText)) || (timeline && (optionalText || timeFocus !== 'general'))) ? '<p class="lovePrivate">Saving and sharing include the cards and general reading only.</p>' : '';
   const controls = privacyNote + `<div>${keep}${button('share', u('share.open'), '', 'share')}</div>`;
   const limit = money
     ? 'This reading is for reflection and entertainment. It can’t predict gains or losses or tell you how to manage your money.'
@@ -1265,6 +1299,15 @@ document.addEventListener('click', (event) => {
     case 'love-prompt':
     case 'clear-prompt':
       if (!guidedTool || setup.hidden) break;
+      if (timeline) {
+        const example = target.textContent.trim();
+        if (question.value.trim() && question.value !== example && !confirm('Replace your question with this example?')) break;
+        endReplay();
+        question.value = example;
+        question.focus({preventScroll:true});
+        question.scrollIntoView({block:'center'});
+        break;
+      }
       if (guidedTopic) {
         guidedTopic.example(target);
         break;
@@ -1320,6 +1363,14 @@ document.addEventListener('click', (event) => {
         scrollTo(0, 0);
       }
       break;
+    case 'edit-time':
+      if (!timeline || !selecting || reading) break;
+      stage.hidden = true;
+      setup.hidden = false;
+      editTime(true);
+      question.focus({preventScroll:true});
+      scrollTo(0,0);
+      break;
     case 'edit-love':
       if (!guidedTopic || !('editing' in guidedTopic) || !selecting || reading) break;
       stage.hidden = true;
@@ -1329,6 +1380,12 @@ document.addEventListener('click', (event) => {
       scrollTo(0, 0);
       break;
     case 'start':
+      if (timeline && selecting && !setup.hidden) {
+        editTime(false);
+        selectScreen();
+        focusStage();
+        break;
+      }
       if (guidedTopic && 'editing' in guidedTopic && selecting && !setup.hidden) {
         guidedTopic.editing(false);
         selectScreen();
@@ -1600,7 +1657,8 @@ if (daily) {
   tick();
 }
 window.addEventListener('pagehide', () => {
-  if (guidedTopic) reset();
+  if (guidedTopic || (timeline && setup.isConnected)) reset();
+  if (timeline && !setup.isConnected) stage.querySelector('.timeQuery')?.remove();
   clearDaily?.();
   clearDaily = undefined;
   clearOffer?.();
@@ -1633,7 +1691,7 @@ if (singleDraw) {
   else window.addEventListener('load', idle, {once:true});
 }
 window.addEventListener('rtc-account-change',()=>{
-  if (guidedTopic && (guidedTopic.focus || question?.value || selecting || reading || setup.hidden)) reset();
+  if ((guidedTopic || timeline) && (guidedTopic?.focus || question?.value || selecting || reading || setup.hidden)) reset();
   if(daily || location.hash.startsWith('#saved=cloud-'))return location.reload();
   const saveLabel=document.querySelector('#stage [data-action="save"]')?.lastChild;
   if(saveLabel?.nodeType===Node.TEXT_NODE && signedIn())saveLabel.textContent='Save to Readings';

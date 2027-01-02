@@ -1,3 +1,8 @@
+import { threads } from './card-threads.ts';
+import { moments, paths, type TimelineFocus } from './timeline-scenes.ts';
+import { inSentence, picture } from './reading-depth.ts';
+import type { SingleGuide } from './one-card';
+export type { TimelineFocus } from './timeline-scenes';
 import type { Picked } from './model';
 import type { Deck } from './content';
 
@@ -57,7 +62,7 @@ const exercises = {
   },
 };
 
-export function timelineReading(cards: Picked[], deck: Deck, rows: Timeline) {
+export function timelineReading(cards: Picked[], deck: Deck, rows: Timeline, expanded = false) {
   const [past, now, next] = cards.map(({ id, reversed }) => {
     const direction = reversed ? 'reversed' : 'upright';
     const key = id + ':' + direction;
@@ -79,7 +84,8 @@ export function timelineReading(cards: Picked[], deck: Deck, rows: Timeline) {
         : 'Look for one concrete difference between that earlier moment and the situation in front of you today.';
   const together = [
     past.label + ' invites you to look back on ' + past.past + '.',
-    'In the present, ' + now.inSentence + ' suggests ' + now.present + '.',
+    expanded ? now.label + ' brings the question back to today. ' + now.meaning :
+      'In the present, ' + now.inSentence + ' suggests ' + now.present + '.',
     bridge,
     'Looking at ' + next.inSentence + ', what might you notice if ' + next.future + '?',
   ].join(' ');
@@ -92,4 +98,70 @@ export function timelineReading(cards: Picked[], deck: Deck, rows: Timeline) {
     together, notes, action: now.action,
     check: next.question + ' Notice whether your answer changes after you try the step above.',
   };
+}
+
+const matters = {
+  major:'the larger choice behind the immediate question', cups:'the feelings people express or keep to themselves',
+  swords:'the words and assumptions shaping the conversation', wands:'the energy to begin something and follow it through',
+  pentacles:'the practical cost in time, effort or resources'
+};
+const angles = {
+  general:'Try it once in a familiar situation where you can see what changes.',
+  love:'In a relationship, begin with what you can say or ask without guessing how someone else feels.',
+  career:'At work, look for one observable change in how a task or conversation goes.',
+  money:'For a money question, start with a habit you can observe without spending anything.'
+};
+const trials = {
+  general:'Try it at a moment when you usually run on autopilot. Even one small interruption to the routine can give you something to compare.',
+  love:'Pick a moment when you both have time to listen. If the moment never comes, rehearse your opening sentence privately and notice how it feels.',
+  career:'Choose a single handoff, meeting or work session. Make the change small enough to try before your next break and easy enough to describe afterwards.',
+  money:'Try this on paper with a familiar example. Keep the amounts private and leave any real decisions for a separate conversation with a qualified professional.'
+};
+
+export function deepenTimeline(cards: Picked[], deck: Deck, rows: Timeline, guides: Record<string, SingleGuide>, focus: TimelineFocus) {
+  const base = timelineReading(cards, deck, rows, true);
+  const positions = ['past','present','future'];
+  const [past, now, next] = cards.map(({id,reversed},i) => {
+    const key = id + (reversed ? ':reversed' : ':upright');
+    const face = { key, ...deck.sides[key] };
+    const thread = threads[id][reversed ? 1 : 0];
+    const suit = (id.match(/-of-(cups|pentacles|swords|wands)$/)?.[1] ?? 'major') as keyof typeof exercises;
+    const guide = guides[key];
+    const topic = focus === 'general' ? null : guide[focus];
+    const position = deck.interpretations[key + ':three:' + positions[i]];
+    return { ...face, present:rows[id][reversed ? 'reversed' : 'upright'].present, position, topic, guide, thread, path:paths[thread], suit, reversed, exercise:exercises[suit] };
+  });
+  const shared = past.suit === now.suit ? past : now.suit === next.suit ? next : null;
+  const pair = shared
+    ? `${inSentence(now,true)} and ${inSentence(shared)} both draw attention to ${matters[now.suit]}. Read the two pictures side by side. Where does the same concern look easier to handle? Compare the space and movement in each picture before you answer.`
+    : `${inSentence(past,true)} turns your attention to ${matters[past.suit]}. As you move to ${inSentence(now)}, the emphasis shifts toward ${matters[now.suit]}. Which of those two concerns has had more influence on your decisions lately?`;
+  const turn = now.reversed
+    ? 'The reversal in the center invites a pause. Consider whether the change has already begun in private, even if no one around you can see it yet.'
+    : next.reversed
+    ? 'The final reversal gives you a reason to check the conditions around the outcome. What might need more time or a quieter setting before you can see progress?'
+    : past.reversed
+    ? 'The turn from a reversed past to an upright present suggests a useful comparison. What can you name openly today that was harder to acknowledge back then?'
+    : 'All three pictures stand upright. Follow the direction of each figure or object. A change in where your eye travels can reveal a shift in what feels important.';
+  const scene = (card:typeof past) => card.topic ? card.topic.reading + ' ' + card.topic.practice : card.guide.story;
+  const notes = [
+    { lead:past.position, picture:picture(past), scene:scene(past),
+      application:past.exercise.memory + ' Look for ' + past.path[1] + '. What did that response protect at the time?',
+      prompt:past.exercise.recall },
+    { lead:now.position, picture:picture(now), scene:scene(now),
+      application:now.exercise.today + ' Compare that experience with the one you recalled for ' + inSentence(past) + '. Pay attention to the moment before you respond. That brief interval is where you can keep a useful habit or interrupt one that has outlived its purpose.',
+      prompt:now.question },
+    { lead:next.position, picture:picture(next), scene:scene(next),
+      application:next.exercise.possibility + ' Decide what would count as evidence against this possibility, too. Leave room to change your mind when new information arrives.',
+      prompt:next.exercise.lookAhead },
+  ];
+  const depth = {
+    headline: now.path[0],
+    tension: `${inSentence(now,true)} asks you to consider ${now.present}. ${angles[focus]}`,
+    overview: [base.together, moments[focus][now.thread] + ' Try placing yourself in that moment. What would you carry forward from the past card, and what could you leave there?'],
+    connection: [pair, turn,
+      `Now read ${inSentence(now)} beside ${inSentence(next)}. Think of a situation you expect to face again soon. If you repeat your usual response, what do you expect will happen? Try changing just one detail and watch for a different possibility, one where ${next.path[2]}. Which version leaves you with more room to act?`],
+    step: base.action + ' ' + trials[focus] + ' Before you begin, write one sentence about what you expect. Afterwards, record one thing you actually noticed. Read the two sentences together before you decide whether to repeat the experiment.',
+    offer: `Keep these three cards in order. Compare what might happen if you follow the pattern in ${inSentence(now)} or try a different response, with a seven-day plan for testing your next step.`
+  };
+  return { ...base, notes, depth, check:next.question };
 }

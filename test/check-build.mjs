@@ -72,7 +72,7 @@ for (const [route, doc] of [...pages, ['/404', read('dist/404.html')]]) {
   assert.deepEqual(new Set(hrefs(footer)), new Set(footerPages), route);
   assert.equal(footer.match(/<nav /g)?.length, 4);
   assert.equal(footer.includes('id="analytics"'), footer.includes('id="privacy-settings"'), route);
-  assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card','/six-card-report','/love-tarot','/career-tarot','/daily-tarot'].includes(route), route);
+  assert.equal(footer.includes('id="privacy-settings"'), !['/free-tarot-reading','/yes-or-no-tarot','/birth-tarot-card','/six-card-report','/love-tarot','/career-tarot','/daily-tarot','/three-card-tarot'].includes(route), route);
   assert.equal(footer.match(/data-action="history"/g)?.length, 1);
   for (const id of ['nav-tools','mobile-links']) {
     assert.ok(header.includes('popovertarget="' + id + '"'), route);
@@ -192,7 +192,7 @@ for (const [route, html] of pages) {
     assert.equal(html.split('class="faq"')[1].match(/<summary[ >]/g)?.length, 8);
     assert.match(html, /id="compare-spreads"/);
     assert.match(html, /data-action="reading-top"/);
-  } else if (route === '/love-tarot' || route === '/career-tarot' || route === '/daily-tarot') {
+  } else if (route === '/love-tarot' || route === '/career-tarot' || route === '/daily-tarot' || route === '/three-card-tarot') {
     assert.ok(html.includes('data-private-tool="' + route.slice(1,-6) + '"'));
     assert.doesNotMatch(html, /ahrefs-tag|id="analytics"|id="privacy-settings"|analytics\.ahrefs|clarity\.ms|googletagmanager/);
   } else {
@@ -528,7 +528,8 @@ for (const mode of ['pick','random','start','shuffle-deck','deck-top','try-rando
   const main = page.match(/<main\b[^>]*>(.*?)<\/main>/s)[1].replace(/<noscript.*?<\/noscript>/gs,'');
   const guide = main.split('<div class="more">')[1];
   assert.equal(main.match(/data-action="start"/g)?.length,2);
-  assert.doesNotMatch(main,/<textarea|type="text"/);
+  assert.match(main,/<textarea[^>]*id="question"[^>]*maxlength="300"/);
+  assert.equal(main.match(/data-lens=/g)?.length,4);
   assert.equal(guide.match(/data-action="three-prompt"/g)?.length,18);
   assert.equal(guide.match(/data-action="reading-top"/g)?.length,2);
   assert.equal(guide.match(/<h2[ >]/g)?.length,8);
@@ -547,7 +548,7 @@ for (const mode of ['pick','random','start','shuffle-deck','deck-top','try-rando
   });
   const count = html => html.replace(/<[^>]*>|&[a-z]+;/g,' ').match(/[a-z]+(?:[’'-][a-z]+)*/gi).length;
   const total = count(guide), shown = count(guide.replace(/(<details>.*?<\/summary>).*?<\/details>/gs,'$1'));
-  assert.ok(total>=3840 && total<=4620 && shown>=3100 && shown<=3800);
+  assert.ok(total>=4500 && total<=5000 && shown>=3650 && shown<=4600, [total,shown].join('/'));
   assert.deepEqual(JSON.parse(read('dist/three-context.json')),JSON.parse(read('content/three-card.json')));
   assert.match(read('dist/_headers'),/\/three-context\.json\s+Cache-Control: no-cache\s+X-Robots-Tag: noindex/);
   console.log('Three-card guide including navigation:',total,'words,',shown,'shown by default.');

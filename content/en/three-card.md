@@ -1,6 +1,6 @@
 # Three-Card Tarot Reading
 
-Explore the past, the present and one possible future.
+Explore your past, present and possible future.
 
 **Shuffle & Pick 3 Cards**
 
@@ -14,7 +14,7 @@ Suppose you once loved playing music but now find it hard to practice. The first
 
 ## Questions to Ask a Three-Card Spread
 
-Choose a question to bring it back to the cards, or keep your own in mind. The question is a reminder while you get ready. It doesn’t change which cards you pick or how we interpret them. If you’d like to write your own question on screen, try [Free Tarot Reading](/free-tarot-reading).
+Choose a question to fill the box above, edit it in your own words or simply hold it in mind. Pick General, Love, Career or Money to change the examples in your reading. Your words stay on screen for you to revisit as you pick and reveal the cards. The free reading doesn’t analyze what you type.
 
 ### Changing a habit
 
@@ -218,6 +218,36 @@ Images such as The Hermit, Justice and The World can make an ordinary question f
 
 Leave a space for it. Write down what you see in the picture and read the other two together. A connection may occur to you later. If it never does, you can keep the part of the reading that helped. There’s no need to invent a hidden event or keep drawing until every detail agrees.
 
+### One spread, four ways to read it
+
+Imagine the Six of Cups in the past, the Two of Pentacles in the present and the Three of Wands in the future, all upright. Follow the hands in the pictures. Someone offers a flower, someone keeps two coins moving, and someone holds a staff while looking out to sea. What did you receive, what are you keeping in motion and what might you be ready to look beyond?
+
+Keep the cards in that order as you try each question below. The same pictures can help you notice different things about a friendship, an ordinary workday or a habit you learned at home.
+
+### General · Why have I stopped enjoying a hobby?
+
+The flowers in the Six of Cups might remind you of learning to draw with a friend. You passed a sketchbook back and forth and laughed at each other’s pictures. Now the two moving coins look like the effort of fitting a class and a daily drawing challenge into the same week.
+
+Try an evening with one sheet of paper and someone whose company you enjoy. The ships in the Three of Wands can stand for an interest that travels farther once you give it space. A useful sign would be wanting to draw again the next morning, even without a reminder.
+
+### Love · Why do I always make the plans?
+
+An invitation you once offered freely may have turned into a standing arrangement. Picture the exchange in the Six of Cups again. How would it feel to be the one receiving the flowers? The Two of Pentacles puts the work of finding dates, checking schedules and choosing places in view.
+
+You could say, “I’d love to spend Saturday together. Would you choose what we do this time?” The third card leaves space for a reply. Compare what you expected with what actually happens. One weekend gives you something to talk about, even if it tells you very little about the future of the relationship.
+
+### Career · What changed after I became the person everyone asks?
+
+Recall the colleague who answered your questions when you were new. Helping others may be one way you carry that kindness forward. Look closely at the rolling water behind the juggler. Which parts of your own work have become harder to finish between interruptions?
+
+The Three of Wands offers a wider view. Imagine writing down the answer to the question you hear most often. A week later, notice whether someone has been able to use it on their own. You might discover that the part you enjoy most is watching a colleague grow confident enough to teach somebody else.
+
+### Money · Why does giving a gift sometimes feel stressful?
+
+A remembered celebration might set the standard for a gift today. Look again at the flower in the cup. Maybe what stayed with you was the fact that someone remembered your favorite color. The two coins can represent the competing wishes to be generous and to feel comfortable with what you offer.
+
+Before choosing anything, imagine telling the recipient why you thought of them. Try the same exercise with a handwritten note or an afternoon together. From the lookout in the Three of Wands, picture what you hope the two of you will remember a month later. Which version makes that memory easiest to imagine?
+
 ## When to Use a Different Tarot Spread
 
 A past, present and future tarot spread works particularly well when something has changed and you want to trace the change. If you find yourself trying to fit three unrelated questions into the three positions, it may help to choose a different layout.
@@ -248,7 +278,7 @@ Yes. You can shuffle, pick three cards and read the full interpretation without 
 
 ### Do I need to type a question?
 
-No. You can hold a situation in mind, use one of the [example questions](#three-questions) or begin with something as simple as “What could I look at differently?” The reading uses the cards, their order and their orientations. It can’t read a private thought or establish what somebody else is thinking.
+No. Pick a focus or use General and start shuffling. To write a reminder, type up to 300 characters or choose one of the [example questions](#three-questions). The free interpretation uses the cards, their positions, their orientations and your chosen focus. To include your question in a personal report, choose to copy it into the report form and review it before continuing.
 
 ### Can I pick my own three cards?
 
@@ -288,4 +318,4 @@ Choose Save in This Browser after you reveal your reading. You can find it under
 
 ### What can someone see if I share my reading?
 
-The link lets anyone who has it see the three cards in order, including their upright or reversed positions. The link leaves out your question. The recipient can forward the link, and deleting a reading in your browser won’t disable a copy someone else already has. See the [Privacy Policy](/privacy-policy) for details.
+The link lets anyone who has it see the three cards in order, including their upright or reversed positions. Saved and shared readings use the General focus. They leave out your question and the focus you selected. The recipient can forward the link, and deleting a reading in your browser won’t disable a copy someone else already has. See the [Privacy Policy](/privacy-policy) for details.
