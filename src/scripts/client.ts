@@ -136,7 +136,7 @@ if(import.meta.env.PUBLIC_REPORT_PILOT!=='1'){
 
     // Only yield the corner when a control would actually be covered.
     const controls = 'a[href],button,input,textarea,select,summary,[role="button"]' +
-      (guidedTopic ? ',.guidedTogether,.explanation,.loveFocus,#loveHelp,.readingOffer,.loveBoard,.loveReply,.loveVerdict,.loveReportDemo,.lovePickActions' : '');
+      (guidedTopic ? ',.guidedTogether,.careerConnect,.explanation,.loveFocus,#loveHelp,.readingOffer,.loveBoard,.loveReply,.loveVerdict,.loveReportDemo,.lovePickActions' : '');
     let observer: IntersectionObserver | undefined;
     const overlaps = new Set<Element>();
     const place = () => {
@@ -213,12 +213,13 @@ let pendingDelete = '',
   messageTimer = 0;
 const themeRequests = new Map<string, Promise<ThemeReadings>>();
 type Combined = {
+  depth?: import('../lib/career-depth').CareerResult['depth'];
   opening?: string;
   followUps?: string[][];
   together: string;
   action: string;
   check?: string;
-  notes: { scene: string; prompt: string; lead?: string }[];
+  notes: { scene: string; prompt: string; lead?: string; picture?:string; application?:string }[];
 };
 async function loadTimeline() {
   const response = await readingFile('/three-context.json', AbortSignal.timeout(6500));
@@ -247,10 +248,16 @@ async function loadContext(kind: keyof typeof contextUrls) {
   if (kind === 'career3') {
     const { validateCareer, careerReading } = await import('../lib/career');
     const context = validateCareer(value, ids);
-    const focused = career && (await import('../lib/career-situations')).focusedCareer;
-    return (cards: {key: string, name: string}[], theme: ThemeReadings) =>
-      focused && career?.focus && source === 'own' ? focused(cards,context,theme,career.focus,career.promptIndex) :
-        careerReading(cards, context, theme[cards[2].key][2]);
+    const [focused, enrich] = await Promise.all([
+      career ? import('../lib/career-situations') : undefined,
+      career ? import('../lib/career-depth') : undefined,
+    ]);
+    return (cards: {key: string, name: string}[], theme: ThemeReadings) => {
+      const area = source === 'own' ? career?.focus : undefined;
+      const base = focused && area ? focused.focusedCareer(cards,context,theme,area,career?.promptIndex) :
+        careerReading(cards,context,theme[cards[2].key][2]);
+      return enrich ? enrich.careerDepth(cards,context,theme,base,area) : base;
+    };
   }
   const context = validateLove(value, ids);
   const focused = love && (await import('../lib/love-situations')).focusedLove;
@@ -826,10 +833,11 @@ function multi(r: Reading, panel: string, theme?: ThemeReadings, combined?: Comb
     .map((c, i) => {
       if (theme || (r.spread === 'three' && combined)) {
         const note = combined?.notes[i];
-        // The third career sentence already appears in the exercise above.
         const text = note?.lead ?? theme![c.id + ':' + direction(c)][i];
-        const extra = note ? (note.scene ? '<p>' + note.scene + '</p>' : '') + `<em>${note.prompt}</em>` : '';
-        const back = note ? '<a class="jumpTopics" href="#cards-together">Back to the three cards ↑</a>' : '';
+        const extra = note?.picture ? `<p>${note.picture}</p>
+          <p class="careerCase">${note.scene}</p><p>${note.application}</p><em>${note.prompt}</em>`
+          : note ? (note.scene ? '<p>' + note.scene + '</p>' : '') + `<em>${note.prompt}</em>` : '';
+        const back = note && r.spread !== 'career3' ? '<a class="jumpTopics" href="#cards-together">Back to the three cards ↑</a>' : '';
         return `<article id="pos-${i + 1}">${face(c)}
           <div class="cardHeading"><b>${i + 1} / ${r.spread === 'love3' || ((r.spread === 'career3' || r.spread === 'money3') && guidedTopic?.focus && source === 'own') ? readingPosition(r.spread,i) : layout.slots[i]}</b><h2>${side(c).name}</h2>${display(c)}</div>
           <div class="explanation"><p>${text}</p>${extra}${detail(c)}${back}</div></article>`;
@@ -847,6 +855,22 @@ function multi(r: Reading, panel: string, theme?: ThemeReadings, combined?: Comb
     : theme ? 'Your ' + layout.title.toLowerCase() + ' reading' : `Your <span class="cardCount">${r.cards.length}-card</span> reading`;
   const sharedNote = r.spread === 'three' && source === 'shared' ? '<p class="timelineShared">Someone shared these cards with you. Their question is private.</p>' : '';
   const pairs = !combined && !theme && (r.spread === 'three' || r.spread === 'six') ? readTogether(r.cards.map(c => side(c))) : [];
+  if (combined?.depth) {
+    const {headline,tension,overview,connection,step} = combined.depth;
+    const paragraphs = (lines:string[]) => lines.map(line=>'<p>'+line+'</p>').join('');
+    return `<h1>${heading}</h1>${source === 'own' ? guidedTopic?.summary() ?? '' : ''}${sharedNote}
+      <div class="summary career3">${slots}</div>
+      <section class="guidedTogether careerInsight" id="cards-together">
+        <span class="careerKicker">Key insight</span>
+        <h2>${headline}</h2><p class="careerLead">${tension}</p>
+        ${paragraphs(overview)}
+      </section>
+      <div class="rows careerCards">${rows}</div>
+      <section class="careerConnect"><h2>How your cards connect</h2>
+        ${paragraphs(connection)}
+        <div class="careerStep"><h3>Your next step</h3><p>${step}</p>${combined.check ? '<em>'+combined.check+'</em>' : ''}</div>
+      </section>${panel}`;
+  }
   const connection = combined ? `<section class="guidedTogether" id="cards-together">
     <h2>Your three cards together</h2>${combined.opening ? '<p class="loveOpening">' + combined.opening + '</p>' : ''}<p>${combined.together}</p>
     <h3>${r.spread === 'money3' ? 'Try this without spending' : r.spread === 'next3' ? 'One step you can take' : 'One thing to try'}</h3><p>${combined.action}</p>
@@ -911,7 +935,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
     }
     theme = themed;
     if (getTimeline) combined = getTimeline(r.cards, data);
-    if (moneyGuide?.focus && !context) throw Error('Missing scene context');
+    if ((moneyGuide?.focus || (career?.focus && r.spread === 'career3' && source === 'own')) && !context) throw Error('Missing scene context');
     if (context && theme) combined = context(r.cards.map(c => ({
       key: c.id + ':' + direction(c), name: side(c).name,
     })), theme);
@@ -975,7 +999,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
       <small>${import.meta.env.PUBLIC_REPORT_PILOT === '1' ? 'Private trial · No payment' : 'Sample only · Not for sale yet'}</small>
     </aside>` : '';
   const { panel, compact } = from !== 'shared' && !privateOffer && import.meta.env.PUBLIC_REPORT_PILOT !== '1'
-    ? readingOffer(r.spread, side(r.cards[0]).name, from === 'own' ? career?.focus ?? moneyGuide?.focus : undefined)
+    ? readingOffer(r.spread, side(r.cards[0]).name, from === 'own' ? career?.focus ?? moneyGuide?.focus : undefined, combined?.depth?.offer)
     : { panel: '', compact: '' };
   const body = dayNote ? dailyResult(r.cards[0], dayNote) : guide
     ? extended(r.cards[0], guide, controls + next + (generator && from === 'own'
@@ -986,7 +1010,7 @@ async function reveal(r: Reading, from: typeof source = 'own', selected?: HTMLEl
         ? single(r.cards[0])
         : multi(r, panel, theme, combined);
   const isGuided = guidedSpread(r.spread) || r.spread === 'three';
-  show(`<section class="scene result${isGuided ? ' guidedResult' : ''}${r.spread === 'three' ? ' timelineResult' : ''}">${lead}${body}${r.cards.length > 1 ? compact : panel}
+  show(`<section class="scene result${isGuided ? ' guidedResult' : ''}${r.spread === 'three' ? ' timelineResult' : ''}">${lead}${body}${r.cards.length > 1 ? (combined?.depth ? '' : compact) : panel}
     <div class="actions">${guide ? '' : isGuided ? controls + next + '<a href="/tarot-spreads">Try Another Spread →</a>' : (dayNote && from === 'own') ? controls + next : next + controls}
     <p>${limit} <a href="/disclaimer">Tarot Disclaimer</a></p></div>${privateOffer}</section>`);
   guidedTopic?.renderText(stage);

@@ -19,7 +19,7 @@ const focus: Record<Spread, string> = {
   one: 'Explore what this card could mean for you. Get two practical ways to act on it.',
 };
 
-export function readingOffer(spread: Spread, firstCard: string, area?:keyof typeof careerTopics | keyof typeof moneyTopics) {
+export function readingOffer(spread: Spread, firstCard: string, area?:keyof typeof careerTopics | keyof typeof moneyTopics, careerCopy?:string) {
   const angle = spread === "career3" && area && Object.hasOwn(careerTopics,area) ? careerTopics[area as keyof typeof careerTopics] :
     spread === "money3" && area && Object.hasOwn(moneyTopics,area) ? moneyTopics[area as keyof typeof moneyTopics] : undefined;
   const count = spreads[spread].slots.length;
@@ -37,7 +37,7 @@ export function readingOffer(spread: Spread, firstCard: string, area?:keyof type
       <div class="offerIntro">
         <div class="offerLabel"><span aria-hidden="true">✦</span> ${label} report</div>
         <h2 id="offerTitle">${title}</h2>
-        <p>${angle?.offer ?? focus[spread]}</p>
+        <p>${careerCopy ?? angle?.offer ?? focus[spread]}</p>
         <ul><li>8 chapters</li><li>7-day plan</li><li>Print or save as PDF</li></ul>
       </div>
       <form id="reportCheckout" class="offerPurchase" autocomplete="off" method="post" data-clarity-mask="true">

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const career=process.argv.includes('--career');
 const area=career?'career':'love';
 const config=career?JSON.parse(fs.readFileSync('content/career-topics.json')):null;
-const out = '../docs/qa-'+area+'-142/';
+const out = '../docs/qa-'+area+'-143/';
 fs.mkdirSync(out, {recursive:true});
 const site = 'https://randomtarotcard.online';
 const errors = [];
@@ -134,12 +134,13 @@ for (const [width,height,focus] of career?[[1440,900,'interview'],[390,844,'sear
     await click('.loveChange');
   }
   // Deterministic fixture for visual comparisons. Keep all other randomness native.
-  await page.evaluate(()=>{
+  const interview=career && focus==='interview';
+  await page.evaluate(interview=>{
     const ids=document.body.dataset.ids.split(',');
     const original=crypto.getRandomValues.bind(crypto);
-    const target=['ace-of-wands','ten-of-swords','eight-of-pentacles'];
+    const target=interview?['the-magician','ten-of-wands','three-of-cups']:['ace-of-wands','ten-of-swords','eight-of-pentacles'];
     const hand=[...target,...ids.filter(x=>!target.includes(x))];
-    const values=ids.map(x=>Number(target.slice(0,2).includes(x)));
+    const values=ids.map(x=>Number(target.slice(0,interview?1:2).includes(x)));
     for(let i=ids.length-1;i>0;i--){
       const j=ids.indexOf(hand[i]);values.push(j);
       [ids[i],ids[j]]=[ids[j],ids[i]];
@@ -148,7 +149,7 @@ for (const [width,height,focus] of career?[[1440,900,'interview'],[390,844,'sear
       if(arr instanceof Uint32Array && arr.length===1 && values.length){arr[0]=values.shift();return arr}
       return original(arr);
     };
-  });
+  },interview);
   await click(primary);
   const pick=()=>loc('[data-index="0"]').press('Enter');
   await pick();
@@ -201,6 +202,17 @@ for (const [width,height,focus] of career?[[1440,900,'interview'],[390,844,'sear
     assert.deepEqual(await loc('.summary b').evaluateAll(els=>els.map(e=>e.lastChild.textContent)),config[focus].slots);
     assert.match(await loc('.offerPrice').textContent(),/\$6\.99/);
   }
+  if(career){
+    assert.equal(await loc('.careerCards .careerCase').count(),3);
+    assert.equal(await loc('.careerCards .jumpTopics,.readingReminder').count(),0);
+    assert.equal(await loc('.careerCards article a').count(),3);
+    assert.equal(await loc('.careerConnect + .loveFollow + .readingOffer').count(),1);
+    assert.ok(await loc('.careerCards article').evaluateAll(rows=>rows.every(row=>row.querySelector('.explanation').innerText.split(/\s+/).length>=90)));
+    if(interview||width===390){
+      for(const [name,sel] of [['detail','#pos-1'],['connections','.careerConnect'],['cards','.careerCards']])
+        await loc(sel).screenshot({path:out+name+'-'+width+'.png'});
+    }
+  }
   const followUps=new Set();
   for(let i=0;i<3;i++) {
     await loc('.loveFollow button').nth(i).click();
@@ -209,7 +221,7 @@ for (const [width,height,focus] of career?[[1440,900,'interview'],[390,844,'sear
   assert.equal(followUps.size,3);
   await loc('.loveFollow').screenshot({path:out+'follow-'+width+'.png'});
   if(focus){
-    assert.match(await loc('.guidedTogether').textContent(),/Ace of Wands reversed.*Ten of Swords reversed.*Eight of Pentacles/);
+    assert.match(await loc('.guidedTogether').textContent(),interview?/The Magician reversed.*Ten of Wands.*Three of Cups/:/Ace of Wands reversed.*Ten of Swords reversed.*Eight of Pentacles/);
     assert.equal(await loc('.loveFocus p').textContent(),privateText);
     assert.equal(await loc('#reportPrompt').inputValue(),'');
     assert.ok(await loc('.useQuestion').isVisible());
@@ -238,7 +250,7 @@ for (const [width,height,focus] of career?[[1440,900,'interview'],[390,844,'sear
     const input=drafts.at(-1);
     assert.equal(input.spread,area+'3');
     assert.equal(input.careerTopic,career && focus || undefined);
-    if(focus)assert.deepEqual(input.hand.map(c=>[c.id,c.reversed]),[['ace-of-wands',true],['ten-of-swords',true],['eight-of-pentacles',false]]);
+    if(focus)assert.deepEqual(input.hand.map(c=>[c.id,c.reversed]),interview?[['the-magician',true],['ten-of-wands',false],['three-of-cups',false]]:[['ace-of-wands',true],['ten-of-swords',true],['eight-of-pentacles',false]]);
     assert.equal(input.hand.length,3);
     assert.ok(!Object.hasOwn(input,'situation'));
     return input.question;

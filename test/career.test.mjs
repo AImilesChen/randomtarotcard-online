@@ -1,3 +1,4 @@
+import {careerDepth} from '../src/lib/career-depth.ts';
 import {focusedCareer} from '../src/lib/career-situations.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -133,4 +134,57 @@ test('Eight topics preserve every career cue and vary the reading, exercise and 
       });
     }
   }
+});
+
+test('Every orientation has its own picture reading and all eight career topics use the actual spread',()=>{
+  const images = JSON.parse(readFileSync('content/career-images.json'));
+  const areas = Object.keys(JSON.parse(readFileSync('content/career-topics.json')));
+  assert.deepEqual(new Set(Object.keys(images)),ids);
+  const pictures=new Set();
+  const keys=Object.keys(career);
+  for(let i=0;i<keys.length;i++){
+    const hand=[0,5,11].map(j=>face(keys[(i+j)%keys.length]));
+    const openings=new Set();
+    for(const area of areas){
+      const base=focusedCareer(hand,context,career,area);
+      const r=careerDepth(hand,context,career,base,area);
+      openings.add(r.depth.headline);
+      assert.equal(r.followUps.length,3);
+      assert.doesNotMatch(JSON.stringify(r.depth), /undefined|<|you will get hired|guaranteed/i);
+      assert.ok(r.depth.offer.length>45);
+      assert.ok(words(r.depth.connection.join(' '))>45);
+      hand.forEach(({key,name},j)=>{
+        assert.ok(r.depth.overview.join(' ').includes(name));
+        const n=r.notes[j];
+        const [id,orientation]=key.split(':');
+        assert.ok(n.picture.includes(images[id][orientation]));
+        assert.ok(n.picture.startsWith(images[id].image));
+        pictures.add(n.picture);
+        assert.doesNotMatch(JSON.stringify(n).replace('An undefined word',''),/undefined|<|>/i);
+        assert.ok(words(Object.values(n).join(' '))>=115,area+' '+key+' '+j);
+      });
+    }
+    assert.equal(openings.size,8);
+  }
+  assert.equal(pictures.size,156);
+});
+
+test('Interview example connects hidden skill, workload and shared credit without requiring private text',()=>{
+  const hand=['the-magician:reversed','ten-of-wands:upright','three-of-cups:upright'].map(face);
+  const read=h=>careerDepth(h,context,career,focusedCareer(h,context,career,'interview'),'interview');
+  const r=read(hand);
+  const story=r.depth.overview.join(' ');
+  assert.match(story,/Magician reversed.*Ten of Wands.*Three of Cups/);
+  assert.match(story,/deadline/);
+  assert.match(r.depth.connection.join(' '),/teammate.*launch/);
+  assert.match(r.depth.step,/“we” and “I”/);
+  assert.match(r.depth.offer,/two ways.*seven-day/);
+  for (const [i,symbol] of ['pentacle','staffs','circle'].entries()){
+    assert.ok(r.notes[i].picture.includes(symbol));
+    const changed=read(hand.map((card,j)=>i===j?face(card.key.replace(/:.+$/,i===0?':upright':':reversed')):card));
+    assert.notEqual(changed.notes[i].picture,r.notes[i].picture);
+    assert.notDeepEqual(changed.depth.overview,r.depth.overview);
+  }
+  const total=words([r.depth.headline,r.depth.tension,story,...r.notes.flatMap(n=>Object.values(n)),...r.depth.connection,r.depth.step,r.check].join(' '));
+  assert.ok(total>=760 && total<=1090,total);
 });

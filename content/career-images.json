@@ -1,0 +1,392 @@
+{
+  "the-fool": {
+    "image": "A small bundle hangs from a stick, and the dog at the traveler’s heels can see the edge of the cliff.",
+    "upright": "A first attempt can reveal a practical question that planning from a distance would miss.",
+    "reversed": "The pull between excitement and hesitation is useful. A small check of the ground ahead can make either feeling easier to interpret."
+  },
+  "the-magician": {
+    "image": "A wand, cup, sword and pentacle lie within reach on the table. One hand points up, the other down.",
+    "upright": "That gesture connects an idea to a visible result. A demonstration can do more for your credibility than a list of qualifications.",
+    "reversed": "Turn the image upside down and the tools are still there. A skill you use almost without thinking can be the hardest one to describe to someone else."
+  },
+  "the-high-priestess": {
+    "image": "A scroll rests partly hidden in the folds of a robe between two pillars.",
+    "upright": "Some of what you know lives in small observations. Naming the clues can help someone else follow your judgment.",
+    "reversed": "The covered part of the scroll invites a check. A strong impression can feel complete while a crucial instruction is still missing."
+  },
+  "the-empress": {
+    "image": "Wheat grows at the foot of a cushioned seat, close to a stream and trees.",
+    "upright": "Growth depends on ordinary conditions. The care behind a finished piece of work often starts long before anyone sees the result.",
+    "reversed": "Consider the work of tending that field. Making everything easier for others can leave little room to develop a project of your own."
+  },
+  "the-emperor": {
+    "image": "Stone rams guard a square throne, and armor shows beneath the red robes.",
+    "upright": "Clear authority can make a difficult task easier to start. Someone has to define what counts as finished.",
+    "reversed": "A rule built to protect the work can become a barrier when nobody knows who has permission to adapt it."
+  },
+  "the-hierophant": {
+    "image": "Two learners face the same teacher. A pair of crossed keys lies between them.",
+    "upright": "A method passed down by a colleague can give you a starting point and a common language for checking your work.",
+    "reversed": "The keys can open different doors. A familiar process deserves a second look when the people using it face a different problem."
+  },
+  "the-lovers": {
+    "image": "The two figures look in different directions beneath the same angel.",
+    "upright": "A shared goal can hold two distinct priorities. A choice gets easier to explain when both priorities have a name.",
+    "reversed": "A quiet disagreement about what matters can surface later as an argument about how to do the work."
+  },
+  "the-chariot": {
+    "image": "A black sphinx and a white one sit before the chariot. No reins are visible.",
+    "upright": "Progress can depend on coordinating competing demands around one destination, even when the timing is awkward.",
+    "reversed": "Two urgent requests can pull a project off course. Reaching for more speed may make the disagreement harder to spot."
+  },
+  "strength": {
+    "image": "The figure’s hands rest gently around the lion’s jaws. Both faces stay close.",
+    "upright": "Restraint takes skill. A pause at a tense moment can give someone enough room to explain what went wrong.",
+    "reversed": "Keeping the conversation calm can take more effort than anyone notices. Consider what it costs to be the steady person every time."
+  },
+  "the-hermit": {
+    "image": "The lantern lights a small patch of the path while the rest of the mountain stays dark.",
+    "upright": "A quiet look at one part of the work can uncover something a crowded discussion missed.",
+    "reversed": "The light reaches only a short distance. Too much time alone with a problem can make another person’s simple observation surprisingly useful."
+  },
+  "wheel-of-fortune": {
+    "image": "The creatures around the turning wheel keep their books open as the figures on its rim move.",
+    "upright": "A change in timing can give a familiar skill a new use. Look for what stayed dependable through the change.",
+    "reversed": "When progress depends on several moving parts, it helps to separate the delay you can influence from the one you can only plan around."
+  },
+  "justice": {
+    "image": "One hand holds a scale at eye level and the other keeps a sword upright.",
+    "upright": "A decision is easier to defend when someone else can see which evidence carried the most weight.",
+    "reversed": "A tilted balance draws attention to the missing comparison. Two colleagues may be judging the same outcome against different standards."
+  },
+  "the-hanged-man": {
+    "image": "A figure hangs by one foot with a bright halo around a remarkably calm face.",
+    "upright": "A pause can change the view. Looking from the receiver’s side of a task may reveal an unnecessary step.",
+    "reversed": "Waiting has a cost when nobody knows what new information would make it useful to move again."
+  },
+  "death": {
+    "image": "A white rose stands out on the dark banner, and the sun appears between two distant towers.",
+    "upright": "An ending can free up attention for a different kind of work. It helps to name what the old arrangement made possible.",
+    "reversed": "An old responsibility may linger after its purpose has changed. Notice which parts of the routine still earn their place."
+  },
+  "temperance": {
+    "image": "The angel pours between two cups, with one foot on land and one in the water.",
+    "upright": "Small adjustments can bring two different working rhythms together. The useful detail is how you knew when to adjust.",
+    "reversed": "Repeatedly compensating for an uneven arrangement can become a job of its own. Consider where the imbalance first appeared."
+  },
+  "the-devil": {
+    "image": "The chains around the two figures hang in loose loops, leaving visible space at their necks.",
+    "upright": "A powerful incentive can make a routine feel compulsory. Examine where the pressure comes from and what choices are actually open.",
+    "reversed": "A small change in a familiar bargain can expose an assumption about what you owe or what you have to tolerate."
+  },
+  "the-tower": {
+    "image": "Lightning knocks the crown from a tall tower, exposing the structure underneath.",
+    "upright": "A disruption can reveal which part of a plan depended on a single fragile assumption.",
+    "reversed": "An early warning is easier to use while there is still time to test a backup. Consider the smallest sign that the plan is under strain."
+  },
+  "the-star": {
+    "image": "Water flows from two pitchers, one into the pool and one across the ground.",
+    "upright": "Some effort replenishes you and some feeds an outcome others can see. Both have a place in a sustainable week.",
+    "reversed": "A distant goal can feel less abstract when you name one sign of progress that you could observe in an ordinary day."
+  },
+  "the-moon": {
+    "image": "A winding road passes between two towers. The moon lights only portions of it.",
+    "upright": "An uncertain picture can invite a convincing story. Distinguish the detail you saw from the explanation you gave it.",
+    "reversed": "As the outline gets clearer, an earlier assumption may be worth revisiting. Ask which new detail changed the picture."
+  },
+  "the-sun": {
+    "image": "A child rides in full daylight, with bright sunflowers rising above a wall.",
+    "upright": "Visibility can make a contribution easier to recognize. A simple account of the result gives other people something to respond to.",
+    "reversed": "The brightest outcome can cast the preparation behind it into shadow. Look for the work that made a smooth finish possible."
+  },
+  "judgement": {
+    "image": "Several figures rise at the sound of a single trumpet, each facing the call.",
+    "upright": "An honest review can turn an old experience into a useful answer to a present question.",
+    "reversed": "Replaying a mistake can drown out what you learned afterward. Notice what you did differently the next time."
+  },
+  "the-world": {
+    "image": "A wreath surrounds a moving figure. Four figures watch from the corners of the card.",
+    "upright": "Completion brings several kinds of work into view at once. Consider which contribution helped the pieces fit together.",
+    "reversed": "A project can feel almost complete for weeks if the last handoff has never been defined."
+  },
+  "ace-of-wands": {
+    "image": "A hand offers a branch covered in fresh leaves, well above the distant buildings.",
+    "upright": "The first spark of interest is easiest to recognize in something you started without being asked.",
+    "reversed": "A promising idea can stall when the first attempt has to be impressive. Shrinking the task can bring curiosity back."
+  },
+  "two-of-wands": {
+    "image": "A figure holds a globe while standing between two staffs on a sheltered wall.",
+    "upright": "Planning gives you a wide view. The edge of the wall marks where a plan meets the limits of what you know.",
+    "reversed": "An attractive possibility can keep your attention on the horizon for a long time. A modest first test may settle more than another comparison."
+  },
+  "three-of-wands": {
+    "image": "From a high ledge a figure watches small ships crossing a wide stretch of water.",
+    "upright": "After sending work into the world, the next useful information comes from seeing how someone uses it.",
+    "reversed": "A slow response can have several explanations. Check what was expected to come back and who agreed to send it."
+  },
+  "four-of-wands": {
+    "image": "A garland hangs between four posts while people raise flowers in the distance.",
+    "upright": "A visible milestone gives people a chance to acknowledge what has already worked and decide what comes next.",
+    "reversed": "A shared celebration can hide different ideas about when the work is truly finished. Check the tasks that remain."
+  },
+  "five-of-wands": {
+    "image": "Five people lift their staffs at different angles, crossing them in a crowded space.",
+    "upright": "A lively difference of opinion can expose competing priorities while there is still room to experiment.",
+    "reversed": "Quiet agreement can leave a useful objection unspoken. A private invitation to comment may uncover a practical concern."
+  },
+  "six-of-wands": {
+    "image": "A rider carries a laurel wreath above a crowd whose staffs frame the procession.",
+    "upright": "Recognition often gathers around the most visible moment. Look at what the people watching could actually see.",
+    "reversed": "When praise goes to the group as a whole, a specific contribution can be surprisingly difficult to identify."
+  },
+  "seven-of-wands": {
+    "image": "A figure braces on high ground against six staffs rising from below.",
+    "upright": "Holding a position takes less energy when you know exactly which part of it is worth defending.",
+    "reversed": "Answering every challenge can pull attention away from the one objection that deserves a careful response."
+  },
+  "eight-of-wands": {
+    "image": "Eight staffs follow a similar path through open air above a river.",
+    "upright": "Several things can move quickly once the direction is clear. Trace the signal that let the work begin.",
+    "reversed": "Speed can put a message ahead of its context. Check what the recipient knew when it arrived."
+  },
+  "nine-of-wands": {
+    "image": "A bandaged figure leans on one staff and watches over a row of eight more.",
+    "upright": "Experience can help you recognize a familiar difficulty early enough to prepare for it.",
+    "reversed": "A safeguard carried over from a difficult project can consume attention even when the original risk has passed."
+  },
+  "ten-of-wands": {
+    "image": "The carrier’s ten staffs fill nearly the whole view. You can see the little town ahead more clearly than the person carrying them can.",
+    "upright": "That gap matters at work. A listener can hear how much you carried and still miss where you were going.",
+    "reversed": "Setting down part of a load raises a practical question about who receives it and what they need to finish it."
+  },
+  "page-of-wands": {
+    "image": "The page studies a single sprouting staff against a stretch of dry ground.",
+    "upright": "An early sign of interest can point toward a skill worth trying, even with very little equipment.",
+    "reversed": "It can be hard to distinguish interest in a fresh start from interest in doing the same task a second time."
+  },
+  "knight-of-wands": {
+    "image": "The horse rears up as the rider looks ahead, ready to move.",
+    "upright": "Momentum can help a group get past an uncertain start. Look for the point where initiative made a difference.",
+    "reversed": "An energetic start can leave an unfinished task behind. Consider what someone else would have to pick up."
+  },
+  "queen-of-wands": {
+    "image": "A sunflower and an upright staff frame the seated queen. A small black cat sits in front.",
+    "upright": "Visible confidence can give someone else permission to offer an idea. Watch what happens after you speak.",
+    "reversed": "A habit of taking the lead can obscure a quieter strength. Think of a time you made space for someone else."
+  },
+  "king-of-wands": {
+    "image": "The figure leans forward on a throne decorated with salamanders, holding a living branch.",
+    "upright": "A direction becomes useful when another person can take the first step without waiting for more instructions.",
+    "reversed": "A strong vision can leave very little room for someone to question the timetable or the resources it needs."
+  },
+  "ace-of-cups": {
+    "image": "Water spills over the edge of a cup into a pool dotted with lilies.",
+    "upright": "A task that feels personally meaningful can draw out care that others notice in the finished work.",
+    "reversed": "A generous response can exceed the time available. Pay attention to the point where enthusiasm becomes an obligation."
+  },
+  "two-of-cups": {
+    "image": "Two figures offer their cups at nearly the same height, facing each other across a small gap.",
+    "upright": "Reciprocity becomes visible when each person can describe what the other contributed.",
+    "reversed": "A friendly exchange can leave the terms of cooperation unsettled. Check whether each person heard the same promise."
+  },
+  "three-of-cups": {
+    "image": "Three people lift their cups in a circle. Their arms overlap, yet you can still follow each hand to its own cup.",
+    "upright": "That makes this a useful image for shared credit. A group can celebrate one result while each person tells a different part of the story.",
+    "reversed": "An easy rhythm among familiar colleagues can make it harder to notice the person outside the conversation."
+  },
+  "four-of-cups": {
+    "image": "A seated figure looks toward three cups on the ground while a fourth arrives from the side.",
+    "upright": "A familiar routine can narrow the range of opportunities you notice. Look again at the offer that felt easy to dismiss.",
+    "reversed": "Renewed interest may begin with a small variation on a task you thought you knew completely."
+  },
+  "five-of-cups": {
+    "image": "Three cups have fallen. Two remain standing behind the figure, close to a bridge.",
+    "upright": "A disappointing outcome can hold your attention long after a useful part of the work is ready to reuse.",
+    "reversed": "Revisiting what survived a setback may reveal a resource you can carry into your next attempt."
+  },
+  "six-of-cups": {
+    "image": "One figure offers another a cup filled with flowers in a familiar courtyard.",
+    "upright": "An earlier experience can supply a skill or a model of support that still works today.",
+    "reversed": "A method that once felt reassuring may fit an earlier version of the job. Consider what has changed since then."
+  },
+  "seven-of-cups": {
+    "image": "Seven different objects float in cups on a cloud, all competing for the viewer’s attention.",
+    "upright": "Possibilities are easiest to imagine at their most appealing. Compare what each would require on an ordinary morning.",
+    "reversed": "Narrowing a list can bring relief. Check whether the deciding factor actually matters to the work."
+  },
+  "eight-of-cups": {
+    "image": "A traveler leaves eight carefully arranged cups behind and heads toward uneven ground.",
+    "upright": "A project can contain worthwhile work even when your attention has begun to move elsewhere.",
+    "reversed": "A return to familiar work is easier to assess when you can name what would make this attempt different."
+  },
+  "nine-of-cups": {
+    "image": "Nine cups sit on a high curved shelf behind a seated figure with folded arms.",
+    "upright": "Satisfaction is easier to recognize when you can say which part of an achievement feels like your own.",
+    "reversed": "A result that looks impressive from across the room can feel different to the person doing the daily work."
+  },
+  "ten-of-cups": {
+    "image": "A rainbow of cups stretches above people gathered near a house.",
+    "upright": "A shared sense of success can connect a small assignment to the people who benefit from it.",
+    "reversed": "A pleasing picture of agreement can conceal different expectations about how much each person will contribute."
+  },
+  "page-of-cups": {
+    "image": "A fish peers out of the page’s cup and the page looks straight back.",
+    "upright": "An unexpected comment can open a line of inquiry if you give it a little attention before responding.",
+    "reversed": "An unusual idea can be difficult to explain while it is still taking shape. A rough example may help."
+  },
+  "knight-of-cups": {
+    "image": "A rider carries a cup steadily as the horse approaches a stream.",
+    "upright": "A carefully delivered invitation can make it easier for someone to consider an unfamiliar proposal.",
+    "reversed": "An appealing promise deserves a closer look at the ordinary steps needed to keep it."
+  },
+  "queen-of-cups": {
+    "image": "The queen studies an ornate closed cup beside the water’s edge.",
+    "upright": "Close listening can help you pick up a concern that has yet to find clear words.",
+    "reversed": "Caring about someone’s experience can make it tempting to supply their answer. Leave room for a correction."
+  },
+  "king-of-cups": {
+    "image": "The throne sits amid moving water, with a ship visible in the distance.",
+    "upright": "Steadiness can give a difficult discussion enough time for the underlying issue to emerge.",
+    "reversed": "A composed response can hide the effort it takes to keep a group moving through uncertainty."
+  },
+  "ace-of-swords": {
+    "image": "A single blade rises through a crown held high above a jagged landscape.",
+    "upright": "A precise distinction can cut through a complicated discussion. Notice which word changed the way people understood the problem.",
+    "reversed": "A statement that sounds decisive can still contain an ambiguous term. Try putting it in the words a newcomer would use."
+  },
+  "two-of-swords": {
+    "image": "A seated figure crosses two swords over the chest while a blindfold blocks the view of the water.",
+    "upright": "Two reasonable positions can hold each other in place. Identify the one missing fact that could shift the balance.",
+    "reversed": "The effort of keeping several choices open may be affecting the decision as much as the choices themselves."
+  },
+  "three-of-swords": {
+    "image": "Three swords pass through one heart against a rainy sky.",
+    "upright": "A difficult comment can be both painful and useful. Give yourself time to separate its wording from the specific issue it raised.",
+    "reversed": "As the first sting fades, a practical lesson may become easier to put into words without repeating the whole exchange."
+  },
+  "four-of-swords": {
+    "image": "Three swords hang on the wall above a resting figure. A fourth lies along the stone below.",
+    "upright": "A deliberate break can preserve the attention needed for a demanding piece of work.",
+    "reversed": "Returning too quickly can bring the same problem back into view. Look for a sign that you are ready to resume."
+  },
+  "five-of-swords": {
+    "image": "One person gathers the swords while two others walk toward the water.",
+    "upright": "An agreement reached under pressure can leave people reluctant to cooperate on the next task.",
+    "reversed": "Reopening a difficult conversation may help if there is one specific part of the working arrangement you can still repair."
+  },
+  "six-of-swords": {
+    "image": "A narrow boat carries passengers and six upright swords toward a distant shore.",
+    "upright": "A move can change the setting while familiar responsibilities travel with you. Look closely at what you are carrying forward.",
+    "reversed": "An unfinished handoff can keep part of your attention in an old role after the rest of the work has moved on."
+  },
+  "seven-of-swords": {
+    "image": "A figure carries five swords away from the tents and looks back toward the two left standing.",
+    "upright": "Choosing what to take on involves a judgment about what can safely wait. Consider who else needs to know that choice.",
+    "reversed": "A workaround that made sense in private may need a fuller explanation before another person can rely on it."
+  },
+  "eight-of-swords": {
+    "image": "The blindfolded figure stands between swords with patches of open ground near the feet.",
+    "upright": "A restriction can feel larger when its edges are unclear. Find out which part of the limit someone has actually confirmed.",
+    "reversed": "A newly visible opening can be tested gently. One small request can tell you how much room there is to move."
+  },
+  "nine-of-swords": {
+    "image": "A figure sits awake with hands over the face while nine swords line the wall.",
+    "upright": "A difficult possibility can grow vivid through repetition. Look for the piece of evidence that would let you assess it in daylight.",
+    "reversed": "Putting a recurring concern into a single sentence can make it easier to decide which question needs an answer."
+  },
+  "ten-of-swords": {
+    "image": "Ten blades fill the foreground while a strip of light appears low on the horizon.",
+    "upright": "A clear ending can show where further effort has stopped changing the result. Notice what the experience has already taught you.",
+    "reversed": "The first useful step after a hard stretch may be much smaller than the amount of work you hope to recover."
+  },
+  "page-of-swords": {
+    "image": "The page holds the sword high and looks sideways as the wind moves the trees.",
+    "upright": "Curiosity can pick up an inconsistency before it becomes expensive to correct. Consider how you raised the question.",
+    "reversed": "Gathering every available detail can delay the one conversation that would tell you which facts matter."
+  },
+  "knight-of-swords": {
+    "image": "A rider charges forward with a raised sword as the trees bend in the wind.",
+    "upright": "A direct intervention can bring a stalled decision back into focus. The timing of the intervention matters.",
+    "reversed": "A quick answer can reach the listener before the question is fully understood. Allow a moment to check the premise."
+  },
+  "queen-of-swords": {
+    "image": "The queen holds one hand open toward the horizon while the other keeps a sword upright.",
+    "upright": "A clear standard can coexist with an invitation to explain. Both gestures matter when you are giving feedback.",
+    "reversed": "A carefully reasoned answer can sound final to someone who still has relevant information to offer."
+  },
+  "king-of-swords": {
+    "image": "A raised blade cuts across the sky as the seated figure looks directly outward.",
+    "upright": "A decision others must follow needs a reason they can examine. Make the rule behind the choice visible.",
+    "reversed": "A familiar rule can carry too much weight when a case contains an exception. Ask what evidence would justify a different decision."
+  },
+  "ace-of-pentacles": {
+    "image": "A hand holds one coin above a garden path leading through an arch.",
+    "upright": "An opportunity becomes easier to assess when you can hold a first piece of the work in your hands.",
+    "reversed": "A promising opening may depend on a resource that has yet to be confirmed. Identify the smallest useful commitment."
+  },
+  "two-of-pentacles": {
+    "image": "Two coins move inside a continuous loop while ships rise and dip on the water behind them.",
+    "upright": "Balancing two commitments can mean changing the rhythm as conditions change. Notice the signal that tells you to switch.",
+    "reversed": "Constant switching can use up the time you meant to protect. Count the effort of returning to an interrupted task."
+  },
+  "three-of-pentacles": {
+    "image": "A craftsperson stands on a bench while two others consult a plan beneath a carved arch.",
+    "upright": "A good handoff links the drawing to the work in front of everyone. Notice whose knowledge closed that gap.",
+    "reversed": "Different specialists can leave the same meeting with different versions of what the finished work should look like."
+  },
+  "four-of-pentacles": {
+    "image": "A seated figure holds one coin close, keeps two underfoot and balances another above the head.",
+    "upright": "Protecting a scarce resource can stabilize a project. Consider what had to stay available for the work to continue.",
+    "reversed": "Releasing even a small part of a tightly held task can reveal what another person is ready to handle."
+  },
+  "five-of-pentacles": {
+    "image": "Two travelers pass a brightly lit window while snow falls around them.",
+    "upright": "Under pressure it can be difficult to tell what support is available or how to ask for it.",
+    "reversed": "A first offer of assistance becomes useful when you can name the exact part of a task someone could take over."
+  },
+  "six-of-pentacles": {
+    "image": "One hand gives out coins while the other holds a small scale.",
+    "upright": "Help has a practical shape. The timing, amount and terms of an offer can matter as much as the intention behind it.",
+    "reversed": "A repeated favor can quietly become an expectation. Check whether both people understand how much is being asked."
+  },
+  "seven-of-pentacles": {
+    "image": "A worker pauses over a plant heavy with coins, leaning on a tool.",
+    "upright": "A pause in the work gives you a chance to compare the effort so far with the change you can actually observe.",
+    "reversed": "The time already spent can make another round of work feel inevitable. Choose a sign that would justify continuing."
+  },
+  "eight-of-pentacles": {
+    "image": "A craftsperson works on one coin while a row of finished pieces hangs nearby.",
+    "upright": "The sequence makes improvement visible. A small adjustment between attempts can tell a clearer story than the final piece alone.",
+    "reversed": "Attention to one detail can keep the larger purpose out of view. Check how the finished piece will be used."
+  },
+  "nine-of-pentacles": {
+    "image": "A gloved hand supports a falcon in a garden full of ripening grapes.",
+    "upright": "Independent work often rests on carefully maintained conditions. Name the routine that gives you room to exercise judgment.",
+    "reversed": "A polished result can conceal the cost of doing everything alone. Consider what help would preserve the part you value."
+  },
+  "ten-of-pentacles": {
+    "image": "Generations gather around an archway while coins fill the space between them.",
+    "upright": "A durable contribution is one that other people can keep using after your part of the work ends.",
+    "reversed": "A long-standing arrangement can favor people who already know how it works. Look at what a new arrival would have to guess."
+  },
+  "page-of-pentacles": {
+    "image": "The page raises a single coin to eye level above a broad field.",
+    "upright": "Careful attention to one example can turn an abstract skill into something you can practice and check.",
+    "reversed": "A plan to learn can become a substitute for the awkward first attempt. Decide what a beginner could reasonably make today."
+  },
+  "knight-of-pentacles": {
+    "image": "A rider sits on a still horse facing a plowed field, holding one coin level.",
+    "upright": "Reliability often appears in the steps someone repeats when nobody is watching. Trace which step prevented a later problem.",
+    "reversed": "A routine can survive long after its purpose has changed. Examine what would happen if you altered one step."
+  },
+  "queen-of-pentacles": {
+    "image": "The seated queen cradles a coin while plants and a small rabbit fill the foreground.",
+    "upright": "Practical care shows up in the conditions that let someone else do good work. Think about who benefited from the preparation.",
+    "reversed": "Keeping every detail running for others can leave your own work without a protected place in the day."
+  },
+  "king-of-pentacles": {
+    "image": "Vines grow around a solid throne with a castle visible beyond it.",
+    "upright": "A dependable result can reflect several seasons of quiet decisions. Trace one choice that made later work easier.",
+    "reversed": "A successful way of working can grow difficult to question. Consider where its upkeep now takes more effort than expected."
+  }
+}

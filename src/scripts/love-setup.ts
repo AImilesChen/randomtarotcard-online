@@ -20,7 +20,7 @@ export function followUp(container: HTMLElement, items: string[][]) {
     };
     group.append(button);
   }
-  container.querySelector('.guidedTogether')!.after(section);
+  (container.querySelector('.careerConnect') ?? container.querySelector('.guidedTogether'))!.after(section);
 }
 
 export function topicSetup<K extends string>(setup: HTMLElement, question: HTMLTextAreaElement, situations: Record<K, Topic>, area:'career'|'love') {
